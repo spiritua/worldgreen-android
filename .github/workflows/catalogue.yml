@@ -59,6 +59,9 @@ jobs:
             --work /tmp/catwork \
             --source-version "WCVP — fichier du ${WCVP_DATE:-inconnu}, téléchargé le $(date -u +%Y-%m-%d)"
           ls -la app/src/main/assets/catalogue
+      - name: Vérifier un échantillon d'adresses de photos
+        continue-on-error: true
+        run: python3 scripts/check_photo_urls.py /tmp/catwork/catalogue.db 6
       - name: Commit et push du catalogue
         run: |
           git config user.name "github-actions"
