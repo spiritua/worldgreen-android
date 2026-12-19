@@ -6,77 +6,36 @@ on:
   push:
     branches: [main]
     paths: [.github/workflows/probe.yml]
-  # v2
+  # v3
 
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: API images
-        run: |
-          OLD="WorldGreen/0.1.0 (Android; com.worldgreen.app) okhttp"
-          NEW="WorldGreen/1.0 (github.com/spiritua/worldgreen-android)"
-          set +e
-          for UA in "$NEW"; do
-            echo "=== UA: $UA"
-            curl -s -o /dev/null -w "summary fr %{http_code}\n" -A "$UA" "https://fr.wikipedia.org/api/rest_v1/page/summary/Mangifera_indica"
-            curl -s -o /dev/null -w "wikidata %{http_code}\n" -A "$UA" "https://www.wikidata.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=haswbstatement:%22P225=Mangifera%20indica%22"
-            curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1080&titles=File:Mango%20Maya.jpg" | python3 -c "import json,sys;d=json.load(sys.stdin);p=list(d['query']['pages'].values())[0];ii=p.get('imageinfo',[{}])[0];print('thumburl',ii.get('thumburl'));print('license',ii.get('extmetadata',{}).get('LicenseShortName'))" || true
-            T=$(curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=1080&titles=File:Mango%20Maya.jpg" | python3 -c "import json,sys;d=json.load(sys.stdin);print(list(d['query']['pages'].values())[0]['imageinfo'][0]['thumburl'])")
-            curl -s -o /dev/null -w "thumb 1080 %{http_code} %{size_download}\n" -A "$UA" "$T"
-            T2=$(echo "$T" | sed 's#/1080px-#/960px-#')
-            curl -s -o /dev/null -w "thumb 960 %{http_code} %{size_download}\n" -A "$UA" "$T2"
-            curl -s -D - -o /dev/null -A "$UA" "$T" | head -20
-          done
-          echo "=== summary JSON"
-          curl -s -A "$NEW" "https://fr.wikipedia.org/api/rest_v1/page/summary/Mangifera_indica" | head -c 1500; echo
-          echo "=== iNaturalist"
-          for q in "Mangifera indica" "Garcinia kola" "Dacryodes edulis" "Abelmoschus esculentus" "Zzzz notaplant"; do
-            curl -s -A "$NEW" "https://api.inaturalist.org/v1/taxa?q=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&rank=species&per_page=3" \
-              | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)
-          print('total',d.get('total_results'))
-          for r in d['results']:
-              p=r.get('default_photo') or {}
-              print(' ',r['name'],r.get('rank'),r.get('matched_term'),p.get('license_code'),p.get('attribution'),p.get('square_url'),p.get('medium_url'))
-          "
-          done
-          curl -s -A "$NEW" "https://api.inaturalist.org/v1/taxa?q=Mangifera%20indica&rank=species&per_page=1" | python3 -c "import json,sys;d=json.load(sys.stdin);r=d['results'][0];print(list(r.keys()));print(json.dumps(r.get('default_photo'),indent=1))"
-          echo "=== taxa/id photos"
-          ID=$(curl -s -A "$NEW" "https://api.inaturalist.org/v1/taxa?q=Mangifera%20indica&rank=species&per_page=1" | python3 -c "import json,sys;print(json.load(sys.stdin)['results'][0]['id'])")
-          curl -s -A "$NEW" "https://api.inaturalist.org/v1/taxa/$ID" | python3 -c "
-          import json,sys
-          r=json.load(sys.stdin)['results'][0]
-          print('taxon_photos',len(r.get('taxon_photos',[])))
-          for tp in r.get('taxon_photos',[])[:6]:
-              p=tp['photo'];print(' ',p.get('license_code'),p.get('attribution'),p.get('medium_url'),p.get('original_dimensions'))
-          print('wikipedia_url',r.get('wikipedia_url'))
-          "
-          P=$(curl -s -A "$NEW" "https://api.inaturalist.org/v1/taxa?q=Mangifera%20indica&rank=species&per_page=1" | python3 -c "import json,sys;print(json.load(sys.stdin)['results'][0]['default_photo']['medium_url'])")
-          curl -s -o /dev/null -w "inat photo %{http_code} %{size_download} %{content_type}\n" -A "$NEW" "$P"
-
-      - name: USDA FoodData Central
-        if: always()
+      - name: USDA Foundation
         run: |
           set +e
-          curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets | grep -oE 'https?://[^"]*\.zip|/fdc-datasets/[^"]*\.zip' | sort -u | head -60 || true
-          curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets.html | grep -oE 'fdc-datasets/[^"]*\.zip' | sort -u | head -60 || true
-          for f in FoodData_Central_sr_legacy_food_csv_2018-04.zip FoodData_Central_foundation_food_csv_2025-12-18.zip FoodData_Central_foundation_food_csv_2025-04-24.zip FoodData_Central_foundation_food_csv_2024-10-31.zip; do
-            curl -s -o /dev/null -I -w "$f %{http_code} %{size_download}\n" "https://fdc.nal.usda.gov/fdc-datasets/$f"
-          done
-          mkdir -p /tmp/sr && cd /tmp/sr
-          curl -fsL -o sr.zip https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip && unzip -l sr.zip && unzip -q sr.zip
-          find . -name "*.csv" | head -40
-          for f in $(find . -name "food.csv" -o -name "food_category.csv" -o -name "nutrient.csv" -o -name "food_nutrient.csv" -o -name "sr_legacy_food.csv" -o -name "food_attribute.csv"); do echo "--- $f"; head -4 "$f"; wc -l "$f"; done
-          cat $(find . -name food_category.csv)
-
+          curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets | grep -oE 'fdc-datasets/FoodData_Central_(foundation|sr_legacy)[^"]*\.zip' | sort -u
+          F=$(curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets | grep -oE 'fdc-datasets/FoodData_Central_foundation_food_csv_[0-9-]*\.zip' | sort -u | tail -1)
+          echo "latest $F"
+          mkdir -p /tmp/fd && cd /tmp/fd && curl -fsL -o fd.zip "https://fdc.nal.usda.gov/$F" && unzip -l fd.zip && unzip -q fd.zip
+          for f in food.csv foundation_food.csv food_category.csv food_attribute.csv; do g=$(find . -name $f | head -1); echo "--- $g"; head -5 "$g"; wc -l "$g"; done
+          python3 - <<'PY'
+          import csv,glob,collections
+          f=glob.glob('/tmp/fd/**/food.csv',recursive=True)[0]
+          c=collections.Counter()
+          for r in csv.DictReader(open(f,encoding='utf-8')):
+              c[(r['data_type'],r['food_category_id'])]+=1
+          print(c.most_common(60))
+          rows=[r for r in csv.DictReader(open(f,encoding='utf-8')) if r['data_type']=='foundation_food']
+          for r in rows[:40]: print(r['fdc_id'],r['food_category_id'],r['description'])
+          PY
       - name: Ciqual
         if: always()
         run: |
           set +e
-          curl -s https://www.data.gouv.fr/api/1/datasets/table-de-composition-nutritionnelle-des-aliments-ciqual/ | python3 -c "
+          curl -sL https://www.data.gouv.fr/api/1/datasets/table-de-composition-nutritionnelle-des-aliments-ciqual/ | python3 -c "
           import json,sys
           d=json.load(sys.stdin)
           print(d.get('title'), d.get('license'))
@@ -84,3 +43,12 @@ jobs:
               print(r.get('title'),'|',r.get('format'),'|',r.get('url'),'|',r.get('filesize'),'|',r.get('last_modified'))
           " || true
           curl -sL -A "Mozilla/5.0" https://ciqual.anses.fr/ | grep -oiE 'href="[^"]*(xls|xlsx|zip|csv)[^"]*"' | head -20 || true
+          mkdir -p /tmp/cq && cd /tmp/cq
+          for u in "https://ciqual.anses.fr/cms/sites/default/files/inline-files/XML_2020_07_07.zip" "https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202020_FR_2020%2007%2007.xls"; do
+            curl -sL -o /dev/null -w "$u %{http_code} %{size_download} %{content_type}\n" "$u"
+          done
+          curl -fsL -o x.zip "https://ciqual.anses.fr/cms/sites/default/files/inline-files/XML_2020_07_07.zip" && unzip -l x.zip && unzip -q x.zip
+          for f in $(find . -name "*.xml"); do echo "--- $f"; file "$f"; head -c 1500 "$f" | iconv -f windows-1252 -t utf-8; echo; done
+          G=$(find . -name "alim_grp*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$G" | grep -E "alim_grp_nom_fr|alim_ssgrp_nom_fr|alim_ssssgrp_nom_fr|alim_grp_code|alim_ssgrp_code|alim_ssssgrp_code" | tr -s ' ' | paste - - - - - - - - - - - - | head -120
+          C=$(find . -name "const*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$C" | grep -E "<const_code>|<const_nom_fr>" | paste - - | head -80
+          P=$(find . -name "compo*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$P" | grep -oE "<teneur>[^<]*</teneur>" | sort | uniq -c | sort -rn | head -20
