@@ -655,7 +655,7 @@ def fetch_thumbs(rows: list[dict]) -> None:
                 if re.search(r"\.jpe?g$", f, re.I) and not re.search(r"map|logo|flag|icon|distribution", f, re.I):
                     files_of[p["title"]].append(f)
         time.sleep(1.0)
-    extra = sorted({f for lst in files_of.values() for f in lst[:6]})
+    extra = sorted({f for lst in files_of.values() for f in lst[:25]})
     big_of: dict[str, dict] = {}
     for k in range(0, len(extra), 50):
         chunk = extra[k:k + 50]
@@ -683,7 +683,17 @@ def fetch_thumbs(rows: list[dict]) -> None:
             continue
         for t in cands[i][:3]:
             art = article_of.get(t)
-            hit = next((big_of[f] for f in files_of.get(art, [])[:6] if f in big_of), None) if art else None
+            hit = None
+            if art:
+                stem = re.sub(r"[^a-z]", "", art.split()[-1].lower())[:5]
+                dish = re.compile(r"jam|juice|dish|meal|recipe|cake|curry|chawal|soup|sauce|stew|market|festival|"
+                                  r"portrait|statue|stamp|painting|label|museum", re.I)
+                def score(f):
+                    low = f.lower()
+                    return (stem not in re.sub(r"[^a-z]", "", low), bool(dish.search(low)))
+                ranked = sorted((f for f in files_of.get(art, []) if f in big_of), key=score)
+                if ranked and not score(ranked[0])[1]:
+                    hit = big_of[ranked[0]]
             if hit:
                 r.update(hit); n2 += 1
                 break
