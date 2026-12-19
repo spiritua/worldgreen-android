@@ -37,13 +37,24 @@ jobs:
         run: |
           mkdir -p /tmp/src
           curl -fL --retry 4 --retry-delay 10 --max-time 600 -o /tmp/src/sr.zip "$SR_URL"
-          # Dernière version des Foundation Foods publiée sur la page officielle des téléchargements.
-          FND=$(curl -fsL --max-time 60 https://fdc.nal.usda.gov/download-datasets \
-                | grep -oE 'fdc-datasets/FoodData_Central_foundation_food_csv_[0-9]{4}-[0-9]{2}-[0-9]{2}\.zip' | sort -u | tail -1)
-          if [ -z "$FND" ]; then FND="fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip"; fi
-          echo "Foundation : $FND"
-          echo "FND_VERSION=$(echo "$FND" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')" >> "$GITHUB_ENV"
-          curl -fL --retry 4 --retry-delay 10 --max-time 600 -o /tmp/src/foundation.zip "https://fdc.nal.usda.gov/$FND"
+          # Foundation Foods : versions publiées sur la page officielle, de la plus récente à la plus ancienne.
+          # L'archive doit contenir food.csv et food_nutrient.csv (une copie incomplète a déjà été servie) :
+          # sinon nouvel essai, puis version précédente.
+          has() { python3 -c "import zipfile,sys,re;n={re.split(r'[\\\\/]',x)[-1] for x in zipfile.ZipFile(sys.argv[1]).namelist()};sys.exit(0 if {'food.csv','food_nutrient.csv','nutrient.csv'}<=n else 1)" "$1"; }
+          LIST=$(curl -fsL --max-time 60 https://fdc.nal.usda.gov/download-datasets \
+                 | grep -oE 'fdc-datasets/FoodData_Central_foundation_food_csv_[0-9]{4}-[0-9]{2}-[0-9]{2}\.zip' | sort -u | sort -r)
+          [ -n "$LIST" ] || LIST="fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip"
+          OK=""
+          for FND in $LIST; do
+            for TRY in 1 2 3; do
+              curl -fL --retry 3 --retry-delay 10 --max-time 600 -H "Cache-Control: no-cache" -o /tmp/src/foundation.zip "https://fdc.nal.usda.gov/$FND?t=$(date +%s)" || continue
+              if has /tmp/src/foundation.zip; then OK="$FND"; break 2; fi
+              echo "Archive incomplète ($FND, essai $TRY) : $(ls -l /tmp/src/foundation.zip)"; sleep 20
+            done
+          done
+          [ -n "$OK" ] || { echo "Aucune archive Foundation Foods complète"; exit 1; }
+          echo "Foundation : $OK"
+          echo "FND_VERSION=$(echo "$OK" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')" >> "$GITHUB_ENV"
           curl -fL --retry 4 --retry-delay 10 --max-time 600 -o /tmp/src/ciqual.zip "$CIQUAL_URL"
           ls -la /tmp/src
           sha256sum /tmp/src/*.zip
