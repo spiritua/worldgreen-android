@@ -1,0 +1,67 @@
+name: Catalogue mondial des plantes
+
+# Télécharge la World Checklist of Vascular Plants (Kew, CC BY 4.0), construit le catalogue SQLite
+# compressé de l'appli (scripts/build_catalogue.py) et le commit dans app/src/main/assets/catalogue/.
+# Pas de boucle : le commit du catalogue ne touche aucun des chemins ci-dessous, et un push fait avec
+# GITHUB_TOKEN ne déclenche pas d'autre workflow ; la compilation de l'APK est donc relancée
+# explicitement (workflow_dispatch de build.yml) à la fin.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/catalogue.yml
+      - scripts/build_catalogue.py
+      - scripts/wgsrpd_l3.tsv
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      WCVP_URL: https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Télécharger la WCVP (Kew)
+        run: |
+          mkdir -p /tmp/wcvp
+          curl -fL --retry 4 --retry-delay 10 -o /tmp/wcvp/wcvp.zip "$WCVP_URL"
+          ls -la /tmp/wcvp
+          unzip -l /tmp/wcvp/wcvp.zip
+          echo "WCVP_DATE=$(curl -fsIL "$WCVP_URL" | grep -i '^last-modified:' | tail -1 | cut -d' ' -f2- | tr -d '\r')" >> "$GITHUB_ENV"
+      - name: Construire le catalogue
+        run: |
+          python3 scripts/build_catalogue.py \
+            --wcvp /tmp/wcvp/wcvp.zip \
+            --out app/src/main/assets/catalogue \
+            --work /tmp/catwork \
+            --source-version "WCVP — fichier du ${WCVP_DATE:-inconnu}, téléchargé le $(date -u +%Y-%m-%d)"
+          ls -la app/src/main/assets/catalogue
+      - name: Commit et push du catalogue
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A app/src/main/assets/catalogue
+          if git diff --cached --quiet; then
+            echo "Catalogue inchangé"; exit 0
+          fi
+          git commit -m "Catalogue mondial des plantes (WCVP, Kew — CC BY 4.0)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 15
+          done
+      - name: Relancer la compilation de l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main --repo "$GITHUB_REPOSITORY"
