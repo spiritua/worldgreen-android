@@ -1,42 +1,26 @@
 name: Sonde (temporaire)
 
-# Diagnostic ponctuel : réponses réelles des API d'images et format des tables de composition.
+# Diagnostic ponctuel : format de la table Ciqual 2020 (XML, dépôt Zenodo de l'ANSES).
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths: [.github/workflows/probe.yml]
-  # v4
-
+# v5
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Ciqual
-        if: always()
         run: |
           set +e
-          curl -sL https://www.data.gouv.fr/api/1/datasets/table-de-composition-nutritionnelle-des-aliments-ciqual/ | python3 -c "
-          import json,sys
-          d=json.load(sys.stdin)
-          print(d.get('title'), d.get('license'))
-          for r in d.get('resources',[]):
-              print(r.get('title'),'|',r.get('format'),'|',r.get('url'),'|',r.get('filesize'),'|',r.get('last_modified'))
-          " || true
-          curl -sL -A "Mozilla/5.0" https://ciqual.anses.fr/ | grep -oiE 'href="[^"]*(xls|xlsx|zip|csv)[^"]*"' | head -20 || true
           mkdir -p /tmp/cq && cd /tmp/cq
-          for u in "https://ciqual.anses.fr/cms/sites/default/files/inline-files/XML_2020_07_07.zip" "https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202020_FR_2020%2007%2007.xls"; do
-            curl -sL -o /dev/null -w "$u %{http_code} %{size_download} %{content_type}\n" "$u"
-          done
-          curl -fsL -o x.zip "https://zenodo.org/records/4770600/files/XML_2020_07_07.zip?download=1" && unzip -l x.zip && unzip -q x.zip
-          for f in $(find . -name "*.xml"); do echo "--- $f"; file "$f"; head -c 1500 "$f" | iconv -f windows-1252 -t utf-8; echo; done
-          G=$(find . -name "alim_grp*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$G" | grep -E "alim_grp_nom_fr|alim_ssgrp_nom_fr|alim_ssssgrp_nom_fr|alim_grp_code|alim_ssgrp_code|alim_ssssgrp_code" | tr -s ' ' | paste - - - - - - - - - - - - | head -120
+          curl -fL --max-time 300 -o x.zip "https://zenodo.org/records/4770600/files/XML_2020_07_07.zip?download=1"; ls -la
+          unzip -l x.zip && unzip -q x.zip
+          for f in $(find . -name "*.xml"); do echo "--- $f"; file "$f"; ls -la "$f"; head -c 1200 "$f" | iconv -f windows-1252 -t utf-8; echo; done
+          G=$(find . -name "alim_grp*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$G" | grep -E "<alim_(grp|ssgrp|ssssgrp)_(code|nom_fr)>" | tr -s ' ' | head -200
           C=$(find . -name "const*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$C" | grep -E "<const_code>|<const_nom_fr>" | paste - - | head -80
-          P=$(find . -name "compo*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$P" | grep -oE "<teneur>[^<]*</teneur>" | sort | uniq -c | sort -rn | head -20
-          echo "=== SPA ciqual"
-          curl -sL https://ciqual.anses.fr/ | grep -oE 'src="[^"]*\.js"' | head
-          for js in $(curl -sL https://ciqual.anses.fr/ | grep -oE 'src="[^"]*\.js"' | sed 's/src="//;s/"$//'); do
-            case "$js" in http*) u="$js";; /*) u="https://ciqual.anses.fr$js";; *) u="https://ciqual.anses.fr/$js";; esac
-            curl -sL "$u" | grep -oE '"[^"]*\.(zip|xlsx|xls|csv|xml)[^"]*"|https?://[^"]*api[^"]*' | sort -u | head -30
-          done
+          P=$(find . -name "compo*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$P" | head -40
+          iconv -f windows-1252 -t utf-8 "$P" | grep -oE "<teneur>[^<]*</teneur>" | sort | uniq -c | sort -rn | head -15
+          A=$(find . -name "alim_2*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$A" | sed -n '1,60p'
