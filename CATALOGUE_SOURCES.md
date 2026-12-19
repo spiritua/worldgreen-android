@@ -87,7 +87,8 @@ dans `app/src/main/assets/aliments_catalogue/` (`aliments.db.gz` + `aliments.pro
 - Données gardées : sous-groupes « légumes », « pommes de terre et autres tubercules », « légumineuses »,
   « fruits », « fruits à coque et graines oléagineuses », « pâtes, riz et céréales », épices et herbes ;
   mêmes exclusions (ingrédients animaux) ; noms français et anglais officiels.
-- Nutriments : énergie (règlement UE 1169/2011, kcal), eau, protéines (N × facteur de Jones ; à défaut
+- Nutriments : énergie (règlement UE 1169/2011, kcal ; à défaut, valeur Ciqual « N × facteur de Jones,
+  avec fibres », kcal — la moitié des fiches végétales n'ont que celle-ci), eau, protéines (N × facteur de Jones ; à défaut
   N × 6,25), glucides, sucres, fibres, lipides, AG saturés / mono / poly, Ca, Fe, Mg, P, K, Na, Zn,
   vitamines C, B1, B2, B3, B6, B9 (folates totaux), E, K1. Les teneurs « traces », « < seuil » ou « - » restent
   vides. La vitamine A n'est pas fournie en équivalents par la table (rétinol et bêta-carotène séparés) :

@@ -141,8 +141,8 @@ class FoodCatalogueRepository(private val context: Context) {
                 add(if (fr) "Vitamine A exprimée en équivalents d'activité rétinol (RAE) ; vitamine K : phylloquinone (K1) ; vitamine E : alpha-tocophérol."
                     else "Vitamin A as retinol activity equivalents (RAE); vitamin K: phylloquinone (K1); vitamin E: alpha-tocopherol.")
             } else {
-                add(if (fr) "Les teneurs notées « traces » ou « < seuil » dans la table Ciqual sont laissées vides. La vitamine A n'y est pas donnée en équivalents (rétinol et bêta-carotène séparés) : elle n'est donc pas affichée."
-                    else "Values listed as “traces” or “< threshold” in the Ciqual table are left empty. Vitamin A is not given as equivalents there (retinol and beta-carotene separately), so it is not shown.")
+                add(if (fr) "Les teneurs notées « traces » ou « < seuil » dans la table Ciqual sont laissées vides. La vitamine A n'y est pas donnée en équivalents (rétinol et bêta-carotène séparés) : elle n'est donc pas affichée. Énergie : valeur du règlement UE 1169/2011 ou, à défaut, valeur Ciqual « N × facteur de Jones, avec fibres »."
+                    else "Values listed as “traces” or “< threshold” in the Ciqual table are left empty. Vitamin A is not given as equivalents there (retinol and beta-carotene separately), so it is not shown. Energy: EU Regulation 1169/2011 value or, failing that, the Ciqual “N × Jones factor, with fibres” value.")
             }
             add(if (fr) "État indiqué d'après le libellé de la table source." else "State taken from the source table description.")
         }

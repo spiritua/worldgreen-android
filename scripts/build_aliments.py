@@ -80,7 +80,7 @@ USDA_NUTRIENTS = {
 # CIQUAL : codes de constituants (const_*.xml). La vitamine A n'est pas fournie en équivalents
 # (rétinol et bêta-carotène séparés) : le champ reste vide plutôt que d'être recalculé.
 CIQUAL_NUTRIENTS = {
-    "energie_kcal": [328],          # Énergie, règlement UE 1169/2011 (kcal/100 g)
+    "energie_kcal": [328, 333],     # Énergie, règlement UE 1169/2011 (kcal) ; sinon N x Jones avec fibres (kcal)
     "eau_g": [400],
     "proteines_g": [25000, 25003],  # N x facteur de Jones ; sinon N x 6,25
     "glucides_g": [31000],
