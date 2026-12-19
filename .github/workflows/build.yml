@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,3 +34,16 @@ jobs:
           name: WorldGreen-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
+      - name: Publier l'APK sur la branche apk
+        if: success()
+        run: |
+          mkdir -p /tmp/out && cp app/build/outputs/apk/debug/*.apk /tmp/out/WorldGreen.apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan apk
+          git rm -rf --cached . > /dev/null
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/out/WorldGreen.apk .
+          git add WorldGreen.apk
+          git commit -m "APK ${GITHUB_SHA::7}"
+          git push -f origin apk
