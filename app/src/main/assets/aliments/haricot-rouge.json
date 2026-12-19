@@ -1,0 +1,66 @@
+{
+  "id": "haricot-rouge",
+  "nom": "Haricot rouge",
+  "categorie": "légumineuse",
+  "plante": {
+    "nom_scientifique": "Phaseolus vulgaris",
+    "partie": "graine",
+    "id_fiche_plante": null
+  },
+  "etat": "sec, cru",
+  "portion_courante": null,
+  "pour_100g": {
+    "energie_kcal": 337,
+    "eau_g": 11.7,
+    "proteines_g": 22.6,
+    "glucides_g": 61.3,
+    "sucres_g": 2.1,
+    "fibres_g": 15.2,
+    "lipides_g": 1.1,
+    "ag_satures_g": 0.15,
+    "ag_mono_g": 0.08,
+    "ag_poly_g": 0.59,
+    "calcium_mg": 83,
+    "fer_mg": 6.7,
+    "magnesium_mg": 138,
+    "phosphore_mg": 406,
+    "potassium_mg": 1359,
+    "sodium_mg": 12,
+    "zinc_mg": 2.8,
+    "vitamine_c_mg": 4.5,
+    "vitamine_a_ug_er": 0,
+    "vitamine_b1_mg": 0.6,
+    "vitamine_b2_mg": 0.22,
+    "vitamine_b3_mg": 2.1,
+    "vitamine_b6_mg": 0.4,
+    "vitamine_b9_ug": 394,
+    "vitamine_e_mg": 0.21,
+    "vitamine_k_ug": 5.6
+  },
+  "source_composition": {
+    "titre": "MyFoodData – Beans, kidney, red, mature seeds, raw (identifiant FoodData Central/USDA 173744 d'après l'URL ; valeurs pour 1 tasse de 184 g ramenées à 100 g)",
+    "url": "https://tools.myfooddata.com/nutrition-facts/173744/wt1",
+    "code_aliment": "USDA FDC 173744"
+  },
+  "index_glycemique": {
+    "valeur": 24,
+    "source": "VA Whole Health Library – Glycemic Index, tableau 1 (d'après Atkinson, Foster-Powell & Brand-Miller, International tables of glycemic index and glycemic load values: 2008, Diabetes Care 31(12):2281-2283) – « Kidney Beans »"
+  },
+  "allergenes": [],
+  "saison": null,
+  "origine": "Non renseignée (aucune source ouverte pour ce champ)",
+  "bon_a_savoir": [
+    "Ni la table FAO/INFOODS Afrique de l'Ouest 2012 (pas d'entrée haricot rouge), ni Ciqual ni FoodData Central (sites inaccessibles) n'ont pu être utilisés : valeurs relevées sur MyFoodData pour une tasse de 184 g puis divisées par 1,84, donc arrondies (ex. lipides 1,1 g).",
+    "L'index glycémique cité (24) porte sur des haricots rouges tels que consommés, c'est-à-dire cuits, et non sur la graine sèche crue."
+  ],
+  "sources": [
+    {
+      "titre": "MyFoodData – Beans, kidney, red, mature seeds, raw",
+      "url": "https://tools.myfooddata.com/nutrition-facts/173744/wt1"
+    },
+    {
+      "titre": "VA Whole Health Library – Glycemic Index, tableau 1 (d'après Atkinson, Foster-Powell & Brand-Miller, International tables of glycemic index and glycemic load values: 2008, Diabetes Care 31(12):2281-2283)",
+      "url": "https://va.gov/WHOLEHEALTHLIBRARY/tools/glycemic-index.asp"
+    }
+  ]
+}

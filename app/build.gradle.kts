@@ -1,0 +1,100 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
+}
+
+// Clé Pl@ntNet lue dans local.properties (jamais committée). Absente -> mode démo.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val plantNetKey: String = (localProps.getProperty("PLANTNET_API_KEY") ?: "").trim()
+
+android {
+    namespace = "com.worldgreen.app"
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+
+    defaultConfig {
+        applicationId = "com.worldgreen.app"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.1.0"
+        buildConfigField("String", "PLANTNET_API_KEY", "\"$plantNetKey\"")
+    }
+
+    // Langues embarquées (FR par défaut, EN) + locale_config générée pour le choix de langue système (Android 13+)
+    androidResources {
+        localeFilters += listOf("fr", "en")
+        generateLocaleConfig = true
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+}
+
+ksp {
+    arg("room.generateKotlin", "true")
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat) // langue par appli (AppCompatDelegate.setApplicationLocales)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.graphics)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.animation)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.ui.tooling.preview)
+    debugImplementation(libs.compose.ui.tooling)
+
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+
+    implementation(libs.camerax.core)
+    implementation(libs.camerax.camera2)
+    implementation(libs.camerax.lifecycle)
+    implementation(libs.camerax.view)
+
+    implementation(libs.osmdroid.android)
+    implementation(libs.play.services.location)
+    implementation(libs.okhttp)
+    implementation(libs.androidx.webkit) // vue 3D : WebView servie depuis les assets (WebViewAssetLoader)
+
+    implementation(libs.rive.android)
+
+    implementation(libs.play.services.ads)
+    implementation(libs.ump) // TODO consentement RGPD : voir ads/AdsConsent.kt
+
+    testImplementation(libs.junit)
+}

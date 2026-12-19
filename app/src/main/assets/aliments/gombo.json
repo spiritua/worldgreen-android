@@ -1,0 +1,62 @@
+{
+  "id": "gombo",
+  "nom": "Gombo",
+  "categorie": "légume",
+  "plante": {
+    "nom_scientifique": "Abelmoschus esculentus",
+    "partie": "fruit",
+    "id_fiche_plante": null
+  },
+  "etat": "cru, fruit",
+  "portion_courante": null,
+  "pour_100g": {
+    "energie_kcal": 33,
+    "eau_g": 89.8,
+    "proteines_g": 1.7,
+    "glucides_g": 4.4,
+    "sucres_g": null,
+    "fibres_g": 3.2,
+    "lipides_g": 0.2,
+    "ag_satures_g": null,
+    "ag_mono_g": null,
+    "ag_poly_g": null,
+    "calcium_mg": 84,
+    "fer_mg": 0.8,
+    "magnesium_mg": 13,
+    "phosphore_mg": 40,
+    "potassium_mg": 303,
+    "sodium_mg": 8,
+    "zinc_mg": 0.6,
+    "vitamine_c_mg": 28,
+    "vitamine_a_ug_er": 26,
+    "vitamine_b1_mg": 0.04,
+    "vitamine_b2_mg": 0.08,
+    "vitamine_b3_mg": 0.7,
+    "vitamine_b6_mg": 0.22,
+    "vitamine_b9_ug": 88,
+    "vitamine_e_mg": 0.36,
+    "vitamine_k_ug": null
+  },
+  "source_composition": {
+    "titre": "FAO/INFOODS & OOAS – West African Food Composition Table / Table de composition des aliments d'Afrique de l'Ouest (2012) – Okra, fruit, raw",
+    "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/51288fbc-3367-40e2-8554-36e5dcd8b238/content",
+    "code_aliment": "04_017"
+  },
+  "index_glycemique": {
+    "valeur": null,
+    "source": null
+  },
+  "allergenes": [],
+  "saison": null,
+  "origine": "Non renseignée (aucune source ouverte pour ce champ)",
+  "bon_a_savoir": [
+    "Valeurs tirées de la table FAO/INFOODS d'Afrique de l'Ouest, édition 2012 (l'édition 2019 n'a pas pu être ouverte). L'énergie est une valeur calculée par la table ; la vitamine A y est exprimée en équivalents d'activité rétinol (RAE). Sucres, acides gras et vitamine K ne figurent pas dans cette table.",
+    "La table contient aussi les feuilles de gombo crues (04_004), nettement plus riches en calcium (297 mg/100 g contre 84 mg pour le fruit)."
+  ],
+  "sources": [
+    {
+      "titre": "FAO/INFOODS & OOAS – West African Food Composition Table / Table de composition des aliments d'Afrique de l'Ouest (2012)",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/51288fbc-3367-40e2-8554-36e5dcd8b238/content"
+    }
+  ]
+}

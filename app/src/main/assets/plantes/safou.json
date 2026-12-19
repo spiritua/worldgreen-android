@@ -1,0 +1,220 @@
+{
+  "id": "safou",
+  "nom_courant": "Safoutier (prune, safou)",
+  "nom_scientifique": "Pachylobus edulis",
+  "auteur": "G.Don",
+  "synonymes": [
+    "Dacryodes edulis (H.J.Lam) — nom le plus courant"
+  ],
+  "famille": "Burseraceae",
+  "noms_locaux": [
+    {
+      "nom": "plum",
+      "langue": "pidgin",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "sa",
+      "langue": "ewondo / beti",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "tsem",
+      "langue": "bamiléké",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "sibakwbri",
+      "langue": "bakweri",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "safou / nsafou",
+      "langue": "kikongo et lingala",
+      "zone": "Congo"
+    },
+    {
+      "nom": "ube",
+      "langue": "igbo",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "elemi",
+      "langue": "yoruba",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "atanga",
+      "langue": "non précisée",
+      "zone": "Gabon, Guinée équatoriale"
+    }
+  ],
+  "description_courte": "Arbre fruitier des pays du golfe de Guinée, très cultivé au Cameroun et au Nigeria. Son fruit violet, la « prune » ou safou, a une pulpe très riche en huile qui devient beurrée une fois cuite ou braisée.",
+  "repartition": {
+    "origine": "Pays bordant le golfe de Guinée ; aire native selon POWO : du sud du Nigeria au nord de la Zambie (Angola, Cameroun, Centrafrique, Congo, RD Congo, Gabon, Guinée équatoriale…)",
+    "introduite": "Cultivé de la Sierra Leone à l'Angola et jusqu'en Ouganda ; aussi cultivé en Malaisie",
+    "cultivee": "Présent sur 80–94 % des exploitations des basses terres humides du Cameroun et sur 50–100 % des fermes de 7 États du sud-est du Nigeria"
+  },
+  "decouverte": {
+    "auteur": "G.Don (sous le nom Pachylobus edulis)",
+    "annee": 1832,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "LC",
+    "plante_rare": false
+  },
+  "nutrition": {
+    "partie": "pulpe du fruit",
+    "etat": "non chiffrable de façon fiable pour 100 g de pulpe fraîche",
+    "pour_100g": {
+      "energie_kcal": null,
+      "proteines_g": null,
+      "lipides_g": null,
+      "glucides_g": null,
+      "fibres_g": null,
+      "calcium_mg": null,
+      "fer_mg": null,
+      "magnesium_mg": null,
+      "potassium_mg": null,
+      "vitamine_c_mg": null,
+      "vitamine_a_ug": null
+    },
+    "source": "PROTA (https://plantuse.plantnet.org/en/Dacryodes_edulis_(PROTA)) : pulpe à 59 % d'eau ; pour 100 g de matière sèche : huile 32–44 g, protéines 14–26 g, glucides+fibres 32–38 g. Lost Crops of Africa (https://books.nap.edu/read/11879/chapter/5) donne des fourchettes minérales (K 850–1257 mg, Ca 136–210 mg, Mg 129–150 mg /100 g) sans base précise."
+  },
+  "usages_alimentaires": [
+    "Pulpe ramollie par une brève cuisson à l'eau salée ou braisée sur la braise ; texture beurrée, souvent mangée avec du pain ou du manioc",
+    "Pulpe dénoyautée, bouillie et séchée au soleil pour conservation",
+    "Huile alimentaire et cosmétique extractible de la pulpe (non commercialisée)",
+    "Fleurs mellifères (miel)"
+  ],
+  "chimie": [
+    {
+      "molecule": "Myrcène",
+      "classe": "monoterpène (huile essentielle, ≈45 %)",
+      "action_connue": "Principal composant de l'huile essentielle du fruit ; responsable de l'arôme",
+      "pubchem_cid": 31253
+    },
+    {
+      "molecule": "α-Pinène",
+      "classe": "monoterpène (huile essentielle, ≈9 %)",
+      "action_connue": "Composant aromatique de l'huile essentielle",
+      "pubchem_cid": 440968
+    },
+    {
+      "molecule": "α-Terpinéol",
+      "classe": "monoterpène alcool (huile essentielle, ≈8 %)",
+      "action_connue": "Composant aromatique de l'huile essentielle",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Acide oléique",
+      "classe": "acide gras mono-insaturé (45–60 % de l'huile de pulpe)",
+      "action_connue": "Acide gras majoritaire de l'huile de pulpe",
+      "pubchem_cid": 445639
+    },
+    {
+      "molecule": "Acide palmitique",
+      "classe": "acide gras saturé (30–35 % de l'huile de pulpe)",
+      "action_connue": "Deuxième acide gras de l'huile de pulpe",
+      "pubchem_cid": 985
+    },
+    {
+      "molecule": "Sitostérol",
+      "classe": "phytostérol (fraction insaponifiable)",
+      "action_connue": "Stérol principal de l'insaponifiable de l'huile",
+      "pubchem_cid": null
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Afrique centrale et de l'Ouest",
+      "usage": "Troubles digestifs, maux de dents, maux d'oreille",
+      "partie": "feuilles",
+      "preparation": "préparations ingérées (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage rapporté par PROTA, sans essai clinique connu.",
+      "source": "PROTA – https://plantuse.plantnet.org/en/Dacryodes_edulis_(PROTA)"
+    },
+    {
+      "culture": "Afrique centrale et de l'Ouest",
+      "usage": "Dysenterie et anémie",
+      "partie": "écorce",
+      "preparation": "non précisée",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune validation clinique trouvée.",
+      "source": "PROTA – https://plantuse.plantnet.org/en/Dacryodes_edulis_(PROTA)"
+    },
+    {
+      "culture": "Afrique centrale et de l'Ouest",
+      "usage": "Cicatrices et problèmes de peau ; lèpre (écorce de racine)",
+      "partie": "résine de l'écorce ; écorce de racine",
+      "preparation": "application locale de la résine",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage traditionnel non évalué scientifiquement.",
+      "source": "PROTA – https://plantuse.plantnet.org/en/Dacryodes_edulis_(PROTA)"
+    },
+    {
+      "culture": "Nigeria (étude)",
+      "usage": "Pansement des plaies, diarrhée, amygdalite (usages cités) – activité antimicrobienne testée",
+      "partie": "feuilles",
+      "preparation": "extrait méthanolique et fractions (laboratoire)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Inhibition in vitro de bactéries (S. aureus, K. pneumoniae…) et de champignons ; pas d'essai chez l'humain.",
+      "source": "Afr. J. Biomed. Res. 2022 – https://repository.acu.edu.ng/handle/123456789/1877"
+    }
+  ],
+  "securite": {
+    "toxicite": "Fruit couramment consommé ; aucune toxicité signalée par PROTA. Un test de toxicité aiguë d'un extrait de feuilles chez le rat n'a montré ni décès ni lésion du foie ou des reins",
+    "parties_dangereuses": null,
+    "interactions": null,
+    "contre_indications": null
+  },
+  "statut_legal": [],
+  "sources": [
+    {
+      "titre": "PROTA – Dacryodes edulis, PlantUse/Pl@ntNet",
+      "url": "https://plantuse.plantnet.org/en/Dacryodes_edulis_(PROTA)"
+    },
+    {
+      "titre": "Wikipedia (EN) – Dacryodes edulis",
+      "url": "https://en.wikipedia.org/wiki/Dacryodes_edulis"
+    },
+    {
+      "titre": "National Research Council, Lost Crops of Africa vol. III (Fruits), chap. « Butterfruit »",
+      "url": "https://books.nap.edu/read/11879/chapter/5"
+    },
+    {
+      "titre": "POWO (Kew) – Pachylobus edulis G.Don",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:128214-1"
+    },
+    {
+      "titre": "GBIF – Dacryodes edulis (synonyme de Pachylobus edulis) et catégorie UICN",
+      "url": "https://api.gbif.org/v1/species/3190456/iucnRedListCategory"
+    },
+    {
+      "titre": "Kadji et al., Physico-chemical properties of Safou (Dacryodes edulis) fruits grown in Côte d'Ivoire, J. Appl. Biosci.",
+      "url": "https://ajol.info/index.php/jab/article/view/147772"
+    },
+    {
+      "titre": "Phytochemical, Antimicrobial and Toxicity Assessment of Dacryodes edulis Leaf Extracts, Afr. J. Biomed. Res. (2022)",
+      "url": "https://repository.acu.edu.ng/handle/123456789/1877"
+    },
+    {
+      "titre": "Wikipedia (EN) – Myrcene (CID)",
+      "url": "https://en.wikipedia.org/wiki/Myrcene"
+    },
+    {
+      "titre": "Wikipedia (EN) – Alpha-Pinene (CID)",
+      "url": "https://en.wikipedia.org/wiki/Alpha-Pinene"
+    },
+    {
+      "titre": "Wikipedia (EN) – Oleic acid (CID)",
+      "url": "https://en.wikipedia.org/wiki/Oleic_acid"
+    },
+    {
+      "titre": "Wikipedia (EN) – Palmitic acid (CID)",
+      "url": "https://en.wikipedia.org/wiki/Palmitic_acid"
+    }
+  ]
+}

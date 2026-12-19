@@ -1,0 +1,241 @@
+{
+  "id": "moringa",
+  "nom_courant": "Moringa",
+  "nom_scientifique": "Moringa oleifera",
+  "auteur": "Lam.",
+  "synonymes": [
+    "Guilandina moringa L.",
+    "Hyperanthera moringa (L.) Vahl",
+    "Moringa pterygosperma Gaertn.",
+    "Moringa edulis Medik.",
+    "Moringa zeylanica Pers."
+  ],
+  "famille": "Moringaceae",
+  "noms_locaux": [
+    {
+      "nom": "Gligandjah",
+      "langue": "fulfulde (peul)",
+      "zone": "Nord-Cameroun"
+    },
+    {
+      "nom": "Haalem",
+      "langue": "daye",
+      "zone": "Sud du Tchad"
+    },
+    {
+      "nom": "Nébédaye",
+      "langue": "non précisée (usage courant)",
+      "zone": "Sénégal"
+    },
+    {
+      "nom": "Mlonge / mronge / mzunze",
+      "langue": "swahili",
+      "zone": "Afrique de l'Est"
+    },
+    {
+      "nom": "Ananambo",
+      "langue": "malgache",
+      "zone": "Madagascar"
+    },
+    {
+      "nom": "Brède mouroum",
+      "langue": "créole",
+      "zone": "La Réunion, Maurice"
+    },
+    {
+      "nom": "Murungai",
+      "langue": "tamoul",
+      "zone": "Inde du Sud"
+    },
+    {
+      "nom": "Malunggay",
+      "langue": "tagalog",
+      "zone": "Philippines"
+    }
+  ],
+  "description_courte": "Arbre à croissance rapide originaire du nord-ouest de l'Inde et du Pakistan, aujourd'hui cultivé dans toute la zone tropicale. Feuilles, fleurs, jeunes gousses et graines se mangent ; la poudre de feuilles est utilisée en Afrique de l'Ouest contre la malnutrition.",
+  "repartition": {
+    "origine": "Nord-est du Pakistan au nord-ouest de l'Inde",
+    "introduite": "Environ 90 zones : une grande partie de l'Afrique tropicale, Caraïbes, Amérique centrale, Asie du Sud et du Sud-Est, Pacifique ; naturalisée dans de nombreux pays africains, envahissante à Cuba",
+    "cultivee": "Pantropicale (Afrique, Asie, Océanie, Amériques)"
+  },
+  "decouverte": {
+    "auteur": "Jean-Baptiste de Lamarck (Encyclopédie méthodique, Botanique)",
+    "annee": 1785,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "LC",
+    "plante_rare": false
+  },
+  "nutrition": {
+    "partie": "feuilles",
+    "etat": "crues",
+    "pour_100g": {
+      "energie_kcal": 64,
+      "proteines_g": 9.4,
+      "lipides_g": 1.4,
+      "glucides_g": 8.28,
+      "fibres_g": 2.0,
+      "calcium_mg": 185,
+      "fer_mg": 4.0,
+      "magnesium_mg": null,
+      "potassium_mg": 337,
+      "vitamine_c_mg": 51.7,
+      "vitamine_a_ug": 378
+    },
+    "source": "NutritionValue.org – Drumstick leaves, raw (données USDA SR) – https://www.nutritionvalue.org/Drumstick_leaves%2C_raw_nutritional_value.html"
+  },
+  "usages_alimentaires": [
+    "Feuilles en salade, cuites, dans les soupes et sauces (Afrique) ou comme des épinards",
+    "Poudre de feuilles séchées dans les programmes de nutrition pour enfants et femmes enceintes ou allaitantes (Afrique de l'Ouest)",
+    "Jeunes gousses (« drumsticks ») en curry, dal, sambar (Inde)",
+    "Fleurs en légume ou en tisane ; graines frites (Nigeria)",
+    "Huile de graines (huile de ben) pour la cuisine ; graines utilisées pour clarifier l'eau"
+  ],
+  "chimie": [
+    {
+      "molecule": "Glucosinolate 4-(α-L-rhamnopyranosyloxy)benzylique (glucomoringine)",
+      "classe": "glucosinolate",
+      "action_connue": "Précurseur majoritaire dans les feuilles et graines ; libère un isothiocyanate sous l'action de la myrosinase",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Isothiocyanate de 4-(α-L-rhamnosyloxy)benzyle (moringine)",
+      "classe": "isothiocyanate",
+      "action_connue": "Antibactérien et antifongique ; anti-inflammatoire sur cellules",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Quercétine",
+      "classe": "flavonoïde",
+      "action_connue": "Antioxydant (présente dans feuilles et fleurs)",
+      "pubchem_cid": 5280343
+    },
+    {
+      "molecule": "Kaempférol",
+      "classe": "flavonoïde",
+      "action_connue": "Antioxydant (présent dans les fleurs et feuilles)",
+      "pubchem_cid": 5280863
+    },
+    {
+      "molecule": "Acide chlorogénique",
+      "classe": "acide phénolique",
+      "action_connue": "Antioxydant",
+      "pubchem_cid": 1794427
+    },
+    {
+      "molecule": "Acide béhénique",
+      "classe": "acide gras",
+      "action_connue": "Constituant abondant de l'huile de graines (huile de ben)",
+      "pubchem_cid": 8215
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Inde (ayurvéda) / Afrique",
+      "usage": "Diabète",
+      "partie": "feuilles",
+      "preparation": "feuilles séchées ou ajoutées aux repas (sans dose)",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Trois petites études chez des diabétiques de type 2 montrent une baisse de la glycémie, mais elles sont non randomisées ou de faible qualité ; preuves insuffisantes pour un usage médical.",
+      "source": "Cultivation, Genetic, Ethnopharmacology, Phytochemistry and Pharmacology of Moringa oleifera Leaves: An Overview (Int J Mol Sci, 2015) – https://pmc.ncbi.nlm.nih.gov/articles/PMC4490473/"
+    },
+    {
+      "culture": "Inde",
+      "usage": "Excès de cholestérol",
+      "partie": "feuilles",
+      "preparation": "poudre de feuilles (sans dose)",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Deux petites études rapportent des baisses modestes du cholestérol ; des essais randomisés plus larges sont nécessaires.",
+      "source": "Cultivation, Genetic, Ethnopharmacology, Phytochemistry and Pharmacology of Moringa oleifera Leaves: An Overview (Int J Mol Sci, 2015) – https://pmc.ncbi.nlm.nih.gov/articles/PMC4490473/"
+    },
+    {
+      "culture": "Nigeria / Afrique de l'Ouest",
+      "usage": "Paludisme, typhoïde, hypertension",
+      "partie": "feuilles",
+      "preparation": "décoction (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usages recensés par enquêtes ethnobotaniques, sans preuve clinique dans les sources consultées.",
+      "source": "Cultivation, Genetic, Ethnopharmacology, Phytochemistry and Pharmacology of Moringa oleifera Leaves: An Overview (Int J Mol Sci, 2015) – https://pmc.ncbi.nlm.nih.gov/articles/PMC4490473/"
+    },
+    {
+      "culture": "Afrique et Asie",
+      "usage": "Stimuler la lactation",
+      "partie": "feuilles",
+      "preparation": "feuilles consommées (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage traditionnel cité ; Drugs.com déconseille l'usage pendant la grossesse et l'allaitement faute de données de sécurité.",
+      "source": "Cultivation, Genetic, Ethnopharmacology, Phytochemistry and Pharmacology of Moringa oleifera Leaves: An Overview (Int J Mol Sci, 2015) – https://pmc.ncbi.nlm.nih.gov/articles/PMC4490473/"
+    },
+    {
+      "culture": "Afrique tropicale",
+      "usage": "Vermifuge, antispasmodique, antidouleur, désinfectant",
+      "partie": "presque toutes les parties",
+      "preparation": "variable selon la région (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "PROTA souligne que beaucoup de ces usages ne sont pas entièrement confirmés par la pharmacologie.",
+      "source": "PROTA (Pl@ntUse) – Moringa oleifera – https://uses.plantnet-project.org/en/Moringa_oleifera_(PROTA)"
+    }
+  ],
+  "securite": {
+    "toxicite": "Données humaines limitées. Chez le rongeur, des extraits de feuilles (résultats contradictoires) et un extrait de racine ont causé des atteintes du foie, des reins ou du sang. Les feuilles contiennent oxalates, phytates et saponines qui peuvent gêner l'absorption des minéraux. Des poudres commerciales peuvent contenir des pesticides.",
+    "parties_dangereuses": "Racines et écorce (composés pouvant provoquer des effets indésirables en cas d'excès ; extrait de racine toxique chez la souris)",
+    "interactions": "En laboratoire, inhibition possible du CYP3A4 et de la P-gp ; possible interférence avec la lévothyroxine (données animales) et avec l'effet de la sitagliptine. Aucune étude clinique d'interaction.",
+    "contre_indications": "Grossesse et allaitement : à éviter faute de données de sécurité (effet abortif d'un extrait de feuilles chez le rat)."
+  },
+  "statut_legal": [
+    {
+      "pays": "Australie / Nouvelle-Zélande",
+      "statut": "réglementé",
+      "detail": "En novembre 2025, la FSANZ a refusé d'autoriser feuilles, jeunes gousses et huile comme nouvel aliment : vente au détail comme aliment non permise.",
+      "source": "https://en.wikipedia.org/wiki/Moringa_oleifera"
+    }
+  ],
+  "sources": [
+    {
+      "titre": "POWO (Kew) – Moringa oleifera Lam.",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:584736-1"
+    },
+    {
+      "titre": "PROTA (Pl@ntUse) – Moringa oleifera",
+      "url": "https://uses.plantnet-project.org/en/Moringa_oleifera_(PROTA)"
+    },
+    {
+      "titre": "Wikipédia FR – Moringa oleifera",
+      "url": "https://fr.wikipedia.org/wiki/Moringa_oleifera"
+    },
+    {
+      "titre": "Wikipedia EN – Moringa oleifera",
+      "url": "https://en.wikipedia.org/wiki/Moringa_oleifera"
+    },
+    {
+      "titre": "NutritionValue.org – Drumstick leaves, raw (données USDA SR)",
+      "url": "https://www.nutritionvalue.org/Drumstick_leaves%2C_raw_nutritional_value.html"
+    },
+    {
+      "titre": "Cultivation, Genetic, Ethnopharmacology, Phytochemistry and Pharmacology of Moringa oleifera Leaves: An Overview (Int J Mol Sci, 2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4490473/"
+    },
+    {
+      "titre": "Drugs.com – Moringa (Natural Products)",
+      "url": "https://www.drugs.com/npp/moringa.html"
+    },
+    {
+      "titre": "Wikipedia EN – Quercetin (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Quercetin"
+    },
+    {
+      "titre": "Wikipedia EN – Kaempferol (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Kaempferol"
+    },
+    {
+      "titre": "Wikipedia EN – Chlorogenic acid (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Chlorogenic_acid"
+    },
+    {
+      "titre": "Wikipedia EN – Behenic acid (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Behenic_acid"
+    }
+  ]
+}

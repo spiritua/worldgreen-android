@@ -1,0 +1,212 @@
+{
+  "id": "kola",
+  "nom_courant": "Kola (colatier)",
+  "nom_scientifique": "Cola acuminata",
+  "auteur": "(P.Beauv.) Schott & Endl.",
+  "synonymes": [
+    "Sterculia acuminata P.Beauv."
+  ],
+  "famille": "Malvaceae (ex-Sterculiaceae)",
+  "noms_locaux": [
+    {
+      "nom": "abeu",
+      "langue": "ewondo",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "abel",
+      "langue": "boulou",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "mbreu",
+      "langue": "bangangté (bamiléké)",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "ibal",
+      "langue": "bakoko",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "faux colatier / cola mâle",
+      "langue": "français",
+      "zone": "Afrique francophone"
+    }
+  ],
+  "description_courte": "Arbre des forêts d'Afrique de l'Ouest et du Centre dont les graines (noix de kola), riches en caféine, sont mâchées comme stimulant. La kola tient une place sociale majeure : offerte aux invités, lors des mariages, dots et funérailles.",
+  "repartition": {
+    "origine": "Du Togo au nord de l'Angola (Bénin, Nigeria, Cameroun, Centrafrique, Gabon, Congo, RD Congo, Guinée équatoriale…)",
+    "introduite": "Côte d'Ivoire, Liberia, Sierra Leone, Caraïbes (Cuba, Haïti, Rép. dominicaine, Porto Rico, Trinité-et-Tobago), Mariannes",
+    "cultivee": "Largement cultivé en zones forestières et savanes humides"
+  },
+  "decouverte": {
+    "auteur": "P.Beauv. (basionyme Sterculia acuminata) ; combinaison Schott & Endl.",
+    "annee": 1832,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "LC",
+    "plante_rare": false
+  },
+  "nutrition": null,
+  "usages_alimentaires": [
+    "Cotylédons (noix) mâchés frais comme stimulant et coupe-faim",
+    "Arille (chair autour de la graine) comestible",
+    "Noix grillées ou pilées ajoutées aux boissons ou bouillies",
+    "Arôme « cola » de boissons, sirops, confiseries et chocolat"
+  ],
+  "chimie": [
+    {
+      "molecule": "Caféine",
+      "classe": "alcaloïde (méthylxanthine)",
+      "action_connue": "Principe actif majeur : stimulant du système nerveux central ; environ 1,25 à 2,4 % de la graine selon Wikipedia, jusqu'à ≈3 % selon l'EMA",
+      "pubchem_cid": 2519
+    },
+    {
+      "molecule": "Théobromine",
+      "classe": "alcaloïde (méthylxanthine)",
+      "action_connue": "Stimulant plus doux que la caféine ; présente en petites quantités",
+      "pubchem_cid": 5429
+    },
+    {
+      "molecule": "Théophylline",
+      "classe": "alcaloïde (méthylxanthine)",
+      "action_connue": "Bronchodilatatrice ; à l'état de traces dans la noix",
+      "pubchem_cid": 2153
+    },
+    {
+      "molecule": "Catéchine",
+      "classe": "flavan-3-ol (tanin)",
+      "action_connue": "Astringente ; se lie en partie à la caféine (complexe catéchine-caféine)",
+      "pubchem_cid": 9064
+    },
+    {
+      "molecule": "Épicatéchine",
+      "classe": "flavan-3-ol (tanin)",
+      "action_connue": "Polyphénol antioxydant, contribue à l'astringence",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Kolatine",
+      "classe": "composé phénolique",
+      "action_connue": "Constituant caractéristique de la noix de kola",
+      "pubchem_cid": null
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Afrique de l'Ouest et du Centre",
+      "usage": "Lutter contre la fatigue, la faim et le sommeil",
+      "partie": "graine (noix)",
+      "preparation": "noix fraîche mâchée",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "L'effet stimulant de la caféine est bien établi chez l'humain, mais la kola elle-même n'a pas d'essai clinique ; l'EMA reconnaît seulement un usage traditionnel contre la fatigue passagère.",
+      "source": "EMA – https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cola-nitida-vent-schott-et-endl-and-its-varieties-and-cola-acuminata-p-beauv-schott-et-endl-semen_en.pdf"
+    },
+    {
+      "culture": "Cameroun",
+      "usage": "Tonique ; dysenterie et diarrhée",
+      "partie": "feuilles, fruits, racines",
+      "preparation": "non précisée",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Non évalué scientifiquement.",
+      "source": "Wikipedia FR – https://fr.wikipedia.org/wiki/Cola_acuminata"
+    },
+    {
+      "culture": "Afrique de l'Ouest",
+      "usage": "Digestion et toux",
+      "partie": "noix",
+      "preparation": "noix moulue mélangée à du miel",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Un effet antitussif est évoqué dans la littérature, sans preuve clinique solide identifiée.",
+      "source": "Wikipedia EN – https://en.wikipedia.org/wiki/Kola_nut ; Starin 2013, J R Soc Med – https://pmc.ncbi.nlm.nih.gov/articles/PMC3842857"
+    },
+    {
+      "culture": "Afrique (médecine populaire)",
+      "usage": "Aphrodisiaque, impuissance sexuelle, problèmes de fertilité",
+      "partie": "noix",
+      "preparation": "noix mâchée",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune donnée scientifique ne soutient cet usage selon les sources consultées.",
+      "source": "EMA + Wikipedia FR"
+    },
+    {
+      "culture": "Afrique (médecine populaire)",
+      "usage": "Nausées de grossesse, migraine, diabète, hypertension (usages rapportés)",
+      "partie": "noix",
+      "preparation": "noix mâchée",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usages non validés ; l'hypertension et la grossesse sont justement des contre-indications ou déconseillées selon l'EMA.",
+      "source": "EMA – https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cola-nitida-vent-schott-et-endl-and-its-varieties-and-cola-acuminata-p-beauv-schott-et-endl-semen_en.pdf"
+    }
+  ],
+  "securite": {
+    "toxicite": "Effets liés à la caféine : troubles du sommeil, surexcitation, agitation, irritation de l'estomac. Données de génotoxicité jugées insuffisantes par l'EMA",
+    "parties_dangereuses": "Graine (noix), riche en caféine",
+    "interactions": "Interactions de la caféine : IMAO, adénosine, clozapine, benzodiazépines, propranolol, métoprolol, antibiotiques quinolones, éphédrine, phénylpropanolamine",
+    "contre_indications": "Ulcère gastrique ou duodénal, hypertension, arythmie, hyperthyroïdie ; déconseillée pendant la grossesse, l'allaitement et avant 18 ans"
+  },
+  "statut_legal": [
+    {
+      "pays": "Union européenne",
+      "statut": "réglementé",
+      "detail": "Comme médicament à base de plantes : usage traditionnel évalué par l'EMA (fatigue passagère), sans inscription sur la liste communautaire faute de données de génotoxicité ; peu de produits autorisés selon les États membres. En Italie, la graine est admise dans les compléments alimentaires.",
+      "source": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cola-nitida-vent-schott-et-endl-and-its-varieties-and-cola-acuminata-p-beauv-schott-et-endl-semen_en.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "titre": "EMA/HMPC – Final assessment report on Cola nitida and Cola acuminata, semen",
+      "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cola-nitida-vent-schott-et-endl-and-its-varieties-and-cola-acuminata-p-beauv-schott-et-endl-semen_en.pdf"
+    },
+    {
+      "titre": "Wikipedia (EN) – Cola acuminata",
+      "url": "https://en.wikipedia.org/wiki/Cola_acuminata"
+    },
+    {
+      "titre": "Wikipedia (FR) – Cola acuminata",
+      "url": "https://fr.wikipedia.org/wiki/Cola_acuminata"
+    },
+    {
+      "titre": "Wikipedia (EN) – Kola nut",
+      "url": "https://en.wikipedia.org/wiki/Kola_nut"
+    },
+    {
+      "titre": "Starin 2013, Kola nut: so much more than just a nut, J R Soc Med (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3842857"
+    },
+    {
+      "titre": "POWO (Kew) – Cola acuminata",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:822645-1"
+    },
+    {
+      "titre": "GBIF API – catégorie UICN de Cola acuminata",
+      "url": "https://api.gbif.org/v1/species/5406685/iucnRedListCategory"
+    },
+    {
+      "titre": "CIFOR-ICRAF – fiche Cola acuminata (noms ewondo, bangangté, boulou)",
+      "url": "https://cifor-icraf.org/publications/pdf_files/factsheet/Cola_frc.pdf"
+    },
+    {
+      "titre": "Vivien & Faure 1989, Fruitiers sauvages du Cameroun, Fruits 44(6) (CIRAD)",
+      "url": "https://agritrop.cirad.fr/438544/1/438544.pdf"
+    },
+    {
+      "titre": "Wikipedia (EN) – Caffeine (CID)",
+      "url": "https://en.wikipedia.org/wiki/Caffeine"
+    },
+    {
+      "titre": "Wikipedia (EN) – Theobromine (CID)",
+      "url": "https://en.wikipedia.org/wiki/Theobromine"
+    },
+    {
+      "titre": "Wikipedia (EN) – Theophylline (CID)",
+      "url": "https://en.wikipedia.org/wiki/Theophylline"
+    },
+    {
+      "titre": "Wikipedia (EN) – Catechin (CID)",
+      "url": "https://en.wikipedia.org/wiki/Catechin"
+    }
+  ]
+}

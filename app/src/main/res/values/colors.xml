@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wg_primary">#2E6B3F</color>
+    <color name="wg_primary_container">#B4F1BE</color>
+    <color name="wg_surface">#F6FBF2</color>
+    <color name="wg_primary_launcher">#2E6B3F</color>
+</resources>

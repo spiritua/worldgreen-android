@@ -1,0 +1,212 @@
+{
+  "id": "kinkeliba",
+  "nom_courant": "Kinkéliba",
+  "nom_scientifique": "Combretum micranthum",
+  "auteur": "G.Don",
+  "synonymes": [
+    "Combretum parviflorum Rchb.",
+    "Combretum altum Guill. & Perr. ex DC.",
+    "Combretum floribundum Engl. & Diels",
+    "Combretum raimbaultii Heckel",
+    "Bureava crotonoides Baill."
+  ],
+  "famille": "Combretaceae",
+  "noms_locaux": [
+    {
+      "nom": "Kinkéliba",
+      "langue": "peul (origine supposée), usage général",
+      "zone": "Sénégal, Mali, Guinée, Burkina Faso, Bénin, Gambie"
+    },
+    {
+      "nom": "Douté",
+      "langue": "wolof",
+      "zone": "Sénégal"
+    },
+    {
+      "nom": "Sekhew",
+      "langue": "non précisée",
+      "zone": "Sénégal"
+    },
+    {
+      "nom": "Ŋɔlɔbɛ",
+      "langue": "bambara",
+      "zone": "Mali"
+    },
+    {
+      "nom": "Vrai kinkéliba",
+      "langue": "français",
+      "zone": "Afrique de l'Ouest francophone"
+    },
+    {
+      "nom": "Bush tea",
+      "langue": "anglais",
+      "zone": "Afrique de l'Ouest anglophone"
+    }
+  ],
+  "description_courte": "Arbuste des savanes sèches d'Afrique de l'Ouest, indicateur des sols pauvres du Sahel. Ses feuilles séchées donnent une tisane amère très populaire au Sénégal, au Mali et au Burkina Faso, réputée diurétique et digestive.",
+  "repartition": {
+    "origine": "Afrique de l'Ouest tropicale jusqu'à la Centrafrique (Sénégal, Gambie, Mali, Mauritanie, Burkina Faso, Niger, Nigeria, Guinée, Guinée-Bissau, Sierra Leone, Côte d'Ivoire, Ghana, Bénin)",
+    "introduite": "Comores, Maurice",
+    "cultivee": null
+  },
+  "decouverte": {
+    "auteur": "George Don",
+    "annee": 1824,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "LC",
+    "plante_rare": false
+  },
+  "nutrition": null,
+  "usages_alimentaires": [
+    "Tisane de feuilles séchées (« thé de brousse »), souvent avec menthe ou miel ; au Sénégal les feuilles sont vendues en fagots",
+    "Graines consommées, surtout par les enfants (goût d'arachide)"
+  ],
+  "chimie": [
+    {
+      "molecule": "Orientine (et homoorientine)",
+      "classe": "flavonoïde (C-glycoside)",
+      "action_connue": "Flavonoïde majeur des feuilles ; contribue à l'activité antioxydante",
+      "pubchem_cid": 5281675
+    },
+    {
+      "molecule": "Vitexine (et isovitexine)",
+      "classe": "flavonoïde (C-glycoside)",
+      "action_connue": "Flavonoïde des feuilles",
+      "pubchem_cid": 5280441
+    },
+    {
+      "molecule": "Kinkéloïdes A–D",
+      "classe": "alcaloïdes flavane-pipéridine",
+      "action_connue": "Activité antioxydante ; effet hypoglycémiant chez le rat attribué en partie à ces composés",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Épicatéchine",
+      "classe": "flavan-3-ol (tanin)",
+      "action_connue": "Effet hypoglycémiant chez le rat attribué en partie à ce composé",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Stachydrine",
+      "classe": "alcaloïde (bétaïne)",
+      "action_connue": "Présence confirmée dans la plante (à la place de la « combrétine » contestée)",
+      "pubchem_cid": 115244
+    },
+    {
+      "molecule": "Acide gallique",
+      "classe": "acide phénolique",
+      "action_connue": "Polyphénol antioxydant",
+      "pubchem_cid": 370
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Sénégal, Mali, Burkina Faso",
+      "usage": "Diurétique, tension artérielle",
+      "partie": "feuilles",
+      "preparation": "infusion / tisane (sans dose)",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Un essai randomisé de 4 semaines chez 125 hypertendus a montré une baisse de la tension avec des gélules de kinkéliba, moindre que le médicament de référence (ramipril).",
+      "source": "Clinical efficacy of African traditional medicines in hypertension: RCT with Combretum micranthum and Hibiscus sabdariffa (J Hum Hypertens, 2017) – https://pubmed.ncbi.nlm.nih.gov/29311704/"
+    },
+    {
+      "culture": "Afrique de l'Ouest",
+      "usage": "Diabète",
+      "partie": "feuilles",
+      "preparation": "infusion (sans dose)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Baisse de la glycémie chez la souris et sur cellules hépatiques, attribuée aux flavonoïdes ; pas d'essai humain trouvé.",
+      "source": "Bioactive polyphenols in kinkéliba tea (Combretum micranthum) and their glucose-lowering activities (J Food Drug Anal, 2018) – https://www.jfda-online.com/journal/vol26/iss2/61"
+    },
+    {
+      "culture": "Afrique de l'Ouest (Mali, Sénégal)",
+      "usage": "Fièvre et paludisme",
+      "partie": "feuilles",
+      "preparation": "infusion (sans dose)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Activité antipaludique très faible des feuilles séchées en laboratoire.",
+      "source": "PROTA (Pl@ntUse) – Combretum micranthum – https://uses.plantnet-project.org/en/Combretum_micranthum_(PROTA)"
+    },
+    {
+      "culture": "Afrique de l'Ouest",
+      "usage": "Troubles du foie, de la vésicule biliaire et digestifs",
+      "partie": "feuilles",
+      "preparation": "infusion (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Feuilles inscrites dans des pharmacopées européennes selon PROTA, mais l'activité sur le foie reste à étudier.",
+      "source": "PROTA (Pl@ntUse) – Combretum micranthum – https://uses.plantnet-project.org/en/Combretum_micranthum_(PROTA)"
+    },
+    {
+      "culture": "Afrique de l'Ouest",
+      "usage": "Ver de Guinée, plaies, entorses et contusions",
+      "partie": "racines, écorce",
+      "preparation": "décoction de racines ; poudre de racine dans du beurre de karité en application (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Activité antibactérienne des extraits de racines rapportée in vitro, sans essai clinique.",
+      "source": "Revue sur le genre Combretum (PMC9951921) – https://pmc.ncbi.nlm.nih.gov/articles/PMC9951921/"
+    }
+  ],
+  "securite": {
+    "toxicite": "Une revue de 2024 indique qu'aucun effet nocif n'a été mis en évidence par les études ; chez la souris, l'extrait abaissant la glycémie n'a pas montré de toxicité notable. Données humaines limitées.",
+    "parties_dangereuses": null,
+    "interactions": "Non documentées dans les sources consultées.",
+    "contre_indications": "Non documentées dans les sources consultées."
+  },
+  "statut_legal": [],
+  "sources": [
+    {
+      "titre": "POWO (Kew) – Combretum micranthum G.Don",
+      "url": "https://powo.science.kew.org/taxon/170278-1"
+    },
+    {
+      "titre": "PROTA (Pl@ntUse) – Combretum micranthum",
+      "url": "https://uses.plantnet-project.org/en/Combretum_micranthum_(PROTA)"
+    },
+    {
+      "titre": "Wikipédia FR – Combretum micranthum",
+      "url": "https://fr.wikipedia.org/wiki/Combretum_micranthum"
+    },
+    {
+      "titre": "Wikipedia EN – Combretum micranthum",
+      "url": "https://en.wikipedia.org/wiki/Combretum_micranthum"
+    },
+    {
+      "titre": "Stellenbosch University (AWEI) – African medicinal plants, part 1",
+      "url": "https://www0.sun.ac.za/awei/posts/african-medicinal-plants-part1"
+    },
+    {
+      "titre": "Combretum micranthum G. Don: A Review on Traditional Uses, Phytochemistry, Pharmacology and Toxicology (Chem Biodivers, 2024) – notice",
+      "url": "https://pesquisa.bvsalud.org/ses/resource/pt/mdl-38353648"
+    },
+    {
+      "titre": "Revue sur le genre Combretum (PMC9951921)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9951921/"
+    },
+    {
+      "titre": "Clinical efficacy of African traditional medicines in hypertension: RCT with Combretum micranthum and Hibiscus sabdariffa (J Hum Hypertens, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29311704/"
+    },
+    {
+      "titre": "Bioactive polyphenols in kinkéliba tea (Combretum micranthum) and their glucose-lowering activities (J Food Drug Anal, 2018)",
+      "url": "https://www.jfda-online.com/journal/vol26/iss2/61"
+    },
+    {
+      "titre": "Wikipedia EN – Orientin (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Orientin"
+    },
+    {
+      "titre": "Wikipedia EN – Vitexin (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Vitexin"
+    },
+    {
+      "titre": "Wikipedia EN – Stachydrine (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Stachydrine"
+    },
+    {
+      "titre": "Wikipedia EN – Gallic acid (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Gallic_acid"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "bitter-kola",
+  "nom_courant": "Bitter kola (petit cola)",
+  "nom_scientifique": "Garcinia kola",
+  "auteur": "Heckel",
+  "synonymes": [],
+  "famille": "Clusiaceae",
+  "noms_locaux": [
+    {
+      "nom": "Onié",
+      "langue": "ewondo / boulou / bobili",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "Wè",
+      "langue": "bassa",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "Ebongagnagne",
+      "langue": "douala",
+      "zone": "Cameroun (littoral)"
+    },
+    {
+      "nom": "Ngbwel",
+      "langue": "bagielli / baka",
+      "zone": "Sud-ouest du Cameroun"
+    },
+    {
+      "nom": "Orogbo",
+      "langue": "yoruba",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "Adi",
+      "langue": "igbo",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "Gooro",
+      "langue": "haoussa",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "Petit cola",
+      "langue": "français",
+      "zone": "Côte d'Ivoire"
+    }
+  ],
+  "description_courte": "Arbre de sous-bois des forêts humides d'Afrique de l'Ouest et centrale, généralement de 3 à 6 m mais pouvant être bien plus grand. Son fruit, de la taille d'une petite pomme, contient des graines amères et astringentes mâchées comme la noix de cola, mais sans caféine. Espèce vulnérable, menacée par l'abattage des arbres pour les bâtons à mâcher et par la perte de son habitat.",
+  "repartition": {
+    "origine": "Forêts humides de basse altitude d'Afrique de l'Ouest et centrale, du Sénégal/Sierra Leone au Nigeria, au Cameroun, au Gabon et au Congo",
+    "introduite": null,
+    "cultivee": "Cultivé et sauvage ; la culture en plantation est jugée faisable (espèce dioïque)"
+  },
+  "decouverte": {
+    "auteur": "Édouard Heckel",
+    "annee": 1883,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "VU",
+    "plante_rare": false
+  },
+  "nutrition": null,
+  "usages_alimentaires": [
+    "Graines mâchées crues (goût amer, astringent puis légèrement sucré), souvent avec la noix de cola",
+    "Graines offertes aux invités ; peuvent remplacer le houblon",
+    "Aromatisation du koutoukou ; écorce ajoutée au vin de palme",
+    "Pulpe du fruit, très acide, parfois consommée",
+    "Bois utilisé comme bâton à mâcher (hygiène dentaire)"
+  ],
+  "chimie": [
+    {
+      "molecule": "Kolaviron (complexe de biflavonoïdes GB1, GB2, kolaflavanone)",
+      "classe": "biflavonoïde",
+      "action_connue": "Activités antioxydante, hépatoprotectrice et anti-inflammatoire rapportées in vitro et chez l'animal",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Kolaflavanone",
+      "classe": "biflavonoïde",
+      "action_connue": "Constituant majeur des graines, composant du kolaviron",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Garcinol",
+      "classe": "benzophénone",
+      "action_connue": null,
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Acide garcinoïque",
+      "classe": "dérivé de la vitamine E",
+      "action_connue": null,
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Lupéol",
+      "classe": "triterpénoïde pentacyclique",
+      "action_connue": "Activité anti-inflammatoire rapportée chez l'animal",
+      "pubchem_cid": 259846
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Afrique de l'Ouest et centrale (Nigeria, Cameroun)",
+      "usage": "Toux, enrouement, maux de gorge, bronchite, rhumes",
+      "partie": "graines",
+      "preparation": "graines mâchées (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage largement rapporté ; les études disponibles sont in vitro ou animales, sans essai clinique sur ces indications.",
+      "source": "Garcinia kola — Useful Tropical Plants (theferns.info) — https://tropical.theferns.info/viewtropical.php?id=Garcinia+kola"
+    },
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Troubles du foie (usage hépatoprotecteur)",
+      "partie": "graines ; feuilles et écorce en infusion",
+      "preparation": "graines mâchées ou infusion (sans dose)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Effet hépatoprotecteur du kolaviron observé chez l'animal ; aucune donnée clinique humaine selon les revues de 2022-2023.",
+      "source": "Emmanuel et al. 2022, A review on Garcinia kola Heckel: traditional uses, phytochemistry, pharmacological activities, and toxicology (Biomarkers) — PubMed — https://pubmed.ncbi.nlm.nih.gov/34904497/"
+    },
+    {
+      "culture": "Nigeria",
+      "usage": "Douleurs et inflammation articulaires (arthrose du genou)",
+      "partie": "graines",
+      "preparation": "graines (sans dose)",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Un essai randomisé en double aveugle (Nigeria, 2008, 84 patients analysés) a montré une baisse de la douleur supérieure au placebo ; essai unique et petit, à confirmer.",
+      "source": "Adegbehingbe et al. 2008, Clinical effects of Garcinia kola in knee osteoarthritis (J Orthop Surg Res) — PMC — https://pmc.ncbi.nlm.nih.gov/articles/PMC2526991/"
+    },
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Purgatif, vermifuge, antiparasitaire",
+      "partie": "feuilles (infusion), fruits",
+      "preparation": "infusion de feuilles ; fruits consommés (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage rapporté par les tradipraticiens, non validé cliniquement.",
+      "source": "Garcinia kola — Wikipedia (EN) — https://en.wikipedia.org/wiki/Garcinia_kola"
+    },
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Infections cutanées et plaies récentes",
+      "partie": "gomme de l'écorce",
+      "preparation": "application externe (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Activité antimicrobienne évoquée par les tradipraticiens ; pas de validation clinique trouvée.",
+      "source": "Garcinia kola — Useful Tropical Plants (theferns.info) — https://tropical.theferns.info/viewtropical.php?id=Garcinia+kola"
+    }
+  ],
+  "securite": {
+    "toxicite": "Graines généralement considérées comme sûres en consommation habituelle (revue 2023) ; une consommation excessive est associée à une baisse de la fertilité masculine et à une toxicité due aux saponines et glycosides (Wikipédia FR). Dans l'essai sur l'arthrose, deux patients ont arrêté pour étourdissements et palpitations.",
+    "parties_dangereuses": null,
+    "interactions": null,
+    "contre_indications": "Usages traditionnels liés à l'avortement et à l'accouchement (écorce) : prudence pendant la grossesse ; aucune contre-indication formelle documentée."
+  },
+  "statut_legal": [],
+  "sources": [
+    {
+      "titre": "Garcinia kola — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Garcinia_kola"
+    },
+    {
+      "titre": "Garcinia kola — Wikipédia (FR)",
+      "url": "https://fr.wikipedia.org/wiki/Garcinia_kola"
+    },
+    {
+      "titre": "Garcinia kola — Useful Tropical Plants (theferns.info)",
+      "url": "https://tropical.theferns.info/viewtropical.php?id=Garcinia+kola"
+    },
+    {
+      "titre": "Garcinia kola — IITA Forest Center",
+      "url": "https://forestcenter.iita.org/?p=1089"
+    },
+    {
+      "titre": "Garcinia kola Heckel — GBIF",
+      "url": "https://gbif.org/species/3189563"
+    },
+    {
+      "titre": "Emmanuel et al. 2022, A review on Garcinia kola Heckel: traditional uses, phytochemistry, pharmacological activities, and toxicology (Biomarkers) — PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34904497/"
+    },
+    {
+      "titre": "Tauchen et al. 2023, Garcinia kola: a critical review on chemistry and pharmacology (Phytochemistry Reviews) — PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10205037/"
+    },
+    {
+      "titre": "Adegbehingbe et al. 2008, Clinical effects of Garcinia kola in knee osteoarthritis (J Orthop Surg Res) — PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2526991/"
+    },
+    {
+      "titre": "Lupeol — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Lupeol"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "id": "ndole",
+  "nom_courant": "Ndolé (feuille amère)",
+  "nom_scientifique": "Gymnanthemum amygdalinum",
+  "auteur": "(Delile) Sch.Bip.",
+  "synonymes": [
+    "Vernonia amygdalina Delile (basionyme, nom le plus utilisé)",
+    "Cacalia amygdalina (Delile) Kuntze",
+    "Decaneurum amygdalinum (Delile) DC.",
+    "Keringa amygdalina (Delile) Raf.",
+    "Vernonia condensata Baker",
+    "Vernonia vogeliana Benth."
+  ],
+  "famille": "Asteraceae",
+  "noms_locaux": [
+    {
+      "nom": "Ndolé",
+      "langue": "français (usage camerounais)",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "Ewuro",
+      "langue": "yoruba",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "Onugbu",
+      "langue": "igbo",
+      "zone": "Nigeria (Est)"
+    },
+    {
+      "nom": "Chusar-doki",
+      "langue": "haoussa",
+      "zone": "Nigeria (Nord)"
+    },
+    {
+      "nom": "Malulu",
+      "langue": "lingala",
+      "zone": "RD Congo"
+    },
+    {
+      "nom": "Mululuza",
+      "langue": "luganda",
+      "zone": "Ouganda"
+    },
+    {
+      "nom": "Grawa",
+      "langue": "amharique",
+      "zone": "Éthiopie"
+    },
+    {
+      "nom": "Bitterleaf",
+      "langue": "anglais",
+      "zone": "Afrique anglophone"
+    }
+  ],
+  "description_courte": "Arbuste ou petit arbre d'Afrique tropicale aux feuilles très amères. Ses feuilles, lavées pour réduire l'amertume, sont un légume prisé en Afrique de l'Ouest et centrale et l'ingrédient principal du plat national camerounais, le ndolé.",
+  "repartition": {
+    "origine": "Afrique tropicale (de la Guinée à la Somalie, jusqu'au nord-est de l'Afrique du Sud) et Yémen ; POWO liste aussi des zones du Brésil et de la Bolivie dans l'aire native",
+    "introduite": "Inde",
+    "cultivee": "Cultivée comme légume au Bénin, Nigeria, Cameroun, Gabon, RD Congo et Togo"
+  },
+  "decouverte": {
+    "auteur": "Alire Raffeneau Delile (sous le nom Vernonia amygdalina)",
+    "annee": 1826,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": null,
+    "plante_rare": false
+  },
+  "nutrition": {
+    "partie": "feuilles",
+    "etat": "crues (partie comestible)",
+    "pour_100g": {
+      "energie_kcal": 52,
+      "proteines_g": 5.2,
+      "lipides_g": 0.4,
+      "glucides_g": 10.0,
+      "fibres_g": 1.5,
+      "calcium_mg": 145,
+      "fer_mg": 5.0,
+      "magnesium_mg": null,
+      "potassium_mg": null,
+      "vitamine_c_mg": 51,
+      "vitamine_a_ug": null
+    },
+    "source": "PROTA (Pl@ntUse) – Vernonia amygdalina – https://uses.plantnet-project.org/en/Vernonia_amygdalina_(PROTA)"
+  },
+  "usages_alimentaires": [
+    "Feuilles cuites avec arachides moulues et viande ou crevettes dans le ndolé (Cameroun)",
+    "Soupes et ragoûts amers (soupe ofe onugbu au Nigeria), feuilles lavées et blanchies pour réduire l'amertume",
+    "Feuilles vendues en boules pré-lavées sur les marchés, ou séchées en poudre",
+    "Remplace le houblon dans la fabrication de bière (Nigeria)"
+  ],
+  "chimie": [
+    {
+      "molecule": "Vernodaline (vernodalin)",
+      "classe": "lactone sesquiterpénique",
+      "action_connue": "Contribue à l'amertume ; activité antiplasmodiale in vitro rapportée dans des travaux antérieurs",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Vernolépine (vernolepin)",
+      "classe": "lactone sesquiterpénique",
+      "action_connue": "Antiagrégant plaquettaire et inhibiteur de l'ADN polymérase en laboratoire",
+      "pubchem_cid": 442322
+    },
+    {
+      "molecule": "Vernodalol",
+      "classe": "lactone sesquiterpénique",
+      "action_connue": "Bloque le développement précoce du parasite du paludisme chez le moustique (modèle P. berghei) ; cytotoxique",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Vernolide",
+      "classe": "lactone sesquiterpénique",
+      "action_connue": "Activité antibactérienne et antifongique sur certaines souches",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Vernoniosides",
+      "classe": "glucosides stéroïdiens",
+      "action_connue": "Participent à l'amertume ; le vernonioside V réduit des cytokines inflammatoires sur cellules",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Lutéoline",
+      "classe": "flavonoïde",
+      "action_connue": "Antioxydant",
+      "pubchem_cid": 5280445
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Paludisme et fièvre",
+      "partie": "feuilles (aussi racines)",
+      "preparation": "décoction ou infusion de feuilles fraîches (sans dose)",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Un petit essai clinique (infusion de feuilles) a montré une réponse clinique chez environ deux tiers des patients mais une élimination complète du parasite chez seulement un tiers, avec rechutes fréquentes : ne remplace pas un antipaludique.",
+      "source": "Plasmodium transmission blocking activities of Vernonia amygdalina extracts and isolated compounds (Malaria Journal, 2015) – https://pmc.ncbi.nlm.nih.gov/articles/PMC4513948/"
+    },
+    {
+      "culture": "Afrique tropicale",
+      "usage": "Vers intestinaux",
+      "partie": "feuilles, moelle des tiges",
+      "preparation": "décoction de feuilles (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage très répandu (les chimpanzés consomment aussi sa moelle) ; activité antiparasitaire rapportée en laboratoire mais pas d'essai humain trouvé.",
+      "source": "PROTA (Pl@ntUse) – Vernonia amygdalina – https://uses.plantnet-project.org/en/Vernonia_amygdalina_(PROTA)"
+    },
+    {
+      "culture": "Nigeria / Afrique de l'Ouest",
+      "usage": "Diabète",
+      "partie": "feuilles",
+      "preparation": "décoction (sans dose)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Baisse de la glycémie observée chez le rat et la souris, mais aucune étude clinique chez l'humain selon une revue de 2023.",
+      "source": "Therapeutic Benefit of Vernonia amygdalina in the Treatment of Diabetes… in Preclinical Studies (J Diabetes Res, 2023) – https://pmc.ncbi.nlm.nih.gov/articles/PMC10686711/"
+    },
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Troubles digestifs (maux de ventre, diarrhée, dysenterie)",
+      "partie": "feuilles, racines",
+      "preparation": "eau de feuilles ou décoction (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage décrit par PROTA et Wikipédia sans validation clinique.",
+      "source": "PROTA (Pl@ntUse) – Vernonia amygdalina – https://uses.plantnet-project.org/en/Vernonia_amygdalina_(PROTA)"
+    },
+    {
+      "culture": "Nigeria, Afrique tropicale",
+      "usage": "Plaies et infections cutanées (gale)",
+      "partie": "feuilles écrasées",
+      "preparation": "application locale (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Activité antibactérienne rapportée in vitro, sans essai clinique trouvé.",
+      "source": "Wikipédia FR – Vernonia amygdalina – https://fr.wikipedia.org/wiki/Vernonia_amygdalina"
+    }
+  ],
+  "securite": {
+    "toxicite": "Légume consommé couramment après lavage. Une revue signale que des doses excessives d'extraits pourraient être mortelles ; des feuilles analysées contenaient des métaux lourds (plomb, chrome, nickel…) au-dessus des seuils OMS et des antinutriments (tanins, phytates, oxalates). En RD Congo (2020), un mélange avec Strychnos icaja a causé des intoxications dont un décès.",
+    "parties_dangereuses": "Extraits concentrés ; pas de partie spécifiquement toxique identifiée dans les sources consultées",
+    "interactions": "Données manquantes sur les interactions avec les antidiabétiques ; une association pourrait modifier leur effet (bénéfique ou néfaste).",
+    "contre_indications": "Non documentées dans les sources consultées. L'OMS a mis en garde contre l'automédication (aucune preuve d'efficacité contre la COVID-19)."
+  },
+  "statut_legal": [],
+  "sources": [
+    {
+      "titre": "POWO (Kew) – Gymnanthemum amygdalinum (Delile) Sch.Bip.",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:210886-1"
+    },
+    {
+      "titre": "POWO (Kew) – Vernonia amygdalina Delile (synonyme)",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:257798-1"
+    },
+    {
+      "titre": "PROTA (Pl@ntUse) – Vernonia amygdalina",
+      "url": "https://uses.plantnet-project.org/en/Vernonia_amygdalina_(PROTA)"
+    },
+    {
+      "titre": "Wikipédia FR – Vernonia amygdalina",
+      "url": "https://fr.wikipedia.org/wiki/Vernonia_amygdalina"
+    },
+    {
+      "titre": "Wikipedia EN – Vernonia amygdalina",
+      "url": "https://en.wikipedia.org/wiki/Vernonia_amygdalina"
+    },
+    {
+      "titre": "Frontiers in Natural Products (2024) – revue sur Vernonia amygdalina",
+      "url": "https://www.frontiersin.org/journals/natural-products/articles/10.3389/fntpr.2024.1347855/full"
+    },
+    {
+      "titre": "Therapeutic Benefit of Vernonia amygdalina in the Treatment of Diabetes… in Preclinical Studies (J Diabetes Res, 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10686711/"
+    },
+    {
+      "titre": "Plasmodium transmission blocking activities of Vernonia amygdalina extracts and isolated compounds (Malaria Journal, 2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4513948/"
+    },
+    {
+      "titre": "Wikipedia EN – Luteolin (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Luteolin"
+    },
+    {
+      "titre": "Wikipedia EN – Vernolepin (CID PubChem)",
+      "url": "https://en.wikipedia.org/wiki/Vernolepin"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wg_primary">#98D5A3</color>
+    <color name="wg_primary_container">#135228</color>
+    <color name="wg_surface">#101510</color>
+</resources>

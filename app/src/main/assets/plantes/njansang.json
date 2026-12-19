@@ -1,0 +1,229 @@
+{
+  "id": "njansang",
+  "nom_courant": "Njansang (djansang)",
+  "nom_scientifique": "Ricinodendron heudelotii",
+  "auteur": "(Baill.) Pierre ex Heckel",
+  "synonymes": [
+    "Ricinodendron africanum Müll.Arg."
+  ],
+  "famille": "Euphorbiaceae",
+  "noms_locaux": [
+    {
+      "nom": "njangsa / njansang",
+      "langue": "non précisée (nom commercial des amandes exportées)",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "essang / essessang",
+      "langue": "français (régional)",
+      "zone": "Afrique centrale"
+    },
+    {
+      "nom": "okwe",
+      "langue": "igbo",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "wama",
+      "langue": "non précisée",
+      "zone": "Ghana"
+    },
+    {
+      "nom": "akpi",
+      "langue": "non précisée",
+      "zone": "Côte d'Ivoire"
+    },
+    {
+      "nom": "bofeko",
+      "langue": "non précisée",
+      "zone": "RD Congo"
+    },
+    {
+      "nom": "munguella / menguela",
+      "langue": "portugais (régional)",
+      "zone": "Angola"
+    },
+    {
+      "nom": "muawa",
+      "langue": "swahili",
+      "zone": "Afrique de l'Est"
+    }
+  ],
+  "description_courte": "Grand arbre à croissance rapide d'Afrique tropicale dont les petites amandes huileuses, séchées et pilées, servent d'épice et d'épaississant pour les sauces en Afrique de l'Ouest et du Centre. Les amandes du Cameroun sont exportées sous le nom de « ndjanssang ».",
+  "repartition": {
+    "origine": "Afrique tropicale : du sud du Sénégal jusqu'au Kenya, et au sud jusqu'à l'Angola et au Mozambique",
+    "introduite": null,
+    "cultivee": "Surtout récolté sur arbres spontanés ou conservés dans les champs"
+  },
+  "decouverte": {
+    "auteur": "Baill. (basionyme) ; combinaison actuelle Pierre ex Heckel",
+    "annee": 1898,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "LC",
+    "plante_rare": false
+  },
+  "nutrition": {
+    "partie": "amandes (graines)",
+    "etat": "séchées",
+    "pour_100g": {
+      "energie_kcal": 530,
+      "proteines_g": 21.2,
+      "lipides_g": 43.1,
+      "glucides_g": 23.4,
+      "fibres_g": 1.7,
+      "calcium_mg": 611,
+      "fer_mg": 0.4,
+      "magnesium_mg": null,
+      "potassium_mg": null,
+      "vitamine_c_mg": null,
+      "vitamine_a_ug": null
+    },
+    "source": "FAO, Food Composition Table for Use in Africa – https://www.fao.org/4/x6877e/x6877e09.htm (mêmes valeurs arrondies dans PROTA)"
+  },
+  "usages_alimentaires": [
+    "Amandes séchées, grillées et pilées en pâte pour épaissir et parfumer soupes et sauces",
+    "Pâte d'amandes conservée et utilisée en bouillie en période de disette",
+    "Huile alimentaire extraite des graines (goût proche de l'huile d'arachide)",
+    "Feuilles consommées cuites avec du poisson séché"
+  ],
+  "chimie": [
+    {
+      "molecule": "Acide α-éléostéarique",
+      "classe": "acide gras conjugué (30–51 % de l'huile)",
+      "action_connue": "Acide gras majoritaire et caractéristique de l'huile ; rend l'huile siccative",
+      "pubchem_cid": 5281115
+    },
+    {
+      "molecule": "Acide linoléique",
+      "classe": "acide gras polyinsaturé oméga-6 (28–36 % de l'huile)",
+      "action_connue": "Acide gras essentiel",
+      "pubchem_cid": 5280450
+    },
+    {
+      "molecule": "Acide oléique",
+      "classe": "acide gras mono-insaturé (7–9 %)",
+      "action_connue": "Composant mineur de l'huile",
+      "pubchem_cid": 445639
+    },
+    {
+      "molecule": "Acide palmitique",
+      "classe": "acide gras saturé (6–10 %)",
+      "action_connue": "Composant mineur de l'huile",
+      "pubchem_cid": 985
+    },
+    {
+      "molecule": "γ-Tocophérol",
+      "classe": "vitamine E (tocophérol)",
+      "action_connue": "Teneur élevée qui contribue à la stabilité de l'huile",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Corilagine",
+      "classe": "tanin hydrolysable (ellagitanin), isolé des feuilles",
+      "action_connue": "Activité antioxydante in vitro (DPPH, ABTS)",
+      "pubchem_cid": 73568
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Constipation, toux, dysenterie, rhumatismes, œdèmes, règles douloureuses, infertilité, abcès et furoncles",
+      "partie": "écorce de racine et de tige",
+      "preparation": "décoctions ou lotions (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Liste ethnobotanique étendue, sans essai clinique connu.",
+      "source": "PROTA – https://uses.plantnet-project.org/en/Ricinodendron_heudelotii_(PROTA)"
+    },
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Fièvre (fébrifuge), dysenterie, maux d'estomac",
+      "partie": "feuilles",
+      "preparation": "décoction",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Non évalué chez l'humain.",
+      "source": "PROTA – https://uses.plantnet-project.org/en/Ricinodendron_heudelotii_(PROTA)"
+    },
+    {
+      "culture": "Afrique de l'Ouest et centrale",
+      "usage": "Paludisme, fièvre jaune, antidote des poisons",
+      "partie": "écorce",
+      "preparation": "extrait / décoction d'écorce",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune preuve clinique ; ne remplace pas un traitement antipaludique.",
+      "source": "Wikipedia – https://en.wikipedia.org/wiki/Njangsa"
+    },
+    {
+      "culture": "Côte d'Ivoire",
+      "usage": "Aphrodisiaque",
+      "partie": "racines",
+      "preparation": "non précisée",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune étude trouvée.",
+      "source": "PROTA – https://uses.plantnet-project.org/en/Ricinodendron_heudelotii_(PROTA)"
+    },
+    {
+      "culture": "Nigeria (étude)",
+      "usage": "Inflammation (usage de l'écorce en décoction cité)",
+      "partie": "feuilles",
+      "preparation": "extrait éthanolique et fractions (laboratoire)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Fractions inhibant le monoxyde d'azote sur macrophages et corilagine antioxydante, in vitro seulement.",
+      "source": "Yakubu et al. 2019 – https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6895737/"
+    }
+  ],
+  "securite": {
+    "toxicite": "Aucune toxicité mentionnée par les sources consultées pour les amandes alimentaires",
+    "parties_dangereuses": null,
+    "interactions": null,
+    "contre_indications": null
+  },
+  "statut_legal": [],
+  "sources": [
+    {
+      "titre": "PROTA – Ricinodendron heudelotii, PlantUse/Pl@ntNet",
+      "url": "https://uses.plantnet-project.org/en/Ricinodendron_heudelotii_(PROTA)"
+    },
+    {
+      "titre": "Wikipedia (EN) – Njangsa",
+      "url": "https://en.wikipedia.org/wiki/Njangsa"
+    },
+    {
+      "titre": "FAO – Food Composition Table for Use in Africa (African woodoilnut, seed, dried)",
+      "url": "https://www.fao.org/4/x6877e/x6877e09.htm"
+    },
+    {
+      "titre": "POWO (Kew) – Ricinodendron heudelotii (Baill.) Heckel",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1016790-1"
+    },
+    {
+      "titre": "GBIF API – catégorie UICN de Ricinodendron heudelotii",
+      "url": "https://api.gbif.org/v1/species/3071632/iucnRedListCategory"
+    },
+    {
+      "titre": "Yakubu et al. 2019, Anti-inflammatory and antioxidant activities of fractions and compound from Ricinodendron heudelotii, Heliyon (PMC)",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6895737/"
+    },
+    {
+      "titre": "Wikipedia (EN) – alpha-Eleostearic acid (CID)",
+      "url": "https://en.wikipedia.org/wiki/Alpha-Eleostearic_acid"
+    },
+    {
+      "titre": "Wikipedia (EN) – Linoleic acid (CID)",
+      "url": "https://en.wikipedia.org/wiki/Linoleic_acid"
+    },
+    {
+      "titre": "Wikipedia (EN) – Oleic acid (CID)",
+      "url": "https://en.wikipedia.org/wiki/Oleic_acid"
+    },
+    {
+      "titre": "Wikipedia (EN) – Palmitic acid (CID)",
+      "url": "https://en.wikipedia.org/wiki/Palmitic_acid"
+    },
+    {
+      "titre": "Wikipedia (EN) – Corilagin (CID)",
+      "url": "https://en.wikipedia.org/wiki/Corilagin"
+    }
+  ]
+}

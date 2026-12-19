@@ -1,0 +1,197 @@
+{
+  "id": "okok",
+  "nom_courant": "Okok / Eru",
+  "nom_scientifique": "Gnetum africanum",
+  "auteur": "Welw.",
+  "synonymes": [
+    "Thoa africana (Welw.) Doweld"
+  ],
+  "famille": "Gnetaceae",
+  "noms_locaux": [
+    {
+      "nom": "okok",
+      "langue": "non précisée",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "eru",
+      "langue": "non précisée (nom aussi utilisé en anglais)",
+      "zone": "Cameroun"
+    },
+    {
+      "nom": "fumbua / m'fumbua",
+      "langue": "non précisée",
+      "zone": "Cameroun, RD Congo"
+    },
+    {
+      "nom": "okazi / ukazi",
+      "langue": "igbo",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "afang",
+      "langue": "efik et ibibio",
+      "zone": "Nigeria"
+    },
+    {
+      "nom": "koko",
+      "langue": "non précisée (aussi nom français)",
+      "zone": "Angola, Centrafrique, Congo"
+    },
+    {
+      "nom": "nkumu",
+      "langue": "non précisée",
+      "zone": "Gabon"
+    }
+  ],
+  "description_courte": "Liane des forêts humides d'Afrique centrale dont les feuilles coriaces, finement émincées, sont un légume-feuille très consommé (plats « eru », « okok », soupe « afang »). Sa récolte destructive dans les peuplements sauvages la rend de plus en plus rare.",
+  "repartition": {
+    "origine": "Forêts humides d'Afrique centrale-occidentale jusqu'à l'Angola (Angola, Cameroun, Centrafrique, Congo, RD Congo, Gabon ; présente aussi au Nigeria selon PROTA), du niveau de la mer à environ 1 200 m",
+    "introduite": null,
+    "cultivee": "Surtout cueillie à l'état sauvage ; mise en culture encouragée en agroforesterie (besoin d'ombre et de tuteurs)"
+  },
+  "decouverte": {
+    "auteur": "Welw. (Friedrich Welwitsch)",
+    "annee": 1869,
+    "lieu_type": null
+  },
+  "conservation": {
+    "statut_uicn": "NT",
+    "plante_rare": true
+  },
+  "nutrition": {
+    "partie": "feuilles",
+    "etat": "crues (humidité ≈ 82 %)",
+    "pour_100g": {
+      "energie_kcal": 70.63,
+      "proteines_g": 4.9,
+      "lipides_g": 1.21,
+      "glucides_g": 10.04,
+      "fibres_g": 4.14,
+      "calcium_mg": null,
+      "fer_mg": null,
+      "magnesium_mg": null,
+      "potassium_mg": null,
+      "vitamine_c_mg": 52.49,
+      "vitamine_a_ug": null
+    },
+    "source": "Eleazu & Eleazu 2013, Asian Pac J Trop Dis – https://pmc.ncbi.nlm.nih.gov/articles/PMC4027339 (minéraux non chiffrés dans le texte)"
+  },
+  "usages_alimentaires": [
+    "Feuilles fraîches émincées, cuites avec viande ou poisson, souvent dans une sauce à base d'arachide ; mélangées au waterleaf (Talinum triangulare) pour les attendrir",
+    "Feuilles parfois mangées crues en salade",
+    "Feuilles émincées séchées pour conservation",
+    "Graines consommées cuites (Cameroun, RD Congo)",
+    "Tubercule racinaire consommé en période de disette"
+  ],
+  "chimie": [
+    {
+      "molecule": "2''-O-rhamnosylisoswertisine",
+      "classe": "flavonoïde (C-glycosylflavone)",
+      "action_connue": "Marqueur chimique caractéristique de l'espèce ; pas d'action pharmacologique établie",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Apigénine-7-hespéridoside",
+      "classe": "flavonoïde",
+      "action_connue": "Marqueur chimique caractéristique de l'espèce",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Glucosides cyanogènes (groupe)",
+      "classe": "glycosides cyanogènes",
+      "action_connue": "Peuvent libérer du cyanure ; teneurs jugées faibles dans les feuilles",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Polyphénols et caroténoïdes (groupe)",
+      "classe": "antioxydants",
+      "action_connue": "Activité antioxydante in vitro (piégeage du radical DPPH) des feuilles crues et cuites",
+      "pubchem_cid": null
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Cameroun",
+      "usage": "Atténuer les effets de l'ivresse",
+      "partie": "feuilles",
+      "preparation": "feuilles mâchées",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune étude scientifique trouvée sur cet usage.",
+      "source": "PROTA – https://uses.plantnet-project.org/en/Gnetum_africanum_(PROTA)"
+    },
+    {
+      "culture": "Cameroun",
+      "usage": "Constipation et facilitation de l'accouchement",
+      "partie": "feuilles (et tige pour l'accouchement)",
+      "preparation": "lavement ; tige incluse dans des préparations (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage documenté par l'ethnobotanique, non évalué cliniquement.",
+      "source": "PROTA – https://uses.plantnet-project.org/en/Gnetum_africanum_(PROTA)"
+    },
+    {
+      "culture": "Centrafrique",
+      "usage": "Nausées ; antidote d'un poison de flèche (Periploca nigrescens)",
+      "partie": "feuilles",
+      "preparation": "feuilles consommées",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune validation expérimentale trouvée.",
+      "source": "PROTA – https://uses.plantnet-project.org/en/Gnetum_africanum_(PROTA)"
+    },
+    {
+      "culture": "Nigeria / Afrique de l'Ouest",
+      "usage": "Hémorroïdes, hypertension, rate hypertrophiée, maux de gorge, purgatif ; furoncles",
+      "partie": "feuilles",
+      "preparation": "non précisée ; feuilles hachées appliquées sur les furoncles",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usages rapportés sans essais cliniques connus.",
+      "source": "PROTA + ICRAF – https://apps.worldagroforestry.org/treedb2/AFTPDFS/Gnetum_africanum.PDF"
+    },
+    {
+      "culture": "Nigeria (étude)",
+      "usage": "Maladies liées aux radicaux libres (piste diabète évoquée par les auteurs)",
+      "partie": "feuilles",
+      "preparation": "feuilles crues ou en décoction",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Forte activité antioxydante in vitro uniquement ; aucun test chez l'animal ou l'humain.",
+      "source": "Eleazu & Eleazu 2013 – https://pmc.ncbi.nlm.nih.gov/articles/PMC4027339"
+    }
+  ],
+  "securite": {
+    "toxicite": "Aucune toxicité signalée par les sources consultées ; présence de glucosides cyanogènes à faible teneur, jugée sans danger même crue par Eleazu & Eleazu (2013)",
+    "parties_dangereuses": null,
+    "interactions": null,
+    "contre_indications": null
+  },
+  "statut_legal": [],
+  "sources": [
+    {
+      "titre": "PROTA – Gnetum africanum (Schippers & Besong, 2004), PlantUse/Pl@ntNet",
+      "url": "https://uses.plantnet-project.org/en/Gnetum_africanum_(PROTA)"
+    },
+    {
+      "titre": "Wikipedia (EN) – Gnetum africanum",
+      "url": "https://en.wikipedia.org/wiki/Gnetum_africanum"
+    },
+    {
+      "titre": "POWO (Kew) – Gnetum africanum Welw.",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:383499-1"
+    },
+    {
+      "titre": "Eleazu & Eleazu 2013, Health promoting compounds and in vitro antioxidant activity of raw and decoctions of Gnetum africanum, Asian Pac J Trop Dis 3(6):472-479 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4027339"
+    },
+    {
+      "titre": "ICRAF Agroforestree Database – Gnetum africanum",
+      "url": "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Gnetum_africanum.PDF"
+    },
+    {
+      "titre": "GBIF API – catégorie UICN de Gnetum africanum",
+      "url": "https://api.gbif.org/v1/species/2653226/iucnRedListCategory"
+    },
+    {
+      "titre": "FAO – fiche Gnetum spp. (Okok/Eru/Koko/Fumbwa/Nkumu)",
+      "url": "https://fao.org/forestry-fao/29460-0e1a75b9b04a633cbabf954545eef8e2a.pdf"
+    }
+  ]
+}

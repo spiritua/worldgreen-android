@@ -1,0 +1,63 @@
+{
+  "id": "manioc",
+  "nom": "Manioc",
+  "categorie": "tubercule",
+  "plante": {
+    "nom_scientifique": "Manihot esculenta",
+    "partie": "racine tubéreuse",
+    "id_fiche_plante": null
+  },
+  "etat": "cru, racine épluchée",
+  "portion_courante": null,
+  "pour_100g": {
+    "energie_kcal": 153,
+    "eau_g": 60.3,
+    "proteines_g": 1.2,
+    "glucides_g": 35.6,
+    "sucres_g": null,
+    "fibres_g": 1.8,
+    "lipides_g": 0.3,
+    "ag_satures_g": null,
+    "ag_mono_g": null,
+    "ag_poly_g": null,
+    "calcium_mg": 43,
+    "fer_mg": 0.7,
+    "magnesium_mg": 21,
+    "phosphore_mg": 47,
+    "potassium_mg": 271,
+    "sodium_mg": 14,
+    "zinc_mg": 0.34,
+    "vitamine_c_mg": 30.0,
+    "vitamine_a_ug_er": 1,
+    "vitamine_b1_mg": 0.04,
+    "vitamine_b2_mg": 0.05,
+    "vitamine_b3_mg": 0.7,
+    "vitamine_b6_mg": 0.09,
+    "vitamine_b9_ug": 24,
+    "vitamine_e_mg": 0.19,
+    "vitamine_k_ug": null
+  },
+  "source_composition": {
+    "titre": "FAO/INFOODS & OOAS – West African Food Composition Table / Table de composition des aliments d'Afrique de l'Ouest (2012) – Cassava, tuber, raw",
+    "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/51288fbc-3367-40e2-8554-36e5dcd8b238/content",
+    "code_aliment": "02_001"
+  },
+  "index_glycemique": {
+    "valeur": null,
+    "source": null
+  },
+  "allergenes": [],
+  "saison": null,
+  "origine": "Non renseignée (aucune source ouverte pour ce champ)",
+  "bon_a_savoir": [
+    "Valeurs tirées de la table FAO/INFOODS d'Afrique de l'Ouest, édition 2012 (l'édition 2019 n'a pas pu être ouverte). L'énergie est une valeur calculée par la table ; la vitamine A y est exprimée en équivalents d'activité rétinol (RAE). Sucres, acides gras et vitamine K ne figurent pas dans cette table.",
+    "La valeur de vitamine E (0,19 mg) est signalée entre crochets par la table, c'est-à-dire de qualité moindre ou obtenue par une autre méthode.",
+    "Facteur de partie comestible indiqué par la table : 0,84 (84 % du tubercule brut est comestible)."
+  ],
+  "sources": [
+    {
+      "titre": "FAO/INFOODS & OOAS – West African Food Composition Table / Table de composition des aliments d'Afrique de l'Ouest (2012)",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/51288fbc-3367-40e2-8554-36e5dcd8b238/content"
+    }
+  ]
+}

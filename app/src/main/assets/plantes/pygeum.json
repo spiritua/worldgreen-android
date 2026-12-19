@@ -1,0 +1,199 @@
+{
+  "id": "pygeum",
+  "nom_courant": "Prunier d'Afrique (pygeum)",
+  "nom_scientifique": "Prunus africana",
+  "auteur": "(Hook.f.) Kalkman",
+  "synonymes": [
+    "Pygeum africanum Hook.f.",
+    "Pygeum crassifolium Hauman",
+    "Prunus crassifolia"
+  ],
+  "famille": "Rosaceae",
+  "noms_locaux": [
+    {
+      "nom": "Tikur inchet",
+      "langue": "amharique",
+      "zone": "Éthiopie"
+    },
+    {
+      "nom": "Kotofihy",
+      "langue": "malgache",
+      "zone": "Madagascar"
+    },
+    {
+      "nom": "Mũiri",
+      "langue": "kikuyu",
+      "zone": "Kenya"
+    },
+    {
+      "nom": "uMkakase",
+      "langue": "xhosa",
+      "zone": "Afrique du Sud"
+    },
+    {
+      "nom": "Rooi-stinkhout",
+      "langue": "afrikaans",
+      "zone": "Afrique du Sud"
+    },
+    {
+      "nom": "African cherry / red stinkwood",
+      "langue": "anglais",
+      "zone": "Afrique anglophone"
+    }
+  ],
+  "description_courte": "Grand arbre des forêts de montagne d'Afrique centrale et australe et des îles (Bioko, São Tomé, Grande Comore, Madagascar), entre environ 1 500 et 2 300 m. Son écorce est récoltée pour la médecine traditionnelle et surtout pour des extraits pharmaceutiques contre les troubles urinaires de l'hypertrophie bénigne de la prostate, ce qui a entraîné une surexploitation.",
+  "repartition": {
+    "origine": "Montagnes d'Afrique centrale et australe ; îles de Bioko, São Tomé, Grande Comore et Madagascar",
+    "introduite": null,
+    "cultivee": null
+  },
+  "decouverte": {
+    "auteur": "Gustav Mann (récolte, 1861) ; décrit par J. D. Hooker en 1864 sous le nom Pygeum africanum ; transféré dans Prunus par Kalkman en 1965",
+    "annee": 1864,
+    "lieu_type": "Monts du Cameroun"
+  },
+  "conservation": {
+    "statut_uicn": "VU",
+    "plante_rare": true
+  },
+  "nutrition": null,
+  "usages_alimentaires": [],
+  "chimie": [
+    {
+      "molecule": "Bêta-sitostérol",
+      "classe": "phytostérol",
+      "action_connue": "Étudié pour la réduction des symptômes de l'hypertrophie bénigne de la prostate",
+      "pubchem_cid": null
+    },
+    {
+      "molecule": "Acide ursolique",
+      "classe": "triterpénoïde pentacyclique",
+      "action_connue": null,
+      "pubchem_cid": 64945
+    },
+    {
+      "molecule": "Acide oléanolique",
+      "classe": "triterpénoïde pentacyclique",
+      "action_connue": null,
+      "pubchem_cid": 10494
+    },
+    {
+      "molecule": "Acide férulique",
+      "classe": "acide hydroxycinnamique (composé phénolique)",
+      "action_connue": "Agent réducteur ; utilisé comme absorbeur d'UV",
+      "pubchem_cid": 445858
+    },
+    {
+      "molecule": "Acide atrarique",
+      "classe": "composé phénolique",
+      "action_connue": null,
+      "pubchem_cid": null
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Kenya (Marakwet), Cameroun (Foumban)",
+      "usage": "Troubles urinaires liés à l'hypertrophie bénigne de la prostate",
+      "partie": "écorce du tronc",
+      "preparation": "décoction par voie orale (sans dose)",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Une revue Cochrane (2002, 18 essais, 1 562 hommes) trouve une amélioration modérée des symptômes contre placebo, mais avec des essais petits, courts et hétérogènes ; une revue de 2016 citée par Wikipédia ne trouve pas de bénéfice.",
+      "source": "Wilt & Ishani 2002, Pygeum africanum for benign prostatic hyperplasia — Cochrane — https://www.cochrane.org/evidence/CD001044_extracts-african-prune-tree-pygeum-africanum-may-be-able-help-relieve-urinary-symptoms-caused"
+    },
+    {
+      "culture": "Kenya (Kikuyu, Meru), Cameroun",
+      "usage": "Paludisme, fièvres",
+      "partie": "écorce",
+      "preparation": "décoction (sans dose)",
+      "niveau_preuve": "laboratoire",
+      "commentaire_science": "Activité antiplasmodiale observée in vitro seulement ; pas de données humaines.",
+      "source": "Ndung'u et al. 2024, A Comprehensive Review of Ethnomedicinal Uses, Phytochemistry, Pharmacology, and Toxicity of Prunus africana — PMC — https://pmc.ncbi.nlm.nih.gov/articles/PMC11039028"
+    },
+    {
+      "culture": "Afrique du Sud (KwaZulu-Natal), Cameroun, Tanzanie",
+      "usage": "Douleurs thoraciques, troubles respiratoires et digestifs (maux de ventre, diarrhée)",
+      "partie": "écorce, racines, fruits",
+      "preparation": "décoction (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage ethnomédical rapporté, non validé cliniquement.",
+      "source": "Ndung'u et al. 2024, A Comprehensive Review of Ethnomedicinal Uses, Phytochemistry, Pharmacology, and Toxicity of Prunus africana — PMC — https://pmc.ncbi.nlm.nih.gov/articles/PMC11039028"
+    },
+    {
+      "culture": "Cameroun (Babungo), Kenya (Nandi)",
+      "usage": "Plaies, brûlures et infections cutanées",
+      "partie": "écorce",
+      "preparation": "application externe (sans dose)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Usage traditionnel documenté ; pas d'essai clinique identifié.",
+      "source": "Ndung'u et al. 2024, A Comprehensive Review of Ethnomedicinal Uses, Phytochemistry, Pharmacology, and Toxicity of Prunus africana — PMC — https://pmc.ncbi.nlm.nih.gov/articles/PMC11039028"
+    }
+  ],
+  "securite": {
+    "toxicite": "Effets indésirables des extraits d'écorce jugés légers et comparables au placebo dans les essais résumés par Cochrane ; chez l'animal, extrait aqueux globalement peu toxique, avec une toxicité légère après administration répétée à forte dose chez le rat.",
+    "parties_dangereuses": null,
+    "interactions": null,
+    "contre_indications": "Les symptômes urinaires masculins doivent être évalués par un médecin avant toute automédication (risque de masquer une autre maladie de la prostate)."
+  },
+  "statut_legal": [
+    {
+      "pays": "International (CITES)",
+      "statut": "réglementé",
+      "detail": "Annexe II de la CITES depuis 1995 : commerce international soumis à permis d'exportation et quotas.",
+      "source": "https://cites.org/sites/default/files/eng/prog/Livelihoods/case_studies/2022/CITES_%26_livelihoods_fact_sheet_Prunus%20Africana%20Cameroon.pdf"
+    },
+    {
+      "pays": "Cameroun",
+      "statut": "réglementé",
+      "detail": "Exportation d'écorce encadrée par des quotas et plans de gestion (surface exploitable, diamètre minimal, volume) ; quota nul en 2009-2010 ; traçabilité par marqueurs génétiques.",
+      "source": "https://cites.org/sites/default/files/eng/prog/Livelihoods/case_studies/2022/CITES_%26_livelihoods_fact_sheet_Prunus%20Africana%20Cameroon.pdf"
+    },
+    {
+      "pays": "Union européenne",
+      "statut": "réglementé",
+      "detail": "Importations depuis le Cameroun suspendues de 2007 à 2011, faute de preuve d'une exploitation durable.",
+      "source": "https://cites.org/sites/default/files/eng/prog/Livelihoods/case_studies/2022/CITES_%26_livelihoods_fact_sheet_Prunus%20Africana%20Cameroon.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "titre": "Prunus africana — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Prunus_africana"
+    },
+    {
+      "titre": "Prunus africana — Wikipédia (FR)",
+      "url": "https://fr.wikipedia.org/wiki/Prunus_africana"
+    },
+    {
+      "titre": "CITES & livelihoods fact sheet — Prunus africana, Cameroun (2022)",
+      "url": "https://cites.org/sites/default/files/eng/prog/Livelihoods/case_studies/2022/CITES_%26_livelihoods_fact_sheet_Prunus%20Africana%20Cameroon.pdf"
+    },
+    {
+      "titre": "Wilt & Ishani 2002, Pygeum africanum for benign prostatic hyperplasia — Cochrane",
+      "url": "https://www.cochrane.org/evidence/CD001044_extracts-african-prune-tree-pygeum-africanum-may-be-able-help-relieve-urinary-symptoms-caused"
+    },
+    {
+      "titre": "Ndung'u et al. 2024, A Comprehensive Review of Ethnomedicinal Uses, Phytochemistry, Pharmacology, and Toxicity of Prunus africana — PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11039028"
+    },
+    {
+      "titre": "Cunningham et al., Prunus africana monograph (projet DFID R7227)",
+      "url": "https://assets.publishing.service.gov.uk/media/57a08d85ed915d3cfd001a98/R7227prunus_monograph.pdf"
+    },
+    {
+      "titre": "Ursolic acid — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Ursolic_acid"
+    },
+    {
+      "titre": "Oleanolic acid — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Oleanolic_acid"
+    },
+    {
+      "titre": "Ferulic acid — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Ferulic_acid"
+    },
+    {
+      "titre": "Beta-Sitosterol — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Beta-Sitosterol"
+    }
+  ]
+}

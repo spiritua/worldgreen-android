@@ -1,0 +1,301 @@
+{
+  "id": "iboga",
+  "nom_courant": "Iboga",
+  "nom_scientifique": "Tabernanthe iboga",
+  "auteur": "Baill.",
+  "synonymes": [
+    "Iboga vateriana Braun-Blanq. & K.Schum.",
+    "Tabernanthe albiflora Stapf",
+    "Tabernanthe bocca Stapf",
+    "Tabernanthe mannii Stapf",
+    "Tabernanthe pubescens Pichon",
+    "Tabernanthe subsessilis Stapf",
+    "Tabernanthe tenuiflora Stapf"
+  ],
+  "famille": "Apocynaceae",
+  "noms_locaux": [
+    {
+      "nom": "Iboga",
+      "langue": "myènè (nom repris avec variantes dans d'autres langues régionales)",
+      "zone": "Gabon"
+    },
+    {
+      "nom": "Eboka",
+      "langue": "variante régionale (langue non précisée par la source)",
+      "zone": "Afrique centrale"
+    },
+    {
+      "nom": "Eroga",
+      "langue": "graphie historique (récit de Bowdich, 1819)",
+      "zone": "Gabon"
+    },
+    {
+      "nom": "Bois sacré",
+      "langue": "français",
+      "zone": "Gabon"
+    },
+    {
+      "nom": "Arbre de la vérité",
+      "langue": "français",
+      "zone": "Gabon"
+    },
+    {
+      "nom": "Bois",
+      "langue": "terme employé par des groupes pygmées (langue non précisée)",
+      "zone": "Afrique centrale"
+    }
+  ],
+  "description_courte": "Arbuste du sous-bois des forêts tropicales d'Afrique centrale, dont l'écorce de racine contient de nombreux alcaloïdes indoliques, principalement l'ibogaïne. Plante sacrée du rite Bwiti au Gabon et au Cameroun, elle est aussi très toxique pour le cœur et classée comme stupéfiant en France et aux États-Unis.",
+  "repartition": {
+    "origine": "Afrique centrale, du Cameroun au Gabon, aux deux Congo et à l'Angola (aussi République centrafricaine) ; une récolte isolée en Tanzanie (1999)",
+    "introduite": null,
+    "cultivee": "Cultivé en Afrique centrale et en Afrique de l'Ouest, notamment en Côte d'Ivoire"
+  },
+  "decouverte": {
+    "auteur": "Henri Ernest Baillon",
+    "annee": 1889,
+    "lieu_type": "Cap Lopez, Gabon (holotype Griffon du Bellay 327, herbier de Paris)"
+  },
+  "conservation": {
+    "statut_uicn": "LC",
+    "plante_rare": false
+  },
+  "nutrition": null,
+  "usages_alimentaires": [],
+  "chimie": [
+    {
+      "molecule": "Ibogaïne",
+      "classe": "alcaloïde indolique",
+      "action_connue": "Alcaloïde principal de l'écorce de racine ; agit sur de nombreux récepteurs (opioïdes, sérotonine, sigma, NMDA, nicotiniques) ; bloque les canaux potassiques cardiaques hERG, d'où un allongement du QT et des arythmies potentiellement mortelles",
+      "pubchem_cid": 197060
+    },
+    {
+      "molecule": "Noribogaïne",
+      "classe": "alcaloïde indolique (métabolite de l'ibogaïne, aussi présent dans la plante)",
+      "action_connue": "Agoniste biaisé des récepteurs kappa-opioïdes et puissant inhibiteur de la recapture de la sérotonine ; allonge aussi l'intervalle QTc",
+      "pubchem_cid": 3083548
+    },
+    {
+      "molecule": "Ibogamine",
+      "classe": "alcaloïde indolique",
+      "action_connue": "Effets sur les récepteurs kappa-opioïdes, NMDA, nicotiniques et sérotoninergiques ; inhibe les cholinestérases",
+      "pubchem_cid": 100217
+    },
+    {
+      "molecule": "Voacangine",
+      "classe": "alcaloïde indolique",
+      "action_connue": "Inhibe l'acétylcholinestérase",
+      "pubchem_cid": 73255
+    },
+    {
+      "molecule": "Coronaridine",
+      "classe": "alcaloïde indolique",
+      "action_connue": "Antagoniste des récepteurs NMDA et nicotiniques ; liaison faible aux récepteurs opioïdes ; abondante dans les graines",
+      "pubchem_cid": 6426909
+    },
+    {
+      "molecule": "Tabernanthine",
+      "classe": "alcaloïde indolique",
+      "action_connue": "L'un des trois alcaloïdes principaux de l'écorce de racine",
+      "pubchem_cid": null
+    }
+  ],
+  "medecine_traditionnelle": [
+    {
+      "culture": "Gabon, Cameroun, République du Congo (Bwiti : Mitsogo, Fang)",
+      "usage": "Plante sacrée des rites d'initiation et des cérémonies du Bwiti ; la mythologie du retour au pays des ancêtres s'est construite autour d'elle et elle y est vue comme « l'arbre de vie ». Elle fait partie d'un système plus large (guides spirituels, guérisseurs, musique, rituels) dont elle n'est pas le seul centre.",
+      "partie": "racine",
+      "preparation": "Non détaillée volontairement (usage rituel encadré par des initiés ; aucune préparation à reproduire)",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Pratique culturelle et spirituelle, pas une indication médicale ; les usages rituels hors de ce cadre ont causé des décès.",
+      "source": "Tabernanthe iboga — Wikipédia (FR) — https://fr.wikipedia.org/wiki/Tabernanthe_iboga"
+    },
+    {
+      "culture": "Gabon, Congo",
+      "usage": "Lutte contre la fatigue, maintien de la vigilance",
+      "partie": "racine",
+      "preparation": "Non détaillée volontairement",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Effet stimulant du système nerveux central connu, mais toxique à dose élevée.",
+      "source": "Wageningen Agricultural University Papers 1989 — révision de Tabernanthe (incl. usages, chimie par N. G. Bisset) — https://edepot.wur.nl/283699"
+    },
+    {
+      "culture": "Afrique centrale",
+      "usage": "Fièvre (fébrifuge) ; latex utilisé comme vermifuge",
+      "partie": "racine, latex",
+      "preparation": "Non détaillée volontairement",
+      "niveau_preuve": "traditionnel",
+      "commentaire_science": "Aucune validation scientifique ; rapport bénéfice/risque défavorable vu la cardiotoxicité.",
+      "source": "Wageningen Agricultural University Papers 1989 — révision de Tabernanthe (incl. usages, chimie par N. G. Bisset) — https://edepot.wur.nl/283699"
+    },
+    {
+      "culture": "Gabon (guérisseurs du Bwiti) ; cliniques non réglementées hors d'Afrique",
+      "usage": "Soins des addictions et problèmes spirituels",
+      "partie": "racine (ibogaïne isolée en usage moderne)",
+      "preparation": "Non détaillée volontairement",
+      "niveau_preuve": "essais_humains",
+      "commentaire_science": "Seuls deux essais randomisés existent ; efficacité et sécurité non confirmées, et des décès sont survenus y compris dans des études cliniques.",
+      "source": "Mosca et al. 2023, Ibogaine/Noribogaine in the Treatment of Substance Use Disorders: A Systematic Review (Curr Neuropharmacol) — PMC — https://pmc.ncbi.nlm.nih.gov/articles/PMC10556383/"
+    }
+  ],
+  "securite": {
+    "toxicite": "TRÈS TOXIQUE. L'ibogaïne est cardiotoxique : allongement de l'intervalle QTc (effet indésirable aigu le plus fréquent), bradycardie, torsades de pointes, tachycardie ventriculaire polymorphe, flutter ventriculaire et asystolie, via le blocage des canaux cardiaques hERG, Nav1.5 et calciques. Décès rapportés : une revue de 2022 recense 58 urgences dont 38 décès associés à l'ibogaïne, et une série de 2012 signale des décès survenant en moyenne environ un jour après la prise, surtout de cause cardiovasculaire ; on cite un risque d'environ 1 décès pour 300 personnes traitées hors cadre médical. Autres effets : nausées, vomissements, tremblements, céphalées ; usage chronique associé à des épisodes maniaques, insomnie, délires et idées suicidaires. Effets cardiaques, psychiatriques et neurologiques pouvant persister au-delà de 24 h.",
+    "parties_dangereuses": "Toute la plante, surtout l'écorce de racine (jusqu'à environ 5-6 % d'alcaloïdes) ; écorce du tronc et graines contiennent aussi des alcaloïdes. Le latex entre dans la composition de poisons de flèche.",
+    "interactions": "Risque d'arythmie mortelle accru avec les opioïdes (dont la méthadone), d'autres drogues et de nombreux médicaments, notamment ceux qui allongent l'intervalle QT ; benzodiazépines retrouvées dans des cas mortels.",
+    "contre_indications": "Maladie cardiaque ou QT long, troubles électrolytiques (potassium, magnésium), prise de médicaments allongeant le QT ou d'opioïdes. La plupart des décès sont survenus à domicile ou dans des cadres clandestins sans surveillance cardiaque, avec des produits de pureté inconnue. Usage illégal en France : ne jamais consommer."
+  },
+  "statut_legal": [
+    {
+      "pays": "France",
+      "statut": "interdit (stupéfiant)",
+      "detail": "Tabernanthe iboga, Tabernanthe manii et l'ibogaïne (isomères, esters, éthers, sels et toute préparation qui en contient) sont inscrits sur la liste des stupéfiants par l'arrêté du 12 mars 2007 (JORF du 25 mars 2007) modifiant l'arrêté du 22 février 1990 ; production, détention, usage et commerce interdits. Inscription maintenue dans la liste consolidée ANSM du 26/06/2026.",
+      "source": "https://ansm.sante.fr/uploads/2026/06/26/20260626-stupefiants-version-consolidee.pdf"
+    },
+    {
+      "pays": "États-Unis",
+      "statut": "interdit (stupéfiant)",
+      "detail": "Ibogaïne (et Tabernanthe iboga cité comme nom alternatif) inscrite à l'Annexe I (Schedule I) des substances contrôlées, code DEA 7260 : aucun usage thérapeutique reconnu au niveau fédéral.",
+      "source": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    {
+      "pays": "Gabon",
+      "statut": "réglementé",
+      "detail": "Plante sacrée considérée comme patrimoine national stratégique. Un décret du 22 mai 2026 soumet à autorisation préalable du ministère de la Culture (après avis d'une commission interministérielle) l'accès, l'exploitation, la recherche, la transformation et la commercialisation de l'iboga et des savoirs associés, y compris pour des activités à l'étranger. Exportations suspendues depuis 2019 ; la loi n° 2/94 sur la protection des biens culturels est aussi citée pour l'export.",
+      "source": "https://www.gabonreview.com/iboga-desormais-aucune-exploitation-sans-le-feu-vert-de-letat-gabonais"
+    },
+    {
+      "pays": "Cameroun",
+      "statut": "non documenté",
+      "detail": "Aucune réglementation spécifique trouvée dans les sources consultées ; le pays est décrit comme une plaque tournante du trafic d'iboga gabonais récolté illégalement.",
+      "source": "https://www.iceers.org/wp-content/uploads/2020/05/FR_ICEERS_IBOGA_Phase-2_Le-future-de-l_iboga.-Perspectives-d_Afrique-Centrale.pdf"
+    },
+    {
+      "pays": "Belgique",
+      "statut": "interdit (stupéfiant)",
+      "detail": "Inscrit au chapitre 2 de l'arrêté royal du 22 janvier 1998 sur les substances psychotropes ; dérogation possible du ministre de la Santé.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Suisse",
+      "statut": "interdit (stupéfiant)",
+      "detail": "Figure sur les listes de stupéfiants et psychotropes de l'ordonnance du DFI, en application de la loi fédérale sur les stupéfiants.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Suède",
+      "statut": "interdit (stupéfiant)",
+      "detail": "Classé en liste 1 (LVFS 2011:10).",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Canada",
+      "statut": "réglementé",
+      "detail": "Ibogaïne inscrite sur la Liste des drogues sur ordonnance depuis 2017.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Royaume-Uni",
+      "statut": "réglementé",
+      "detail": "Relève du Psychoactive Substances Act 2016 : importation, exportation, production et fourniture interdites.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Nouvelle-Zélande",
+      "statut": "réglementé",
+      "detail": "Médicament non approuvé délivré uniquement sur ordonnance (2009).",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Australie",
+      "statut": "réglementé",
+      "detail": "Inscrite en Schedule 4 (sur ordonnance) depuis 2010.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Brésil",
+      "statut": "réglementé",
+      "detail": "Usage sur prescription autorisé à São Paulo depuis janvier 2016.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "pays": "Afrique du Sud",
+      "statut": "réglementé",
+      "detail": "Inscrite en Schedule 6 (2016) ; prescription par des professionnels autorisés.",
+      "source": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    }
+  ],
+  "sources": [
+    {
+      "titre": "Tabernanthe iboga — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Tabernanthe_iboga"
+    },
+    {
+      "titre": "Tabernanthe iboga — Wikipédia (FR)",
+      "url": "https://fr.wikipedia.org/wiki/Tabernanthe_iboga"
+    },
+    {
+      "titre": "Wageningen Agricultural University Papers 1989 — révision de Tabernanthe (incl. usages, chimie par N. G. Bisset)",
+      "url": "https://edepot.wur.nl/283699"
+    },
+    {
+      "titre": "ICEERS, Le futur de l'iboga : perspectives d'Afrique centrale (2020)",
+      "url": "https://www.iceers.org/wp-content/uploads/2020/05/FR_ICEERS_IBOGA_Phase-2_Le-future-de-l_iboga.-Perspectives-d_Afrique-Centrale.pdf"
+    },
+    {
+      "titre": "Ibogaine — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Ibogaine"
+    },
+    {
+      "titre": "Legal status of ibogaine by country — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Legal_status_of_ibogaine_by_country"
+    },
+    {
+      "titre": "ANSM — Liste consolidée des substances classées comme stupéfiants (mise à jour 26/06/2026)",
+      "url": "https://ansm.sante.fr/uploads/2026/06/26/20260626-stupefiants-version-consolidee.pdf"
+    },
+    {
+      "titre": "Arrêté du 12 mars 2007 modifiant l'arrêté du 22 février 1990 (JORF n°72 du 25 mars 2007) — notice vLex",
+      "url": "https://vlex.fr/vid/arrete-du-12-mars-822712281"
+    },
+    {
+      "titre": "21 CFR §1308.11 Schedule I — eCFR",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    {
+      "titre": "Gabonreview, 9 juin 2026 — Iboga : désormais, aucune exploitation sans le feu vert de l'État gabonais",
+      "url": "https://www.gabonreview.com/iboga-desormais-aucune-exploitation-sans-le-feu-vert-de-letat-gabonais"
+    },
+    {
+      "titre": "WIPO Lex — Gabon, Loi n° 2/94 portant protection des biens culturels",
+      "url": "https://www.wipo.int/wipolex/fr/legislation/details/9195"
+    },
+    {
+      "titre": "Mosca et al. 2023, Ibogaine/Noribogaine in the Treatment of Substance Use Disorders: A Systematic Review (Curr Neuropharmacol) — PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10556383/"
+    },
+    {
+      "titre": "Ona et al. 2021, The adverse events of ibogaine in humans: an updated systematic review (2015-2020) (Psychopharmacology)",
+      "url": "https://read.qxmd.com/read/34406452/the-adverse-events-of-ibogaine-in-humans-an-updated-systematic-review-of-the-literature-2015-2020"
+    },
+    {
+      "titre": "Revue systématique 2022 des données cliniques ibogaïne/noribogaïne — PubMed 35012793",
+      "url": "https://www.pubmed.gov/35012793/"
+    },
+    {
+      "titre": "Voacangine — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Voacangine"
+    },
+    {
+      "titre": "Noribogaine — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Noribogaine"
+    },
+    {
+      "titre": "Ibogamine — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Ibogamine"
+    },
+    {
+      "titre": "Coronaridine — Wikipedia (EN)",
+      "url": "https://en.wikipedia.org/wiki/Coronaridine"
+    }
+  ]
+}

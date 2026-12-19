@@ -1,0 +1,277 @@
+package com.worldgreen.app.ui.navigation
+
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.worldgreen.app.R
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.worldgreen.app.ui.detail.DetailScreen
+import com.worldgreen.app.ui.food.FoodDetailScreen
+import com.worldgreen.app.ui.viewer3d.Viewer3DScreen
+import com.worldgreen.app.ui.guide.GuideScreen
+import com.worldgreen.app.ui.home.HomeScreen
+import com.worldgreen.app.ui.icons.WgIcons
+import com.worldgreen.app.ui.identify.IdentifyScreen
+import com.worldgreen.app.ui.map.MapScreen
+import com.worldgreen.app.ui.motion.LocalSporeHost
+import com.worldgreen.app.ui.motion.SporeHost
+import com.worldgreen.app.ui.motion.SporeOverlay
+import com.worldgreen.app.ui.profile.ProfileScreen
+import com.worldgreen.app.ui.theme.Motion
+import kotlin.reflect.KClass
+
+/** Clé du SavedStateHandle : onglet de fiche demandé par la vue 3D. */
+private const val KEY_3D_TAB = "viewer3d_tab"
+
+private data class TopTab(val route: Any, val klass: KClass<*>, val label: Int, val icon: ImageVector)
+
+private val TABS = listOf(
+    TopTab(HomeRoute, HomeRoute::class, R.string.tab_home, WgIcons.Home),
+    TopTab(IdentifyRoute, IdentifyRoute::class, R.string.tab_identify, WgIcons.Camera),
+    TopTab(MapRoute, MapRoute::class, R.string.tab_map, WgIcons.Map),
+    TopTab(ProfileRoute, ProfileRoute::class, R.string.tab_profile, WgIcons.Person),
+)
+
+private fun NavBackStackEntry.tabIndex(): Int =
+    TABS.indexOfFirst { t -> destination.hierarchy.any { it.hasRoute(t.klass) } }
+
+/* Material Motion : « fade through » entre onglets, axe partagé X selon le sens, axe Y pour les écrans plein écran. */
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabEnter(): EnterTransition {
+    val from = initialState.tabIndex(); val to = targetState.tabIndex()
+    return if (from >= 0 && to >= 0 && from != to) {
+        val dir = if (to > from) 1 else -1
+        fadeIn(tween(Motion.MEDIUM, 60, Motion.EmphasizedDecelerate)) +
+            slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 12 * dir }
+    } else {
+        fadeIn(tween(220, 90)) + scaleIn(tween(220, 90), initialScale = .96f)
+    }
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabExit(): ExitTransition = fadeOut(tween(90))
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun WorldGreenNavHost(
+    dark: Boolean,
+    onToggleDark: () -> Unit,
+    navController: NavHostController = rememberNavController(),
+) {
+    val backStack by navController.currentBackStackEntryAsState()
+    val showBar = backStack?.tabIndex()?.let { it >= 0 } ?: true
+    // Signature 7 : spores « ajout à la collection » qui rejoignent l'onglet Profil.
+    val spores = remember { SporeHost() }
+
+    CompositionLocalProvider(LocalSporeHost provides spores) {
+    Box(Modifier.fillMaxSize()) {
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.surface,
+        bottomBar = {
+            AnimatedVisibility(
+                visible = showBar,
+                enter = slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it } + fadeIn(),
+                exit = slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it } + fadeOut(),
+            ) { WgNavigationBar(navController, backStack, spores) }
+        },
+    ) { inner ->
+        SharedTransitionLayout(Modifier.fillMaxSize().padding(inner)) {
+            CompositionLocalProvider(LocalSharedTransitionScope provides this) {
+                NavHost(
+                    navController = navController,
+                    startDestination = HomeRoute,
+                    enterTransition = { tabEnter() },
+                    exitTransition = { tabExit() },
+                    popEnterTransition = { tabEnter() },
+                    popExitTransition = { tabExit() },
+                ) {
+                    composable<HomeRoute> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            HomeScreen(
+                                dark, onToggleDark,
+                                onOpen = { navController.navigate(DetailRoute(it)) },
+                                onOpenFood = { navController.navigate(FoodRoute(it)) },
+                            )
+                        }
+                    }
+                    composable<IdentifyRoute> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            IdentifyScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) })
+                        }
+                    }
+                    composable<MapRoute> {
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            MapScreen(
+                                dark, onToggleDark,
+                                onOpen = { navController.navigate(DetailRoute(it)) },
+                                onGuide = { navController.navigate(it) },
+                            )
+                        }
+                    }
+                    composable<ProfileRoute> {
+                        LaunchedEffect(Unit) { spores.clearBadge() }
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) })
+                        }
+                    }
+                    composable<DetailRoute>(
+                        // La photo fait la « transformation de conteneur » (élément partagé) ; le reste glisse légèrement.
+                        enterTransition = { fadeIn(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) },
+                        exitTransition = { fadeOut(tween(150, easing = Motion.EmphasizedAccelerate)) },
+                        popEnterTransition = { fadeIn(tween(Motion.MEDIUM)) },
+                        popExitTransition = {
+                            fadeOut(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) +
+                                slideOutHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedAccelerate)) { it / 10 }
+                        },
+                    ) { entry ->
+                        val route = entry.toRoute<DetailRoute>()
+                        // Onglet demandé par la vue 3D (« Voir dans la fiche »), transmis au retour.
+                        val pendingTab by entry.savedStateHandle.getStateFlow<String?>(KEY_3D_TAB, null).collectAsStateWithLifecycle()
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            DetailScreen(
+                                id = route.id,
+                                onBack = { navController.popBackStack() },
+                                onOpenFood = { navController.navigate(FoodRoute(it)) },
+                                onOpen3D = { navController.navigate(Viewer3DRoute(route.id)) },
+                                pendingTab = pendingTab,
+                                onTabConsumed = { entry.savedStateHandle[KEY_3D_TAB] = null },
+                            )
+                        }
+                    }
+                    composable<FoodRoute>(
+                        enterTransition = { fadeIn(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) },
+                        exitTransition = { fadeOut(tween(150, easing = Motion.EmphasizedAccelerate)) },
+                        popEnterTransition = { fadeIn(tween(Motion.MEDIUM)) },
+                        popExitTransition = {
+                            fadeOut(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) +
+                                slideOutHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedAccelerate)) { it / 10 }
+                        },
+                    ) { entry ->
+                        val route = entry.toRoute<FoodRoute>()
+                        CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                            FoodDetailScreen(
+                                id = route.id,
+                                onBack = { navController.popBackStack() },
+                                onOpenPlant = { navController.navigate(DetailRoute(it)) },
+                                onOpenFood = { navController.navigate(FoodRoute(it)) },
+                            )
+                        }
+                    }
+                    composable<Viewer3DRoute>(
+                        enterTransition = { fadeIn(tween(Motion.MEDIUM)) + scaleIn(tween(Motion.MEDIUM, easing = Motion.Emphasized), initialScale = .94f) },
+                        popExitTransition = { fadeOut(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) },
+                    ) { entry ->
+                        val route = entry.toRoute<Viewer3DRoute>()
+                        // Ne dépile qu'une fois, même si la page envoie plusieurs messages.
+                        val leave: () -> Unit = {
+                            if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack()
+                        }
+                        Viewer3DScreen(
+                            plantId = route.plantId,
+                            dark = dark,
+                            onClose = leave,
+                            onGotoTab = { tab ->
+                                if (navController.currentBackStackEntry?.id == entry.id) {
+                                    navController.previousBackStackEntry?.savedStateHandle?.set(KEY_3D_TAB, tab)
+                                    navController.popBackStack()
+                                }
+                            },
+                        )
+                    }
+                    composable<GuideRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 8 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 8 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        GuideScreen(route = entry.toRoute<GuideRoute>(), onClose = { navController.popBackStack() })
+                    }
+                }
+            }
+        }
+    }
+    SporeOverlay(spores, barVisible = showBar, profileIcon = WgIcons.Person, modifier = Modifier.fillMaxSize())
+    }
+    }
+}
+
+@Composable
+private fun WgNavigationBar(navController: NavHostController, backStack: NavBackStackEntry?, spores: SporeHost) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+        TABS.forEach { tab ->
+            val selected = backStack?.destination?.hierarchy?.any { it.hasRoute(tab.klass) } == true
+            NavigationBarItem(
+                selected = selected,
+                onClick = {
+                    navController.navigate(tab.route) {
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = {
+                    if (tab.route == ProfileRoute) {
+                        // Pastille des ajouts récents + rebond quand les spores arrivent.
+                        val count = spores.badge
+                        BadgedBox(
+                            badge = { if (count > 0) Badge { Text(count.toString()) } },
+                            modifier = Modifier
+                                .onGloballyPositioned { spores.profileCenter = it.boundsInRoot().center }
+                                .graphicsLayer {
+                                    val b = spores.bump.floatValue.coerceIn(.6f, 1.8f)
+                                    scaleX = b; scaleY = b
+                                },
+                        ) { Icon(tab.icon, contentDescription = null) }
+                    } else {
+                        Icon(tab.icon, contentDescription = null)
+                    }
+                },
+                label = { Text(stringResource(tab.label)) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+                ),
+            )
+        }
+    }
+}

@@ -1,0 +1,74 @@
+{
+ "mangue": {
+  "photographe": "fir0002 (flagstaffotos)",
+  "licence": "GFDL 1.2",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Mango_and_cross_sections.jpg",
+  "fichier": "Mango and cross sections.jpg"
+ },
+ "banane-plantain": {
+  "photographe": "Ssemmanda will",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Ripe_plantain_(Kivuuvu).jpg",
+  "fichier": "Ripe plantain (Kivuuvu).jpg"
+ },
+ "manioc": {
+  "photographe": "Denis kasozi",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Harvested_cassava_roots_03.jpg",
+  "fichier": "Harvested cassava roots 03.jpg"
+ },
+ "avocat": {
+  "photographe": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+  "fichier": "Avocado Hass - single and halved.jpg"
+ },
+ "arachide": {
+  "photographe": "Sanjay Acharya",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_with_shell.jpg",
+  "fichier": "Roasted Peanuts with shell.jpg"
+ },
+ "gombo": {
+  "photographe": "Dinkun Chen",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Okra_(Abelmoschus_esculentus)_(2).jpg",
+  "fichier": "Okra (Abelmoschus esculentus) (2).jpg"
+ },
+ "safou": {
+  "photographe": "BayoCine",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Unripe_Dacryodes_edulis_fruit.jpg",
+  "fichier": "Unripe Dacryodes edulis fruit.jpg"
+ },
+ "feuilles-de-moringa": {
+  "photographe": "Haseena13",
+  "licence": "CC0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Moringa_leaves_and_flowers.jpg",
+  "fichier": "Moringa leaves and flowers.jpg"
+ },
+ "igname": {
+  "photographe": "Auteur non indiqué",
+  "licence": "CC BY-SA 3.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:YamsatBrixtonMarket.jpg",
+  "fichier": "YamsatBrixtonMarket.jpg"
+ },
+ "haricot-rouge": {
+  "photographe": "Bean appreciator",
+  "licence": "CC0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Red_kidney_beans_2024-11-27.jpg",
+  "fichier": "Red kidney beans 2024-11-27.jpg"
+ },
+ "ananas": {
+  "photographe": "Wilfredo Rodríguez (Wilfredor)",
+  "licence": "CC0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Pineapple_fruit_2.jpg",
+  "fichier": "Pineapple fruit 2.jpg"
+ },
+ "gingembre": {
+  "photographe": "HaJunkiyada",
+  "licence": "CC BY-SA 4.0",
+  "url_photo": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fresh_ginger_root_from_San_Francisco_farmers_market.jpg",
+  "fichier": "Liat Portal for Foodie Disorder - Fresh ginger root from San Francisco farmers market.jpg"
+ }
+}
