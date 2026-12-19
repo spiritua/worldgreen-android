@@ -57,6 +57,9 @@ android {
             // R8 : réduction du code + suppression des ressources inutilisées
             isMinifyEnabled = true
             isShrinkResources = true
+            // Téléphones uniquement (ARM) : retire les bibliothèques natives x86/x86_64 des émulateurs (~15 Mo).
+            // La version debug garde toutes les architectures (émulateur Android Studio).
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (wgKeystore != null) signingConfigs.getByName("release")
                             else signingConfigs.getByName("debug")
