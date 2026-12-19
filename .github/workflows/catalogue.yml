@@ -40,9 +40,20 @@ jobs:
           ls -la /tmp/wcvp
           unzip -l /tmp/wcvp/wcvp.zip
           echo "WCVP_DATE=$(curl -fsIL "$WCVP_URL" | grep -i '^last-modified:' | tail -1 | cut -d' ' -f2- | tr -d '\r')" >> "$GITHUB_ENV"
+      - name: Photos précalculées (branche photos-data, workflow photos.yml)
+        run: |
+          mkdir -p /tmp/pdata
+          if git ls-remote --exit-code --heads origin photos-data >/dev/null; then
+            git fetch --depth 1 origin photos-data
+            for f in inat_photos.tsv.gz wikidata.tsv.gz commons.tsv.gz gbif.tsv.gz status.txt; do
+              git show FETCH_HEAD:$f > /tmp/pdata/$f 2>/dev/null || rm -f /tmp/pdata/$f
+            done
+          fi
+          ls -la /tmp/pdata; cat /tmp/pdata/status.txt 2>/dev/null || true
       - name: Construire le catalogue
         run: |
           python3 scripts/build_catalogue.py \
+            --photos-dir /tmp/pdata \
             --wcvp /tmp/wcvp/wcvp.zip \
             --out app/src/main/assets/catalogue \
             --work /tmp/catwork \

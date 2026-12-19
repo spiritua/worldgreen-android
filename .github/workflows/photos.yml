@@ -1,0 +1,157 @@
+name: Photos du catalogue des plantes
+
+# Précalcule les photos libres des espèces du catalogue (adresse + auteur + licence) et les garde dans la
+# branche « photos-data » (cache persistant, reprise sur plusieurs passages) :
+#   1. iNaturalist Open Data (AWS, bucket public inaturalist-open-data) : taxa / observations / photos /
+#      observers lus EN FLUX (curl | gzip -d | awk), refait seulement quand le jeu mensuel change ;
+#   2. pour les espèces encore sans photo : Wikidata (P18), catégorie Wikimedia Commons, puis GBIF
+#      (scripts/photo_complements.py, incrémental, budget de temps par passage).
+# S'il reste du travail, le workflow se relance lui-même (au plus 8 passages) ; sinon il lance catalogue.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      force_inat:
+        description: Recalculer iNaturalist même si le jeu de données n'a pas changé
+        type: boolean
+        default: false
+      round:
+        description: Numéro de passage (relance automatique)
+        default: '1'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/photos.yml
+      - scripts/inat_photos.py
+      - scripts/photo_complements.py
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      WCVP_URL: https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+      INAT: https://inaturalist-open-data.s3.amazonaws.com
+      ROUND: ${{ inputs.round || '1' }}
+    steps:
+      - name: Début
+        run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Branche photos-data (cache)
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin photos-data >/dev/null; then
+            git fetch --depth 1 origin photos-data
+            git worktree add /tmp/pdata FETCH_HEAD
+            git -C /tmp/pdata checkout -B photos-data
+          else
+            git worktree add --detach /tmp/pdata
+            git -C /tmp/pdata checkout --orphan photos-data
+            git -C /tmp/pdata rm -rfq . || true
+            echo "Photos précalculées du catalogue WorldGreen (générées par .github/workflows/photos.yml)." > /tmp/pdata/README.md
+          fi
+          ls -la /tmp/pdata
+      - name: Télécharger la WCVP (Kew)
+        run: |
+          mkdir -p /tmp/wcvp
+          curl -fL --retry 4 --retry-delay 10 -o /tmp/wcvp/wcvp.zip "$WCVP_URL"
+      - name: Version du jeu iNaturalist
+        id: inat
+        run: |
+          V=$(curl -fsI "$INAT/photos.csv.gz" | grep -i '^last-modified:' | cut -d' ' -f2- | tr -d '\r')
+          OLD=$(cat /tmp/pdata/inat_version.txt 2>/dev/null || true)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [ "$V" != "$OLD" ] || [ "${{ inputs.force_inat }}" = "true" ] || [ ! -f /tmp/pdata/inat_photos.tsv.gz ]; then
+            echo "run=1" >> "$GITHUB_OUTPUT"; echo "iNaturalist à (re)calculer : « $V » (avant : « $OLD »)"
+          else
+            echo "run=0" >> "$GITHUB_OUTPUT"; echo "iNaturalist inchangé : $V"
+          fi
+      - name: iNaturalist — taxons
+        if: steps.inat.outputs.run == '1'
+        run: |
+          mkdir -p /tmp/inat
+          curl -fL --retry 4 -o /tmp/inat/taxa.csv.gz "$INAT/taxa.csv.gz"
+          curl -fL --retry 4 -o /tmp/inat/observers.csv.gz "$INAT/observers.csv.gz"
+          python3 scripts/inat_photos.py taxa --wcvp /tmp/wcvp/wcvp.zip --taxa /tmp/inat/taxa.csv.gz --work /tmp/inat
+      - name: iNaturalist — observations (flux ≈ 14 Go)
+        if: steps.inat.outputs.run == '1'
+        run: |
+          set -o pipefail
+          # Par espèce : les 8 premières observations « research » (≤ 3 par observateur), plus un échantillon
+          # pseudo-aléatoire (UUID commençant par 0, ≤ 60) ; à défaut 3 observations d'autre qualité.
+          curl -fsSL --retry 3 "$INAT/observations.csv.gz" | gzip -dc | $(command -v mawk || echo awk) -F'\t' -v OFS='\t' '
+            NR==FNR { t[$1]=1; next }
+            FNR==1 { next }
+            ($6 in t) {
+              if ($7 == "research") {
+                c = r[$6]
+                if (c < 8 || (substr($1,1,1) == "0" && c < 60)) {
+                  k = $6 SUBSEP $2
+                  if (po[k] < 3) { po[k]++; r[$6] = c + 1; print $1, $6, $2, $8, $7 }
+                }
+              } else if (o[$6] < 3) { o[$6]++; print $1, $6, $2, $8, $7 }
+            }' /tmp/inat/taxa_ids.txt - > /tmp/inat/obs_cand.tsv
+          ls -la /tmp/inat; wc -l /tmp/inat/obs_cand.tsv
+          python3 scripts/inat_photos.py select --obs /tmp/inat/obs_cand.tsv --work /tmp/inat
+          wc -l /tmp/inat/obs_sel.tsv
+      - name: iNaturalist — photos (flux ≈ 21 Go)
+        if: steps.inat.outputs.run == '1'
+        run: |
+          set -o pipefail
+          curl -fsSL --retry 3 "$INAT/photos.csv.gz" | gzip -dc | $(command -v mawk || echo awk) -F'\t' '
+            NR==FNR { s[$1]=1; next }
+            ($3 in s) && ($6=="CC0" || $6=="CC-BY" || $6=="CC-BY-SA" || $6=="CC-BY-NC" || $6=="CC-BY-NC-SA")
+          ' /tmp/inat/obs_sel.tsv - > /tmp/inat/photos_sel.tsv
+          wc -l /tmp/inat/photos_sel.tsv
+          python3 scripts/inat_photos.py finalize --photos /tmp/inat/photos_sel.tsv --observers /tmp/inat/observers.csv.gz \
+            --work /tmp/inat --out /tmp/pdata/inat_photos.tsv.gz
+          echo "${{ steps.inat.outputs.version }}" > /tmp/pdata/inat_version.txt
+          ls -la /tmp/pdata
+      - name: Sauvegarde iNaturalist
+        if: steps.inat.outputs.run == '1'
+        run: |
+          cd /tmp/pdata
+          git add -A
+          git commit -qm "Photos iNaturalist Open Data (${{ steps.inat.outputs.version }})" || exit 0
+          git push -f origin photos-data
+      - name: Sources complémentaires (Wikidata, Commons, GBIF)
+        run: |
+          ELAPSED=$(( ($(date +%s) - T0) / 60 ))
+          BUDGET=$(( 320 - ELAPSED - 20 ))
+          [ "$BUDGET" -gt 10 ] || BUDGET=10
+          echo "Budget : $BUDGET min"
+          python3 scripts/photo_complements.py --wcvp /tmp/wcvp/wcvp.zip --inat /tmp/pdata/inat_photos.tsv.gz \
+            --cache /tmp/pdata --budget-min "$BUDGET" --status /tmp/status.txt
+          cat /tmp/status.txt
+      - name: Sauvegarde du cache
+        if: always()
+        run: |
+          cd /tmp/pdata
+          [ -f /tmp/status.txt ] && cp /tmp/status.txt status.txt
+          git add -A
+          git commit -qm "Photos complémentaires (passage $ROUND)" || { echo "rien à enregistrer"; exit 0; }
+          for i in 1 2 3; do git push -f origin photos-data && break; sleep 10; done
+      - name: Suite
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REM=$(grep '^remaining=' /tmp/status.txt | cut -d= -f2)
+          if [ "${REM:-0}" -gt 0 ] && [ "$ROUND" -lt 8 ]; then
+            echo "Reste $REM espèces : passage $((ROUND + 1))"
+            gh workflow run photos.yml --ref main --repo "$GITHUB_REPOSITORY" -f round=$((ROUND + 1))
+          else
+            echo "Terminé (reste $REM) : construction du catalogue"
+            gh workflow run catalogue.yml --ref main --repo "$GITHUB_REPOSITORY"
+          fi

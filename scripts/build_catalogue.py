@@ -30,7 +30,9 @@ import unicodedata
 import zipfile
 from collections import defaultdict
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+SRC_CODES = {"inat": 0, "wikidata": 1, "commons": 2, "gbif": 3}
+MAX_PHOTOS = 5
 MAX_SYNONYMS = 5          # synonymes conservés par espèce (affichage + recherche)
 CHUNK_BYTES = 45 * 1024 * 1024  # < 50 Mo : pas d'avertissement GitHub
 
@@ -80,6 +82,44 @@ def col(idx, row, name, default=""):
     return row[i].strip()
 
 
+def load_photos(d: str | None):
+    """plant_name_id -> liste de photos (dict) : iNaturalist d'abord, sinon la 1re source complémentaire."""
+    out: dict[str, list[dict]] = {}
+    if not d or not os.path.isdir(d):
+        print("  pas de photos précalculées", flush=True)
+        return out
+    p = os.path.join(d, "inat_photos.tsv.gz")
+    if os.path.exists(p):
+        with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
+            rd = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+            for r in rd:
+                lic = r["license"].upper()
+                label = "CC0" if lic == "CC0" else lic.replace("CC-", "CC ", 1)
+                out.setdefault(r["plant_name_id"], []).append(dict(
+                    src="inat", pid=int(r["photo_id"]), ref=None if r["ext"] in ("", "jpg") else r["ext"],
+                    w=None, license=label, author=r["author"], kind=0))
+    n_inat = len(out)
+    for src in ("wikidata", "commons", "gbif"):
+        p = os.path.join(d, f"{src}.tsv.gz")
+        if not os.path.exists(p):
+            continue
+        with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
+            rd = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+            got: dict[str, list] = {}
+            for r in rd:
+                if r.get("status") != "ok" or not r.get("ref") or not r.get("author") or not r.get("license"):
+                    continue
+                got.setdefault(r["pid"], []).append(dict(
+                    src=src, pid=int(r["okey"]) if (r.get("okey") or "").isdigit() else None, ref=r["ref"],
+                    w=int(r["w"]) if (r.get("w") or "").isdigit() else None, license=r["license"],
+                    author=r["author"], kind=int(r.get("kind") or 0)))
+        for pid, lst in got.items():
+            if pid not in out:
+                out[pid] = lst
+    print(f"  photos : {len(out)} espèces (dont {n_inat} iNaturalist)", flush=True)
+    return out
+
+
 YEAR = re.compile(r"(1[5-9]\d\d|20\d\d)")
 
 
@@ -90,6 +130,7 @@ def main() -> int:
     ap.add_argument("--out", required=True, help="dossier de sortie (assets/catalogue)")
     ap.add_argument("--source-version", default="WCVP")
     ap.add_argument("--work", default="build/catalogue")
+    ap.add_argument("--photos-dir", help="dossier des photos précalculées (inat_photos.tsv.gz, wikidata/commons/gbif.tsv.gz)")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -131,7 +172,7 @@ def main() -> int:
     print(f"  {len(accepted)} espèces acceptées, {len(syn_rows)} synonymes lus", flush=True)
     top = sorted(stats.items(), key=lambda kv: -kv[1])[:12]
     print("  répartition statut/rang :", top, flush=True)
-    if len(accepted) < 1000:
+    if len(accepted) < int(os.environ.get("WG_MIN_SPECIES", "1000")):
         print("ERREUR : trop peu d'espèces, format inattendu", file=sys.stderr)
         return 1
 
@@ -202,6 +243,17 @@ def main() -> int:
             life TEXT,
             climate TEXT
         );
+        CREATE TABLE license (id INTEGER PRIMARY KEY, label TEXT NOT NULL);
+        CREATE TABLE author (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        -- src : 0 iNaturalist, 1 Wikidata (fichier Commons), 2 catégorie Commons, 3 GBIF
+        -- pid : id de photo iNaturalist / clé d'occurrence GBIF ; ref : extension iNat (si ≠ jpg),
+        -- nom de fichier Commons, ou md5 de l'URL du média GBIF ; w : largeur du fichier Commons ;
+        -- kind : 0 photo, 1 planche d'herbier / spécimen, 2 illustration ancienne
+        CREATE TABLE photo (
+            species_id INTEGER NOT NULL, rank INTEGER NOT NULL, src INTEGER NOT NULL,
+            pid INTEGER, ref TEXT, w INTEGER, lic INTEGER NOT NULL, author INTEGER NOT NULL, kind INTEGER NOT NULL,
+            PRIMARY KEY (species_id, rank)
+        ) WITHOUT ROWID;
         CREATE VIRTUAL TABLE species_fts USING fts4(content="", name, syn);
         """
     )
@@ -226,6 +278,26 @@ def main() -> int:
         ))
         fts.append((i, norm(a["name"]), norm(" ".join(syn_names))))
     db.executemany("INSERT INTO species VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+    photos = load_photos(args.photos_dir)
+    lic_id: dict[str, int] = {}
+    auth_id: dict[str, int] = {}
+    prow = []
+    src_count = defaultdict(int)
+    for i, (pid, a) in enumerate(order, start=1):
+        lst = photos.get(pid)
+        if not lst:
+            continue
+        src_count[lst[0]["src"]] += 1
+        for rk, ph in enumerate(lst[:MAX_PHOTOS]):
+            li = lic_id.setdefault(ph["license"], len(lic_id) + 1)
+            au = auth_id.setdefault(ph["author"], len(auth_id) + 1)
+            prow.append((i, rk, SRC_CODES[ph["src"]], ph["pid"], ph["ref"], ph["w"], li, au, ph["kind"]))
+    db.executemany("INSERT INTO photo VALUES (?,?,?,?,?,?,?,?,?)", prow)
+    db.executemany("INSERT INTO license VALUES (?,?)", [(v, k) for k, v in lic_id.items()])
+    db.executemany("INSERT INTO author VALUES (?,?)", [(v, k) for k, v in auth_id.items()])
+    with_photo = sum(src_count.values())
+    print(f"  photos : {with_photo} espèces illustrées, {len(prow)} photos, {len(auth_id)} auteurs ; "
+          f"par source : {dict(src_count)}", flush=True)
     db.executemany("INSERT INTO species_fts(docid, name, syn) VALUES (?,?,?)", fts)
     db.executemany("INSERT INTO family VALUES (?,?,?)",
                    [(fam_id[n], n, fam_count[fam_id[n]]) for n in fam_names])
@@ -243,6 +315,8 @@ def main() -> int:
         "species": str(len(rows)),
         "families": str(len(fam_names)),
         "built": time.strftime("%Y-%m-%d"),
+        "photo_species": str(with_photo),
+        "photo_sources": ",".join(f"{k}={v}" for k, v in sorted(src_count.items())),
     }
     db.executemany("INSERT INTO meta VALUES (?,?)", meta.items())
     db.commit()
@@ -300,6 +374,7 @@ def main() -> int:
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(f"### Catalogue\n- espèces : {len(rows)}\n- familles : {len(fam_names)}\n"
+                    f"- espèces avec photo : {with_photo} ({dict(src_count)})\n"
                     f"- base : {raw / 1e6:.1f} Mo, gzip : {gz / 1e6:.1f} Mo ({len(parts)} morceau(x))\n")
     return 0
 
