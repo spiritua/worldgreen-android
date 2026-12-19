@@ -6,31 +6,13 @@ on:
   push:
     branches: [main]
     paths: [.github/workflows/probe.yml]
-  # v3
+  # v4
 
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: USDA Foundation
-        run: |
-          set +e
-          curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets | grep -oE 'fdc-datasets/FoodData_Central_(foundation|sr_legacy)[^"]*\.zip' | sort -u
-          F=$(curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets | grep -oE 'fdc-datasets/FoodData_Central_foundation_food_csv_[0-9-]*\.zip' | sort -u | tail -1)
-          echo "latest $F"
-          mkdir -p /tmp/fd && cd /tmp/fd && curl -fsL -o fd.zip "https://fdc.nal.usda.gov/$F" && unzip -l fd.zip && unzip -q fd.zip
-          for f in food.csv foundation_food.csv food_category.csv food_attribute.csv; do g=$(find . -name $f | head -1); echo "--- $g"; head -5 "$g"; wc -l "$g"; done
-          python3 - <<'PY'
-          import csv,glob,collections
-          f=glob.glob('/tmp/fd/**/food.csv',recursive=True)[0]
-          c=collections.Counter()
-          for r in csv.DictReader(open(f,encoding='utf-8')):
-              c[(r['data_type'],r['food_category_id'])]+=1
-          print(c.most_common(60))
-          rows=[r for r in csv.DictReader(open(f,encoding='utf-8')) if r['data_type']=='foundation_food']
-          for r in rows[:40]: print(r['fdc_id'],r['food_category_id'],r['description'])
-          PY
       - name: Ciqual
         if: always()
         run: |
@@ -47,8 +29,14 @@ jobs:
           for u in "https://ciqual.anses.fr/cms/sites/default/files/inline-files/XML_2020_07_07.zip" "https://ciqual.anses.fr/cms/sites/default/files/inline-files/Table%20Ciqual%202020_FR_2020%2007%2007.xls"; do
             curl -sL -o /dev/null -w "$u %{http_code} %{size_download} %{content_type}\n" "$u"
           done
-          curl -fsL -o x.zip "https://ciqual.anses.fr/cms/sites/default/files/inline-files/XML_2020_07_07.zip" && unzip -l x.zip && unzip -q x.zip
+          curl -fsL -o x.zip "https://zenodo.org/records/4770600/files/XML_2020_07_07.zip?download=1" && unzip -l x.zip && unzip -q x.zip
           for f in $(find . -name "*.xml"); do echo "--- $f"; file "$f"; head -c 1500 "$f" | iconv -f windows-1252 -t utf-8; echo; done
           G=$(find . -name "alim_grp*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$G" | grep -E "alim_grp_nom_fr|alim_ssgrp_nom_fr|alim_ssssgrp_nom_fr|alim_grp_code|alim_ssgrp_code|alim_ssssgrp_code" | tr -s ' ' | paste - - - - - - - - - - - - | head -120
           C=$(find . -name "const*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$C" | grep -E "<const_code>|<const_nom_fr>" | paste - - | head -80
           P=$(find . -name "compo*.xml" | head -1); iconv -f windows-1252 -t utf-8 "$P" | grep -oE "<teneur>[^<]*</teneur>" | sort | uniq -c | sort -rn | head -20
+          echo "=== SPA ciqual"
+          curl -sL https://ciqual.anses.fr/ | grep -oE 'src="[^"]*\.js"' | head
+          for js in $(curl -sL https://ciqual.anses.fr/ | grep -oE 'src="[^"]*\.js"' | sed 's/src="//;s/"$//'); do
+            case "$js" in http*) u="$js";; /*) u="https://ciqual.anses.fr$js";; *) u="https://ciqual.anses.fr/$js";; esac
+            curl -sL "$u" | grep -oE '"[^"]*\.(zip|xlsx|xls|csv|xml)[^"]*"|https?://[^"]*api[^"]*' | sort -u | head -30
+          done
