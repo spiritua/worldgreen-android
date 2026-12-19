@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths: [.github/workflows/probe.yml]
+  # v2
 
 jobs:
   probe:
@@ -16,7 +17,8 @@ jobs:
         run: |
           OLD="WorldGreen/0.1.0 (Android; com.worldgreen.app) okhttp"
           NEW="WorldGreen/1.0 (github.com/spiritua/worldgreen-android)"
-          for UA in "$OLD" "$NEW" "okhttp/4.12.0"; do
+          set +e
+          for UA in "$NEW"; do
             echo "=== UA: $UA"
             curl -s -o /dev/null -w "summary fr %{http_code}\n" -A "$UA" "https://fr.wikipedia.org/api/rest_v1/page/summary/Mangifera_indica"
             curl -s -o /dev/null -w "wikidata %{http_code}\n" -A "$UA" "https://www.wikidata.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=haswbstatement:%22P225=Mangifera%20indica%22"
@@ -56,7 +58,9 @@ jobs:
           curl -s -o /dev/null -w "inat photo %{http_code} %{size_download} %{content_type}\n" -A "$NEW" "$P"
 
       - name: USDA FoodData Central
+        if: always()
         run: |
+          set +e
           curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets | grep -oE 'https?://[^"]*\.zip|/fdc-datasets/[^"]*\.zip' | sort -u | head -60 || true
           curl -sL -A "Mozilla/5.0" https://fdc.nal.usda.gov/download-datasets.html | grep -oE 'fdc-datasets/[^"]*\.zip' | sort -u | head -60 || true
           for f in FoodData_Central_sr_legacy_food_csv_2018-04.zip FoodData_Central_foundation_food_csv_2025-12-18.zip FoodData_Central_foundation_food_csv_2025-04-24.zip FoodData_Central_foundation_food_csv_2024-10-31.zip; do
@@ -69,7 +73,9 @@ jobs:
           cat $(find . -name food_category.csv)
 
       - name: Ciqual
+        if: always()
         run: |
+          set +e
           curl -s https://www.data.gouv.fr/api/1/datasets/table-de-composition-nutritionnelle-des-aliments-ciqual/ | python3 -c "
           import json,sys
           d=json.load(sys.stdin)
