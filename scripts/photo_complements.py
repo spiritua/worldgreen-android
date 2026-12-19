@@ -118,14 +118,18 @@ def commons_license(meta: dict) -> tuple[str, str] | None:
 BAD_FILE = re.compile(r"\b(map|carte|distribution|range|locator|areal|chorology)\b", re.I)
 HERB = re.compile(r"herbari|specimen|holotype|isotype|lectotype|syntype|paratype|exsicc|\bherb\.|\bsheet\b", re.I)
 ILLU = re.compile(r"illustrat|drawing|plate|\btab\.|tafel|lithograph|engraving|botanical magazine|"
-                  r"köhler|kohler|curtis|flora (brasiliensis|danica|graeca)|icones|painting|aquarel|dessin", re.I)
+                  r"köhler|kohler|curtis|flora (brasiliensis|danica|graeca)|icones|painting|aquarel|dessin|planche|"
+                  r"flore des serres|\bvol\. ?\d+.{0,20}\bpage\b|\bpl\. ?\d+", re.I)
 
 
-def kind_of(name: str, cats: str) -> int | None:
-    text = f"{name} {cats}"
+BARCODE = re.compile(r"\b[A-Z]{1,6}[-_]?\d{5,}\b|\(GBIF \d+\)|\bbarcode\b")
+
+
+def kind_of(name: str, cats: str, author: str = "") -> int | None:
+    text = f"{name} {cats} {author}"
     if BAD_FILE.search(name) or re.search(r"\bmaps?\b|distribution maps", cats, re.I):
         return None
-    if HERB.search(text):
+    if HERB.search(text) or BARCODE.search(name):
         return 1
     if ILLU.search(text):
         return 2
@@ -147,7 +151,7 @@ def commons_info(pages: list[dict]) -> dict[str, dict]:
         ok = commons_license(meta)
         if not ok:
             continue
-        k = kind_of(name, clean((meta.get("Categories") or {}).get("value")))
+        k = kind_of(name, clean((meta.get("Categories") or {}).get("value")), ok[1])
         if k is None:
             continue
         w = int(ii.get("width") or 0)

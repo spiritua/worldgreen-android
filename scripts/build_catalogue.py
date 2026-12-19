@@ -82,6 +82,12 @@ def col(idx, row, name, default=""):
     return row[i].strip()
 
 
+def _kind_of():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from photo_complements import kind_of
+    return kind_of
+
+
 def load_photos(d: str | None):
     """plant_name_id -> liste de photos (dict) : iNaturalist d'abord, sinon la 1re source complémentaire."""
     out: dict[str, list[dict]] = {}
@@ -99,6 +105,7 @@ def load_photos(d: str | None):
                     src="inat", pid=int(r["photo_id"]), ref=None if r["ext"] in ("", "jpg") else r["ext"],
                     w=None, license=label, author=r["author"], kind=0))
     n_inat = len(out)
+    kind_of = _kind_of()
     for src in ("wikidata", "commons", "gbif"):
         p = os.path.join(d, f"{src}.tsv.gz")
         if not os.path.exists(p):
@@ -113,6 +120,11 @@ def load_photos(d: str | None):
                     src=src, pid=int(r["okey"]) if (r.get("okey") or "").isdigit() else None, ref=r["ref"],
                     w=int(r["w"]) if (r.get("w") or "").isdigit() else None, license=r["license"],
                     author=r["author"], kind=int(r.get("kind") or 0)))
+                if src != "gbif" and got[r["pid"]][-1]["kind"] == 0:
+                    # Contrôle refait à la construction (planches d'herbier mal repérées par une version antérieure).
+                    k = kind_of(r["ref"], "", r["author"])
+                    if k:
+                        got[r["pid"]][-1]["kind"] = k
         for pid, lst in got.items():
             if pid not in out:
                 out[pid] = lst
