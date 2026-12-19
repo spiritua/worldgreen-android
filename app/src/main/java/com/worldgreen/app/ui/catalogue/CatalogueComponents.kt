@@ -1,0 +1,69 @@
+package com.worldgreen.app.ui.catalogue
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.worldgreen.app.R
+import com.worldgreen.app.data.catalogue.CatalogueHit
+import com.worldgreen.app.ui.components.LeafArt
+import com.worldgreen.app.ui.components.Pill
+import com.worldgreen.app.ui.icons.WgIcons
+import com.worldgreen.app.ui.theme.ScientificStyle
+import java.text.NumberFormat
+
+/** Nombre avec séparateur de milliers de la langue courante (365 813 / 365,813). */
+fun formatInt(n: Int): String = NumberFormat.getIntegerInstance().format(n)
+
+/** Ligne d'espèce du catalogue (résultats de recherche, liste d'une famille). */
+@Composable
+fun CatalogueListRow(hit: CatalogueHit, complete: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(12.dp),
+        color = cs.surfaceContainerLow,
+        border = BorderStroke(1.dp, cs.outlineVariant),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            LeafArt(hit.family, Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)))
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        hit.name, style = ScientificStyle.copy(fontSize = 15.sp), color = cs.onSurface,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                    )
+                    hit.author?.let {
+                        Text(" $it", fontSize = 12.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                Text(
+                    if (hit.viaSynonym) stringResource(R.string.catalogue_via_synonym, hit.family) else hit.family,
+                    fontSize = 12.sp, color = if (hit.viaSynonym) cs.primary else cs.onSurfaceVariant, maxLines = 1,
+                )
+            }
+            if (complete) {
+                Spacer(Modifier.width(6.dp))
+                Pill(stringResource(R.string.badge_complete), cs.primaryContainer, cs.onPrimaryContainer, icon = WgIcons.Book, small = true)
+            }
+        }
+    }
+}

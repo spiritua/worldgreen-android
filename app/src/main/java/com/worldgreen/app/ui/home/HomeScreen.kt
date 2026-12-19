@@ -89,6 +89,11 @@ import com.worldgreen.app.domain.shortScientific
 import com.worldgreen.app.domain.value
 import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.EmptyState
+import com.worldgreen.app.ui.components.Muted
+import com.worldgreen.app.ui.catalogue.CatalogueListRow
+import com.worldgreen.app.ui.catalogue.formatInt
+import com.worldgreen.app.data.catalogue.CatalogueState
+import androidx.compose.material3.LinearProgressIndicator
 import com.worldgreen.app.ui.components.FoodPhoto
 import com.worldgreen.app.ui.components.HomeBannerAd
 import com.worldgreen.app.ui.components.Pill
@@ -146,9 +151,16 @@ private const val SHEET_RANK = 2
  * loupe flottante déplaçable pour la recherche. Seul écran avec une bannière publicitaire.
  */
 @Composable
-fun HomeScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit, onOpenFood: (String) -> Unit) {
+fun HomeScreen(
+    dark: Boolean,
+    onToggleDark: () -> Unit,
+    onOpen: (String) -> Unit,
+    onOpenFood: (String) -> Unit,
+    onOpenCatalogue: (Long) -> Unit = {},
+    onOpenFamilies: () -> Unit = {},
+) {
     val container = appContainer()
-    val vm: HomeViewModel = viewModel { HomeViewModel(container.plants, container.settings) }
+    val vm: HomeViewModel = viewModel { HomeViewModel(container.plants, container.settings, container.catalogue) }
     val state by vm.state.collectAsStateWithLifecycle()
     val query by vm.queryText.collectAsStateWithLifecycle()
     val food by vm.foodState.collectAsStateWithLifecycle()
@@ -201,7 +213,7 @@ fun HomeScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit
                         if (motion.rich) applyVortexPage(vortexIntensity(pager.currentPage + pager.currentPageOffsetFraction), blur, ix)
                     },
                 ) {
-                    if (page == 0) PlantsPage(state, plantGrid, vm, onOpen, plantWind, intro)
+                    if (page == 0) PlantsPage(state, plantGrid, vm, onOpen, onOpenCatalogue, onOpenFamilies, plantWind, intro)
                     else FoodsPage(food, foodGrid, vm, onOpenFood, onCompare = { sheet = SHEET_COMPARE }, onRank = { sheet = SHEET_RANK }, wind = foodWind)
                 }
             }
@@ -214,7 +226,7 @@ fun HomeScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit
             FloatingLens(
                 query = if (foods) foodQuery else query,
                 onQueryChange = { if (foods) vm.setFoodQuery(it) else vm.setQuery(it) },
-                resultCount = if (foods) food.rows.size else state.rows.size,
+                resultCount = if (foods) food.rows.size else state.rows.size + state.catalogueRows.size,
                 placeholder = stringResource(if (foods) R.string.search_hint_foods else R.string.search_hint),
                 initialLeft = vm.lensLeft,
                 initialYDp = vm.lensYDp,
@@ -311,16 +323,43 @@ private fun PlantsPage(
     grid: LazyGridState,
     vm: HomeViewModel,
     onOpen: (String) -> Unit,
+    onOpenCatalogue: (Long) -> Unit,
+    onOpenFamilies: () -> Unit,
     wind: WindState,
     intro: IntroController,
 ) {
     val context = LocalContext.current
+    val ready = state.catalogueReady
+    val catRows = state.catalogueRows
+    val searching = state.query.isNotBlank()
     Column(Modifier.fillMaxSize()) {
+        CatalogueProgress(state.catalogue)
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
         ) {
+            // Portée : tout le catalogue mondial ou seulement les fiches complètes (vérifiées).
+            item(key = "scope-all") {
+                FilterChip(
+                    selected = state.scope == PlantScope.ALL,
+                    onClick = { vm.setScope(PlantScope.ALL) },
+                    label = { Text(stringResource(R.string.scope_all)) },
+                    leadingIcon = { Icon(if (state.scope == PlantScope.ALL) WgIcons.Check else WgIcons.Tree, null, Modifier.size(18.dp)) },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = chipColors(),
+                )
+            }
+            item(key = "scope-complete") {
+                FilterChip(
+                    selected = state.scope == PlantScope.COMPLETE,
+                    onClick = { vm.setScope(PlantScope.COMPLETE) },
+                    label = { Text(stringResource(R.string.scope_complete)) },
+                    leadingIcon = { Icon(if (state.scope == PlantScope.COMPLETE) WgIcons.Check else WgIcons.Book, null, Modifier.size(18.dp)) },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = chipColors(),
+                )
+            }
             items(FILTERS, key = { it.first }) { (f, label, icon) ->
                 val on = f in state.filters
                 FilterChip(
@@ -334,12 +373,14 @@ private fun PlantsPage(
             }
         }
         Box(Modifier.weight(1f)) {
+            val searchBusy = state.showCatalogue && state.search?.searching == true
             when {
                 state.loading -> Unit
-                state.total == 0 -> EmptyState(WgIcons.Leaf, stringResource(R.string.home_empty_title), stringResource(R.string.home_empty_msg))
-                state.rows.isEmpty() -> EmptyState(WgIcons.Search, null, stringResource(R.string.home_no_match)) {
-                    TextButton(onClick = vm::reset) { Text(stringResource(R.string.home_reset)) }
-                }
+                state.total == 0 && ready == null -> EmptyState(WgIcons.Leaf, stringResource(R.string.home_empty_title), stringResource(R.string.home_empty_msg))
+                state.rows.isEmpty() && catRows.isEmpty() && !searchBusy && (searching || !state.showCatalogue) ->
+                    EmptyState(WgIcons.Search, null, stringResource(R.string.home_no_match)) {
+                        TextButton(onClick = vm::reset) { Text(stringResource(R.string.home_reset)) }
+                    }
                 else -> LazyVerticalGrid(
                     columns = GridCells.Fixed(2),
                     state = grid,
@@ -350,7 +391,7 @@ private fun PlantsPage(
                     modifier = Modifier.fillMaxSize().nestedScroll(wind.connection),
                 ) {
                     // Signature 9 : carrousel « Herbier » (arc ↔ éventail de tarot), toucher la carte active = fiche.
-                    if (state.rows.size >= 3) {
+                    if (state.rows.size >= 3 && !searching) {
                         item(span = { GridItemSpan(maxLineSpan) }, key = "herbarium") {
                             val cards = state.rows.map { r ->
                                 HerbariumCard(r.item.id, r.item.name, r.item.plante.nomScientifique.orEmpty())
@@ -370,19 +411,118 @@ private fun PlantsPage(
                     }
                     item(span = { GridItemSpan(maxLineSpan) }, key = "count") {
                         val n = state.rows.size
+                        val text = when {
+                            state.showCatalogue && ready != null && !searching ->
+                                pluralStringResource(R.plurals.species_count, ready.species, formatInt(ready.species)) + " · " +
+                                    pluralStringResource(R.plurals.complete_count, state.total, state.total)
+                            state.showCatalogue && ready != null ->
+                                pluralStringResource(R.plurals.complete_count, n, n) + " · " +
+                                    pluralStringResource(R.plurals.catalogue_found, catRows.size, catRows.size)
+                            n == state.total -> pluralStringResource(R.plurals.home_count, n, n)
+                            else -> pluralStringResource(R.plurals.home_count_of, n, n, state.total)
+                        }
                         Text(
-                            if (n == state.total) pluralStringResource(R.plurals.home_count, n, n)
-                            else pluralStringResource(R.plurals.home_count_of, n, n, state.total),
+                            text,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 0.dp),
                         )
                     }
+                    if (state.rows.isNotEmpty() && state.showCatalogue && ready != null) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = "h-complete") {
+                            SectionTitle(stringResource(R.string.section_complete), WgIcons.Book)
+                        }
+                    }
                     itemsIndexed(state.rows, key = { _, r -> r.item.id }) { i, row ->
                         PlantCard(row, i, Modifier.animateItem().windCard(wind, i), onOpen, intro)
                     }
+                    if (state.showCatalogue && ready != null) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = "h-catalogue") {
+                            SectionTitle(stringResource(R.string.section_catalogue), WgIcons.Tree)
+                        }
+                        if (!searching) {
+                            item(span = { GridItemSpan(maxLineSpan) }, key = "families") {
+                                FamiliesCard(ready.families, ready.species, onOpenFamilies)
+                            }
+                        } else {
+                            if (searchBusy && catRows.isEmpty()) {
+                                item(span = { GridItemSpan(maxLineSpan) }, key = "cat-busy") {
+                                    Muted(stringResource(R.string.catalogue_searching), Modifier.padding(4.dp), small = true)
+                                }
+                            } else if (catRows.isEmpty()) {
+                                item(span = { GridItemSpan(maxLineSpan) }, key = "cat-none") {
+                                    Muted(stringResource(R.string.catalogue_no_match), Modifier.padding(4.dp), small = true)
+                                }
+                            }
+                            itemsIndexed(catRows, key = { _, r -> "cat-${r.hit.id}" }, span = { _, _ -> GridItemSpan(maxLineSpan) }) { i, r ->
+                                CatalogueListRow(
+                                    hit = r.hit,
+                                    complete = r.enrichedId != null,
+                                    modifier = Modifier.animateItem().windCard(wind, state.rows.size + i),
+                                    onClick = { r.enrichedId?.let(onOpen) ?: onOpenCatalogue(r.hit.id) },
+                                )
+                            }
+                            if (catRows.size >= 120) {
+                                item(span = { GridItemSpan(maxLineSpan) }, key = "cat-more") {
+                                    Muted(stringResource(R.string.catalogue_refine), Modifier.padding(4.dp), small = true)
+                                }
+                            }
+                        }
+                    }
                 }
             }
+        }
+    }
+}
+
+/** Décompression du catalogue au premier lancement : barre fine et discrète. */
+@Composable
+private fun CatalogueProgress(st: CatalogueState) {
+    if (st !is CatalogueState.Preparing) return
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp)) {
+        LinearProgressIndicator(
+            progress = { st.progress },
+            modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)),
+        )
+        Text(
+            stringResource(R.string.catalogue_preparing, (st.progress * 100).toInt()),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 2.dp),
+        )
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    Row(Modifier.padding(start = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(6.dp))
+        Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+@Composable
+private fun FamiliesCard(families: Int, species: Int, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.medium,
+        color = cs.secondaryContainer,
+        contentColor = cs.onSecondaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(WgIcons.Layers, null, Modifier.size(28.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.families_browse), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.families_browse_sub, families, formatInt(species)),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            Icon(WgIcons.Back, null, Modifier.size(20.dp).graphicsLayer { rotationZ = 180f })
         }
     }
 }

@@ -36,3 +36,12 @@ data class GuideRoute(
 
 /** Vue 3D annotée (WebView plein écran) d'une plante. */
 @Serializable data class Viewer3DRoute(val plantId: String)
+
+/** Fiche de base d'une espèce du catalogue mondial (WCVP). */
+@Serializable data class CatalogueRoute(val id: Long)
+
+/** Liste des familles botaniques du catalogue. */
+@Serializable data object FamiliesRoute
+
+/** Espèces d'une famille botanique. */
+@Serializable data class FamilyRoute(val id: Long, val name: String)

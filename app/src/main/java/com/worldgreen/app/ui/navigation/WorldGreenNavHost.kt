@@ -50,6 +50,9 @@ import androidx.navigation.toRoute
 import com.worldgreen.app.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.worldgreen.app.ui.detail.DetailScreen
+import com.worldgreen.app.ui.catalogue.CatalogueDetailScreen
+import com.worldgreen.app.ui.catalogue.FamiliesScreen
+import com.worldgreen.app.ui.catalogue.FamilyScreen
 import com.worldgreen.app.ui.food.FoodDetailScreen
 import com.worldgreen.app.ui.viewer3d.Viewer3DScreen
 import com.worldgreen.app.ui.guide.GuideScreen
@@ -133,8 +136,48 @@ fun WorldGreenNavHost(
                                 dark, onToggleDark,
                                 onOpen = { navController.navigate(DetailRoute(it)) },
                                 onOpenFood = { navController.navigate(FoodRoute(it)) },
+                                onOpenCatalogue = { navController.navigate(CatalogueRoute(it)) },
+                                onOpenFamilies = { navController.navigate(FamiliesRoute) },
                             )
                         }
+                    }
+                    composable<CatalogueRoute>(
+                        enterTransition = { fadeIn(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) },
+                        exitTransition = { fadeOut(tween(150, easing = Motion.EmphasizedAccelerate)) },
+                        popEnterTransition = { fadeIn(tween(Motion.MEDIUM)) },
+                        popExitTransition = {
+                            fadeOut(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) +
+                                slideOutHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedAccelerate)) { it / 10 }
+                        },
+                    ) { entry ->
+                        val route = entry.toRoute<CatalogueRoute>()
+                        CatalogueDetailScreen(
+                            id = route.id,
+                            onBack = { navController.popBackStack() },
+                            onOpenComplete = { navController.navigate(DetailRoute(it)) },
+                            onOpenFamily = { fid, name -> navController.navigate(FamilyRoute(fid, name)) },
+                        )
+                    }
+                    composable<FamiliesRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) {
+                        FamiliesScreen(
+                            onBack = { navController.popBackStack() },
+                            onOpenFamily = { navController.navigate(FamilyRoute(it.id, it.name)) },
+                        )
+                    }
+                    composable<FamilyRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        val route = entry.toRoute<FamilyRoute>()
+                        FamilyScreen(
+                            id = route.id,
+                            name = route.name,
+                            onBack = { navController.popBackStack() },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
+                        )
                     }
                     composable<IdentifyRoute> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {

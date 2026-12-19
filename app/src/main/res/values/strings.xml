@@ -490,4 +490,83 @@
     <string name="herbarium_arc">Arc</string>
     <string name="herbarium_tarot">Tarot</string>
     <string name="herbarium_cd">Herbier : %1$s. Toucher pour ouvrir la fiche, balayer pour changer de plante.</string>
+
+    <!-- Catalogue mondial (WCVP) -->
+    <string name="scope_all">Toutes les espèces</string>
+    <string name="scope_complete">Fiches complètes</string>
+    <plurals name="species_count">
+        <item quantity="one">%1$s espèce</item>
+        <item quantity="many">%1$s espèces</item>
+        <item quantity="other">%1$s espèces</item>
+    </plurals>
+    <plurals name="complete_count">
+        <item quantity="one">%1$d fiche complète</item>
+        <item quantity="many">%1$d fiches complètes</item>
+        <item quantity="other">%1$d fiches complètes</item>
+    </plurals>
+    <plurals name="catalogue_found">
+        <item quantity="one">%1$d espèce du catalogue</item>
+        <item quantity="many">%1$d espèces du catalogue</item>
+        <item quantity="other">%1$d espèces du catalogue</item>
+    </plurals>
+    <plurals name="families_count">
+        <item quantity="one">%1$d famille</item>
+        <item quantity="many">%1$d familles</item>
+        <item quantity="other">%1$d familles</item>
+    </plurals>
+    <string name="section_complete">Fiches complètes</string>
+    <string name="section_catalogue">Catalogue mondial</string>
+    <string name="catalogue_searching">Recherche dans le catalogue mondial…</string>
+    <string name="catalogue_no_match">Aucune espèce du catalogue ne correspond (recherche par nom scientifique ou synonyme).</string>
+    <string name="catalogue_refine">Premiers résultats seulement : précisez la recherche (genre + épithète).</string>
+    <string name="catalogue_preparing">Préparation du catalogue mondial… %1$d %%</string>
+    <string name="catalogue_loading">Chargement…</string>
+    <string name="catalogue_unavailable">Catalogue indisponible sur cet appareil.</string>
+    <string name="catalogue_via_synonym">%1$s · trouvée par un synonyme</string>
+    <string name="families_browse">Parcourir par famille botanique</string>
+    <string name="families_browse_sub">%1$d familles · %2$s espèces</string>
+    <string name="families_title">Familles botaniques</string>
+    <string name="families_filter">Filtrer les familles</string>
+    <string name="badge_complete">Fiche complète</string>
+    <string name="badge_basic">Fiche de base</string>
+    <string name="cat_photo_credit">Photo : %1$s</string>
+    <string name="cat_basic_notice">Fiche de base — pas encore de données de nutrition / chimie / médecine traditionnelle vérifiées pour cette espèce.</string>
+    <string name="cat_open_complete">Ouvrir la fiche complète</string>
+    <string name="cat_identity">Identité</string>
+    <string name="cat_sci_name">Nom scientifique accepté</string>
+    <string name="cat_author">Auteur</string>
+    <string name="cat_family">Famille</string>
+    <string name="cat_genus">Genre</string>
+    <string name="cat_year">Année de première publication</string>
+    <string name="cat_lifeform">Forme de vie (WCVP, en anglais)</string>
+    <string name="cat_climate">Climat (WCVP, en anglais)</string>
+    <string name="cat_native">Répartition native</string>
+    <string name="cat_native_none">Répartition native non renseignée dans la source.</string>
+    <string name="cat_introduced">Introduite ailleurs (%1$d zones)</string>
+    <string name="cat_show">Afficher</string>
+    <string name="cat_hide">Masquer</string>
+    <string name="cat_synonyms">Synonymes principaux</string>
+    <string name="cat_sources">Sources</string>
+    <string name="cat_source_wcvp">World Checklist of Vascular Plants (WCVP), Royal Botanic Gardens, Kew — CC BY 4.0. Zones : WGSRPD (TDWG).</string>
+    <string name="cat_open_powo">Voir sur Plants of the World Online</string>
+    <string name="cat_source_wiki">Résumé : Wikipédia — CC BY-SA 4.0.</string>
+    <string name="cat_source_wikidata">Noms vernaculaires : Wikidata (P1843) — CC0.</string>
+    <string name="cat_online_loading">Recherche de compléments en ligne (Wikipédia, Wikidata)…</string>
+    <string name="cat_offline">Hors ligne : la fiche de base reste complète ; résumé et photo s\'afficheront une fois en ligne.</string>
+    <string name="cat_retry">Réessayer</string>
+    <string name="cat_online_none">Aucun complément public trouvé en ligne pour cette espèce.</string>
+    <string name="cat_vernacular">Noms vernaculaires</string>
+    <string name="cat_vernacular_src">Source : Wikidata</string>
+    <string name="cat_summary">Résumé</string>
+    <string name="cat_summary_credit">Wikipédia (%1$s) — « %2$s » — CC BY-SA 4.0</string>
+    <string name="cont_0">Autres</string>
+    <string name="cont_1">Europe</string>
+    <string name="cont_2">Afrique</string>
+    <string name="cont_3">Asie tempérée</string>
+    <string name="cont_4">Asie tropicale</string>
+    <string name="cont_5">Australasie</string>
+    <string name="cont_6">Pacifique</string>
+    <string name="cont_7">Amérique du Nord</string>
+    <string name="cont_8">Amérique du Sud et centrale</string>
+    <string name="cont_9">Antarctique</string>
 </resources>

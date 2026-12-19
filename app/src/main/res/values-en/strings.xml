@@ -477,4 +477,79 @@
     <string name="herbarium_arc">Arc</string>
     <string name="herbarium_tarot">Tarot</string>
     <string name="herbarium_cd">Herbarium: %1$s. Tap to open the entry, swipe to change plant.</string>
+
+    <!-- World catalogue (WCVP) -->
+    <string name="scope_all">All species</string>
+    <string name="scope_complete">Full profiles</string>
+    <plurals name="species_count">
+        <item quantity="one">%1$s species</item>
+        <item quantity="other">%1$s species</item>
+    </plurals>
+    <plurals name="complete_count">
+        <item quantity="one">%1$d full profile</item>
+        <item quantity="other">%1$d full profiles</item>
+    </plurals>
+    <plurals name="catalogue_found">
+        <item quantity="one">%1$d catalogue species</item>
+        <item quantity="other">%1$d catalogue species</item>
+    </plurals>
+    <plurals name="families_count">
+        <item quantity="one">%1$d family</item>
+        <item quantity="other">%1$d families</item>
+    </plurals>
+    <string name="section_complete">Full profiles</string>
+    <string name="section_catalogue">World catalogue</string>
+    <string name="catalogue_searching">Searching the world catalogue…</string>
+    <string name="catalogue_no_match">No catalogue species matches (search by scientific name or synonym).</string>
+    <string name="catalogue_refine">First results only: refine your search (genus + epithet).</string>
+    <string name="catalogue_preparing">Preparing the world catalogue… %1$d %%</string>
+    <string name="catalogue_loading">Loading…</string>
+    <string name="catalogue_unavailable">Catalogue unavailable on this device.</string>
+    <string name="catalogue_via_synonym">%1$s · found via a synonym</string>
+    <string name="families_browse">Browse by plant family</string>
+    <string name="families_browse_sub">%1$d families · %2$s species</string>
+    <string name="families_title">Plant families</string>
+    <string name="families_filter">Filter families</string>
+    <string name="badge_complete">Full profile</string>
+    <string name="badge_basic">Basic profile</string>
+    <string name="cat_photo_credit">Photo: %1$s</string>
+    <string name="cat_basic_notice">Basic profile — no verified nutrition / chemistry / traditional medicine data for this species yet.</string>
+    <string name="cat_open_complete">Open the full profile</string>
+    <string name="cat_identity">Identity</string>
+    <string name="cat_sci_name">Accepted scientific name</string>
+    <string name="cat_author">Author</string>
+    <string name="cat_family">Family</string>
+    <string name="cat_genus">Genus</string>
+    <string name="cat_year">Year first published</string>
+    <string name="cat_lifeform">Life form (WCVP)</string>
+    <string name="cat_climate">Climate (WCVP)</string>
+    <string name="cat_native">Native range</string>
+    <string name="cat_native_none">Native range not recorded in the source.</string>
+    <string name="cat_introduced">Introduced elsewhere (%1$d areas)</string>
+    <string name="cat_show">Show</string>
+    <string name="cat_hide">Hide</string>
+    <string name="cat_synonyms">Main synonyms</string>
+    <string name="cat_sources">Sources</string>
+    <string name="cat_source_wcvp">World Checklist of Vascular Plants (WCVP), Royal Botanic Gardens, Kew — CC BY 4.0. Areas: WGSRPD (TDWG).</string>
+    <string name="cat_open_powo">View on Plants of the World Online</string>
+    <string name="cat_source_wiki">Summary: Wikipedia — CC BY-SA 4.0.</string>
+    <string name="cat_source_wikidata">Common names: Wikidata (P1843) — CC0.</string>
+    <string name="cat_online_loading">Looking for online extras (Wikipedia, Wikidata)…</string>
+    <string name="cat_offline">Offline: the basic profile is complete; summary and photo will appear once online.</string>
+    <string name="cat_retry">Retry</string>
+    <string name="cat_online_none">No public extras found online for this species.</string>
+    <string name="cat_vernacular">Common names</string>
+    <string name="cat_vernacular_src">Source: Wikidata</string>
+    <string name="cat_summary">Summary</string>
+    <string name="cat_summary_credit">Wikipedia (%1$s) — “%2$s” — CC BY-SA 4.0</string>
+    <string name="cont_0">Other</string>
+    <string name="cont_1">Europe</string>
+    <string name="cont_2">Africa</string>
+    <string name="cont_3">Temperate Asia</string>
+    <string name="cont_4">Tropical Asia</string>
+    <string name="cont_5">Australasia</string>
+    <string name="cont_6">Pacific</string>
+    <string name="cont_7">Northern America</string>
+    <string name="cont_8">Southern America</string>
+    <string name="cont_9">Antarctica</string>
 </resources>
