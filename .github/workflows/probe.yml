@@ -1,0 +1,21 @@
+name: Sonde iNaturalist open data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          B=https://inaturalist-open-data.s3.amazonaws.com
+          for f in taxa observations photos observers; do
+            echo "== $f"; curl -sI $B/$f.csv.gz | grep -iE "^(HTTP|content-length|last-modified)"
+            curl -s -r 0-200000 $B/$f.csv.gz | gzip -dc 2>/dev/null | head -5 | cat -A | cut -c1-300
+          done
+          curl -s "$B/?list-type=2&delimiter=/" | head -c 3000; echo
+          curl -s "$B/?list-type=2&prefix=metadata/" | grep -oE "<Key>[^<]+</Key><LastModified>[^<]+</LastModified>[^S]*<Size>[0-9]+" | tail -5
+          df -h /; nproc; free -g
+          curl -s $B/photos/1/square.jpg -o /dev/null -w "%{http_code} %{size_download}\n"
