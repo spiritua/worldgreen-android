@@ -333,7 +333,8 @@ private fun ColumnScope.FoodBody(
     val wg = WgTheme.colors
     val uri = LocalUriHandler.current
     val a = f.aliment
-    FrenchOnlyNote(stringResource(R.string.food_fr_only))
+    // Les fiches du catalogue (USDA / Ciqual) ont des libellés officiels anglais : pas de bandeau « français seulement ».
+    if (!f.isCatalogue) FrenchOnlyNote(stringResource(R.string.food_fr_only))
 
     // Allergènes
     val al = a.allergenes.map { it.trim() }.filter { it.isNotEmpty() }
@@ -450,7 +451,12 @@ private fun ColumnScope.FoodBody(
                 modifier = Modifier.padding(top = 4.dp).background(cs.surfaceContainerHigh, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }
-        if (a.hasComposition()) Muted(stringResource(R.string.food_source_note), Modifier.padding(top = 10.dp))
+        if (a.hasComposition()) {
+            Muted(
+                if (f.isCatalogue) stringResource(R.string.food_source_note_catalogue, a.etat.orEmpty()) else stringResource(R.string.food_source_note),
+                Modifier.padding(top = 10.dp),
+            )
+        }
     }
 
     // Crédit photo
@@ -484,7 +490,7 @@ private fun ColumnScope.FoodBody(
                 u?.let(uri::openUri)
             }
         }
-        Muted(stringResource(R.string.food_paraphrased), Modifier.padding(top = 8.dp), small = true)
+        if (!f.isCatalogue) Muted(stringResource(R.string.food_paraphrased), Modifier.padding(top = 8.dp), small = true)
     }
 }
 
@@ -752,7 +758,11 @@ private fun ProTable(f: FoodItem, k: Double, basis: String) {
                 fontSize = 12.5.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp),
             )
         }
-        Muted(stringResource(R.string.food_pro_note) + " " + stringResource(R.string.food_ri_note), Modifier.padding(top = 6.dp), small = true)
+        Muted(
+            (if (f.isCatalogue) stringResource(R.string.food_pro_note_catalogue, f.aliment.etat.orEmpty()) else stringResource(R.string.food_pro_note)) +
+                " " + stringResource(R.string.food_ri_note),
+            Modifier.padding(top = 6.dp), small = true,
+        )
     }
 }
 

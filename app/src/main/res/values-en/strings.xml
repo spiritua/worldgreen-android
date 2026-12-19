@@ -569,4 +569,6 @@
     <string name="rank_top">The top %1$d are shown.</string>
     <string name="cmp_search">Search a food</string>
     <string name="food_photo_web_note">Illustration found on Wikipedia for “%1$s” (it may show the plant or the food in another state).</string>
+    <string name="food_source_note_catalogue">All values in the table come from this source table, per 100 g of food in the state shown (%1$s), with nothing calculated or added.</string>
+    <string name="food_pro_note_catalogue">State: %1$s. n/a: not available in the source.</string>
 </resources>
