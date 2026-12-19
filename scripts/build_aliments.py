@@ -506,17 +506,25 @@ def _wiki_api(host: str, params: dict) -> dict:
     import urllib.request
     params = dict(params, format="json", formatversion="2", maxlag="5")
     body = urllib.parse.urlencode(params).encode()
-    for i in range(6):
+    import urllib.error
+    wait = 5.0
+    for i in range(9):
         try:
             req = urllib.request.Request(f"https://{host}/w/api.php", data=body, headers={"User-Agent": WIKI_UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.loads(r.read().decode("utf-8"))
             if data.get("error", {}).get("code") == "maxlag":
-                time.sleep(5 * (i + 1)); continue
+                time.sleep(wait); wait = min(wait * 2, 90); continue
             return data
+        except urllib.error.HTTPError as e:
+            ra = e.headers.get("Retry-After")
+            w = float(ra) if ra and ra.isdigit() else wait
+            print(f"  {host} : HTTP {e.code}, nouvel essai dans {w:.0f} s", flush=True)
+            time.sleep(min(w, 120)); wait = min(wait * 2, 90)
         except Exception as e:  # réseau : nouvel essai
-            print(f"  {host} : {type(e).__name__}, nouvel essai", flush=True)
-            time.sleep(5 * (i + 1))
+            print(f"  {host} : {type(e).__name__}, nouvel essai dans {wait:.0f} s", flush=True)
+            time.sleep(wait); wait = min(wait * 2, 90)
+    print(f"  {host} : abandon de ce lot", flush=True)
     return {}
 
 
@@ -527,7 +535,7 @@ def _singular(t: str) -> str:
         last = last[:-3] + "y"
     elif last.endswith(("oes", "ches", "shes")):
         last = last[:-2]
-    elif last.endswith("s") and not last.endswith("ss"):
+    elif last.endswith("s") and not last.endswith(("ss", "us", "is")):
         last = last[:-1]
     return " ".join(w[:-1] + [last])
 
@@ -541,13 +549,31 @@ def fetch_thumbs(rows: list[dict]) -> None:
     from photo_complements import commons_license
     cands: dict[int, list[str]] = {}
     titles: set[str] = set()
+    generic = {"fruit", "fruits", "vegetable", "vegetables", "spice", "spices", "seeds", "nuts", "cereals", "mixed",
+               "salad", "soup", "juice", "flour", "fungi", "fruit juice"}
     for i, r in enumerate(rows):
+        w = (r.get("wiki") or "").strip()
+        opts = []
+        if w:
+            opts += [w, _singular(w)]
+            inner = re.findall(r"\(([^)]+)\)", w)
+            bare = re.sub(r"\s*\([^)]*\)", "", w).strip()
+            opts += [bare, _singular(bare) if bare else ""]
+            opts += [x.strip() for x in inner if not re.search(r"variety|average|type", x, re.I)]
+            if " or " in bare:
+                opts.append(bare.split(" or ")[0].strip())
+            words = bare.split()
+            if len(words) > 2:
+                opts.append(" ".join(words[:2]))
         lst = []
-        for t in (r.get("wiki"), r.get("wiki") and _singular(r["wiki"])):
-            if t and t not in lst:
-                lst.append(t[:1].upper() + t[1:])
-        cands[i] = lst
-        titles.update(lst)
+        for t in opts:
+            t = re.sub(r"\s+", " ", t or "").strip(" ,-")
+            if len(t) >= 3 and t.lower() not in generic:
+                t = t[:1].upper() + t[1:]
+                if t not in lst:
+                    lst.append(t)
+        cands[i] = lst[:7]
+        titles.update(cands[i])
     titles_l = sorted(titles)
     page_of: dict[str, dict] = {}          # titre demandé -> {file, thumb}
     for k in range(0, len(titles_l), 50):
@@ -573,8 +599,8 @@ def fetch_thumbs(rows: list[dict]) -> None:
             if not p or p.get("missing") or "disambiguation" in (p.get("pageprops") or {}):
                 continue
             if p.get("pageimage") and (p.get("thumbnail") or {}).get("source"):
-                page_of[t] = dict(file=p["pageimage"], thumb=p["thumbnail"]["source"], article=p["title"])
-        time.sleep(0.3)
+                page_of[t] = dict(file=p["pageimage"], thumb=p["thumbnail"]["source"].split("?")[0], article=p["title"])
+        time.sleep(1.0)
     files = sorted({v["file"] for v in page_of.values()})
     info: dict[str, dict] = {}
     for host in ("commons.wikimedia.org", "en.wikipedia.org"):
@@ -597,14 +623,14 @@ def fetch_thumbs(rows: list[dict]) -> None:
                 if ok:
                     info[name] = dict(license=ok[0], author=ok[1], big=ii.get("thumburl") or ii.get("url"),
                                       page=ii.get("descriptionurl"))
-            time.sleep(0.3)
+            time.sleep(1.0)
     n = 0
     for i, r in enumerate(rows):
         for t in cands[i]:
             pg = page_of.get(t)
             inf = pg and info.get(pg["file"].replace(" ", "_"))
             if inf and inf.get("big", "").startswith("https://") and pg["thumb"].startswith("https://"):
-                r.update(photo_thumb=pg["thumb"], photo_url=inf["big"], photo_author=inf["author"],
+                r.update(photo_thumb=pg["thumb"], photo_url=inf["big"].split("?")[0], photo_author=inf["author"],
                          photo_license=inf["license"], photo_page=inf["page"])
                 n += 1
                 break
