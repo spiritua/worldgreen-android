@@ -576,6 +576,7 @@ def fetch_thumbs(rows: list[dict]) -> None:
         titles.update(cands[i])
     titles_l = sorted(titles)
     page_of: dict[str, dict] = {}          # titre demandé -> {file, thumb}
+    article_of: dict[str, str] = {}        # titre demandé -> article existant
     for k in range(0, len(titles_l), 50):
         chunk = titles_l[k:k + 50]
         d = _wiki_api("en.wikipedia.org", {
@@ -598,6 +599,7 @@ def fetch_thumbs(rows: list[dict]) -> None:
             p = pages.get(final(t))
             if not p or p.get("missing") or "disambiguation" in (p.get("pageprops") or {}):
                 continue
+            article_of[t] = p["title"]
             if p.get("pageimage") and (p.get("thumbnail") or {}).get("source"):
                 page_of[t] = dict(file=p["pageimage"], thumb=p["thumbnail"]["source"].split("?")[0], article=p["title"])
         time.sleep(1.0)
@@ -625,15 +627,68 @@ def fetch_thumbs(rows: list[dict]) -> None:
                                       page=ii.get("descriptionurl"))
             time.sleep(1.0)
     n = 0
-    for i, r in enumerate(rows):
+    def pick(i):
         for t in cands[i]:
             pg = page_of.get(t)
             inf = pg and info.get(pg["file"].replace(" ", "_"))
             if inf and inf.get("big", "").startswith("https://") and pg["thumb"].startswith("https://"):
-                r.update(photo_thumb=pg["thumb"], photo_url=inf["big"].split("?")[0], photo_author=inf["author"],
-                         photo_license=inf["license"], photo_page=inf["page"])
-                n += 1
+                return dict(photo_thumb=pg["thumb"], photo_url=inf["big"].split("?")[0], photo_author=inf["author"],
+                            photo_license=inf["license"], photo_page=inf["page"])
+        return None
+    for i, r in enumerate(rows):
+        got = pick(i)
+        if got:
+            r.update(got)
+            n += 1
+    # 2e passe : article trouvé mais image principale non libre ou sans auteur (ex. GFDL seule) -> autres
+    # photos de l'article (fichiers JPEG), même contrôle de licence et d'auteur.
+    missing_articles = sorted({article_of[t] for i, r in enumerate(rows) if not r.get("photo_thumb")
+                               for t in cands[i][:3] if t in article_of})
+    files_of: dict[str, list[str]] = defaultdict(list)
+    for k in range(0, len(missing_articles), 10):
+        chunk = missing_articles[k:k + 10]
+        d = _wiki_api("en.wikipedia.org", {"action": "query", "prop": "images", "imlimit": "max",
+                                           "titles": "|".join(chunk)})
+        for p in d.get("query", {}).get("pages", []):
+            for im in p.get("images", []) or []:
+                f = im["title"].split(":", 1)[1]
+                if re.search(r"\.jpe?g$", f, re.I) and not re.search(r"map|logo|flag|icon|distribution", f, re.I):
+                    files_of[p["title"]].append(f)
+        time.sleep(1.0)
+    extra = sorted({f for lst in files_of.values() for f in lst[:6]})
+    big_of: dict[str, dict] = {}
+    for k in range(0, len(extra), 50):
+        chunk = extra[k:k + 50]
+        d = _wiki_api("commons.wikimedia.org", {
+            "action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": "960",
+            "iiextmetadatafilter": "LicenseShortName|Artist|Credit|NonFree|UsageTerms",
+            "titles": "|".join("File:" + f for f in chunk)})
+        q = d.get("query", {})
+        norm = {nn["to"]: nn["from"] for nn in q.get("normalized", [])}
+        for p in q.get("pages", []):
+            ii = (p.get("imageinfo") or [None])[0]
+            if not ii:
+                continue
+            ok = commons_license(ii.get("extmetadata") or {})
+            big = (ii.get("thumburl") or ii.get("url") or "").split("?")[0]
+            if ok and big.startswith("https://"):
+                name = norm.get(p["title"], p["title"]).split(":", 1)[1]
+                thumb = big.replace("/960px-", "/330px-") if "/960px-" in big else big
+                big_of[name] = dict(photo_thumb=thumb, photo_url=big, photo_author=ok[1], photo_license=ok[0],
+                                    photo_page=ii.get("descriptionurl"))
+        time.sleep(1.0)
+    n2 = 0
+    for i, r in enumerate(rows):
+        if r.get("photo_thumb"):
+            continue
+        for t in cands[i][:3]:
+            art = article_of.get(t)
+            hit = next((big_of[f] for f in files_of.get(art, [])[:6] if f in big_of), None) if art else None
+            if hit:
+                r.update(hit); n2 += 1
                 break
+    print(f"  2e passe (autres photos de l'article) : +{n2}", flush=True)
+    n += n2
     print(f"Vignettes Wikipédia : {n}/{len(rows)} aliments ({len(page_of)} articles illustrés, "
           f"{len(info)}/{len(files)} fichiers libres avec auteur)", flush=True)
 
