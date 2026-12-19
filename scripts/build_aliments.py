@@ -466,6 +466,15 @@ def load_ciqual(path: str) -> tuple[list[dict], str]:
         if val is not None:
             values[code][cc] = val
 
+    # Diagnostic (journal du workflow) : teneurs brutes d'énergie de quelques fiches sans énergie retenue.
+    no_energy = [c for c in foods if not any(i in values.get(c, {}) for i in CIQUAL_NUTRIENTS["energie_kcal"])]
+    if no_energy:
+        sample = set(no_energy[:3])
+        print(f"CIQUAL : {len(no_energy)} fiches sans énergie ; exemples bruts :", flush=True)
+        for r in xml_records(compo, b"COMPO"):
+            if r.get("alim_code") in sample and r.get("const_code") in ("327", "328", "332", "333"):
+                print("   ", foods[r["alim_code"]]["name_fr"], r, flush=True)
+
     out = []
     for code, f in foods.items():
         v = values.get(code, {})
