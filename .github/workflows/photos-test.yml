@@ -1,0 +1,18 @@
+name: Test des sources complémentaires de photos
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fL --retry 4 -o /tmp/wcvp.zip https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+          git fetch --depth 1 origin photos-data && git show FETCH_HEAD:inat_photos.tsv.gz > /tmp/inat.tsv.gz
+          python3 scripts/photo_complements.py --wcvp /tmp/wcvp.zip --inat /tmp/inat.tsv.gz --cache /tmp/testcache \
+            --budget-min 15 --sample 400 --status /tmp/st.txt
+          for f in /tmp/testcache/*.gz; do echo "== $f"; zcat $f | awk -F'\t' '$2=="ok"' | head -8; done

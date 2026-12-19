@@ -434,6 +434,7 @@ def main():
     ap.add_argument("--cache", required=True)
     ap.add_argument("--budget-min", type=float, default=200)
     ap.add_argument("--status", help="fichier key=value écrit à la fin (reste à faire)")
+    ap.add_argument("--sample", type=int, default=0, help="test : ne traiter qu'un échantillon de N espèces")
     a = ap.parse_args()
     deadline = time.time() + a.budget_min * 60
     species, syns = load_species(a.wcvp)
@@ -443,6 +444,9 @@ def main():
             next(f, None)
             inat = {line.split("\t", 1)[0] for line in f}
     todo = sorted((p for p in species if p not in inat), key=lambda p: species[p])
+    if a.sample:
+        step = max(1, len(todo) // a.sample)
+        todo = todo[::step][:a.sample]
     log(f"{len(species)} espèces, {len(inat)} avec photo iNaturalist, {len(todo)} à compléter")
     cache = Cache(a.cache)
     r = Runner(a, species, syns, cache, deadline)
