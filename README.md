@@ -70,6 +70,44 @@ prendre la dernière version stable proposée.
 
 Sans clé, l'écran **Identifier** passe en **mode démo** : résultat simulé, clairement marqué « RÉSULTAT SIMULÉ — MODE DÉMO ».
 
+## 2 bis. Compilation automatique, version release et signature
+
+Chaque push sur `main` lance GitHub Actions (`.github/workflows/build.yml`) qui compile **debug + release**
+et publie sur la branche **`apk`** :
+
+| Fichier | Usage |
+|---|---|
+| `WorldGreen.apk` | **Version à installer** : release optimisée (R8 : code réduit et obscurci, ressources inutilisées supprimées). |
+| `WorldGreen-debug.apk` | Version de développement (plus lourde, non optimisée). |
+
+Le fichier `mapping.txt` (pour décoder les traces de plantage de la release) est dans l'artefact du build.
+
+**Clé Pl@ntNet en CI** : dépôt GitHub › *Settings › Secrets and variables › Actions › New repository secret*,
+nom `PLANTNET_API_KEY`. Le workflow l'écrit dans `local.properties` sans l'afficher. Sans ce secret : mode démo.
+
+**Signature (clé de test en attendant)** : sans secret de signature, le workflow génère **une seule fois** une clé de
+TEST (mot de passe public `worldgreen-test`, jamais committée) et la garde dans le cache GitHub Actions : elle reste la
+même d'un build à l'autre, les mises à jour s'installent par-dessus. Si le cache disparaît (inutilisé 7 jours, ou
+vidé), une nouvelle clé est créée : Android refusera alors la mise à jour → **désinstaller l'appli puis réinstaller**.
+Cette clé de test ne doit jamais servir pour le Play Store. En compilation locale sans clé, la release est signée
+avec la clé debug d'Android Studio.
+
+**Créer la vraie clé (Play Store)** — une fois, sur votre PC, à conserver précieusement (perdue = plus de mises à jour
+possibles hors Play App Signing) :
+
+1. Android Studio › *Build › Generate Signed App Bundle or APK › Create new…*, ou en ligne de commande :
+   ```
+   keytool -genkeypair -v -keystore worldgreen-release.jks -storetype PKCS12 -alias worldgreen -keyalg RSA -keysize 2048 -validity 10000
+   ```
+2. Encoder le fichier en base64 :
+   - Windows PowerShell : `[Convert]::ToBase64String([IO.File]::ReadAllBytes("worldgreen-release.jks")) | Set-Clipboard`
+   - Linux/macOS : `base64 -w0 worldgreen-release.jks`
+3. Créer 4 secrets GitHub (*Settings › Secrets and variables › Actions*) : `WG_KEYSTORE_BASE64` (le texte base64),
+   `WG_KEYSTORE_PASSWORD`, `WG_KEY_ALIAS` (ex. `worldgreen`), `WG_KEY_PASSWORD`.
+4. Le build suivant signe avec la vraie clé. Changement de clé (test → vraie) : désinstaller une dernière fois.
+5. Ne jamais committer le `.jks` (`*.jks` et `*.keystore` sont dans `.gitignore`). Pour le Play Store, activer
+   *Play App Signing* : la clé ci-dessus devient la clé d'importation.
+
 ## 3. Lancer sur un téléphone
 
 1. Sur le téléphone : *Paramètres › À propos › Numéro de build* (7 appuis) → *Options pour les développeurs* → **Débogage USB**.

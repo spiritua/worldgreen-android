@@ -14,6 +14,10 @@ val localProps = Properties().apply {
 }
 val plantNetKey: String = (localProps.getProperty("PLANTNET_API_KEY") ?: "").trim()
 
+// Signature release : fournie par l'environnement (GitHub Actions, voir .github/workflows/build.yml et README).
+// Sans WG_KEYSTORE_FILE (compilation locale), la release est signée avec la clé debug pour rester installable.
+val wgKeystore: String? = System.getenv("WG_KEYSTORE_FILE")?.takeIf { it.isNotBlank() && file(it).exists() }
+
 android {
     namespace = "com.worldgreen.app"
     compileSdk {
@@ -37,10 +41,25 @@ android {
         generateLocaleConfig = true
     }
 
+    signingConfigs {
+        if (wgKeystore != null) {
+            create("release") {
+                storeFile = file(wgKeystore)
+                storePassword = System.getenv("WG_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("WG_KEY_ALIAS")
+                keyPassword = System.getenv("WG_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 : réduction du code + suppression des ressources inutilisées
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = if (wgKeystore != null) signingConfigs.getByName("release")
+                            else signingConfigs.getByName("debug")
         }
     }
     compileOptions {

@@ -8,3 +8,7 @@
 /captures
 .externalNativeBuild
 .cxx
+
+# Clés de signature : jamais committées
+*.jks
+*.keystore
