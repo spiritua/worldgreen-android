@@ -86,9 +86,13 @@ class FoodCatalogueRepository(private val context: Context) {
         val prefs = context.getSharedPreferences("aliments_catalogue", Context.MODE_PRIVATE)
         if (prefs.getString("version", null) != version || !file.exists()) {
             val tmp = File(dir, "aliments.db.tmp")
-            GZIPInputStream(context.assets.open("$ASSET_DIR/${props.getProperty("file", "aliments.db.gz")}").buffered()).use { inp ->
-                tmp.outputStream().use { inp.copyTo(it) }
-            }
+            val gzName = props.getProperty("file", "aliments.db.gz")
+            // L'outil de compilation Android (aapt) retire le suffixe « .gz » des assets et les décompresse :
+            // dans l'APK, le fichier s'appelle donc « aliments.db » (compressé par le zip de l'APK).
+            // On accepte les deux formes.
+            val input = runCatching { GZIPInputStream(context.assets.open("$ASSET_DIR/$gzName").buffered()) }
+                .getOrElse { context.assets.open("$ASSET_DIR/${gzName.removeSuffix(".gz")}").buffered() }
+            input.use { inp -> tmp.outputStream().use { inp.copyTo(it) } }
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
             prefs.edit().putString("version", version).apply()
         }
