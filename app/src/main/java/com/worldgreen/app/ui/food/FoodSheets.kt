@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,8 +26,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.window.Dialog
+import com.worldgreen.app.data.FoodOrigin
+import com.worldgreen.app.data.catalogue.CatalogueRepository
+import com.worldgreen.app.domain.FoodState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -75,6 +81,8 @@ import kotlinx.coroutines.launch
 import kotlin.math.max
 
 /* Comparateur et classement : feuilles modales, sans publicité (règle du prototype). */
+
+private const val RANK_TOP = 50
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -219,13 +227,51 @@ private fun FoodPicker(foods: List<FoodItem>, selected: FoodItem, color: Color, 
                 Icon(WgIcons.Back, label, Modifier.size(16.dp).graphicsLayer { rotationZ = -90f }, tint = cs.onSurfaceVariant)
             }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            foods.forEach { f ->
-                DropdownMenuItem(
-                    text = { Text(f.name + if (f.aliment.hasComposition()) "" else noData) },
-                    onClick = { open = false; onPick(f.id) },
-                    leadingIcon = if (f.id == selected.id) ({ Icon(WgIcons.Check, null, Modifier.size(18.dp)) }) else null,
+        if (open) {
+            FoodSearchDialog(foods, selected.id, noData, onDismiss = { open = false }) { id -> open = false; onPick(id) }
+        }
+    }
+}
+
+/**
+ * Choix d'un aliment parmi tout le catalogue (plusieurs milliers de fiches) : recherche sans accents,
+ * liste paresseuse limitée aux 300 premiers résultats.
+ */
+@Composable
+private fun FoodSearchDialog(foods: List<FoodItem>, selectedId: String, noData: String, onDismiss: () -> Unit, onPick: (String) -> Unit) {
+    var q by rememberSaveable { mutableStateOf("") }
+    val shown = remember(foods, q) {
+        val nq = CatalogueRepository.normalize(q)
+        (if (nq.isEmpty()) foods else foods.filter { f -> (f.searchText ?: CatalogueRepository.normalize(f.name)).contains(nq) }).take(300)
+    }
+    val cs = MaterialTheme.colorScheme
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(20.dp), color = cs.surfaceContainerHigh, modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp)) {
+            Column(Modifier.padding(16.dp)) {
+                OutlinedTextField(
+                    value = q, onValueChange = { q = it }, singleLine = true,
+                    leadingIcon = { Icon(WgIcons.Search, null) },
+                    placeholder = { Text(stringResource(R.string.cmp_search)) },
+                    shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth(),
                 )
+                LazyColumn(Modifier.padding(top = 8.dp)) {
+                    items(shown, key = { it.id }) { f ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onPick(f.id) }.padding(vertical = 8.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(Modifier.size(36.dp).clip(RoundedCornerShape(9.dp))) { FoodPhoto(f, Modifier.fillMaxSize()) }
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(f.name + if (f.aliment.hasComposition()) "" else noData, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                if (f.isCatalogue) {
+                                    Text(stateLabel(f.state) + " · " + if (f.origin == FoodOrigin.CIQUAL) "Ciqual" else "USDA", fontSize = 11.5.sp, color = cs.onSurfaceVariant)
+                                }
+                            }
+                            if (f.id == selectedId) Icon(WgIcons.Check, null, Modifier.size(18.dp), tint = cs.primary)
+                        }
+                    }
+                }
             }
         }
     }
@@ -236,9 +282,13 @@ private fun FoodPicker(foods: List<FoodItem>, selected: FoodItem, color: Color, 
 @Composable
 fun RankSheet(foods: List<FoodItem>, onDismiss: () -> Unit, onOpen: (String) -> Unit) {
     var key by rememberSaveable { mutableStateOf(RANK_NUTRIENTS.first()) }
+    var rawOnly by rememberSaveable { mutableStateOf(false) }
     val n = foodNutrient(key) ?: return
-    val list = foods.mapNotNull { f -> f.aliment.value(key)?.let { f to it } }.sortedByDescending { it.second }
-    val missing = foods.size - list.size
+    val pool = remember(foods, rawOnly) { if (rawOnly) foods.filter { it.state == FoodState.CRU } else foods }
+    val ranked = remember(pool, key) { pool.mapNotNull { f -> f.aliment.value(key)?.let { f to it } }.sortedByDescending { it.second } }
+    // Tout le catalogue est classé ; seuls les premiers sont affichés (liste dans une feuille défilante).
+    val list = ranked.take(RANK_TOP)
+    val missing = pool.size - ranked.size
     val mx = list.firstOrNull()?.second?.takeIf { it > 0 } ?: 1.0
     val cs = MaterialTheme.colorScheme
     FoodSheet(stringResource(R.string.rank_title), onDismiss) {
@@ -259,7 +309,14 @@ fun RankSheet(foods: List<FoodItem>, onDismiss: () -> Unit, onOpen: (String) -> 
                 )
             }
         }
-        Muted(pluralStringResource(R.plurals.rank_count, list.size, list.size), Modifier.padding(bottom = 6.dp))
+        FilterChip(
+            selected = rawOnly, onClick = { rawOnly = !rawOnly },
+            label = { Text(stringResource(R.string.rank_raw_only)) },
+            leadingIcon = if (rawOnly) ({ Icon(WgIcons.Check, null, Modifier.size(18.dp)) }) else null,
+            shape = RoundedCornerShape(8.dp), modifier = Modifier.padding(bottom = 8.dp),
+        )
+        Muted(pluralStringResource(R.plurals.rank_count, ranked.size, ranked.size), Modifier.padding(bottom = 6.dp))
+        if (ranked.size > list.size) Muted(stringResource(R.string.rank_top, list.size), Modifier.padding(bottom = 6.dp), small = true)
         if (list.isEmpty()) EmptyState(WgIcons.Rank, null, stringResource(R.string.rank_empty))
         list.forEachIndexed { i, (f, v) ->
             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(cs.outlineVariant))
@@ -281,6 +338,7 @@ fun RankSheet(foods: List<FoodItem>, onDismiss: () -> Unit, onOpen: (String) -> 
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(f.name, fontSize = 14.5.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (f.isCatalogue) Text(stateLabel(f.state) + " · " + if (f.origin == FoodOrigin.CIQUAL) "Ciqual" else "USDA", fontSize = 11.sp, color = cs.onSurfaceVariant, maxLines = 1)
                     var go by remember(key) { mutableStateOf(false) }
                     LaunchedEffect(key) { go = true }
                     val frac by animateFloatAsState(

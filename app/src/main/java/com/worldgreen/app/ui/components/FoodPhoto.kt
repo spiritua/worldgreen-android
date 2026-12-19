@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import com.worldgreen.app.data.FoodItem
+import com.worldgreen.app.data.images.PhotoRepository
 import com.worldgreen.app.domain.FoodCat
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.theme.DarkWg
@@ -36,6 +37,7 @@ fun FoodCat.icon(): ImageVector = when (this) {
     FoodCat.LEGUMINEUSE -> WgIcons.Pod
     FoodCat.NOIX -> WgIcons.Nut
     FoodCat.EPICE -> WgIcons.Chili
+    FoodCat.CHAMPIGNON -> WgIcons.Mushroom
     FoodCat.AUTRE -> WgIcons.Leaf
 }
 
@@ -47,6 +49,18 @@ fun FoodCat.accent(): Color = Color(color)
  */
 @Composable
 fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = false, contentDescription: String? = null) {
+    // Fiches du catalogue (USDA / Ciqual) : vignette Wikipédia/Commons chargée quand elle devient visible.
+    if (food.isCatalogue) {
+        val q = food.photoQuery
+        if (big) {
+            FoodWebHero(food, modifier, contentDescription)
+        } else {
+            WebThumb(PhotoRepository.Kind.FOOD, q, modifier, wikiTitle = q, contentDescription = contentDescription) {
+                FoodArt(food.cat, Modifier.fillMaxSize())
+            }
+        }
+        return
+    }
     val context = LocalContext.current
     val photo by produceState<ImageBitmap?>(initialValue = null, food.id, food.hasPhoto, big) {
         value = if (food.hasPhoto) loadAssetPhoto(context, "photos_aliments", food.id, if (big) 1080 else 420) else null
@@ -64,6 +78,20 @@ fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = fals
                 FoodArt(food.cat, Modifier.fillMaxSize())
             }
         }
+    }
+}
+
+/** Grande photo d'une fiche du catalogue (même recherche que la vignette, image plus grande). */
+@Composable
+private fun FoodWebHero(food: FoodItem, modifier: Modifier, contentDescription: String?) {
+    val repo = com.worldgreen.app.ui.appContainer().photos
+    val q = food.photoQuery.orEmpty()
+    val photo by produceState(repo.peek(PhotoRepository.Kind.FOOD, q)?.first, q) {
+        if (q.length >= 2) value = repo.thumb(PhotoRepository.Kind.FOOD, q, q)
+    }
+    Box(modifier) {
+        FoodArt(food.cat, Modifier.fillMaxSize())
+        photo?.let { WebImage(it.url, contentDescription, Modifier.fillMaxSize()) }
     }
 }
 

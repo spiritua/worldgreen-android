@@ -260,7 +260,7 @@
     <string name="food_empty_title">Aucun aliment pour l\'instant</string>
     <string name="food_empty_msg">Les fiches aliments sont en cours de rédaction. Elles apparaîtront ici automatiquement.</string>
     <string name="food_no_match">Aucun aliment ne correspond à cette recherche.</string>
-    <string name="food_count_note">Valeurs pour 100 g, cru</string>
+    <string name="food_count_note">Valeurs pour 100 g, dans l\'état indiqué sur chaque fiche · fiches vérifiées en tête, puis tables USDA FoodData Central et ANSES-CIQUAL</string>
     <string name="food_tool_compare">Comparer</string>
     <string name="food_tool_compare_sub">2 aliments côte à côte</string>
     <string name="food_tool_rank">Les plus riches en…</string>
@@ -274,7 +274,8 @@
     <string name="fcat_cereals">Céréales</string>
     <string name="fcat_pulses">Légumineuses</string>
     <string name="fcat_nuts">Noix et graines</string>
-    <string name="fcat_spices">Épices</string>
+    <string name="fcat_spices">Épices et herbes</string>
+    <string name="fcat_mushrooms">Champignons</string>
     <string name="fcat_other">Autres</string>
     <string name="fcat1_fruit">Fruit</string>
     <string name="fcat1_vegetable">Légume</string>
@@ -283,6 +284,7 @@
     <string name="fcat1_pulse">Légumineuse</string>
     <string name="fcat1_nuts">Noix et graines</string>
     <string name="fcat1_spice">Épice</string>
+    <string name="fcat1_mushroom">Champignon</string>
     <string name="fcat1_other">Aliment</string>
     <string name="food_missing">Fiche aliment introuvable.</string>
     <string name="food_fr_only">Contenu des fiches aliments disponible en français uniquement pour l\'instant</string>
@@ -396,7 +398,7 @@
     <string name="cmp_swap">Inverser</string>
     <string name="cmp_no_data">" (sans données)"</string>
     <string name="cmp_empty">Aucune valeur disponible pour ces deux aliments.</string>
-    <string name="cmp_note">Pour 100 g d\'aliment cru. Pour chaque nutriment, la plus grande des deux valeurs remplit la barre ; la valeur en gras est la plus élevée. n.d. : non disponible dans la source.</string>
+    <string name="cmp_note">Pour 100 g d\'aliment, dans l\'état indiqué sur chaque fiche. Pour chaque nutriment, la plus grande des deux valeurs remplit la barre ; la valeur en gras est la plus élevée. n.d. : non disponible dans la source.</string>
     <string name="rank_title">Les plus riches en…</string>
     <string name="rank_empty">Aucune valeur disponible pour ce nutriment.</string>
     <string name="rank_ri">%1$s AR</string>
@@ -471,9 +473,9 @@
         <item quantity="other">%1$d valeurs non disponibles dans la source (masquées) · le mode professionnel affiche tout.</item>
     </plurals>
     <plurals name="rank_count">
-        <item quantity="one">Pour 100 g d\'aliment cru · %1$d aliment classé</item>
-        <item quantity="many">Pour 100 g d\'aliment cru · %1$d aliments classés</item>
-        <item quantity="other">Pour 100 g d\'aliment cru · %1$d aliments classés</item>
+        <item quantity="one">Pour 100 g · %1$d aliment classé</item>
+        <item quantity="many">Pour 100 g · %1$d aliments classés</item>
+        <item quantity="other">Pour 100 g · %1$d aliments classés</item>
     </plurals>
     <plurals name="rank_missing">
         <item quantity="one">%1$d aliment sans donnée pour ce nutriment (non classé).</item>
@@ -569,4 +571,19 @@
     <string name="cont_7">Amérique du Nord</string>
     <string name="cont_8">Amérique du Sud et centrale</string>
     <string name="cont_9">Antarctique</string>
+    <string name="cat_photo_loading">Recherche de photos…</string>
+    <string name="cat_photo_note">Photos sous licence libre (iNaturalist, Wikimedia Commons), affichées avec le nom de leur auteur. Touchez un crédit pour ouvrir la page de la photo.</string>
+    <string name="fstate_raw">Cru</string>
+    <string name="fstate_cooked">Cuit</string>
+    <string name="fstate_dried">Séché</string>
+    <string name="fstate_canned">En conserve</string>
+    <string name="fstate_frozen">Surgelé</string>
+    <string name="fstate_juice">Jus</string>
+    <string name="fstate_flour">Farine, transformé</string>
+    <string name="fstate_other">Autre préparation</string>
+    <string name="food_catalogue_preparing">Préparation du catalogue complet des aliments…</string>
+    <string name="rank_raw_only">Crus uniquement</string>
+    <string name="rank_top">Les %1$d premiers sont affichés.</string>
+    <string name="cmp_search">Rechercher un aliment</string>
+    <string name="food_photo_web_note">Photo d\'illustration trouvée sur Wikipédia pour « %1$s » (peut montrer la plante ou l\'aliment dans un autre état).</string>
 </resources>

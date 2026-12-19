@@ -3,7 +3,6 @@ package com.worldgreen.app.ui.catalogue
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +20,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.border
+import androidx.compose.runtime.mutableIntStateOf
+import com.worldgreen.app.data.images.PhotoRepository
+import com.worldgreen.app.data.images.WebPhoto
+import com.worldgreen.app.ui.components.WebImage
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -32,16 +38,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -72,12 +74,10 @@ import com.worldgreen.app.ui.motion.liquidReveal
 import com.worldgreen.app.ui.motion.touchRipple
 import com.worldgreen.app.ui.theme.ScientificStyle
 import com.worldgreen.app.ui.theme.WgTheme
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /** État des compléments en ligne. */
 sealed interface OnlineState {
@@ -92,6 +92,9 @@ data class CatalogueDetailState(
     val species: CatalogueSpecies? = null,
     val enrichedId: String? = null,
     val online: OnlineState = OnlineState.Loading,
+    /** Photos en ligne (iNaturalist puis Wikipédia/Commons) ; null = recherche en cours ou hors ligne. */
+    val photos: List<WebPhoto> = emptyList(),
+    val photosLoading: Boolean = true,
 )
 
 class CatalogueDetailViewModel(
@@ -99,6 +102,7 @@ class CatalogueDetailViewModel(
     private val repo: CatalogueRepository,
     private val plants: PlantRepository,
     private val online: OnlineEnrichment,
+    private val photoRepo: PhotoRepository,
     private val lang: String,
 ) : ViewModel() {
     private val _state = MutableStateFlow(CatalogueDetailState())
@@ -117,6 +121,7 @@ class CatalogueDetailViewModel(
             val match = list.firstOrNull { p -> p.plante.nomScientifique?.let { repo.idOfName(it) } == id }
             _state.value = _state.value.copy(enrichedId = match?.id)
         }
+        launch { loadPhotos(sp) }
         online.cached(sp.name)?.let { _state.value = _state.value.copy(online = OnlineState.Done(it)) }
         refreshOnline(sp)
     }
@@ -132,13 +137,18 @@ class CatalogueDetailViewModel(
         )
     }
 
-    fun retry() {
-        val sp = _state.value.species ?: return
-        _state.value = _state.value.copy(online = OnlineState.Loading)
-        viewModelScope.launch { refreshOnline(sp) }
+    private suspend fun loadPhotos(sp: CatalogueSpecies) {
+        photoRepo.peek(PhotoRepository.Kind.PLANT, sp.name)?.let { _state.value = _state.value.copy(photos = it.photos) }
+        val set = photoRepo.gallery(PhotoRepository.Kind.PLANT, sp.name)
+        _state.value = _state.value.copy(photos = set?.photos ?: _state.value.photos, photosLoading = false)
     }
 
-    fun loadImage(path: String?): ImageBitmap? = online.loadImage(path)?.asImageBitmap()
+    fun retry() {
+        val sp = _state.value.species ?: return
+        _state.value = _state.value.copy(online = OnlineState.Loading, photosLoading = true)
+        viewModelScope.launch { refreshOnline(sp) }
+        viewModelScope.launch { loadPhotos(sp) }
+    }
 }
 
 /** Fiche de base d'une espèce du catalogue mondial (WCVP), enrichie en ligne quand c'est possible. */
@@ -153,7 +163,7 @@ fun CatalogueDetailScreen(
     val container = appContainer()
     val lang = LocalConfiguration.current.locales[0].language
     val vm: CatalogueDetailViewModel = viewModel(key = "cat-$id") {
-        CatalogueDetailViewModel(id, container.catalogue, container.plants, container.enrichment, lang)
+        CatalogueDetailViewModel(id, container.catalogue, container.plants, container.enrichment, container.photos, lang)
     }
     val st by vm.state.collectAsStateWithLifecycle()
     val sp = st.species
@@ -165,32 +175,60 @@ fun CatalogueDetailScreen(
     // Signature 8 : ride au toucher sur toute la fiche.
     LazyColumn(Modifier.fillMaxSize().touchRipple(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item(key = "hero") {
-            Box(Modifier.fillMaxWidth().height(240.dp)) {
-                val img by produceState<ImageBitmap?>(null, data?.imageFile) {
-                    value = data?.imageFile?.let { withContext(Dispatchers.IO) { vm.loadImage(it) } }
+            // Photos : galerie en ligne, sinon la photo Commons de l'article Wikipédia (enrichissement).
+            val photos = st.photos.ifEmpty { commonsFallback(data) }
+            var sel by rememberSaveable(id) { mutableIntStateOf(0) }
+            val cur = photos.getOrNull(sel) ?: photos.firstOrNull()
+            Column {
+                Box(Modifier.fillMaxWidth().height(260.dp)) {
+                    // Signature 2 : liquéfaction à l'arrivée sur la fiche (photo ou illustration).
+                    Box(Modifier.fillMaxSize().liquidReveal("cat-$id")) {
+                        LeafArt(sp?.family, Modifier.fillMaxSize())
+                        Crossfade(cur?.url, animationSpec = tween(260), label = "catphoto") { u ->
+                            if (u != null) WebImage(u, sp?.name, Modifier.fillMaxSize())
+                        }
+                    }
+                    if (cur != null) {
+                        Text(
+                            stringResource(R.string.cat_photo_credit, cur.credit), fontSize = 10.5.sp, color = Color.White, maxLines = 2,
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp)
+                                .background(Color.Black.copy(alpha = .45f), RoundedCornerShape(6.dp))
+                                .clickable(enabled = safeUrl(cur.pageUrl) != null) { safeUrl(cur.pageUrl)?.let(uri::openUri) }
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
+                    } else if (st.photosLoading && sp != null) {
+                        Muted(
+                            stringResource(R.string.cat_photo_loading),
+                            Modifier.align(Alignment.BottomEnd).padding(8.dp)
+                                .background(cs.surface.copy(alpha = .8f), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
+                            small = true,
+                        )
+                    }
+                    IconButton(
+                        onClick = onBack,
+                        colors = IconButtonDefaults.iconButtonColors(containerColor = cs.surface.copy(alpha = .8f), contentColor = cs.onSurface),
+                        modifier = Modifier.padding(6.dp),
+                    ) { Icon(WgIcons.Back, stringResource(R.string.cd_back)) }
                 }
-                // Signature 2 : liquéfaction à l'arrivée sur la fiche (photo ou illustration).
-                Box(Modifier.fillMaxSize().liquidReveal("cat-$id")) {
-                    Crossfade(img, animationSpec = tween(260), label = "catphoto") { b ->
-                        if (b != null) Image(b, sp?.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                        else LeafArt(sp?.family, Modifier.fillMaxSize())
+                if (photos.size > 1) {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(top = 10.dp),
+                    ) {
+                        itemsIndexed(photos, key = { _, p -> p.url }) { i, p ->
+                            val on = p == cur
+                            Box(
+                                Modifier.size(64.dp).clip(RoundedCornerShape(12.dp))
+                                    .border(if (on) 2.dp else 1.dp, if (on) cs.primary else cs.outlineVariant, RoundedCornerShape(12.dp))
+                                    .clickable { sel = i },
+                            ) {
+                                LeafArt(sp?.family, Modifier.fillMaxSize())
+                                WebImage(p.thumbUrl, null, Modifier.fillMaxSize())
+                            }
+                        }
                     }
                 }
-                if (img != null && data != null) {
-                    val credit = listOfNotNull(data.imageArtist, data.imageLicense, "Wikimedia Commons").joinToString(" · ")
-                    Text(
-                        stringResource(R.string.cat_photo_credit, credit), fontSize = 10.5.sp, color = Color.White, maxLines = 2,
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp)
-                            .background(Color.Black.copy(alpha = .45f), RoundedCornerShape(6.dp))
-                            .clickable(enabled = safeUrl(data.imagePageUrl) != null) { safeUrl(data.imagePageUrl)?.let(uri::openUri) }
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
-                    )
-                }
-                IconButton(
-                    onClick = onBack,
-                    colors = IconButtonDefaults.iconButtonColors(containerColor = cs.surface.copy(alpha = .8f), contentColor = cs.onSurface),
-                    modifier = Modifier.padding(6.dp),
-                ) { Icon(WgIcons.Back, stringResource(R.string.cd_back)) }
             }
         }
         if (sp == null) {
@@ -279,6 +317,25 @@ fun CatalogueDetailScreen(
                 }
             }
         }
+        val shown = st.photos.ifEmpty { commonsFallback(data) }
+        if (shown.isNotEmpty()) {
+            item(key = "photo-credits") {
+                Column(Modifier.padding(horizontal = 16.dp)) {
+                    Section(stringResource(R.string.sec_photo_credits), WgIcons.Camera) {
+                        shown.forEachIndexed { i, p ->
+                            Text(
+                                "${i + 1}. ${p.credit}", style = MaterialTheme.typography.bodySmall,
+                                color = if (safeUrl(p.pageUrl) != null) cs.primary else cs.onSurface,
+                                modifier = Modifier.fillMaxWidth()
+                                    .clickable(enabled = safeUrl(p.pageUrl) != null) { safeUrl(p.pageUrl)?.let(uri::openUri) }
+                                    .padding(vertical = 4.dp),
+                            )
+                        }
+                        Muted(stringResource(R.string.cat_photo_note), Modifier.padding(top = 6.dp), small = true)
+                    }
+                }
+            }
+        }
         item(key = "sources") {
             Column(Modifier.padding(horizontal = 16.dp)) {
                 Section(stringResource(R.string.cat_sources), WgIcons.Book) {
@@ -299,6 +356,12 @@ fun CatalogueDetailScreen(
             }
         }
     }
+}
+
+/** Photo Commons de l'article Wikipédia (enrichissement), utilisée si aucune galerie n'a été trouvée. */
+private fun commonsFallback(d: Enrichment?): List<WebPhoto> {
+    val u = d?.imageUrl ?: return emptyList()
+    return listOf(WebPhoto(u, u, d.imageArtist.orEmpty(), d.imageLicense.orEmpty(), d.imagePageUrl, PhotoRepository.COMMONS))
 }
 
 @Composable

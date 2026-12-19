@@ -23,6 +23,9 @@ import androidx.compose.ui.unit.sp
 import com.worldgreen.app.R
 import com.worldgreen.app.data.catalogue.CatalogueHit
 import com.worldgreen.app.ui.components.LeafArt
+import com.worldgreen.app.ui.components.WebThumb
+import com.worldgreen.app.data.images.PhotoRepository
+import androidx.compose.foundation.layout.fillMaxSize
 import com.worldgreen.app.ui.components.Pill
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.theme.ScientificStyle
@@ -43,8 +46,13 @@ fun CatalogueListRow(hit: CatalogueHit, complete: Boolean, modifier: Modifier = 
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            LeafArt(hit.family, Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)))
-            Spacer(Modifier.width(10.dp))
+            // Vignette chargée quand la ligne devient visible (iNaturalist puis Wikipédia), feuille stylisée sinon.
+            WebThumb(
+                PhotoRepository.Kind.PLANT, hit.name,
+                Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)),
+                contentDescription = hit.name,
+            ) { LeafArt(hit.family, Modifier.fillMaxSize()) }
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(

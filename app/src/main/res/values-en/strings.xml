@@ -254,7 +254,7 @@
     <string name="food_empty_title">No food entries yet</string>
     <string name="food_empty_msg">Food entries are being written. They will appear here automatically.</string>
     <string name="food_no_match">No food matches this search.</string>
-    <string name="food_count_note">Values per 100 g, raw · food content in French only for now</string>
+    <string name="food_count_note">Values per 100 g, in the state shown on each entry · verified entries first, then the USDA FoodData Central and ANSES-CIQUAL tables</string>
     <string name="food_tool_compare">Compare</string>
     <string name="food_tool_compare_sub">2 foods side by side</string>
     <string name="food_tool_rank">Richest in…</string>
@@ -268,7 +268,8 @@
     <string name="fcat_cereals">Cereals</string>
     <string name="fcat_pulses">Pulses</string>
     <string name="fcat_nuts">Nuts &amp; seeds</string>
-    <string name="fcat_spices">Spices</string>
+    <string name="fcat_spices">Spices &amp; herbs</string>
+    <string name="fcat_mushrooms">Mushrooms</string>
     <string name="fcat_other">Other</string>
     <string name="fcat1_fruit">Fruit</string>
     <string name="fcat1_vegetable">Vegetable</string>
@@ -277,6 +278,7 @@
     <string name="fcat1_pulse">Pulse</string>
     <string name="fcat1_nuts">Nuts &amp; seeds</string>
     <string name="fcat1_spice">Spice</string>
+    <string name="fcat1_mushroom">Mushroom</string>
     <string name="fcat1_other">Food</string>
     <string name="food_missing">Food entry not found.</string>
     <string name="food_fr_only">Food content available in French only for now</string>
@@ -390,7 +392,7 @@
     <string name="cmp_swap">Swap</string>
     <string name="cmp_no_data">" (no data)"</string>
     <string name="cmp_empty">No values available for these two foods.</string>
-    <string name="cmp_note">Per 100 g of raw food. For each nutrient, the larger of the two values fills the bar; the bold value is the higher one. n/a: not available in the source.</string>
+    <string name="cmp_note">Per 100 g of food, in the state shown on each entry. For each nutrient, the larger of the two values fills the bar; the bold value is the higher one. n/a: not available in the source.</string>
     <string name="rank_title">Richest in…</string>
     <string name="rank_empty">No value available for this nutrient.</string>
     <string name="rank_ri">%1$s RI</string>
@@ -460,8 +462,8 @@
         <item quantity="other">%1$d values not available in the source (hidden) · professional mode shows them all.</item>
     </plurals>
     <plurals name="rank_count">
-        <item quantity="one">Per 100 g of raw food · %1$d food ranked</item>
-        <item quantity="other">Per 100 g of raw food · %1$d foods ranked</item>
+        <item quantity="one">Per 100 g · %1$d food ranked</item>
+        <item quantity="other">Per 100 g · %1$d foods ranked</item>
     </plurals>
     <plurals name="rank_missing">
         <item quantity="one">%1$d food without data for this nutrient (not ranked).</item>
@@ -552,4 +554,19 @@
     <string name="cont_7">Northern America</string>
     <string name="cont_8">Southern America</string>
     <string name="cont_9">Antarctica</string>
+    <string name="cat_photo_loading">Looking for photos…</string>
+    <string name="cat_photo_note">Openly licensed photos (iNaturalist, Wikimedia Commons), shown with their author’s name. Tap a credit to open the photo page.</string>
+    <string name="fstate_raw">Raw</string>
+    <string name="fstate_cooked">Cooked</string>
+    <string name="fstate_dried">Dried</string>
+    <string name="fstate_canned">Canned</string>
+    <string name="fstate_frozen">Frozen</string>
+    <string name="fstate_juice">Juice</string>
+    <string name="fstate_flour">Flour, processed</string>
+    <string name="fstate_other">Other preparation</string>
+    <string name="food_catalogue_preparing">Preparing the full food catalogue…</string>
+    <string name="rank_raw_only">Raw only</string>
+    <string name="rank_top">The top %1$d are shown.</string>
+    <string name="cmp_search">Search a food</string>
+    <string name="food_photo_web_note">Illustration found on Wikipedia for “%1$s” (it may show the plant or the food in another state).</string>
 </resources>

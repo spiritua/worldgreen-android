@@ -6,6 +6,10 @@ import com.worldgreen.app.data.FoodItem
 import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.data.PlantRepository
 import com.worldgreen.app.data.SettingsRepository
+import com.worldgreen.app.data.foods.FoodCatalogueRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -20,16 +24,27 @@ data class FoodDetailState(
     val all: List<FoodItem> = emptyList(),
 )
 
-class FoodDetailViewModel(repo: PlantRepository, private val settings: SettingsRepository, id: String) : ViewModel() {
+class FoodDetailViewModel(
+    repo: PlantRepository,
+    private val settings: SettingsRepository,
+    catalogue: FoodCatalogueRepository,
+    id: String,
+    lang: String,
+) : ViewModel() {
+    init { viewModelScope.launch { catalogue.load(lang) } }
+
+    /** Fiche enrichie (Room) ou fiche du catalogue complet (USDA / Ciqual) ; comparateur sur l'ensemble. */
     val state: StateFlow<FoodDetailState> =
-        combine(repo.observeFood(id), repo.observeFoods(), repo.observePlants()) { food, all, plants ->
+        combine(repo.observeFood(id), repo.observeFoods(), repo.observePlants(), catalogue.items) { food, enriched, plants, cat ->
+            val all = enriched + cat.orEmpty()
+            val f = food ?: cat?.firstOrNull { it.id == id }
             FoodDetailState(
-                loading = false,
-                food = food,
-                plant = food?.plantId?.let { pid -> plants.firstOrNull { it.id == pid } },
+                loading = food == null && cat == null,
+                food = f,
+                plant = f?.plantId?.let { pid -> plants.firstOrNull { it.id == pid } },
                 all = all,
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FoodDetailState())
+        }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FoodDetailState())
 
     val pro: StateFlow<Boolean> = settings.foodPro
     fun setPro(on: Boolean) = settings.setFoodPro(on)

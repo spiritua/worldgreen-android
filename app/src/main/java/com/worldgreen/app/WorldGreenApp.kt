@@ -1,15 +1,24 @@
 package com.worldgreen.app
 
 import android.app.Application
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.crossfade
 import com.worldgreen.app.ads.Ads
+import com.worldgreen.app.data.images.Net
 import com.worldgreen.app.di.AppContainer
+import okio.Path.Companion.toOkioPath
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
 
-class WorldGreenApp : Application() {
+class WorldGreenApp : Application(), SingletonImageLoader.Factory {
     lateinit var container: AppContainer
         private set
 
@@ -26,4 +35,21 @@ class WorldGreenApp : Application() {
         // TODO RGPD : appeler Ads.gatherConsent() depuis MainActivity puis initialiser seulement si consentement.
         Ads.initialize(this)
     }
+
+    /**
+     * Chargeur d'images Coil unique : client OkHttp partagé (User-Agent explicite), cache mémoire et
+     * cache disque de 200 Mo (vignettes et photos réutilisées hors ligne).
+     */
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
+        ImageLoader.Builder(context)
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { Net.client })) }
+            .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.20).build() }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(context.cacheDir.resolve("image_cache").toOkioPath())
+                    .maxSizeBytes(200L * 1024 * 1024)
+                    .build()
+            }
+            .crossfade(true)
+            .build()
 }

@@ -11,6 +11,7 @@ import com.worldgreen.app.data.model.PhotoCredit
 import com.worldgreen.app.data.model.Plante
 import com.worldgreen.app.domain.PlantFlags
 import com.worldgreen.app.domain.FoodCat
+import com.worldgreen.app.domain.FoodState
 import com.worldgreen.app.domain.flagsOf
 import com.worldgreen.app.domain.foodCatOf
 import kotlinx.coroutines.Dispatchers
@@ -38,13 +39,23 @@ data class PlantItem(
     val name: String get() = plante.displayName
 }
 
+/** Origine d'une fiche aliment. */
+enum class FoodOrigin { ENRICHED, USDA_SR, USDA_FOUNDATION, CIQUAL }
+
 /** Aliment prêt à afficher : fiche + catégorie normalisée + crédit photo (null = pas de photo). */
 data class FoodItem(
     val aliment: Aliment,
     val cat: FoodCat,
     val hasPhoto: Boolean,
     val credit: PhotoCredit?,
+    val origin: FoodOrigin = FoodOrigin.ENRICHED,
+    val state: FoodState = FoodState.ofText(aliment.etat),
+    /** Titre Wikipédia (anglais) pour la vignette en ligne des fiches du catalogue. */
+    val photoQuery: String? = null,
+    /** Texte normalisé (noms FR + EN, sans accents) pour la recherche ; null = règles des fiches enrichies. */
+    val searchText: String? = null,
 ) {
+    val isCatalogue: Boolean get() = origin != FoodOrigin.ENRICHED
     val id: String get() = aliment.id
     val name: String get() = aliment.displayName
     /** Id de la fiche plante liée (lien plante <-> aliment), ou null. */

@@ -81,6 +81,9 @@ import com.worldgreen.app.R
 import com.worldgreen.app.data.FoodItem
 import com.worldgreen.app.domain.FOOD_FILTER_CATS
 import com.worldgreen.app.domain.FoodCat
+import com.worldgreen.app.domain.FoodState
+import com.worldgreen.app.data.FoodOrigin
+import com.worldgreen.app.ui.food.stateLabel
 import com.worldgreen.app.domain.MatchVia
 import com.worldgreen.app.domain.PlantFilter
 import com.worldgreen.app.domain.hasComposition
@@ -160,7 +163,9 @@ fun HomeScreen(
     onOpenFamilies: () -> Unit = {},
 ) {
     val container = appContainer()
-    val vm: HomeViewModel = viewModel { HomeViewModel(container.plants, container.settings, container.catalogue) }
+    val lang = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+    val vm: HomeViewModel = viewModel { HomeViewModel(container.plants, container.settings, container.catalogue, container.foodCatalogue, lang) }
+    LaunchedEffect(lang) { vm.setLang(lang) }
     val state by vm.state.collectAsStateWithLifecycle()
     val query by vm.queryText.collectAsStateWithLifecycle()
     val food by vm.foodState.collectAsStateWithLifecycle()
@@ -544,7 +549,7 @@ private fun FoodsPage(
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
+            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
         ) {
             items(FOOD_FILTER_CATS, key = { it.name }) { c ->
                 val on = c in state.cats
@@ -555,6 +560,24 @@ private fun FoodsPage(
                     leadingIcon = {
                         Icon(if (on) WgIcons.Check else c.icon(), null, Modifier.size(18.dp), tint = if (on) cs.onSecondaryContainer else c.accent())
                     },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = chipColors(),
+                )
+            }
+        }
+        // États (cru, cuit, séché…) : filtre sur tout le catalogue.
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(bottom = 6.dp),
+        ) {
+            items(FoodState.entries, key = { "st-" + it.name }) { st ->
+                val on = st in state.states
+                FilterChip(
+                    selected = on,
+                    onClick = { vm.toggleState(st) },
+                    label = { Text(stateLabel(st), fontSize = 12.5.sp) },
+                    leadingIcon = if (on) ({ Icon(WgIcons.Check, null, Modifier.size(16.dp)) }) else null,
                     shape = RoundedCornerShape(8.dp),
                     colors = chipColors(),
                 )
@@ -595,6 +618,9 @@ private fun FoodsPage(
                                 style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                             )
                             Text(stringResource(R.string.food_count_note), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                            if (state.cataloguePreparing) {
+                                Text(stringResource(R.string.food_catalogue_preparing), style = MaterialTheme.typography.bodySmall, color = cs.primary)
+                            }
                         }
                     }
                     if (state.rows.isEmpty()) {
@@ -654,6 +680,7 @@ private fun catPluralRes(c: FoodCat): Int = when (c) {
     FoodCat.LEGUMINEUSE -> R.string.fcat_pulses
     FoodCat.NOIX -> R.string.fcat_nuts
     FoodCat.EPICE -> R.string.fcat_spices
+    FoodCat.CHAMPIGNON -> R.string.fcat_mushrooms
     FoodCat.AUTRE -> R.string.fcat_other
 }
 
@@ -701,6 +728,14 @@ private fun FoodCard(f: FoodItem, index: Int, modifier: Modifier, onOpen: (Strin
                 val sci = shortScientific(f.aliment.plante?.nomScientifique)
                 if (sci.isNotEmpty()) {
                     Text(sci, style = ScientificStyle.copy(fontSize = 13.sp), color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (f.isCatalogue) {
+                    // État clairement indiqué + table source.
+                    Text(
+                        stateLabel(f.state) + " · " + if (f.origin == FoodOrigin.CIQUAL) "Ciqual" else "USDA",
+                        fontSize = 11.5.sp, color = cs.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
                 }
                 val e = f.aliment.value("energie_kcal")
                 if (e != null) {

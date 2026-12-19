@@ -5,6 +5,7 @@ import com.worldgreen.app.data.PlantRepository
 import com.worldgreen.app.data.SettingsRepository
 import com.worldgreen.app.data.catalogue.CatalogueRepository
 import com.worldgreen.app.data.catalogue.OnlineEnrichment
+import com.worldgreen.app.data.images.PhotoRepository
 import com.worldgreen.app.data.local.AppDatabase
 import com.worldgreen.app.data.remote.PlantNetClient
 
@@ -19,4 +20,8 @@ class AppContainer(context: Context) {
     val catalogue: CatalogueRepository by lazy { CatalogueRepository(app) }
     /** Compléments en ligne facultatifs (Wikipédia / Commons / Wikidata), mis en cache. */
     val enrichment: OnlineEnrichment by lazy { OnlineEnrichment(app) }
+    /** Photos en ligne (iNaturalist puis Wikipédia/Commons), métadonnées en cache 6 semaines. */
+    val photos: PhotoRepository by lazy { PhotoRepository(app) }
+    /** Catalogue complet des aliments végétaux (USDA FoodData Central + Ciqual), lecture seule. */
+    val foodCatalogue: com.worldgreen.app.data.foods.FoodCatalogueRepository by lazy { com.worldgreen.app.data.foods.FoodCatalogueRepository(app) }
 }

@@ -1,23 +1,16 @@
 package com.worldgreen.app.data.catalogue
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.util.Log
-import com.worldgreen.app.BuildConfig
+import com.worldgreen.app.data.images.Net
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.security.MessageDigest
-import java.util.concurrent.TimeUnit
 
 /** Données publiques récupérées à la demande (Wikipédia / Wikimedia Commons / Wikidata), mises en cache. */
 data class Enrichment(
@@ -25,7 +18,8 @@ data class Enrichment(
     val summaryLang: String?,
     val pageTitle: String?,
     val pageUrl: String?,
-    val imageFile: String?,
+    /** URL https de la photo Commons (chargée et mise en cache par Coil). */
+    val imageUrl: String?,
     val imageArtist: String?,
     val imageLicense: String?,
     val imagePageUrl: String?,
@@ -34,7 +28,7 @@ data class Enrichment(
     val wikidataId: String?,
     val fetchedAt: Long,
 ) {
-    val isEmpty: Boolean get() = summary == null && imageFile == null && vernacularFr.isEmpty() && vernacularEn.isEmpty()
+    val isEmpty: Boolean get() = summary == null && imageUrl == null && vernacularFr.isEmpty() && vernacularEn.isEmpty()
 }
 
 /**
@@ -43,19 +37,10 @@ data class Enrichment(
  * Rien n'est inventé : seuls des contenus publics, avec leur crédit et leur licence, sont affichés.
  */
 class OnlineEnrichment(private val context: Context) {
-    private val http = OkHttpClient.Builder()
-        .connectTimeout(10, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
-        .build()
+    private val http get() = Net.client // User-Agent explicite ajouté par Net (exigé par Wikimedia)
     private val dir get() = File(context.filesDir, "enrich").apply { mkdirs() }
-    private val ua = "WorldGreen/${BuildConfig.VERSION_NAME} (Android; ${BuildConfig.APPLICATION_ID}) okhttp"
 
-    fun isOnline(): Boolean {
-        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
-        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-    }
+    fun isOnline(): Boolean = Net.isOnline(context)
 
     private fun key(name: String): String =
         MessageDigest.getInstance("SHA-1").digest(name.trim().lowercase().toByteArray())
@@ -80,21 +65,10 @@ class OnlineEnrichment(private val context: Context) {
         fresh
     }
 
-    fun loadImage(path: String?, maxPx: Int = 1080): Bitmap? {
-        val f = path?.let { File(it) }?.takeIf { it.exists() } ?: return null
-        return runCatching {
-            val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(f.path, o)
-            var s = 1
-            while (o.outWidth / (s * 2) >= maxPx || o.outHeight / (s * 2) >= maxPx) s *= 2
-            BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = s })
-        }.getOrNull()
-    }
-
     /* ------------------------------------------------------------------ réseau */
 
     private fun getJson(url: String): JSONObject? {
-        val req = Request.Builder().url(url).header("User-Agent", ua).header("Accept", "application/json").build()
+        val req = Request.Builder().url(url).header("Accept", "application/json").build()
         http.newCall(req).execute().use { r ->
             if (!r.isSuccessful) return null
             return JSONObject(r.body?.string() ?: return null)
@@ -161,14 +135,14 @@ class OnlineEnrichment(private val context: Context) {
         if (imageName == null) imageName = p18
 
         // 3. Photo : fichier Wikimedia Commons + auteur + licence.
-        var imgPath: String? = null
+        var imgUrl: String? = null
         var artist: String? = null
         var license: String? = null
         var imgPage: String? = null
         if (imageName != null) {
             val info = getJson(
                 "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo" +
-                    "&iiprop=url%7Cextmetadata&iiurlwidth=1080&titles=" + enc("File:$imageName"),
+                    "&iiprop=url%7Cextmetadata&iiurlwidth=960&titles=" + enc("File:$imageName"),
             )?.optJSONObject("query")?.optJSONObject("pages")?.let { pages ->
                 pages.keys().asSequence().mapNotNull { pages.optJSONObject(it)?.optJSONArray("imageinfo")?.optJSONObject(0) }.firstOrNull()
             }
@@ -179,34 +153,23 @@ class OnlineEnrichment(private val context: Context) {
                 imgPage = info.optString("descriptionurl").takeIf { it.startsWith("https://") }
                 val url = info.optString("thumburl").ifBlank { info.optString("url") }
                 // Une photo n'est gardée qu'avec sa licence (sinon on ne peut pas créditer correctement).
-                if (url.startsWith("https://") && license != null) imgPath = download(url, key(name) + ".img")
+                if (url.startsWith("https://") && license != null) imgUrl = url
             }
         }
 
         return Enrichment(
             summary = summary, summaryLang = sumLang, pageTitle = title, pageUrl = pageUrl,
-            imageFile = imgPath, imageArtist = artist, imageLicense = license, imagePageUrl = imgPage,
+            imageUrl = imgUrl, imageArtist = artist, imageLicense = license, imagePageUrl = imgPage,
             vernacularFr = vernFr.take(8), vernacularEn = vernEn.take(8), wikidataId = qid,
             fetchedAt = System.currentTimeMillis(),
         )
     }
 
-    private fun download(url: String, fileName: String): String? {
-        val host = runCatching { url.toHttpUrl().host }.getOrNull() ?: return null
-        if (!host.endsWith("wikimedia.org") && !host.endsWith("wikipedia.org")) return null
-        val req = Request.Builder().url(url).header("User-Agent", ua).build()
-        http.newCall(req).execute().use { r ->
-            if (!r.isSuccessful) return null
-            val body = r.body ?: return null
-            if (body.contentLength() > 8_000_000) return null
-            val f = File(dir, fileName)
-            f.outputStream().use { out -> body.byteStream().copyTo(out) }
-            return f.path
-        }
-    }
-
+    // BUG corrigé (photos absentes) : l'API summary ajoute désormais « ?utm_source=… » aux URL d'images.
+    // Le nom de fichier gardait cette chaîne, Commons répondait « fichier introuvable » et aucune photo
+    // n'était affichée. On retire la requête et le fragment avant d'extraire le nom.
     private fun fileNameOf(url: String): String? =
-        url.substringAfterLast('/').takeIf { it.isNotBlank() }?.let { runCatching { URLDecoder.decode(it, "UTF-8") }.getOrNull() }
+        url.substringBefore('?').substringBefore('#').substringAfterLast('/').takeIf { it.isNotBlank() }?.let { runCatching { URLDecoder.decode(it, "UTF-8") }.getOrNull() }
             ?.replace('_', ' ')
 
     private fun stripHtml(s: String): String =
@@ -217,7 +180,7 @@ class OnlineEnrichment(private val context: Context) {
 
     private fun toJson(e: Enrichment) = JSONObject().apply {
         put("summary", e.summary); put("summaryLang", e.summaryLang); put("pageTitle", e.pageTitle); put("pageUrl", e.pageUrl)
-        put("imageFile", e.imageFile); put("imageArtist", e.imageArtist); put("imageLicense", e.imageLicense)
+        put("v", CACHE_VERSION); put("imageUrl", e.imageUrl); put("imageArtist", e.imageArtist); put("imageLicense", e.imageLicense)
         put("imagePageUrl", e.imagePageUrl); put("vernacularFr", e.vernacularFr.joinToString("\n"))
         put("vernacularEn", e.vernacularEn.joinToString("\n")); put("wikidataId", e.wikidataId); put("fetchedAt", e.fetchedAt)
     }
@@ -225,8 +188,10 @@ class OnlineEnrichment(private val context: Context) {
     private fun fromJson(o: JSONObject): Enrichment {
         fun s(k: String) = if (o.isNull(k)) null else o.optString(k).takeIf { it.isNotEmpty() }
         fun l(k: String) = s(k)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
+        // Caches écrits avant la correction (sans « v ») : ignorés, pour refaire la recherche de photo.
+        if (o.optInt("v") != CACHE_VERSION) error("ancien cache")
         return Enrichment(
-            s("summary"), s("summaryLang"), s("pageTitle"), s("pageUrl"), s("imageFile")?.takeIf { File(it).exists() },
+            s("summary"), s("summaryLang"), s("pageTitle"), s("pageUrl"), s("imageUrl")?.takeIf { it.startsWith("https://") },
             s("imageArtist"), s("imageLicense"), s("imagePageUrl"), l("vernacularFr"), l("vernacularEn"), s("wikidataId"),
             o.optLong("fetchedAt"),
         )
@@ -235,5 +200,6 @@ class OnlineEnrichment(private val context: Context) {
     companion object {
         private const val TAG = "Enrichment"
         private const val WEEK = 7L * 24 * 3600 * 1000
+        private const val CACHE_VERSION = 2
     }
 }

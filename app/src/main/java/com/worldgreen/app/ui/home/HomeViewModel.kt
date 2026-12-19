@@ -7,6 +7,11 @@ import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.data.PlantRepository
 import com.worldgreen.app.data.SettingsRepository
 import com.worldgreen.app.domain.FoodCat
+import com.worldgreen.app.domain.FoodState
+import com.worldgreen.app.data.foods.FoodCatalogueRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
 import com.worldgreen.app.domain.MatchResult
 import com.worldgreen.app.domain.MatchVia
 import com.worldgreen.app.domain.PlantFilter
@@ -62,8 +67,12 @@ data class FoodUiState(
     val loading: Boolean = true,
     val query: String = "",
     val cats: Set<FoodCat> = emptySet(),
+    val states: Set<FoodState> = emptySet(),
+    /** Fiches enrichies (en tête) puis catalogue complet (USDA + Ciqual). */
     val all: List<FoodItem> = emptyList(),
     val rows: List<FoodItem> = emptyList(),
+    /** Le catalogue complet est encore en préparation (premier lancement). */
+    val cataloguePreparing: Boolean = false,
 ) {
     val total: Int get() = all.size
 }
@@ -75,6 +84,8 @@ class HomeViewModel(
     repo: PlantRepository,
     private val settings: SettingsRepository,
     private val catalogue: CatalogueRepository,
+    private val foodCatalogue: FoodCatalogueRepository,
+    lang: String,
 ) : ViewModel() {
     private val query = MutableStateFlow("")
     private val scope = MutableStateFlow(PlantScope.ALL)
@@ -86,6 +97,7 @@ class HomeViewModel(
     /** Texte de recherche Aliments (chaque vue garde sa propre recherche, comme dans le prototype). */
     val foodQueryText: StateFlow<String> = foodQuery
     private val foodCats = MutableStateFlow<Set<FoodCat>>(emptySet())
+    private val foodStates = MutableStateFlow<Set<FoodState>>(emptySet())
     /** Libellés affichés des catégories (FR/EN), fournis par l'écran : ils comptent aussi dans la recherche. */
     private val catLabels = MutableStateFlow<Map<FoodCat, String>>(emptyMap())
 
@@ -127,14 +139,28 @@ class HomeViewModel(
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
+    init { setLang(lang) }
+
+    /** Langue des noms du catalogue (rappelée après un changement de langue : le ViewModel survit). */
+    fun setLang(lang: String) { viewModelScope.launch { foodCatalogue.load(lang) } }
+
+    private data class FoodFilters(val q: String, val cats: Set<FoodCat>, val states: Set<FoodState>, val labels: Map<FoodCat, String>)
+
+    /** Fiches enrichies (vérifiées) en tête, puis le catalogue complet, déjà trié par la base. */
+    private val allFoods = combine(repo.observeFoods(), repo.ready, foodCatalogue.items) { foods, ready, cat ->
+        Triple(foods.sortedWith(compareBy(collator) { it.name }) + cat.orEmpty(), !ready && foods.isEmpty(), cat == null)
+    }
+
     val foodState: StateFlow<FoodUiState> =
-        combine(repo.observeFoods(), repo.ready, foodQuery, foodCats, catLabels) { foods, ready, q, cats, labels ->
-            val all = foods.sortedWith(compareBy(collator) { it.name })
-            val rows = all.filter { f ->
-                matchFood(f.aliment, labels[f.cat].orEmpty(), q) && (cats.isEmpty() || f.cat in cats)
+        combine(allFoods, combine(foodQuery, foodCats, foodStates, catLabels) { q, c, st, l -> FoodFilters(q, c, st, l) }) { (all, loading, preparing), f ->
+            val nq = CatalogueRepository.normalize(f.q)
+            val rows = all.filter { item ->
+                (f.cats.isEmpty() || item.cat in f.cats) &&
+                    (f.states.isEmpty() || item.state in f.states) &&
+                    (f.q.isBlank() || item.searchText?.contains(nq) ?: matchFood(item.aliment, f.labels[item.cat].orEmpty(), f.q))
             }
-            FoodUiState(loading = !ready && foods.isEmpty(), query = q, cats = cats, all = all, rows = rows)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FoodUiState())
+            FoodUiState(loading = loading, query = f.q, cats = f.cats, states = f.states, all = all, rows = rows, cataloguePreparing = preparing)
+        }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FoodUiState())
 
     fun setQuery(q: String) { query.value = q }
     fun toggle(f: PlantFilter) = filters.update { if (f in it) it - f else it + f }
@@ -143,7 +169,8 @@ class HomeViewModel(
 
     fun setFoodQuery(q: String) { foodQuery.value = q }
     fun toggleCat(c: FoodCat) = foodCats.update { if (c in it) it - c else it + c }
-    fun resetFoods() { foodQuery.value = ""; foodCats.value = emptySet() }
+    fun toggleState(s: FoodState) = foodStates.update { if (s in it) it - s else it + s }
+    fun resetFoods() { foodQuery.value = ""; foodCats.value = emptySet(); foodStates.value = emptySet() }
     fun setCatLabels(labels: Map<FoodCat, String>) { catLabels.value = labels }
 
     fun savePage(page: Int) { settings.homePage = page }

@@ -111,6 +111,8 @@ dependencies {
     implementation(libs.osmdroid.android)
     implementation(libs.play.services.location)
     implementation(libs.okhttp)
+    implementation(libs.coil.compose)       // vignettes / photos en ligne (iNaturalist, Wikimedia Commons)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.webkit) // vue 3D : WebView servie depuis les assets (WebViewAssetLoader)
 
     implementation(libs.rive.android)

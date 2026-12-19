@@ -31,6 +31,7 @@ object WgIcons {
     val Add: ImageVector by lazy { icon("add", "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z") }
     val Shield: ImageVector by lazy { icon("shield", "M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z") }
     val Info: ImageVector by lazy { icon("info", "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z") }
+    val Mushroom: ImageVector by lazy { icon("mushroom", "M12 3C6.48 3 2 6.58 2 11c0 .55.45 1 1 1h18c.55 0 1-.45 1-1 0-4.42-4.48-8-10-8zM9 13v6a3 3 0 0 0 6 0v-6z") }
     val Leaf: ImageVector by lazy { icon("leaf", "M6.05 8.05a7.007 7.007 0 0 0-.02 9.88c1.47-3.4 4.09-6.24 7.36-7.93A15.952 15.952 0 0 0 8.56 19.32a6.97 6.97 0 0 0 7.31-1.61C20.43 13.15 21 3 21 3S10.85 3.57 6.05 8.05z") }
     val Star: ImageVector by lazy { icon("star", "M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z") }
     val Pin: ImageVector by lazy { icon("pin", "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z") }

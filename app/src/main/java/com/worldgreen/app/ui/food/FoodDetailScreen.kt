@@ -89,6 +89,9 @@ import com.worldgreen.app.domain.value
 import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.EmptyState
 import com.worldgreen.app.ui.components.FoodPhoto
+import com.worldgreen.app.data.images.PhotoRepository
+import com.worldgreen.app.data.images.WebPhoto
+import androidx.compose.runtime.produceState
 import com.worldgreen.app.ui.components.KeyValues
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.components.PlantPhoto
@@ -126,6 +129,17 @@ private fun isEnglish(): Boolean = Locale.getDefault().language == "en"
 internal fun creditNote(c: PhotoCredit?): String =
     if (c?.fichier?.contains("unripe", ignoreCase = true) == true) stringResource(R.string.food_unripe) else ""
 
+/** Photo en ligne d'une fiche du catalogue (même recherche que la vignette ; cache partagé). */
+@Composable
+private fun webFoodPhoto(f: FoodItem): WebPhoto? {
+    val repo = appContainer().photos
+    val q = f.photoQuery.orEmpty()
+    val p by produceState(repo.peek(PhotoRepository.Kind.FOOD, q)?.first, q) {
+        if (q.length >= 2) value = repo.thumb(PhotoRepository.Kind.FOOD, q, q)
+    }
+    return p
+}
+
 /**
  * Fiche aliment (prototype renderFood). Aucune publicité sur cet écran.
  */
@@ -133,7 +147,8 @@ internal fun creditNote(c: PhotoCredit?): String =
 @Composable
 fun FoodDetailScreen(id: String, onBack: () -> Unit, onOpenPlant: (String) -> Unit, onOpenFood: (String) -> Unit) {
     val c = appContainer()
-    val vm: FoodDetailViewModel = viewModel(key = "food-$id") { FoodDetailViewModel(c.plants, c.settings, id) }
+    val lang = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+    val vm: FoodDetailViewModel = viewModel(key = "food-$id") { FoodDetailViewModel(c.plants, c.settings, c.foodCatalogue, id, lang) }
     val state by vm.state.collectAsStateWithLifecycle()
     val pro by vm.pro.collectAsStateWithLifecycle()
     var portion by rememberSaveable { mutableStateOf(false) }
@@ -171,6 +186,17 @@ private fun FoodHero(id: String, f: FoodItem?, canCompare: Boolean, onBack: () -
                 f, Modifier.fillMaxSize().sharedFoodPhoto(id), big = true,
                 contentDescription = stringResource(R.string.cd_photo_of, f.name),
             )
+            if (f.isCatalogue) {
+                webFoodPhoto(f)?.let { p ->
+                    Text(
+                        stringResource(R.string.cat_photo_credit, p.credit), fontSize = 10.5.sp, color = Color.White, maxLines = 2,
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp)
+                            .background(Color.Black.copy(alpha = .45f), RoundedCornerShape(6.dp))
+                            .clickable(enabled = safeUrl(p.pageUrl) != null) { safeUrl(p.pageUrl)?.let(uri::openUri) }
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                }
+            }
             f.credit?.let { cr ->
                 val txt = stringResource(R.string.photo_credit_short, cr.photographe.orEmpty(), cr.licence.orEmpty()) + creditNote(cr)
                 Text(
@@ -437,6 +463,15 @@ private fun ColumnScope.FoodBody(
                 listOfNotNull(cr.licence?.takeIf { it.isNotBlank() }, "Wikimedia Commons").joinToString(" · "),
                 icon = WgIcons.Camera,
             ) { url?.let(uri::openUri) }
+        }
+    }
+
+    // Crédit de la photo en ligne (fiches du catalogue)
+    if (f.isCatalogue) webFoodPhoto(f)?.let { p ->
+        Section(stringResource(R.string.sec_photo_credits), WgIcons.Camera) {
+            val url = safeUrl(p.pageUrl)
+            SourceRow(p.credit, url, null, icon = WgIcons.Camera) { url?.let(uri::openUri) }
+            Muted(stringResource(R.string.food_photo_web_note, f.photoQuery.orEmpty()), Modifier.padding(top = 6.dp), small = true)
         }
     }
 

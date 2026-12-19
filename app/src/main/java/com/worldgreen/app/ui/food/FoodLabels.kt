@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.worldgreen.app.R
 import com.worldgreen.app.domain.FoodCat
+import com.worldgreen.app.domain.FoodState
 import com.worldgreen.app.domain.NutGroup
 import com.worldgreen.app.domain.foodDecimals
 import java.text.NumberFormat
@@ -96,7 +97,23 @@ fun catLabel(c: FoodCat): String = stringResource(
         FoodCat.LEGUMINEUSE -> R.string.fcat1_pulse
         FoodCat.NOIX -> R.string.fcat1_nuts
         FoodCat.EPICE -> R.string.fcat1_spice
+        FoodCat.CHAMPIGNON -> R.string.fcat1_mushroom
         FoodCat.AUTRE -> R.string.fcat1_other
+    },
+)
+
+/** Libellé d'un état (filtres de la vue Aliments). */
+@Composable
+fun stateLabel(s: FoodState): String = stringResource(
+    when (s) {
+        FoodState.CRU -> R.string.fstate_raw
+        FoodState.CUIT -> R.string.fstate_cooked
+        FoodState.SECHE -> R.string.fstate_dried
+        FoodState.CONSERVE -> R.string.fstate_canned
+        FoodState.SURGELE -> R.string.fstate_frozen
+        FoodState.JUS -> R.string.fstate_juice
+        FoodState.FARINE -> R.string.fstate_flour
+        FoodState.AUTRE -> R.string.fstate_other
     },
 )
 

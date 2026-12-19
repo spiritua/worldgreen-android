@@ -7,13 +7,34 @@ import com.worldgreen.app.data.model.Aliment
 /** Catégories d'aliments : couleur d'accent (ARGB) du prototype. */
 enum class FoodCat(val color: Long) {
     FRUIT(0xFFE07B39), LEGUME(0xFF4E9A4C), TUBERCULE(0xFFA9794A), CEREALE(0xFFC99A2E),
-    LEGUMINEUSE(0xFF6E9B3A), NOIX(0xFF9A6B45), EPICE(0xFFC8463A), AUTRE(0xFF5E8C61),
+    LEGUMINEUSE(0xFF6E9B3A), NOIX(0xFF9A6B45), EPICE(0xFFC8463A), CHAMPIGNON(0xFF8A7560), AUTRE(0xFF5E8C61),
 }
 
-/** Catégories proposées en filtres (toutes sauf AUTRE), dans l'ordre du prototype. */
+/** État de l'aliment (cru, cuit, séché…), déduit du libellé officiel de la table source. */
+enum class FoodState(val code: String) {
+    CRU("cru"), CUIT("cuit"), SECHE("seche"), CONSERVE("conserve"), SURGELE("surgele"),
+    JUS("jus"), FARINE("farine"), AUTRE("autre");
+
+    companion object {
+        fun of(code: String?): FoodState = entries.firstOrNull { it.code == code } ?: AUTRE
+
+        /** État des fiches enrichies (texte libre « cru, pulpe… »). */
+        fun ofText(etat: String?): FoodState {
+            val e = norm(etat)
+            return when {
+                e.startsWith("cru") -> CRU
+                e.contains("cuit") || e.contains("bouilli") -> CUIT
+                e.contains("sec") || e.contains("seche") -> SECHE
+                else -> AUTRE
+            }
+        }
+    }
+}
+
+/** Catégories proposées en filtres, dans l'ordre du prototype (+ champignons et autres : algues…). */
 val FOOD_FILTER_CATS = listOf(
     FoodCat.FRUIT, FoodCat.LEGUME, FoodCat.TUBERCULE, FoodCat.CEREALE,
-    FoodCat.LEGUMINEUSE, FoodCat.NOIX, FoodCat.EPICE,
+    FoodCat.LEGUMINEUSE, FoodCat.NOIX, FoodCat.EPICE, FoodCat.CHAMPIGNON, FoodCat.AUTRE,
 )
 
 fun foodCatOf(categorie: String?): FoodCat {
@@ -26,6 +47,7 @@ fun foodCatOf(categorie: String?): FoodCat {
         c.startsWith("cereal") -> FoodCat.CEREALE
         c.contains("noix") || c.contains("graine") -> FoodCat.NOIX
         c.startsWith("epice") -> FoodCat.EPICE
+        c.startsWith("champignon") -> FoodCat.CHAMPIGNON
         else -> FoodCat.AUTRE
     }
 }

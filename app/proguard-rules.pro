@@ -1,6 +1,8 @@
 # Règles R8 de WorldGreen (release : isMinifyEnabled + isShrinkResources).
 # Les bibliothèques suivantes embarquent déjà leurs propres règles (consumer rules) :
-# kotlinx.serialization, Room, CameraX, Play Services (AdMob, UMP, localisation), OkHttp, androidx.webkit.
+# kotlinx.serialization, Room, CameraX, Play Services (AdMob, UMP, localisation), OkHttp, androidx.webkit,
+# Coil 3 (coil-compose, coil-network-okhttp). Les photos en ligne sont lues avec org.json (plateforme Android) :
+# aucune classe de l'appli n'est désérialisée par réflexion, rien à garder pour elles.
 # On ajoute uniquement ce qui relève du code de l'appli ou de bibliothèques sans règles complètes.
 
 # Traces de plantage lisibles (le fichier mapping.txt permet de les décoder)
@@ -41,3 +43,7 @@
 -dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
+
+# ---- Coil 3 / Okio : avertissements de classes optionnelles (Coil fournit ses règles) ----
+-dontwarn coil3.**
+-dontwarn okio.**
