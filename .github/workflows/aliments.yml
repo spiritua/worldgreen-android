@@ -62,7 +62,7 @@ jobs:
         run: |
           python3 scripts/build_aliments.py \
             --sr /tmp/src/sr.zip --foundation /tmp/src/foundation.zip --ciqual /tmp/src/ciqual.zip \
-            --foundation-version "$FND_VERSION" \
+            --foundation-version "$FND_VERSION" --thumbs \
             --out app/src/main/assets/aliments_catalogue --work /tmp/alwork
           ls -la app/src/main/assets/aliments_catalogue
           cat app/src/main/assets/aliments_catalogue/aliments.properties

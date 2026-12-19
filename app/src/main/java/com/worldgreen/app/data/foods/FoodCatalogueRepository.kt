@@ -5,6 +5,8 @@ import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import com.worldgreen.app.data.FoodItem
 import com.worldgreen.app.data.FoodOrigin
+import com.worldgreen.app.data.images.PhotoRepository
+import com.worldgreen.app.data.images.WebPhoto
 import com.worldgreen.app.data.model.Aliment
 import com.worldgreen.app.data.model.Source
 import com.worldgreen.app.data.model.SourceComposition
@@ -37,6 +39,7 @@ private class FoodRow(
     val wiki: String?,
     val norm: String,
     val values: Map<String, Double>,
+    val photo: WebPhoto? = null,
 )
 
 private class SourceInfo(val title: String, val url: String, val license: String, val licenseUrl: String, val version: String, val citation: String)
@@ -110,15 +113,31 @@ class FoodCatalogueRepository(private val context: Context) {
             sources = src
             val keys = FOOD_NUTRIENTS.map { it.key }
             val out = ArrayList<FoodRow>(6000)
-            d.rawQuery("SELECT src, code, ndb, name_fr, name_en, cat, etat, wiki, norm, ${keys.joinToString()} FROM food", null).use { c ->
+            // Vignette précalculée (Wikipédia / Commons, scripts/build_aliments.py --thumbs), si la base l'a.
+            val hasPhoto = d.rawQuery("PRAGMA table_info(food)", null).use { c ->
+                var found = false
+                while (c.moveToNext()) if (c.getString(1) == "photo_thumb") found = true
+                found
+            }
+            val photoCols = if (hasPhoto) "photo_thumb, photo_url, photo_author, photo_license, photo_page"
+                else "NULL, NULL, NULL, NULL, NULL"
+            d.rawQuery("SELECT src, code, ndb, name_fr, name_en, cat, etat, wiki, norm, $photoCols, ${keys.joinToString()} FROM food", null).use { c ->
                 while (c.moveToNext()) {
                     val values = HashMap<String, Double>(keys.size)
-                    keys.forEachIndexed { i, k -> if (!c.isNull(9 + i)) values[k] = c.getDouble(9 + i) }
+                    keys.forEachIndexed { i, k -> if (!c.isNull(14 + i)) values[k] = c.getDouble(14 + i) }
+                    fun str(i: Int) = if (c.isNull(i)) null else c.getString(i)?.takeIf { it.isNotBlank() }
+                    val thumb = str(9)?.takeIf { it.startsWith("https://") }
+                    val big = str(10)?.takeIf { it.startsWith("https://") }
+                    val author = str(11)
+                    val license = str(12)
+                    val photo = if (thumb != null && big != null && author != null && license != null)
+                        WebPhoto(thumb, big, author, license, str(13)?.takeIf { it.startsWith("https://") }, PhotoRepository.COMMONS)
+                    else null
                     out += FoodRow(
                         src = c.getString(0), code = c.getString(1), ndb = c.getString(2)?.takeIf { it.isNotBlank() },
                         nameFr = c.getString(3)?.takeIf { it.isNotBlank() }, nameEn = c.getString(4)?.takeIf { it.isNotBlank() },
                         cat = c.getString(5), etat = c.getString(6), wiki = c.getString(7)?.takeIf { it.isNotBlank() },
-                        norm = c.getString(8).orEmpty(), values = values,
+                        norm = c.getString(8).orEmpty(), values = values, photo = photo,
                     )
                 }
             }
@@ -168,7 +187,7 @@ class FoodCatalogueRepository(private val context: Context) {
         )
         return FoodItem(
             aliment = a, cat = foodCatOf(r.cat), hasPhoto = false, credit = null, origin = origin, state = state,
-            photoQuery = r.wiki, searchText = r.norm + " " + CatalogueRepository.normalize(stateLabel(state, true) + " " + stateLabel(state, false)),
+            photoQuery = r.wiki, photo = r.photo, searchText = r.norm + " " + CatalogueRepository.normalize(stateLabel(state, true) + " " + stateLabel(state, false)),
         )
     }
 

@@ -38,16 +38,16 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
 
     /**
      * Chargeur d'images Coil unique : client OkHttp partagé (User-Agent explicite), cache mémoire et
-     * cache disque de 200 Mo (vignettes et photos réutilisées hors ligne).
+     * cache disque de 300 Mo (vignettes et photos réutilisées hors ligne).
      */
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
-            .components { add(OkHttpNetworkFetcherFactory(callFactory = { Net.client })) }
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { Net.imageClient })) }
             .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.20).build() }
             .diskCache {
                 DiskCache.Builder()
                     .directory(context.cacheDir.resolve("image_cache").toOkioPath())
-                    .maxSizeBytes(200L * 1024 * 1024)
+                    .maxSizeBytes(300L * 1024 * 1024)
                     .build()
             }
             .crossfade(true)

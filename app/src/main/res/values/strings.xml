@@ -572,7 +572,7 @@
     <string name="cont_8">Amérique du Sud et centrale</string>
     <string name="cont_9">Antarctique</string>
     <string name="cat_photo_loading">Recherche de photos…</string>
-    <string name="cat_photo_note">Photos sous licence libre (iNaturalist, Wikimedia Commons), affichées avec le nom de leur auteur. Touchez un crédit pour ouvrir la page de la photo.</string>
+    <string name="cat_photo_note">Photos sous licence libre (iNaturalist, Wikimedia Commons, GBIF), affichées avec le nom de leur auteur. Touchez un crédit pour ouvrir la page de la photo.</string>
     <string name="fstate_raw">Cru</string>
     <string name="fstate_cooked">Cuit</string>
     <string name="fstate_dried">Séché</string>
@@ -588,4 +588,6 @@
     <string name="food_photo_web_note">Photo d\'illustration trouvée sur Wikipédia pour « %1$s » (peut montrer la plante ou l\'aliment dans un autre état).</string>
     <string name="food_source_note_catalogue">Toutes les valeurs du tableau viennent de cette table, pour 100 g d\'aliment dans l\'état indiqué (%1$s), sans calcul ni complément.</string>
     <string name="food_pro_note_catalogue">État : %1$s. n.d. : non disponible dans la source.</string>
+    <string name="photo_kind_herbarium">Planche d’herbier</string>
+    <string name="photo_kind_illustration">Illustration ancienne</string>
 </resources>

@@ -555,7 +555,7 @@
     <string name="cont_8">Southern America</string>
     <string name="cont_9">Antarctica</string>
     <string name="cat_photo_loading">Looking for photos…</string>
-    <string name="cat_photo_note">Openly licensed photos (iNaturalist, Wikimedia Commons), shown with their author’s name. Tap a credit to open the photo page.</string>
+    <string name="cat_photo_note">Openly licensed photos (iNaturalist, Wikimedia Commons, GBIF), shown with their author’s name. Tap a credit to open the photo page.</string>
     <string name="fstate_raw">Raw</string>
     <string name="fstate_cooked">Cooked</string>
     <string name="fstate_dried">Dried</string>
@@ -571,4 +571,6 @@
     <string name="food_photo_web_note">Illustration found on Wikipedia for “%1$s” (it may show the plant or the food in another state).</string>
     <string name="food_source_note_catalogue">All values in the table come from this source table, per 100 g of food in the state shown (%1$s), with nothing calculated or added.</string>
     <string name="food_pro_note_catalogue">State: %1$s. n/a: not available in the source.</string>
+    <string name="photo_kind_herbarium">Herbarium specimen</string>
+    <string name="photo_kind_illustration">Historical illustration</string>
 </resources>

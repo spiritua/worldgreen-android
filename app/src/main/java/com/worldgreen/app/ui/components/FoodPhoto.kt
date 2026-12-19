@@ -49,15 +49,19 @@ fun FoodCat.accent(): Color = Color(color)
  */
 @Composable
 fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = false, contentDescription: String? = null) {
-    // Fiches du catalogue (USDA / Ciqual) : vignette Wikipédia/Commons chargée quand elle devient visible.
+    // Fiches du catalogue (USDA / Ciqual) : vignette précalculée chargée directement (pas d'API dans les listes) ;
+    // sans photo précalculée, la grande photo de la fiche tente encore une recherche Wikipédia en dernier recours.
     if (food.isCatalogue) {
-        val q = food.photoQuery
-        if (big) {
+        val p = food.photo
+        if (p != null) {
+            Box(modifier) {
+                FoodArt(food.cat, Modifier.fillMaxSize())
+                WebImage(if (big) p.url else p.thumbUrl, contentDescription, Modifier.fillMaxSize())
+            }
+        } else if (big) {
             FoodWebHero(food, modifier, contentDescription)
         } else {
-            WebThumb(PhotoRepository.Kind.FOOD, q, modifier, wikiTitle = q, contentDescription = contentDescription) {
-                FoodArt(food.cat, Modifier.fillMaxSize())
-            }
+            FoodArt(food.cat, modifier)
         }
         return
     }

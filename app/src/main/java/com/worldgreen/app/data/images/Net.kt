@@ -6,6 +6,7 @@ import android.net.NetworkCapabilities
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
@@ -24,6 +25,16 @@ object Net {
             .addInterceptor { chain ->
                 chain.proceed(chain.request().newBuilder().header("User-Agent", USER_AGENT).build())
             }
+            .build()
+    }
+
+    /**
+     * Client des images (Coil) : même configuration, mais jusqu'à 16 téléchargements simultanés par serveur
+     * (5 par défaut dans OkHttp) pour que toutes les vignettes visibles arrivent d'un coup.
+     */
+    val imageClient: OkHttpClient by lazy {
+        client.newBuilder()
+            .dispatcher(Dispatcher().apply { maxRequests = 48; maxRequestsPerHost = 16 })
             .build()
     }
 

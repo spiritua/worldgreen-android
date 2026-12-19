@@ -1,5 +1,7 @@
 package com.worldgreen.app.ui.catalogue
 
+import com.worldgreen.app.ui.components.PrefetchImages
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -143,6 +145,10 @@ fun FamilyScreen(id: Long, name: String, onBack: () -> Unit, onOpenSpecies: (Lon
     }
     Column(Modifier.fillMaxSize().touchRipple()) {
         BackBar(name, total?.let { pluralStringResource(R.plurals.species_count, it, formatInt(it)) }, onBack)
+        PrefetchImages(
+            lastVisible = { list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 },
+            urlAt = { i -> items.getOrNull(i)?.photo?.thumbUrl },
+        )
         LazyColumn(
             state = list,
             contentPadding = PaddingValues(16.dp),

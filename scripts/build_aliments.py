@@ -495,6 +495,123 @@ def load_ciqual(path: str) -> tuple[list[dict], str]:
 # ---------------------------------------------------------------------------------------- base
 
 
+# ---------------------------------------------------------------------------------------- vignettes
+
+WIKI_UA = "WorldGreen/1.0 (github.com/spiritua/worldgreen-android)"
+
+
+def _wiki_api(host: str, params: dict) -> dict:
+    import json
+    import urllib.parse
+    import urllib.request
+    params = dict(params, format="json", formatversion="2", maxlag="5")
+    body = urllib.parse.urlencode(params).encode()
+    for i in range(6):
+        try:
+            req = urllib.request.Request(f"https://{host}/w/api.php", data=body, headers={"User-Agent": WIKI_UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            if data.get("error", {}).get("code") == "maxlag":
+                time.sleep(5 * (i + 1)); continue
+            return data
+        except Exception as e:  # réseau : nouvel essai
+            print(f"  {host} : {type(e).__name__}, nouvel essai", flush=True)
+            time.sleep(5 * (i + 1))
+    return {}
+
+
+def _singular(t: str) -> str:
+    w = t.split()
+    last = w[-1]
+    if last.endswith("ies"):
+        last = last[:-3] + "y"
+    elif last.endswith(("oes", "ches", "shes")):
+        last = last[:-2]
+    elif last.endswith("s") and not last.endswith("ss"):
+        last = last[:-1]
+    return " ".join(w[:-1] + [last])
+
+
+def fetch_thumbs(rows: list[dict]) -> None:
+    """Vignette Wikipédia (image principale libre de l'article anglais) + auteur et licence du fichier (Commons).
+
+    Requêtes groupées par 50 titres. Ne garde que des fichiers sous licence libre avec auteur connu
+    (même contrôle que scripts/photo_complements.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from photo_complements import commons_license
+    cands: dict[int, list[str]] = {}
+    titles: set[str] = set()
+    for i, r in enumerate(rows):
+        lst = []
+        for t in (r.get("wiki"), r.get("wiki") and _singular(r["wiki"])):
+            if t and t not in lst:
+                lst.append(t[:1].upper() + t[1:])
+        cands[i] = lst
+        titles.update(lst)
+    titles_l = sorted(titles)
+    page_of: dict[str, dict] = {}          # titre demandé -> {file, thumb}
+    for k in range(0, len(titles_l), 50):
+        chunk = titles_l[k:k + 50]
+        d = _wiki_api("en.wikipedia.org", {
+            "action": "query", "prop": "pageimages|pageprops", "piprop": "thumbnail|name", "pithumbsize": "330",
+            "pilicense": "free", "ppprop": "disambiguation", "redirects": "1", "titles": "|".join(chunk)})
+        q = d.get("query", {})
+        back: dict[str, str] = {}
+        for t in chunk:
+            back[t] = t
+        alias = {}
+        for n in q.get("normalized", []) + q.get("redirects", []):
+            alias[n["from"]] = n["to"]
+        def final(t):
+            seen = 0
+            while t in alias and seen < 5:
+                t = alias[t]; seen += 1
+            return t
+        pages = {p.get("title"): p for p in q.get("pages", [])}
+        for t in chunk:
+            p = pages.get(final(t))
+            if not p or p.get("missing") or "disambiguation" in (p.get("pageprops") or {}):
+                continue
+            if p.get("pageimage") and (p.get("thumbnail") or {}).get("source"):
+                page_of[t] = dict(file=p["pageimage"], thumb=p["thumbnail"]["source"], article=p["title"])
+        time.sleep(0.3)
+    files = sorted({v["file"] for v in page_of.values()})
+    info: dict[str, dict] = {}
+    for host in ("commons.wikimedia.org", "en.wikipedia.org"):
+        todo = [f for f in files if f not in info]
+        for k in range(0, len(todo), 50):
+            chunk = todo[k:k + 50]
+            d = _wiki_api(host, {
+                "action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": "960",
+                "iiextmetadatafilter": "LicenseShortName|Artist|Credit|NonFree|UsageTerms",
+                "titles": "|".join("File:" + f for f in chunk)})
+            q = d.get("query", {})
+            norm = {n["to"]: n["from"] for n in q.get("normalized", [])}
+            for p in q.get("pages", []):
+                ii = (p.get("imageinfo") or [None])[0]
+                if not ii:
+                    continue
+                title = norm.get(p["title"], p["title"])
+                name = title.split(":", 1)[1].replace(" ", "_")
+                ok = commons_license(ii.get("extmetadata") or {})
+                if ok:
+                    info[name] = dict(license=ok[0], author=ok[1], big=ii.get("thumburl") or ii.get("url"),
+                                      page=ii.get("descriptionurl"))
+            time.sleep(0.3)
+    n = 0
+    for i, r in enumerate(rows):
+        for t in cands[i]:
+            pg = page_of.get(t)
+            inf = pg and info.get(pg["file"].replace(" ", "_"))
+            if inf and inf.get("big", "").startswith("https://") and pg["thumb"].startswith("https://"):
+                r.update(photo_thumb=pg["thumb"], photo_url=inf["big"], photo_author=inf["author"],
+                         photo_license=inf["license"], photo_page=inf["page"])
+                n += 1
+                break
+    print(f"Vignettes Wikipédia : {n}/{len(rows)} aliments ({len(page_of)} articles illustrés, "
+          f"{len(info)}/{len(files)} fichiers libres avec auteur)", flush=True)
+
+
 def build_db(rows: list[dict], path: str, versions: dict[str, str]):
     if os.path.exists(path):
         os.remove(path)
@@ -511,6 +628,7 @@ def build_db(rows: list[dict], path: str, versions: dict[str, str]):
             name_fr TEXT, name_en TEXT,
             cat TEXT NOT NULL, etat TEXT NOT NULL, wiki TEXT,
             norm TEXT NOT NULL,
+            photo_thumb TEXT, photo_url TEXT, photo_author TEXT, photo_license TEXT, photo_page TEXT,
             {cols}
         );
     """)
@@ -518,9 +636,11 @@ def build_db(rows: list[dict], path: str, versions: dict[str, str]):
     for i, r in enumerate(rows, start=1):
         text = norm(" ".join(x for x in (r["name_fr"], r["name_en"]) if x))
         db.execute(
-            f"INSERT INTO food(id, src, code, ndb, name_fr, name_en, cat, etat, wiki, norm, {', '.join(FIELDS)}) "
-            f"VALUES ({', '.join(['?'] * (10 + len(FIELDS)))})",
-            [i, r["src"], r["code"], r["ndb"], r["name_fr"], r["name_en"], r["cat"], r["etat"], r["wiki"], text]
+            f"INSERT INTO food(id, src, code, ndb, name_fr, name_en, cat, etat, wiki, norm, photo_thumb, photo_url, "
+            f"photo_author, photo_license, photo_page, {', '.join(FIELDS)}) "
+            f"VALUES ({', '.join(['?'] * (15 + len(FIELDS)))})",
+            [i, r["src"], r["code"], r["ndb"], r["name_fr"], r["name_en"], r["cat"], r["etat"], r["wiki"], text,
+             r.get("photo_thumb"), r.get("photo_url"), r.get("photo_author"), r.get("photo_license"), r.get("photo_page")]
             + [r[k] for k in FIELDS],
         )
     db.execute("CREATE INDEX food_norm ON food(norm)")
@@ -545,6 +665,7 @@ def main():
     ap.add_argument("--work", default="/tmp/aliments-work")
     ap.add_argument("--foundation-version", default="")
     ap.add_argument("--max-mb", type=float, default=15.0)
+    ap.add_argument("--thumbs", action="store_true", help="précalculer les vignettes Wikipédia/Commons")
     a = ap.parse_args()
 
     t0 = time.time()
@@ -563,6 +684,9 @@ def main():
         print(f"  {k[0]:9s} {k[1]:12s} {stats[k]}")
     print("États :", dict(Counter(r["etat"] for r in rows)))
 
+    if a.thumbs:
+        fetch_thumbs(rows)
+    with_photo = sum(1 for r in rows if r.get("photo_thumb"))
     os.makedirs(a.work, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)
     db_path = os.path.join(a.work, "aliments.db")
@@ -580,7 +704,7 @@ def main():
     version = f"{time.strftime('%Y-%m-%d')}-{len(rows)}-{gz}"
     with open(os.path.join(a.out, "aliments.properties"), "w", encoding="utf-8") as f:
         f.write(f"schema={SCHEMA_VERSION}\nversion={version}\ncount={len(rows)}\n"
-                f"usda_sr={len(sr)}\nusda_foundation={len(fnd)}\nciqual={len(cq)}\n"
+                f"usda_sr={len(sr)}\nusda_foundation={len(fnd)}\nciqual={len(cq)}\nwith_photo={with_photo}\n"
                 f"raw_bytes={raw}\ngz_bytes={gz}\nfile=aliments.db.gz\n")
     print(f"Base : {raw} octets, compressée {gz} octets, {len(rows)} fiches, {time.time() - t0:.0f} s")
 

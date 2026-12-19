@@ -1,5 +1,8 @@
 package com.worldgreen.app.ui.home
 
+import com.worldgreen.app.ui.components.PrefetchAll
+import com.worldgreen.app.ui.components.PrefetchImages
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -336,6 +339,7 @@ private fun PlantsPage(
     val context = LocalContext.current
     val ready = state.catalogueReady
     val catRows = state.catalogueRows
+    PrefetchAll(catRows.mapNotNull { it.hit.photo?.thumbUrl })
     val searching = state.query.isNotBlank()
     Column(Modifier.fillMaxSize()) {
         CatalogueProgress(state.catalogue)
@@ -587,7 +591,14 @@ private fun FoodsPage(
             when {
                 state.loading -> Unit
                 state.total == 0 -> EmptyState(WgIcons.Eat, stringResource(R.string.food_empty_title), stringResource(R.string.food_empty_msg))
-                else -> LazyVerticalGrid(
+                else -> {
+                PrefetchImages(
+                    // 2 en-têtes avant les cartes : l'index de grille est décalé de 2 ; préchargement 3 rangées d'avance.
+                    lastVisible = { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) - 2 },
+                    urlAt = { i -> state.rows.getOrNull(i)?.photo?.thumbUrl },
+                    ahead = 12,
+                )
+                LazyVerticalGrid(
                     columns = GridCells.Fixed(2),
                     state = grid,
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
@@ -633,6 +644,7 @@ private fun FoodsPage(
                     itemsIndexed(state.rows, key = { _, f -> f.id }) { i, f ->
                         FoodCard(f, i, Modifier.animateItem().windCard(wind, i), onOpen)
                     }
+                }
                 }
             }
         }

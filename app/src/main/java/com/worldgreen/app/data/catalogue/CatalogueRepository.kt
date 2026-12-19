@@ -3,6 +3,7 @@ package com.worldgreen.app.data.catalogue
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
+import com.worldgreen.app.data.images.WebPhoto
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,6 +28,8 @@ data class CatalogueHit(
     val family: String,
     /** Trouvée par un synonyme (et non par son nom accepté). */
     val viaSynonym: Boolean = false,
+    /** Photo principale précalculée (null : aucune photo libre connue). */
+    val photo: WebPhoto? = null,
 )
 
 data class FamilyRow(val id: Long, val name: String, val count: Int)
@@ -75,6 +78,13 @@ class CatalogueRepository(private val context: Context) {
     private val prefs get() = context.getSharedPreferences("catalogue", Context.MODE_PRIVATE)
     private var familyCache: List<FamilyRow>? = null
     private var regionCache: Map<String, Region>? = null
+    /** La base contient les photos précalculées (schéma 2). */
+    @Volatile private var hasPhotos = false
+
+    /** Colonnes de la photo principale (à joindre avec [PHOTO_JOIN]) ; NULL si la base n'a pas de photos. */
+    private val photoCols get() = if (hasPhotos) "p.src, p.pid, p.ref, p.w, l.label, a.name, p.kind"
+        else "NULL, NULL, NULL, NULL, NULL, NULL, NULL"
+    private val photoJoin get() = if (hasPhotos) PHOTO_JOIN else ""
 
     /** À appeler au démarrage (tâche de fond). Sans effet si déjà prêt. */
     suspend fun prepare(): Unit = lock.withLock {
@@ -93,6 +103,8 @@ class CatalogueRepository(private val context: Context) {
                     prefs.edit().putString(KEY_VERSION, version).apply()
                 }
                 val d = SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS)
+                hasPhotos = d.rawQuery("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'photo'", null)
+                    .use { it.moveToFirst() }
                 db = d
                 val meta = HashMap<String, String>()
                 d.rawQuery("SELECT key, value FROM meta", null).use { c -> while (c.moveToNext()) meta[c.getString(0)] = c.getString(1) }
@@ -150,14 +162,14 @@ class CatalogueRepository(private val context: Context) {
             if (out.size >= limit) break
             runCatching {
                 d.rawQuery(
-                    "SELECT s.id, s.name, s.author, COALESCE(f.name, '') FROM species_fts x " +
-                        "JOIN species s ON s.id = x.docid LEFT JOIN family f ON f.id = s.family_id " +
+                    "SELECT s.id, s.name, s.author, COALESCE(f.name, ''), $photoCols FROM species_fts x " +
+                        "JOIN species s ON s.id = x.docid LEFT JOIN family f ON f.id = s.family_id $photoJoin " +
                         "WHERE species_fts MATCH ? LIMIT ?",
                     arrayOf(match, (limit - out.size + 20).toString()),
                 ).use { c ->
                     while (c.moveToNext() && out.size < limit) {
                         val id = c.getLong(0)
-                        if (id !in out) out[id] = CatalogueHit(id, c.getString(1), c.getString(2), c.getString(3), viaSyn)
+                        if (id !in out) out[id] = CatalogueHit(id, c.getString(1), c.getString(2), c.getString(3), viaSyn, photoAt(c, 4))
                     }
                 }
             }.onFailure { Log.w(TAG, "recherche « $match »", it) }
@@ -179,10 +191,10 @@ class CatalogueRepository(private val context: Context) {
         val d = requireDb() ?: return@withContext emptyList()
         val out = ArrayList<CatalogueHit>(limit)
         d.rawQuery(
-            "SELECT s.id, s.name, s.author, f.name FROM species s JOIN family f ON f.id = s.family_id " +
+            "SELECT s.id, s.name, s.author, f.name, $photoCols FROM species s JOIN family f ON f.id = s.family_id $photoJoin " +
                 "WHERE s.family_id = ? ORDER BY s.id LIMIT ? OFFSET ?",
             arrayOf(familyId.toString(), limit.toString(), offset.toString()),
-        ).use { c -> while (c.moveToNext()) out += CatalogueHit(c.getLong(0), c.getString(1), c.getString(2), c.getString(3)) }
+        ).use { c -> while (c.moveToNext()) out += CatalogueHit(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), photo = photoAt(c, 4)) }
         out
     }
 
@@ -221,6 +233,28 @@ class CatalogueRepository(private val context: Context) {
         }
     }
 
+    /** Toutes les photos précalculées d'une espèce (fiche / galerie), dans l'ordre. */
+    suspend fun photos(id: Long): List<WebPhoto> = withContext(Dispatchers.IO) {
+        val d = requireDb() ?: return@withContext emptyList()
+        if (!hasPhotos) return@withContext emptyList()
+        val out = ArrayList<WebPhoto>(5)
+        d.rawQuery(
+            "SELECT p.src, p.pid, p.ref, p.w, l.label, a.name, p.kind FROM photo p " +
+                "JOIN license l ON l.id = p.lic JOIN author a ON a.id = p.author WHERE p.species_id = ? ORDER BY p.rank",
+            arrayOf(id.toString()),
+        ).use { c -> while (c.moveToNext()) photoAt(c, 0)?.let(out::add) }
+        out
+    }
+
+    private fun photoAt(c: android.database.Cursor, i: Int): WebPhoto? {
+        if (c.isNull(i) || c.isNull(i + 4) || c.isNull(i + 5)) return null
+        return CataloguePhotos.build(
+            src = c.getInt(i), pid = if (c.isNull(i + 1)) null else c.getLong(i + 1),
+            ref = if (c.isNull(i + 2)) null else c.getString(i + 2), width = if (c.isNull(i + 3)) null else c.getInt(i + 3),
+            license = c.getString(i + 4), author = c.getString(i + 5), kind = c.getInt(i + 6),
+        )
+    }
+
     private fun regions(d: SQLiteDatabase): Map<String, Region> {
         regionCache?.let { return it }
         val m = HashMap<String, Region>(400)
@@ -234,6 +268,8 @@ class CatalogueRepository(private val context: Context) {
         private const val TAG = "Catalogue"
         private const val ASSET_DIR = "catalogue"
         private const val KEY_VERSION = "extracted_version"
+        private const val PHOTO_JOIN = "LEFT JOIN photo p ON p.species_id = s.id AND p.rank = 0 " +
+            "LEFT JOIN license l ON l.id = p.lic LEFT JOIN author a ON a.id = p.author"
 
         /** Même normalisation que scripts/build_catalogue.py (minuscules, sans accents, alphanumérique). */
         fun normalize(s: String): String {

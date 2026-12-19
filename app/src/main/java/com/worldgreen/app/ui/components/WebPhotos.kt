@@ -8,7 +8,13 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
+import coil3.request.CachePolicy
+import kotlinx.coroutines.flow.distinctUntilChanged
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.worldgreen.app.data.images.PhotoRepository
@@ -39,6 +45,37 @@ fun WebThumb(
     Box(modifier) {
         placeholder()
         photo?.let { WebImage(it.thumbUrl, contentDescription, Modifier.fillMaxSize()) }
+    }
+}
+
+/**
+ * Préchargement : dès que la dernière ligne visible change, télécharge (cache disque de Coil, en parallèle) les
+ * vignettes des [ahead] éléments suivants, pour qu'elles s'affichent d'un coup pendant le défilement.
+ */
+@Composable
+fun PrefetchImages(lastVisible: () -> Int, urlAt: (Int) -> String?, ahead: Int = 20) {
+    val context = LocalContext.current
+    val requested = remember { HashSet<String>() }
+    LaunchedEffect(Unit) {
+        val loader = SingletonImageLoader.get(context)
+        snapshotFlow { lastVisible() }.distinctUntilChanged().collect { last ->
+            for (i in last + 1..last + ahead) {
+                val url = urlAt(i) ?: continue
+                if (requested.add(url)) {
+                    loader.enqueue(ImageRequest.Builder(context).data(url).memoryCachePolicy(CachePolicy.DISABLED).build())
+                }
+            }
+        }
+    }
+}
+
+/** Précharge d'un coup (en parallèle) toutes les vignettes d'une liste courte (résultats de recherche). */
+@Composable
+fun PrefetchAll(urls: List<String>) {
+    val context = LocalContext.current
+    LaunchedEffect(urls) {
+        val loader = SingletonImageLoader.get(context)
+        urls.distinct().forEach { loader.enqueue(ImageRequest.Builder(context).data(it).memoryCachePolicy(CachePolicy.DISABLED).build()) }
     }
 }
 

@@ -138,6 +138,13 @@ class CatalogueDetailViewModel(
     }
 
     private suspend fun loadPhotos(sp: CatalogueSpecies) {
+        // Photos précalculées dans le catalogue (iNaturalist Open Data, Wikidata, Commons, GBIF) : immédiates.
+        val pre = repo.photos(sp.id)
+        if (pre.isNotEmpty()) {
+            _state.value = _state.value.copy(photos = pre, photosLoading = false)
+            return
+        }
+        // Dernier recours (espèce sans photo précalculée) : recherche en ligne iNaturalist puis Wikipédia.
         photoRepo.peek(PhotoRepository.Kind.PLANT, sp.name)?.let { _state.value = _state.value.copy(photos = it.photos) }
         val set = photoRepo.gallery(PhotoRepository.Kind.PLANT, sp.name)
         _state.value = _state.value.copy(photos = set?.photos ?: _state.value.photos, photosLoading = false)
@@ -323,8 +330,13 @@ fun CatalogueDetailScreen(
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     Section(stringResource(R.string.sec_photo_credits), WgIcons.Camera) {
                         shown.forEachIndexed { i, p ->
+                            val note = when (p.kind) {
+                                1 -> " · " + stringResource(R.string.photo_kind_herbarium)
+                                2 -> " · " + stringResource(R.string.photo_kind_illustration)
+                                else -> ""
+                            }
                             Text(
-                                "${i + 1}. ${p.credit}", style = MaterialTheme.typography.bodySmall,
+                                "${i + 1}. ${p.credit}$note", style = MaterialTheme.typography.bodySmall,
                                 color = if (safeUrl(p.pageUrl) != null) cs.primary else cs.onSurface,
                                 modifier = Modifier.fillMaxWidth()
                                     .clickable(enabled = safeUrl(p.pageUrl) != null) { safeUrl(p.pageUrl)?.let(uri::openUri) }

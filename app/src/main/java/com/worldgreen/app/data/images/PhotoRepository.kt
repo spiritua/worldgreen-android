@@ -29,6 +29,8 @@ data class WebPhoto(
     val license: String,
     val pageUrl: String?,
     val source: String,
+    /** 0 photo, 1 planche d'herbier / spécimen, 2 illustration ancienne (photos précalculées du catalogue). */
+    val kind: Int = 0,
 ) {
     /** Ligne de crédit courte : auteur · licence · source. */
     val credit: String
@@ -269,6 +271,7 @@ class PhotoRepository(private val context: Context) {
         private const val WEEK = 7L * 24 * 3600 * 1000
         const val INAT = "iNaturalist"
         const val COMMONS = "Wikimedia Commons"
+        const val GBIF = "GBIF"
 
         /** Licences iNaturalist acceptées (les variantes « ND » sont exclues : l'appli recadre les photos). */
         private val OPEN_INAT = setOf("cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa")

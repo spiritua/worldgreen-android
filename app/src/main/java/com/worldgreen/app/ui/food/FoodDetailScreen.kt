@@ -132,6 +132,7 @@ internal fun creditNote(c: PhotoCredit?): String =
 /** Photo en ligne d'une fiche du catalogue (même recherche que la vignette ; cache partagé). */
 @Composable
 private fun webFoodPhoto(f: FoodItem): WebPhoto? {
+    f.photo?.let { return it }
     val repo = appContainer().photos
     val q = f.photoQuery.orEmpty()
     val p by produceState(repo.peek(PhotoRepository.Kind.FOOD, q)?.first, q) {
