@@ -34,24 +34,49 @@ WorldGreen embarque un catalogue de **toutes les espèces de plantes vasculaires
 - Toutes les requêtes envoient le User-Agent `WorldGreen/1.0 (github.com/spiritua/worldgreen-android)`
   (politique User-Agent de Wikimedia).
 
-## Photos des plantes et des aliments (en ligne, mises en cache)
+## Photos des plantes et des aliments (précalculées, chargées directement depuis les CDN)
 
-1. **iNaturalist** (plantes, en premier) — API `https://api.inaturalist.org/v1/taxa?q=<nom scientifique>&rank=species` :
-   le taxon n'est retenu que si son nom, ou le terme reconnu (synonyme), est exactement le nom scientifique.
-   Photo par défaut (`default_photo`) puis photos du taxon (`/v1/taxa/<id>` → `taxon_photos`) pour la galerie.
-   Seules les photos sous licence **CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA** sont affichées
-   (les « tous droits réservés » et les variantes « ND » sont écartées) ; l'attribution fournie par
-   iNaturalist (`attribution`, ex. « (c) auteur, some rights reserved (CC BY-NC) ») est toujours affichée,
-   avec un lien vers la page de la photo. Vignettes : taille `small`, fiche : taille `large`.
-   Respect des limites : une seule requête à la fois, espacées d'au moins 1,1 s (file d'attente ; une
-   vignette sortie de l'écran quitte la file), résultats gardés sur le téléphone 6 semaines (1 semaine si rien).
-2. **Wikipédia / Wikimedia Commons** (repli pour les plantes ; source des photos d'aliments du catalogue) —
-   image principale libre de l'article anglais (`prop=pageimages&pilicense=free`), recherchée par le nom
-   scientifique (plantes) ou par le libellé anglais simplifié de l'aliment (colonne `wiki` de la base), puis
-   auteur et licence lus sur Commons (`extmetadata`). Sans licence connue, la photo n'est pas affichée.
-   Pour un aliment, la photo illustre l'aliment ou la plante et peut montrer un autre état que la fiche
-   (mention affichée sur la fiche).
-- Les images sont chargées par Coil 3 (cache disque de 200 Mo).
+Les adresses des photos, leur auteur et leur licence sont **calculés à la construction des catalogues**
+(GitHub Actions) et enregistrés dans les bases. L'appli charge les vignettes directement (Coil 3, jusqu'à
+16 téléchargements simultanés par serveur, cache disque de 300 Mo, préchargement des lignes proches de
+l'écran) : aucune requête d'API par espèce dans les listes. Seules les licences **CC0, domaine public,
+CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA** sont gardées (jamais « ND » ni « tous droits réservés »), et
+uniquement avec un auteur connu ; le crédit (auteur, licence, source, lien vers la page de la photo) est
+affiché sur la fiche, sous la grande photo et dans la section « Crédits photo ».
+
+### Plantes (workflow `.github/workflows/photos.yml`, résultats dans la branche `photos-data`)
+
+1. **iNaturalist Open Data** (AWS Open Data, bucket public `inaturalist-open-data`,
+   https://github.com/inaturalist/inaturalist-open-data) — fichiers mensuels `taxa`, `observations`,
+   `photos`, `observers` (lus en flux, `scripts/inat_photos.py`). Taxon relié à l'espèce WCVP par nom
+   scientifique exact (nom accepté, ou synonyme WCVP non ambigu). Observations de qualité « research »
+   d'abord (sinon autres qualités), observateurs variés ; 1 photo principale + jusqu'à 4. Licence propre à
+   chaque photo (colonne `license`), auteur = nom de l'observateur (à défaut son identifiant), attribution
+   au format iNaturalist : « (c) auteur, some rights reserved (CC BY-NC) » / « auteur, no rights reserved (CC0) ».
+   Images : `https://inaturalist-open-data.s3.amazonaws.com/photos/<photo_id>/{small|large}.<ext>`,
+   page : `https://www.inaturalist.org/photos/<photo_id>`.
+2. Pour les espèces encore sans photo (`scripts/photo_complements.py`, incrémental sur plusieurs passages) :
+   - **Wikidata** — image (P18) de l'élément dont le nom de taxon (P225) est le nom accepté ou un synonyme
+     (service SPARQL, données CC0) ; fichier sur **Wikimedia Commons**, auteur et licence lus dans
+     `extmetadata` (Artist, LicenseShortName).
+   - **Wikimedia Commons** — catégorie « Category:<nom scientifique> » : photos d'abord ; à défaut une
+     illustration botanique ancienne ou une planche d'herbier, signalée comme telle sur la fiche.
+   - **GBIF** — images d'occurrences (`api.gbif.org/v1/occurrence/search`, mediaType=StillImage),
+     licence du média (CC0, CC BY, CC BY-NC) et auteur (creator / rightsHolder / recordedBy) ; images servies par
+     le cache d'images de GBIF, page : `https://www.gbif.org/occurrence/<clé>`.
+   La source de chaque photo est enregistrée (colonne `src` de la table `photo` du catalogue).
+3. En dernier recours seulement, pour une espèce sans aucune photo précalculée, la **fiche** (jamais les
+   listes) interroge encore l'API iNaturalist puis Wikipédia (une requête à la fois, ≥ 1,1 s d'écart).
+
+### Aliments du catalogue (`scripts/build_aliments.py --thumbs`)
+
+Image principale libre de l'article Wikipédia anglais (`prop=pageimages`, `pilicense=free`, requêtes par
+50 titres) trouvée par le libellé anglais simplifié de l'aliment (colonne `wiki`), puis auteur et licence du
+fichier lus sur Commons (`extmetadata`) ; colonnes `photo_thumb`, `photo_url`, `photo_author`,
+`photo_license`, `photo_page` de la base. La photo illustre l'aliment ou la plante et peut montrer un autre
+état que la fiche (mention affichée).
+
+Toutes les requêtes envoient le User-Agent `WorldGreen/1.0 (github.com/spiritua/worldgreen-android)`.
 
 ## Catalogue complet des aliments végétaux
 
