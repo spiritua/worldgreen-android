@@ -141,13 +141,18 @@ def norm(s: str) -> str:
     return " ".join(s.split())
 
 
+def base(member: str) -> str:
+    return re.split(r"[\\/]", member)[-1]
+
+
 def open_member(path: str, name: str):
     """Ouvre un fichier (par nom de base) dans une archive zip ou un dossier."""
     if zipfile.is_zipfile(path):
         z = zipfile.ZipFile(path)
-        match = [n for n in z.namelist() if n.split("/")[-1].lower() == name.lower()]
+        # Certaines archives USDA sont créées sous Windows (séparateur « \ » dans les noms).
+        match = [n for n in z.namelist() if base(n).lower() == name.lower()]
         if not match:
-            raise FileNotFoundError(f"{name} absent de {path}")
+            raise FileNotFoundError(f"{name} absent de {path} : {z.namelist()[:40]}")
         return z.open(match[0])
     for root, _, files in os.walk(path):
         for f in files:
@@ -160,8 +165,8 @@ def find_member(path: str, pattern: str) -> str:
     rx = re.compile(pattern, re.I)
     if zipfile.is_zipfile(path):
         for n in zipfile.ZipFile(path).namelist():
-            if rx.search(n.split("/")[-1]):
-                return n.split("/")[-1]
+            if rx.search(base(n)):
+                return base(n)
     else:
         for root, _, files in os.walk(path):
             for f in files:
