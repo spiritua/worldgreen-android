@@ -125,6 +125,16 @@ jobs:
           git add -A
           git commit -qm "Photos iNaturalist Open Data (${{ steps.inat.outputs.version }})" || exit 0
           git push -f origin photos-data
+      - name: GBIF Backbone (clés des espèces de plantes, pour les requêtes groupées)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          # simple.txt : id, parent, basionyme, synonyme (t/f), statut, rang, …, kingdom_key (11e ; 6 = Plantae), …,
+          # species_key (17e), …, canonical_name (20e)
+          curl -fsSL --retry 3 https://hosted-datasets.gbif.org/datasets/backbone/current/simple.txt.gz | gzip -dc \
+            | $(command -v mawk || echo awk) -F'\t' -v OFS='\t' '$11 == "6" && $6 == "SPECIES" { print $20, $1, $4, $17 }' \
+            | sort -u > /tmp/gbif_species.tsv
+          wc -l /tmp/gbif_species.tsv; head -3 /tmp/gbif_species.tsv
       - name: Sources complémentaires (Wikidata, Commons, GBIF)
         run: |
           ELAPSED=$(( ($(date +%s) - T0) / 60 ))
@@ -132,7 +142,7 @@ jobs:
           [ "$BUDGET" -gt 10 ] || BUDGET=10
           echo "Budget : $BUDGET min"
           python3 scripts/photo_complements.py --wcvp /tmp/wcvp/wcvp.zip --inat /tmp/pdata/inat_photos.tsv.gz \
-            --cache /tmp/pdata --budget-min "$BUDGET" --status /tmp/status.txt
+            --cache /tmp/pdata --budget-min "$BUDGET" --status /tmp/status.txt --gbif-backbone /tmp/gbif_species.tsv
           cat /tmp/status.txt
       - name: Sauvegarde du cache
         if: always()

@@ -4,19 +4,20 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
-          G="https://api.gbif.org/v1/occurrence/search"
-          c() { curl -s "$1" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('count'),d.get('endOfRecords'),len(d.get('results',[])),sorted({r.get('species') for r in d.get('results',[])})[:5])"; }
-          c "$G?scientificName=Ilex%20nayana&mediaType=StillImage&limit=300"
-          c "$G?scientificName=Rosa%20veronikae&mediaType=StillImage&limit=300"
-          c "$G?scientificName=Ilex%20nayana&scientificName=Rosa%20veronikae&mediaType=StillImage&limit=300"
-          K1=$(curl -s "https://api.gbif.org/v1/species/match?name=Ilex%20nayana" | python3 -c "import json,sys;print(json.load(sys.stdin).get('usageKey'))")
-          K2=$(curl -s "https://api.gbif.org/v1/species/match?name=Rosa%20veronikae" | python3 -c "import json,sys;print(json.load(sys.stdin).get('usageKey'))")
-          echo $K1 $K2
-          c "$G?taxonKey=$K1&taxonKey=$K2&mediaType=StillImage&limit=300"
-          for u in https://hosted-datasets.gbif.org/datasets/backbone/current/simple.txt.gz https://hosted-datasets.gbif.org/datasets/backbone/current/backbone.zip; do
-            curl -sI $u | grep -iE "^(HTTP|content-length|last-modified)"; done
-          curl -s -r 0-100000 https://hosted-datasets.gbif.org/datasets/backbone/current/simple.txt.gz | gzip -dc 2>/dev/null | head -3 | cut -c1-400
-          curl -s https://hosted-datasets.gbif.org/datasets/backbone/current/ | grep -oE 'href="[^"]+"' | head -20
+          set -o pipefail
+          curl -fsSL --retry 3 https://hosted-datasets.gbif.org/datasets/backbone/current/simple.txt.gz | gzip -dc \
+            | mawk -F'\t' -v OFS='\t' '$11 == "6" && $6 == "SPECIES" { print $20, $1, $4, $17 }' | sort -u > /tmp/gbif_species.tsv
+          wc -l /tmp/gbif_species.tsv; grep -P "^Ilex nayana\t|^Rosa veronikae\t" /tmp/gbif_species.tsv
+          curl -fL --retry 4 -o /tmp/wcvp.zip https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+          git fetch --depth 1 origin photos-data && mkdir -p /tmp/testcache
+          for f in inat_photos wikidata commons gbif; do git show FETCH_HEAD:$f.tsv.gz > /tmp/testcache/$f.tsv.gz || rm -f /tmp/testcache/$f.tsv.gz; done
+          python3 scripts/photo_complements.py --wcvp /tmp/wcvp.zip --inat /tmp/testcache/inat_photos.tsv.gz --cache /tmp/testcache \
+            --budget-min 8 --sample 3000 --status /tmp/st.txt --gbif-backbone /tmp/gbif_species.tsv
+          zcat /tmp/testcache/gbif.tsv.gz | awk -F'\t' '$3=="0"||$2=="none"{print $2}' | sort | uniq -c

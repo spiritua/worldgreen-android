@@ -393,13 +393,17 @@ class Runner:
             return "CC BY"
         return None
 
-    def gbif_cands(self, results: list, names: set[str]) -> list[dict]:
+    def gbif_cands(self, results: list, names: set[str], key: int | None = None) -> list[dict]:
         cands = []
         for o in results:
-            sp = o.get("species") or ""
-            sci = o.get("scientificName") or ""
-            if sp not in names and not any(sci.startswith(n + " ") or sci == n for n in names):
-                continue
+            if key is not None:
+                if o.get("speciesKey") != key and o.get("taxonKey") != key:
+                    continue
+            else:
+                sp = o.get("species") or ""
+                sci = o.get("scientificName") or ""
+                if sp not in names and not any(sci.startswith(n + " ") or sci == n for n in names):
+                    continue
             basis = o.get("basisOfRecord") or ""
             kind = 1 if basis in ("PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "FOSSIL_SPECIMEN") else 0
             for m in o.get("media") or []:
@@ -425,14 +429,46 @@ class Runner:
             seen.add(c["author"]); out.append(c)
         return out[:MAX_PER_SOURCE["gbif"]]
 
+    def gbif_keys(self, pending: list[str]) -> dict[str, int]:
+        """Clé d'espèce du GBIF Backbone (fichier filtré --gbif-backbone) par plant_name_id, si sans ambiguïté."""
+        path = self.a.gbif_backbone
+        if not path or not os.path.exists(path):
+            return {}
+        acc, syn = {}, defaultdict(set)
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                p = line.rstrip("\n").split("\t")
+                if len(p) < 4 or not p[1].isdigit():
+                    continue
+                name, tid, is_syn, sp_key = p[:4]
+                if is_syn == "f":
+                    acc.setdefault(name, int(tid))
+                elif sp_key.isdigit():
+                    syn[name].add(int(sp_key))
+        keys = {}
+        for pid in pending:
+            k = acc.get(self.species[pid])
+            if k is None:
+                ks = syn.get(self.species[pid], set())
+                k = next(iter(ks)) if len(ks) == 1 else None
+            if k is not None:
+                keys[pid] = k
+        count = defaultdict(int)
+        for k in keys.values():
+            count[k] += 1
+        keys = {p: k for p, k in keys.items() if count[k] == 1}
+        log(f"  GBIF Backbone : clé trouvée pour {len(keys)}/{len(pending)} espèces")
+        return keys
+
     def gbif(self, todo: list[str]):
-        """Requêtes groupées : 20 noms par requête (paramètre scientificName répété), 300 résultats.
-        Si tous les résultats tiennent dans la page, chaque espèce du lot est réglée d'un coup ;
-        sinon les espèces absentes de la page sont reprises une par une."""
+        """Requêtes groupées par clé de taxon GBIF (50 taxonKey par requête, paramètre répétable = OU, 300 résultats).
+        Si tous les résultats tiennent dans la page, chaque espèce du lot est réglée d'un coup ; sinon les espèces
+        absentes de la page sont reprises une par une. Sans clé : recherche par nom, une par une."""
         pending = [p for p in todo if self.cache.has("commons", p) and not self.cache.ok("commons", p)
                    and not self.cache.ok("wikidata", p) and not self.cache.has("gbif", p)]
         log(f"GBIF : {len(pending)} espèces à traiter")
         url = "https://api.gbif.org/v1/occurrence/search?"
+        keys = self.gbif_keys(pending)
 
         def names_of(pid):
             return {self.species[pid], *self.syns.get(pid, [])}
@@ -440,43 +476,50 @@ class Runner:
         def one(pid):
             if self.time_left() < 120:
                 return
-            r = http(url + urllib.parse.urlencode({"scientificName": self.species[pid], "mediaType": "StillImage",
-                                                   "limit": 30}))
+            k = keys.get(pid)
+            q = {"taxonKey": k} if k else {"scientificName": self.species[pid]}
+            r = http(url + urllib.parse.urlencode(dict(q, mediaType="StillImage", limit=30)))
             if r is FAILED:
                 return
-            self.cache.put("gbif", pid, self.gbif_cands((r or {}).get("results", []), names_of(pid)))
+            self.cache.put("gbif", pid, self.gbif_cands((r or {}).get("results", []), names_of(pid), k))
             time.sleep(0.2)
 
         def batch(pids):
             if self.time_left() < 120:
                 return
-            q = [("scientificName", self.species[p]) for p in pids] + [("mediaType", "StillImage"), ("limit", 300)]
+            if len(pids) == 1 or pids[0] not in keys:
+                for p in pids:
+                    one(p)
+                return
+            q = [("taxonKey", keys[p]) for p in pids] + [("mediaType", "StillImage"), ("limit", 300)]
             r = http(url + urllib.parse.urlencode(q))
             if r is FAILED:
                 return
-            if r is None:                      # requête refusée (nom inattendu) : une par une
+            if r is None:
                 for p in pids:
                     one(p)
                 return
             results = r.get("results", [])
-            complete = r.get("endOfRecords") or r.get("count", 0) <= len(results)
+            complete = bool(r.get("endOfRecords")) or r.get("count", 0) <= len(results)
             for p in pids:
-                c = self.gbif_cands(results, names_of(p))
+                c = self.gbif_cands(results, names_of(p), keys[p])
                 if c or complete:
                     self.cache.put("gbif", p, c)
                 else:
                     one(p)
             time.sleep(0.3)
 
-        B = 20
-        groups = [pending[i:i + B] for i in range(0, len(pending), B)]
-        for k in range(0, len(groups), 30):
+        with_key = [p for p in pending if p in keys]
+        groups = [with_key[i:i + 50] for i in range(0, len(with_key), 50)]
+        groups += [[p] for p in pending if p not in keys]
+        for k in range(0, len(groups), 24):
             if self.time_left() < 120:
                 log("  budget atteint (GBIF)"); return
             with cf.ThreadPoolExecutor(3) as ex:
-                list(ex.map(batch, groups[k:k + 30]))
-            done = sum(1 for p in pending if self.cache.has("gbif", p))
-            log(f"  GBIF : {done}/{len(pending)}")
+                list(ex.map(batch, groups[k:k + 24]))
+            if (k // 24) % 10 == 0:
+                done = sum(1 for p in pending if self.cache.has("gbif", p))
+                log(f"  GBIF : {done}/{len(pending)}")
             self.checkpoint()
 
 
@@ -487,6 +530,7 @@ def main():
     ap.add_argument("--cache", required=True)
     ap.add_argument("--budget-min", type=float, default=200)
     ap.add_argument("--status", help="fichier key=value écrit à la fin (reste à faire)")
+    ap.add_argument("--gbif-backbone", help="TSV filtré du GBIF Backbone : nom canonique, id, synonyme (t/f), clé espèce")
     ap.add_argument("--sample", type=int, default=0, help="test : ne traiter qu'un échantillon de N espèces")
     a = ap.parse_args()
     deadline = time.time() + a.budget_min * 60
