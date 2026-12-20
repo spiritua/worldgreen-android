@@ -55,6 +55,14 @@ def log(*a):
 _local = threading.local()
 
 
+class _Failed(dict):
+    """Échec passager (429 / 5xx / réseau) après tous les essais : vide (faux), mais distinct de « rien trouvé »."""
+
+
+FAILED = _Failed()
+_n429 = [0]
+
+
 def http(url: str, data: dict | None = None, accept="application/json", tries=6, timeout=60):
     body = urllib.parse.urlencode(data).encode() if data else None
     delay = 5.0
@@ -64,22 +72,28 @@ def http(url: str, data: dict | None = None, accept="application/json", tries=6,
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
+            if e.code in (429, 500, 502, 503, 504):
+                if i == tries - 1:
+                    log(f"  HTTP {e.code} persistant, abandon provisoire ({url[:80]})")
+                    return FAILED
                 ra = e.headers.get("Retry-After")
-                wait = float(ra) if ra and ra.isdigit() else delay
-                log(f"  HTTP {e.code}, nouvel essai dans {wait:.0f} s ({url[:80]})")
+                wait = max(float(ra) if ra and ra.isdigit() else 0, delay)
+                _n429[0] += 1
+                if _n429[0] % 50 == 1:
+                    log(f"  HTTP {e.code} (n° {_n429[0]}), nouvel essai dans {wait:.0f} s ({url[:80]})")
                 time.sleep(min(wait, 120)); delay *= 2
                 continue
             if e.code in (400, 404, 414):
                 return None
-            raise
+            log(f"  HTTP {e.code} inattendu ({url[:80]})")
+            return FAILED
         except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
             if i < tries - 1:
                 log(f"  {type(e).__name__}, nouvel essai dans {delay:.0f} s")
                 time.sleep(delay); delay *= 2
                 continue
-            raise
-    return None
+            return FAILED
+    return FAILED
 
 
 # ------------------------------------------------------------------------------------------ licences
@@ -274,8 +288,8 @@ class Runner:
             q = f"SELECT ?name ?img WHERE {{ VALUES ?name {{ {values} }} ?item wdt:P225 ?name ; wdt:P18 ?img . }}"
             res = http("https://query.wikidata.org/sparql", {"query": q, "format": "json"},
                        accept="application/sparql-results+json")
-            if res is None:
-                log("  requête SPARQL refusée, lot ignoré pour ce passage"); time.sleep(5); continue
+            if not res:
+                log("  requête SPARQL refusée ou en échec, lot ignoré pour ce passage"); time.sleep(5); continue
             files: dict[str, list[str]] = defaultdict(list)   # pid -> fichiers (nom accepté d'abord)
             for b in res.get("results", {}).get("bindings", []):
                 name = b["name"]["value"]; img = b["img"]["value"]
@@ -347,6 +361,8 @@ class Runner:
                     "gcmtitle": "Category:" + self.species[pid], "gcmtype": "file", "gcmlimit": "20",
                     "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": EXTMETA,
                     "maxlag": "5"})
+                if r is FAILED:
+                    return
                 pages = (r or {}).get("query", {}).get("pages", [])
                 cands = list(commons_info(pages).values())
                 photos = [c for c in cands if c["kind"] == 0]
@@ -377,56 +393,89 @@ class Runner:
             return "CC BY"
         return None
 
+    def gbif_cands(self, results: list, names: set[str]) -> list[dict]:
+        cands = []
+        for o in results:
+            sp = o.get("species") or ""
+            sci = o.get("scientificName") or ""
+            if sp not in names and not any(sci.startswith(n + " ") or sci == n for n in names):
+                continue
+            basis = o.get("basisOfRecord") or ""
+            kind = 1 if basis in ("PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "FOSSIL_SPECIMEN") else 0
+            for m in o.get("media") or []:
+                if m.get("type") != "StillImage" or not m.get("identifier"):
+                    continue
+                fmt = (m.get("format") or "").lower()
+                if fmt and not fmt.startswith("image/jp") and fmt != "image/png":
+                    continue
+                lic = self.gbif_license(m.get("license") or o.get("license") or "")
+                author = clean(m.get("creator") or m.get("rightsHolder") or o.get("recordedBy") or o.get("rightsHolder"))
+                if not lic or not author or UNKNOWN_AUTHOR.match(author):
+                    continue
+                cands.append(dict(ref=hashlib.md5(m["identifier"].encode("utf-8")).hexdigest(), okey=str(o["key"]),
+                                  w="", license=lic, author=author, kind=kind))
+                break   # une image par occurrence
+        cands.sort(key=lambda c: c["kind"])
+        if any(c["kind"] == 0 for c in cands):
+            cands = [c for c in cands if c["kind"] == 0]
+        seen, out = set(), []
+        for c in cands:            # auteurs variés
+            if c["author"] in seen and len(cands) > 3:
+                continue
+            seen.add(c["author"]); out.append(c)
+        return out[:MAX_PER_SOURCE["gbif"]]
+
     def gbif(self, todo: list[str]):
+        """Requêtes groupées : 20 noms par requête (paramètre scientificName répété), 300 résultats.
+        Si tous les résultats tiennent dans la page, chaque espèce du lot est réglée d'un coup ;
+        sinon les espèces absentes de la page sont reprises une par une."""
         pending = [p for p in todo if self.cache.has("commons", p) and not self.cache.ok("commons", p)
                    and not self.cache.ok("wikidata", p) and not self.cache.has("gbif", p)]
         log(f"GBIF : {len(pending)} espèces à traiter")
+        url = "https://api.gbif.org/v1/occurrence/search?"
+
+        def names_of(pid):
+            return {self.species[pid], *self.syns.get(pid, [])}
 
         def one(pid):
             if self.time_left() < 120:
-                return False
-            names = {self.species[pid], *self.syns.get(pid, [])}
-            r = http("https://api.gbif.org/v1/occurrence/search?" + urllib.parse.urlencode({
-                "scientificName": self.species[pid], "mediaType": "StillImage", "limit": 30}))
-            cands = []
-            for o in (r or {}).get("results", []):
-                sp = o.get("species") or ""
-                sci = o.get("scientificName") or ""
-                if sp not in names and not any(sci.startswith(n + " ") or sci == n for n in names):
-                    continue
-                basis = o.get("basisOfRecord") or ""
-                kind = 1 if basis in ("PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "FOSSIL_SPECIMEN") else 0
-                for m in o.get("media") or []:
-                    if m.get("type") != "StillImage" or not m.get("identifier"):
-                        continue
-                    fmt = (m.get("format") or "").lower()
-                    if fmt and not fmt.startswith("image/jp") and fmt != "image/png":
-                        continue
-                    lic = self.gbif_license(m.get("license") or o.get("license") or "")
-                    author = clean(m.get("creator") or m.get("rightsHolder") or o.get("recordedBy") or o.get("rightsHolder"))
-                    if not lic or not author or UNKNOWN_AUTHOR.match(author):
-                        continue
-                    cands.append(dict(ref=hashlib.md5(m["identifier"].encode("utf-8")).hexdigest(), okey=str(o["key"]),
-                                      w="", license=lic, author=author, kind=kind))
-                    break   # une image par occurrence
-            cands.sort(key=lambda c: c["kind"])
-            if any(c["kind"] == 0 for c in cands):
-                cands = [c for c in cands if c["kind"] == 0]
-            seen, out = set(), []
-            for c in cands:            # auteurs variés
-                if c["author"] in seen and len(cands) > 3:
-                    continue
-                seen.add(c["author"]); out.append(c)
-            self.cache.put("gbif", pid, out[:MAX_PER_SOURCE["gbif"]])
-            time.sleep(0.15)
-            return True
+                return
+            r = http(url + urllib.parse.urlencode({"scientificName": self.species[pid], "mediaType": "StillImage",
+                                                   "limit": 30}))
+            if r is FAILED:
+                return
+            self.cache.put("gbif", pid, self.gbif_cands((r or {}).get("results", []), names_of(pid)))
+            time.sleep(0.2)
 
-        done = 0
-        for i in range(0, len(pending), 400):
+        def batch(pids):
+            if self.time_left() < 120:
+                return
+            q = [("scientificName", self.species[p]) for p in pids] + [("mediaType", "StillImage"), ("limit", 300)]
+            r = http(url + urllib.parse.urlencode(q))
+            if r is FAILED:
+                return
+            if r is None:                      # requête refusée (nom inattendu) : une par une
+                for p in pids:
+                    one(p)
+                return
+            results = r.get("results", [])
+            complete = r.get("endOfRecords") or r.get("count", 0) <= len(results)
+            for p in pids:
+                c = self.gbif_cands(results, names_of(p))
+                if c or complete:
+                    self.cache.put("gbif", p, c)
+                else:
+                    one(p)
+            time.sleep(0.3)
+
+        B = 20
+        groups = [pending[i:i + B] for i in range(0, len(pending), B)]
+        for k in range(0, len(groups), 30):
             if self.time_left() < 120:
                 log("  budget atteint (GBIF)"); return
-            with cf.ThreadPoolExecutor(4) as ex:
-                done += sum(1 for x in ex.map(one, pending[i:i + 400]) if x)
+            with cf.ThreadPoolExecutor(3) as ex:
+                list(ex.map(batch, groups[k:k + 30]))
+            done = sum(1 for p in pending if self.cache.has("gbif", p))
             log(f"  GBIF : {done}/{len(pending)}")
             self.checkpoint()
 
