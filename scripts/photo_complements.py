@@ -501,13 +501,21 @@ class Runner:
                 return
             results = r.get("results", [])
             complete = bool(r.get("endOfRecords")) or r.get("count", 0) <= len(results)
+            rest = []
             for p in pids:
                 c = self.gbif_cands(results, names_of(p), keys[p])
                 if c or complete:
                     self.cache.put("gbif", p, c)
                 else:
-                    one(p)
+                    rest.append(p)
             time.sleep(0.3)
+            # Page saturée par des espèces très photographiées : on redemande les autres en deux moitiés.
+            if len(rest) > 3:
+                h = len(rest) // 2
+                batch(rest[:h]); batch(rest[h:])
+            else:
+                for p in rest:
+                    one(p)
 
         with_key = [p for p in pending if p in keys]
         groups = [with_key[i:i + 50] for i in range(0, len(with_key), 50)]
