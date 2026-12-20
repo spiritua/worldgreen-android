@@ -9,6 +9,7 @@ import sqlite3
 import sys
 import urllib.parse
 import urllib.request
+import time
 
 UA = "WorldGreen/1.0 (github.com/spiritua/worldgreen-android)"
 
@@ -51,6 +52,7 @@ def main():
         rows = db.execute("SELECT pid, ref, w FROM photo WHERE src = ? ORDER BY random() LIMIT ?", (src, n)).fetchall()
         for pid, ref, w in rows:
             for u in urls(src, pid, ref, w):
+                time.sleep(1.5 if src in (1, 2) else 0.2)   # upload.wikimedia.org limite les rafales
                 c = code(u)
                 tot += 1
                 ok += c == 200
