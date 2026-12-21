@@ -11,25 +11,41 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - name: Sonde
         run: |
-          set -x
+          pip -q install openpyxl
           UA="WorldGreenBuild/1.0 (open-data build; github.com/spiritua/worldgreen-android)"
-          curl -sIL --max-time 60 https://hosted-datasets.gbif.org/datasets/backbone/current/backbone.zip | grep -iE "^HTTP|content-length|last-modified" || true
-          curl -sL --max-time 60 https://hosted-datasets.gbif.org/datasets/backbone/current/ | head -c 3000 || true
-          curl -sL --max-time 60 "https://api.gbif.org/v1/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c" | head -c 1500; echo
-          curl -sL --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/master/README.md | head -50
-          curl -sL --max-time 120 https://api.github.com/repos/tdwg/wgsrpd/contents/geojson | python3 -c "import json,sys;[print(x['name'],x['size'],x['download_url']) for x in json.load(sys.stdin)]" || true
-          curl -sL --max-time 120 https://raw.githubusercontent.com/tdwg/wgsrpd/master/geojson/level4.geojson -o l4.json; ls -l l4.json; python3 -c "import json;d=json.load(open('l4.json'));print(len(d['features']));[print(f['properties']) for f in d['features'][:5]]" || true
-          curl -sIL --max-time 60 https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip | grep -iE "^HTTP|content-length" || true
-          curl -sL --max-time 300 -o sr.zip https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip && unzip -l sr.zip
-          unzip -p sr.zip '*food_attribute.csv' | head -20 || true
-          unzip -p sr.zip '*food_attribute_type.csv' | head -20 || true
-          unzip -p sr.zip '*sr_legacy_food.csv' | head -3 || true
-          curl -sL --max-time 60 "https://www.fao.org/infoods/infoods/tables-and-databases/africa/en/" | grep -ioE 'href="[^"]*(xlsx|WAFCT|ca7779)[^"]*"' | head -20 || true
-          for u in https://www.fao.org/fileadmin/user_upload/faoweb/2020/WAFCT_2019.xlsx https://openknowledge.fao.org/server/api/core/bitstreams/3b2b5a4b-9c69-4a52-8f1b-a2b3e0a1f0c8/content ; do curl -sIL --max-time 60 "$u" | grep -iE "^HTTP|content-length|content-type"; done
-          curl -sL --max-time 60 "https://www.fao.org/documents/card/en/c/ca7779b" | grep -ioE 'href="[^"]*(xlsx|pdf)[^"]*"' | head || true
-          curl -sL --max-time 60 https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/territoryInfo.json | head -c 600; echo
-          curl -sL --max-time 60 https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/fr/languages.json | head -c 400; echo
-          curl -s --max-time 60 -H "User-Agent: $UA" --data-urlencode 'query=SELECT ?name ?cn WHERE { VALUES ?name {"Manihot esculenta" "Moringa oleifera" "Dacryodes edulis"} ?item wdt:P225 ?name . { ?item wdt:P1843 ?cn } UNION { ?item rdfs:label ?cn } UNION { ?item skos:altLabel ?cn } }' -H 'Accept: text/tab-separated-values' https://query.wikidata.org/sparql | head -400
-          curl -s --max-time 60 -H "User-Agent: $UA" --data-urlencode 'query=SELECT (COUNT(*) AS ?n) WHERE { ?item wdt:P1843 ?cn }' -H 'Accept: text/tab-separated-values' https://qlever.cs.uni-freiburg.de/api/wikidata | head
+          curl -sL --max-time 120 -o wafct.xlsx https://www.fao.org/3/CA7779B/WAFCT_2019.xlsx; ls -l wafct.xlsx
+          python3 - <<'PY'
+          import openpyxl
+          wb = openpyxl.load_workbook('wafct.xlsx', read_only=True, data_only=True)
+          for ws in wb.worksheets:
+              print('=== SHEET', ws.title, ws.max_row, ws.max_column)
+              for i, row in enumerate(ws.iter_rows(values_only=True)):
+                  if i < 6 or (ws.title.startswith('03') and i < 40):
+                      print(i, [c for c in row[:30]])
+                  else:
+                      break
+          PY
+          curl -sL --max-time 120 -o sr28.zip https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip; unzip -l sr28.zip
+          unzip -p sr28.zip FOOD_DES.txt | iconv -f latin1 -t utf-8 | grep -v '~~\^' | head -5
+          unzip -p sr28.zip FOOD_DES.txt | iconv -f latin1 -t utf-8 | awk -F'^' '$10!="~~"' | wc -l
+          time curl -sL --max-time 900 -o bb.zip https://hosted-datasets.gbif.org/datasets/backbone/current/backbone.zip; ls -l bb.zip; unzip -l bb.zip
+          unzip -p bb.zip VernacularName.tsv | head -5
+          unzip -p bb.zip VernacularName.tsv | wc -l
+          unzip -p bb.zip VernacularName.tsv | cut -f3 | sort | uniq -c | sort -rn | head -60
+          unzip -p bb.zip Taxon.tsv | head -3
+          unzip -p bb.zip VernacularName.tsv | awk -F'\t' '$3=="ewo"||$3=="ewondo"||$3=="ln"||$3=="lin"||$3=="ha"||$3=="hau"' | head
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, time, csv, io, zipfile
+          names = ["Manihot esculenta","Moringa oleifera","Pachylobus edulis","Abelmoschus esculentus","Musa paradisiaca"]*80
+          vals = " ".join('"%s"' % n for n in names)
+          q = 'SELECT ?name ?cn ?p WHERE { VALUES ?name {%s} ?item wdt:P225 ?name . { ?item wdt:P1843 ?cn . BIND(1 AS ?p) } UNION { ?item rdfs:label ?cn . BIND(2 AS ?p) } UNION { ?item skos:altLabel ?cn . BIND(3 AS ?p) } }' % vals
+          t=time.time()
+          req = urllib.request.Request("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": q}).encode(), headers={"User-Agent": "WorldGreenBuild/1.0 (open-data build; github.com/spiritua/worldgreen-android)", "Accept": "text/tab-separated-values"})
+          body = urllib.request.urlopen(req, timeout=120).read().decode()
+          print("wdqs", time.time()-t, len(body.splitlines()))
+          print("\n".join([l for l in body.splitlines() if l.endswith(("@ewo","@ln","@ha","@yo","@wo","@ff","@bas","@dua","@fan","@bum"))][:40]))
+          PY
