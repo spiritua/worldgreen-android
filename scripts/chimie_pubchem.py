@@ -16,7 +16,9 @@ import io
 import json
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -29,14 +31,17 @@ PROPS = "Title,MolecularFormula,MolecularWeight,SMILES,InChIKey"
 
 csv.field_size_limit(10**8)
 _last = 0.0
+_gate = threading.Lock()
 
 
 def _wait():
+    """Porte de débit partagée par les fils : au plus une requête toutes les MIN_GAP secondes."""
     global _last
-    d = time.monotonic() - _last
-    if d < MIN_GAP:
-        time.sleep(MIN_GAP - d)
-    _last = time.monotonic()
+    with _gate:
+        d = time.monotonic() - _last
+        if d < MIN_GAP:
+            time.sleep(MIN_GAP - d)
+        _last = time.monotonic()
 
 
 def http(url, data=None, tries=6):
@@ -83,6 +88,22 @@ def cas_fmt(v):
     return f"{v[:-3]}-{v[-3:-1]}-{v[-1]}"
 
 
+# Entrées Duke qui ne désignent pas une molécule précise (fractions, groupes, mélanges, pluriels de classes) :
+# pas de recherche PubChem (le nom seul pourrait renvoyer une molécule sans rapport).
+NOT_A_COMPOUND = {
+    "FAT", "PROTEIN", "EO", "ASH", "CARBOHYDRATES", "FIBER", "TANNIN", "KILOCALORIES", "STARCH", "RESIN", "PECTIN",
+    "MUCILAGE", "GUM", "OIL", "WAX", "LIGNIN", "CELLULOSE", "HEMICELLULOSE", "CALORIES", "KJ", "ENERGY", "SUGAR",
+    "SUGARS", "DIETARY-FIBER", "NFE", "N", "TOTAL-NITROGEN", "BITTER-PRINCIPLE", "ESSENTIAL-OIL", "FIXED-OIL", "LATEX",
+    "SAPONIN", "FLAVONOID", "ALKALOID", "GLYCOSIDE", "VOLATILE-OIL", "PENTOSANS", "PHYTOSTEROLS", "ALKALOIDS",
+}
+PLURAL_CLASS = re.compile(r"(OIDS|INS|ATES|IDES|OLS|ENES|ANS|ONES|ICS|ERS|ALS|ACIDS|ITES)$")
+
+
+def is_lookup_candidate(name):
+    n = name.strip().upper()
+    return n not in NOT_A_COMPOUND and not PLURAL_CLASS.search(n) and len(n) > 2
+
+
 def name_variants(name):
     out = [name]
     v2 = re.sub(r"(?<=[A-Za-z]{3})-(?=[A-Za-z]{3})", " ", name)
@@ -100,11 +121,14 @@ def duke_chems(zip_path):
         if r["CASNUM"].strip():
             cas[r["CHEM"]] = r["CASNUM"].strip()
     chems = {}
+    freq = {}
     for r in rows("FARMACY_NEW.csv"):
         c = r["CHEM"].strip()
         if c:
             chems.setdefault(c, cas.get(c))
-    return chems
+            freq[c] = freq.get(c, 0) + 1
+    # Les composés les plus cités d'abord (utile si le budget de temps est atteint).
+    return dict(sorted(chems.items(), key=lambda kv: (-freq[kv[0]], kv[0])))
 
 
 def lotus_cids(path):
@@ -134,13 +158,14 @@ def main():
         out.write(json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "\n")
 
     chems = duke_chems(a.duke)
-    todo = [c for c in sorted(chems) if f"duke:{c}" not in cache]
+    todo = [c for c in chems if f"duke:{c}" not in cache and is_lookup_candidate(c)]
     print(f"Duke : {len(chems)} composés, {len(todo)} à chercher", flush=True)
-    n = 0
-    for c in todo:
+    lock = threading.Lock()
+    done = [0]
+
+    def lookup(c):
         if time.monotonic() > t_end:
-            print("Budget de temps atteint (noms)", flush=True)
-            break
+            return
         tries = []
         cas = cas_fmt(chems[c])
         if cas:
@@ -159,14 +184,20 @@ def main():
                     res.update(cid=int(cids[0]), via=via, q=q)
                     break
             elif st not in (400, 404):
-                failed = True  # erreur serveur persistante : on ne met pas en cache, on réessaiera
+                failed = True  # erreur serveur persistante : pas de mise en cache, on réessaiera
         if failed and res["cid"] is None:
-            continue
-        put(res)
-        n += 1
-        if n % 500 == 0:
-            out.flush()
-            print(f"  {n}/{len(todo)} noms", flush=True)
+            return
+        with lock:
+            put(res)
+            done[0] += 1
+            if done[0] % 500 == 0:
+                out.flush()
+                print(f"  {done[0]}/{len(todo)} noms", flush=True)
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(lookup, todo))
+    if time.monotonic() > t_end:
+        print("Budget de temps atteint (noms)", flush=True)
     out.flush()
 
     cids = {o["cid"] for k, o in cache.items() if k.startswith("duke:") and o.get("cid")}
@@ -198,7 +229,7 @@ def main():
             out.flush()
             print(f"  {i + len(chunk)}/{len(todo)} CID", flush=True)
     out.close()
-    left_n = sum(1 for c in chems if f"duke:{c}" not in cache)
+    left_n = sum(1 for c in chems if f"duke:{c}" not in cache and is_lookup_candidate(c))
     left_c = sum(1 for c in cids if f"cid:{c}" not in cache)
     print(f"Reste : {left_n} noms, {left_c} CID", flush=True)
     if a.status:
