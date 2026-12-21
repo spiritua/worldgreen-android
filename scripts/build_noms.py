@@ -65,9 +65,9 @@ def key(s: str) -> str:
 def fold(s: str) -> str:
     """Normalisation de recherche (identique au code Kotlin) : sans accents, minuscules, lettres de toutes écritures."""
     s = unicodedata.normalize("NFKD", s or "")
-    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = "".join(c for c in s if not unicodedata.category(c).startswith("M"))
     s = s.lower()
-    s = re.sub(r"[^\w]+|_", " ", s)
+    s = "".join(c if unicodedata.category(c)[0] in "LN" else " " for c in s)
     return " ".join(s.split())
 
 
