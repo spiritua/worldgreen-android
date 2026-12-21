@@ -1,0 +1,4 @@
+total 5904
+drwxr-xr-x  2 runner runner    4096 Dec 21 16:55 .
+drwxrwxrwt 14 root   root      4096 Dec 21 16:55 ..
+-rw-r--r--  1 runner runner 6033990 Dec 21 16:55 duke.zip

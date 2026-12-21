@@ -1,0 +1,21 @@
+Archive:  duke.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   156920  2015-12-06 08:57   ACTIVITIES.csv
+  1855470  2015-12-30 11:32   AGGREGAC.csv
+    64943  2015-12-06 08:57   ASSAY.csv
+   136589  2016-01-18 12:36   CHEM_MEANS.csv
+  2204724  2015-12-06 08:57   CHEMICALS.csv
+   495109  2015-12-06 08:57   CODES.csv
+   167001  2015-12-06 08:57   COMMON_NAMES.csv
+    69458  2015-12-06 08:57   DOSAGE.csv
+ 12122539  2015-12-06 08:57   ETHNOBOT.csv
+  6810139  2015-12-06 08:57   FARMACY.csv
+ 14998874  2015-12-06 08:57   FARMACY_NEW.csv
+   393309  2015-12-06 08:57   FNFTAX.csv
+     4341  2015-12-06 08:57   PARTS.csv
+   317288  2015-12-06 09:22   REFERENCES.csv
+   155415  2015-12-16 18:35   SUPERACT.csv
+   636384  2015-12-06 08:57   YIELDS.csv
+---------                     -------
+ 40588503                     16 files

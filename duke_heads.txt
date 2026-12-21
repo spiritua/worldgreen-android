@@ -1,0 +1,112 @@
+=== ./SUPERACT.csv (5359 lignes)
+SUPERACT,ACTIVITY
+AIDS/HIV,Anti-HIV-Integrase
+AIDS/HIV,AntiAIDS
+AIDS/HIV,AntiHIV
+AIDS/HIV,Antibacterial
+AIDS/HIV,Antibiotic
+=== ./FNFTAX.csv (2377 lignes)
+FNFNUM,TAXON,TAXAUTHOR,GENUS,SPECIES,SUBSPECIES,VARIETY,FORMA,CULTIVAR,SPAUT,SPSAUT,SPVAUT,SPFAUT,CULTAUT,FAMILY,SPCMT,PLCO,TAXNO,VALIDTAXNO,GRINVERIFY,USEAGE,USERID,CREATED,MODIFIED
+"1","Abelmoschus esculentus","(L.) MOENCH","Abelmoschus","esculentus","","","","","(L.) MOENCH","","","","","Malvaceae","","","619","619","","F","DUKE","10-DEC-97","15-JUL-05"
+"2","Abelmoschus manihot","(L.) MEDIK.","Abelmoschus","manihot","","","","","(L.) MEDIK.","","","","","Malvaceae","","","621","621","","F","DUKE","10-DEC-97","15-JUL-05"
+"3","Abelmoschus moschatus","MEDIK.","Abelmoschus","moschatus","","","","","MEDIK.","","","","","Malvaceae","","375035002","623","623","","G","DUKE","10-DEC-97","15-JUL-05"
+"4","Abies alba","MILLER","Abies","alba","","","","","MILLER","","","","","Pinaceae","","11010002","629","629","","M","DUKE","10-DEC-97","15-JUL-05"
+"5","Abies balsamea","(L.) MILLER","Abies","balsamea","","","","","(L.) MILLER","","","","","Pinaceae","","11010003","635","635","","M","DUKE","10-DEC-97","15-JUL-05"
+=== ./FARMACY.csv (68845 lignes)
+FNFNUM,CHEM,PPCO,INDIVIDUAL,REFERENCE,ASSAY,AMT_PLUS,AMT_LO,AMT_OR_HI,WEIGHTED,COMPARISON,TRACE,LESSTHAN,EOPCT_LO,EOPCT_OR_HI,REFYR,NAPREF,USERID,CREATED,MODIFIED
+"1","12,13-EPOXYOLEIC-ACID","SD","0","","#1","","","","","","","","","","","","DUKE","10-DEC-97",""
+"1","9-HEXADECENOIC-ACID","SD","0","","#1","","","","","","","","","","","","DUKE","10-DEC-97",""
+"1","ALANINE","FR","0","","#1","7300","730","7300","","","","","","","","","DUKE","10-DEC-97",""
+"1","ALPHA-TOCOPHEROL","OL","0","","#1","310","","310","620","","","","","","","","DUKE","10-DEC-97",""
+"1","ARGININE","FR","0","","#1","8450","840","8450","","","","","","","","","DUKE","10-DEC-97",""
+=== ./DOSAGE.csv (1628 lignes)
+CHEM,DOSAGE,REFERENCE
+"1,8-CINEOLE","LD50=2,480 (orl rat)","AEHD1:127 ZEB"
+"1.2-PROPANEDIAMINE","LD50=2,230 (orl rat)",""
+"11-HYDROXY-DELTA-9-THC","LD50=730-1270 (orl rat)","M11"
+"2-OXO-6-DEHYDRONEOANISATIN","LD50=1.46 (mus)","CPB38:291"
+"2-THIOURACIL","LD100=1,500 (ipr rat)","M11"
+=== ./YIELDS.csv (2825 lignes)
+LOCNUM,SOURCE,REPTRYLD,WEEDED,CULVATED,NUM,PLCO,LOCNO,VARYD,ANAVPRCP,BIOTEMP,SOIL,PH,RH,IRRIG,MINTEMP,MAXTEMP,GROWSEAS,YIELDLO,YIELDHI,PARTHARV,NFERT,PFERT,KFERT,PESTCIDE,HERBCIDE,SEEDLVL,MANURE,INTCROP,FUNGCIDE,RATOON,YRSOBS,AMTFERT,FERTRIAL,FROSTCO,ABSMINT,ABSMAXT,OTHFERT,YRW1,YRW2,YRSYLD,Y1YLD,Y2YLD,CONTYLD,CONTWEA,YMATCHW,VERIFIED,EXPTYPE,NTYPE,PTYPE,KTYPE,WEEDNUM,CULTNUM,WSS,TEMPORARY
+"18454","XXX","23000","","","1134","302115004","0300","","1120","18.8","","5","71","R","12.4","25.7","214","","","FR","","","","","","","","","","","50","","","5","","","X","1901","1950","","","","","","","V","","","","","","","1",""
+"18454","XXX","32000","","","1135","302115006","0300","","1120","18.8","","5","71","R","12.4","25.7","214","","","FR","","","","","","","","","","","50","","","5","","","X","1901","1950","","","","","","","V","","","","","","","1",""
+"18454","XXX","18000","","","1136","302115007","0300","","1120","18.8","","5","71","R","12.4","25.7","214","","","FR","","","","","","","","","","","50","","","5","","","X","1901","1950","","","","","","","V","","","","","","","1",""
+"18454","XXX","20000","","","1137","302115008","0300","","1120","18.8","","5","71","R","12.4","25.7","214","","","FR","","","","","","","","","","","50","","","5","","","X","1901","1950","","","","","","","V","","","","","","","1",""
+"18496","XXX","","","","1397","73108002","0342","AA","89","17.3","","7.8","54","0","10.4","25.6","","30000","50000","BU","","","","","","","","","","","10","","","7","","","X","","","","","","","","","V","","","","","","","1",""
+=== ./CHEMICALS.csv (29586 lignes)
+CHEM,CHEMID,CASNUM,TODAY,INITIALS,USERID,CREATED,MODIFIED
+"(++)-CURINE-4'-METHYL-ETHER","++CURINE4METHYLETHER","","","","DUKE","10-DEC-97",""
+"(+)-12-FORMYLOXYCORYNOLINE","+12FORMYLOXYCORYNOLINE","","","","DUKE","10-DEC-97",""
+"(+)-12-HYDROXYCORYNOLINE","+12HYDROXYCORYNOLINE","55739690","","","DUKE","10-DEC-97",""
+"(+)-1-HYDROXYPINORESINOL-4.4'-GLUCOPYRANOSIDE","+1HYDROXYPINORESINOL44GLUCOPYRANOSIDE","","","","DUKE","10-DEC-97",""
+"(+)-(1S,10R)-1,10-DIMETHYLBICYCLO(4.4.0)-DEC-6-EN-3-ONE","+1S10R110DIMETHYLBICYCLO44DEC6EN3ONE","","","","DUKE","10-DEC-97",""
+=== ./COMMON_NAMES.csv (2921 lignes)
+CNNAM,FNFNUM,CNID,USERID,CREATED,MODIFIED
+"Okra","1","OKRA","DUKE","10-DEC-97",""
+"Manioc Hibiscus","2","MANIOCHIBISCUS","DUKE","10-DEC-97",""
+"Ambrette","3","AMBRETTE","DUKE","10-DEC-97",""
+"Silver-Fir","4","SILVERFIR","DUKE","10-DEC-97",""
+"Balsam Fir","5","BALSAMFIR","DUKE","10-DEC-97",""
+=== ./CHEM_MEANS.csv (3833 lignes)
+chem_id,part_id,cnt,avg,std
+8415,63,411,265387.5912408759,189848.50794421736
+15085,63,311,233796.06752411576,112416.16437741433
+8415,24,207,83956.38164251207,130925.70453525319
+5137,24,206,3856.28640776699,4333.499664278364
+15085,24,200,109498.54,74596.61039141391
+=== ./REFERENCES.csv (2057 lignes)
+REFERENCE,LONGREF,NOTE,USERID,CREATED,MODIFIED
+1,"Kameoka, H. and Nakai, K. 1987. Components of essential oil from the root of Glycyrrhiza-glabra. Nippon Gogeikagaku Kaishi 61(9): 1119-1122.",Assumes 1% EO,DUKE,10-Dec-97,16-Jan-99
+15,Jim Duke's personal files.,,DUKE,10-Dec-97,
+25th,25 Dispensatory,,DUKE,10-Dec-97,
+356,"Grainge, M. and Ahmed, S., Handbook of Plants with Pest-Control Properties, John Wiley & Sons, New York, NY, 1988, 470.","Author list various compounds as active principle, thus leading me to enter all the aconitine alkaloids, e.g, as insecticidal, though authors do not specifically say that all are insecticidal.",DUKE,10-Dec-97,
+382,"Jacobson, M., Glossary of Plant-Derived Insect Deterrents, CRC Press, Inc., Boca Raton, FL, 213 p, 1990.",,DUKE,10-Dec-97,
+=== ./CODES.csv (8927 lignes)
+PLNA,PLCO,AUTHOR,VALID,PLCOS
+"NONSEEDBEARING","000000000","FAMILY NAME","","0"
+"EQUISETUM SP.","000001000","","S","1000"
+"EQUISETUM ARVENSE","000001001","","","1001"
+"EQUISETUM GIGANTEUM","000001002","L.","N","1002"
+"MARSILEA SP.","000002000","","Y","2000"
+=== ./ASSAY.csv (2631 lignes)
+FNFNUM,INDIVIDUAL,NAME,COMMENTS,REFERENCE
+"1","0","","",""
+"2","0","","",""
+"3","0","","",""
+"4","0","","",""
+"5","0","","",""
+=== ./ACTIVITIES.csv (2433 lignes)
+ACTIVITY,ACTUPPER,DEFINITION,REFERENCE,USERID,CREATED,MODIFIED
+5-HT-Inhibitor,5-HT-INHIBITOR,5-HT-Inhibitor,,DUKE,10-Dec-97,
+5-Lipoxygenase-Inhibitor,5-LIPOXYGENASE-INHIBITOR,5-Lipoxygenase-Inhibitor,,DUKE,10-Dec-97,
+?Allergenic,?ALLERGENIC,?Allergenic,,DUKE,10-Dec-97,
+Abortifacient,ABORTIFACIENT,Abortifacient,,DUKE,10-Dec-97,
+Absorbent,ABSORBENT,Absorbent,,DUKE,10-Dec-97,
+=== ./AGGREGAC.csv (28930 lignes)
+AGGNO,CHEM,ACTIVITY,DOSAGE,REFERENCE,MAJORACT,USERID,CREATED,MODIFIED
+127155,"(+)-(1S,10R)-1,10-DIMETHYLBICYCLO(4.4.0)-DEC-6-EN-3-ONE",Insectifuge,,382,,DUKE,10-Dec-97,
+127156,"(+)-(1S,10R)-1,10-DIMETHYLBICYCLO(4.4.0)-DEC-6-EN-3-ONE",Pesticide,,,,DUKE,10-Dec-97,
+127157,(+)-3-HYDROXY-9-METHOXYPTEROCARPAN,Fungicide,IC26-78=100 uM,JAF38:836,,DUKE,10-Dec-97,
+127158,(+)-3-HYDROXY-9-METHOXYPTEROCARPAN,Pesticide,,,,DUKE,10-Dec-97,
+127159,(+)-3-THUJONE,Antifeedant,,382,,DUKE,10-Dec-97,
+=== ./FARMACY_NEW.csv (104389 lignes)
+FNFNUM,CHEM,CHEMCLASS,PPCO,PLCO,AMT_OR_LO,AMT_HI,AMT_ULHI,EOPCT_OR_LO,EOPCT_HI,INDIVIDUAL,TRACE,REFERENCE,REFYR,LT,USERID,CREATED,MODIFIED,NAPREF,AMT_LO,AMT_OR_HI,EOPCT_LO,EOPCT_OR_HI,QUANT_UNIT,CHEMID
+"1","QUERCETIN","","FL","","","","","","","0","","WOI","","","DBMUQS    ","","28-APR-01","","","","","","","QUERCETIN"
+"1","QUERCETIN-3-DIGLUCOSIDE","","FL","","","","","","","0","","WO2","","","DBMUQS    ","","28-APR-01","","","","","","","QUERCETIN3DIGLUCOSIDE"
+"1","QUERCETIN-4'-DIGLUCOSIDE","","FL","","","","","","","0","","WO2","","","DBMUQS    ","","28-APR-01","","","","","","","QUERCETIN4DIGLUCOSIDE"
+"1","QUERCETIN-4'-GLUCOSIDE","","FL","","","","","","","0","","WO2","","","DBMUQS    ","","28-APR-01","","","","","","","QUERCETIN4GLUCOSIDE"
+"1","QUERCETIN-5-GLUCOSIDE","","FL","","","","","","","0","","WO2","","","DBMUQS    ","","28-APR-01","","","","","","","QUERCETIN5GLUCOSIDE"
+=== ./PARTS.csv (116 lignes)
+PPCO,PPNA,USERID,CREATED,MODIFIED
+"AN","Anther","DUKE","10-DEC-97",""
+"AR","Aril","DUKE","10-DEC-97",""
+"AS","Ash","DUKE","10-DEC-97",""
+"BK","Bark","DUKE","10-DEC-97",""
+"EB","Bark Essent. Oil","DUKE","10-DEC-97",""
+=== ./ETHNOBOT.csv (82874 lignes)
+ETHNO,ACTIVITY,GENUS,SPECIES,SPAUT,SPRANK,SPXNAM,SPXAUT,FAMILY,CNAME,COUNTRY,REFERENCE,LONGREF,EFFECTIVE,TAXON,TAXAUTHOR,USERID,CREATED,MODIFIED
+"1","Abcess","Achillea","millefolium","","","","","Asteraceae","","","Uphof","","","Achillea millefolium","","DUKE","02-FEB-98",""
+"2","Abcess","Castilla","elastica","","","","","Moraceae","","Mexico","Standley","","","Castilla elastica","","DUKE","02-FEB-98",""
+"3","Abcess","Pistia","stratiotes","","","","","Araceae","","Elsewhere","Duke,1972","","","Pistia stratiotes","","DUKE","02-FEB-98",""
+"4","Abdomen","Achillea","sibirica","","","","","Asteraceae","","China","Hunan","","","Achillea sibirica","","DUKE","02-FEB-98",""
+"5","Abdomen","Adenia","lobata","","","","","Passifloraceae","","Upper Volta","Ayensu","","","Adenia lobata","","DUKE","02-FEB-98",""
