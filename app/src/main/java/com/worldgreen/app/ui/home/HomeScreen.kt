@@ -1,5 +1,8 @@
 package com.worldgreen.app.ui.home
 
+import com.worldgreen.app.ui.scrollnudge.horizontalNudgeTarget
+import com.worldgreen.app.ui.scrollnudge.NudgeWeight
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.worldgreen.app.ui.components.PrefetchAll
 import com.worldgreen.app.ui.components.PrefetchImages
 
@@ -214,7 +217,7 @@ fun HomeScreen(
             HorizontalPager(
                 state = pager,
                 beyondViewportPageCount = 1,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().horizontalNudgeTarget(pager, NudgeWeight.PAGE),
             ) { page ->
                 Box(
                     Modifier.fillMaxSize().graphicsLayer {
@@ -343,10 +346,12 @@ private fun PlantsPage(
     val searching = state.query.isNotBlank()
     Column(Modifier.fillMaxSize()) {
         CatalogueProgress(state.catalogue)
+        val chipsRow = rememberLazyListState()
         LazyRow(
+            state = chipsRow,
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
+            modifier = Modifier.padding(top = 6.dp, bottom = 6.dp).horizontalNudgeTarget(chipsRow),
         ) {
             // Portée : tout le catalogue mondial ou seulement les fiches complètes (vérifiées).
             item(key = "scope-all") {
@@ -550,10 +555,12 @@ private fun FoodsPage(
 ) {
     val cs = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize()) {
+        val catsRow = rememberLazyListState()
         LazyRow(
+            state = catsRow,
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
+            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp).horizontalNudgeTarget(catsRow),
         ) {
             items(FOOD_FILTER_CATS, key = { it.name }) { c ->
                 val on = c in state.cats
@@ -570,10 +577,12 @@ private fun FoodsPage(
             }
         }
         // États (cru, cuit, séché…) : filtre sur tout le catalogue.
+        val statesRow = rememberLazyListState()
         LazyRow(
+            state = statesRow,
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(bottom = 6.dp),
+            modifier = Modifier.padding(bottom = 6.dp).horizontalNudgeTarget(statesRow),
         ) {
             items(FoodState.entries, key = { "st-" + it.name }) { st ->
                 val on = st in state.states

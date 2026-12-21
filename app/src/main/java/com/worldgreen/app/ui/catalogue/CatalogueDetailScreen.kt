@@ -1,5 +1,9 @@
 package com.worldgreen.app.ui.catalogue
 
+import com.worldgreen.app.ui.scrollnudge.rememberNudgeController
+import com.worldgreen.app.ui.scrollnudge.horizontalNudgeTarget
+import com.worldgreen.app.ui.scrollnudge.NudgeWeight
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
@@ -186,7 +190,21 @@ fun CatalogueDetailScreen(
             val photos = st.photos.ifEmpty { commonsFallback(data) }
             var sel by rememberSaveable(id) { mutableIntStateOf(0) }
             val cur = photos.getOrNull(sel) ?: photos.firstOrNull()
-            Column {
+            val thumbs = rememberLazyListState()
+            // Bouton de défilement : photo précédente / suivante (la vignette suit).
+            val galleryNudge = rememberNudgeController(
+                canBack = photos.size > 1 && sel > 0,
+                canForward = sel < photos.size - 1,
+            ) { dir ->
+                val n = (sel + dir).coerceIn(0, (photos.size - 1).coerceAtLeast(0))
+                if (n == sel) false
+                else {
+                    sel = n
+                    thumbs.animateScrollToItem((n - 1).coerceAtLeast(0))
+                    true
+                }
+            }
+            Column(if (photos.size > 1) Modifier.horizontalNudgeTarget(galleryNudge, NudgeWeight.GALLERY) else Modifier) {
                 Box(Modifier.fillMaxWidth().height(260.dp)) {
                     // Signature 2 : liquéfaction à l'arrivée sur la fiche (photo ou illustration).
                     Box(Modifier.fillMaxSize().liquidReveal("cat-$id")) {
@@ -219,6 +237,7 @@ fun CatalogueDetailScreen(
                 }
                 if (photos.size > 1) {
                     LazyRow(
+                        state = thumbs,
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.padding(top = 10.dp),

@@ -1,5 +1,8 @@
 package com.worldgreen.app.ui.motion
 
+import com.worldgreen.app.ui.scrollnudge.rememberNudgeController
+import com.worldgreen.app.ui.scrollnudge.horizontalNudgeTarget
+import com.worldgreen.app.ui.scrollnudge.NudgeWeight
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -159,6 +162,13 @@ fun HerbariumCarousel(
         }
     }
     val active by remember(st) { derivedStateOf { st.frame.intValue; st.activeIndex() } }
+    // Bouton de défilement : carte suivante / précédente (cible = destination du ressort, pas la position).
+    val nudge = rememberNudgeController(canBack = active > 0, canForward = active < n - 1) { dir ->
+        val from = st.p.to.roundToInt().coerceIn(0, n - 1)
+        val next = (from + dir).coerceIn(0, n - 1)
+        if (next != from) { st.p.to = next.toFloat(); st.kick() }
+        next != from
+    }
 
     Column(modifier.fillMaxWidth()) {
         Row(
@@ -185,6 +195,7 @@ fun HerbariumCarousel(
             Modifier
                 .fillMaxWidth()
                 .height(214.dp)
+                .horizontalNudgeTarget(nudge, NudgeWeight.GALLERY)
                 .semantics {
                     role = Role.Button
                     contentDescription = openLabel(list[active].name)

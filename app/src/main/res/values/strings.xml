@@ -590,4 +590,9 @@
     <string name="food_pro_note_catalogue">État : %1$s. n.d. : non disponible dans la source.</string>
     <string name="photo_kind_herbarium">Planche d’herbier</string>
     <string name="photo_kind_illustration">Illustration ancienne</string>
+    <!-- Bouton de défilement horizontal -->
+    <string name="nudge_cd">Bouton de défilement : glissez vers la droite ou la gauche pour passer d\'une image à l\'autre, maintenez pour défiler, touchez deux fois pour le masquer</string>
+    <string name="nudge_next">Image suivante</string>
+    <string name="nudge_prev">Image précédente</string>
+    <string name="nudge_hide">Masquer le bouton de défilement</string>
 </resources>

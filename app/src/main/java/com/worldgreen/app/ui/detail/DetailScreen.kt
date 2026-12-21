@@ -1,5 +1,7 @@
 package com.worldgreen.app.ui.detail
 
+import com.worldgreen.app.ui.scrollnudge.rememberNudgeController
+import com.worldgreen.app.ui.scrollnudge.horizontalNudgeTarget
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animate
@@ -216,9 +218,19 @@ fun DetailScreen(
             if (p != null) {
                 item(key = "head") { Head(p) }
                 stickyHeader(key = "tabs") {
+                    // Bouton de défilement : onglet précédent / suivant.
+                    val tabsNudge = rememberNudgeController(
+                        canBack = tab.ordinal > 0,
+                        canForward = tab.ordinal < PlantTab.entries.size - 1,
+                    ) { dir ->
+                        val next = PlantTab.entries.getOrNull(tab.ordinal + dir)
+                        if (next != null) vm.selectTab(next)
+                        next != null
+                    }
                     PrimaryScrollableTabRow(
                         selectedTabIndex = tab.ordinal,
                         edgePadding = 8.dp,
+                        modifier = Modifier.horizontalNudgeTarget(tabsNudge),
                         containerColor = MaterialTheme.colorScheme.surface,
                         contentColor = MaterialTheme.colorScheme.primary,
                     ) {

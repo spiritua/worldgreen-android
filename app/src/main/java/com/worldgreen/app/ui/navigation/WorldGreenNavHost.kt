@@ -64,6 +64,7 @@ import com.worldgreen.app.ui.motion.LocalSporeHost
 import com.worldgreen.app.ui.motion.SporeHost
 import com.worldgreen.app.ui.motion.SporeOverlay
 import com.worldgreen.app.ui.profile.ProfileScreen
+import com.worldgreen.app.ui.scrollnudge.ScrollNudgeScope
 import com.worldgreen.app.ui.theme.Motion
 import kotlin.reflect.KClass
 
@@ -109,6 +110,8 @@ fun WorldGreenNavHost(
     val spores = remember { SporeHost() }
 
     CompositionLocalProvider(LocalSporeHost provides spores) {
+    // Bouton de défilement horizontal : registre des zones + bouton flottant par-dessus tout l'écran.
+    ScrollNudgeScope {
     Box(Modifier.fillMaxSize()) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -274,6 +277,7 @@ fun WorldGreenNavHost(
         }
     }
     SporeOverlay(spores, barVisible = showBar, profileIcon = WgIcons.Person, modifier = Modifier.fillMaxSize())
+    }
     }
     }
 }

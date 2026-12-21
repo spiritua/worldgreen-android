@@ -1,5 +1,8 @@
 package com.worldgreen.app.ui.profile
 
+import com.worldgreen.app.ui.scrollnudge.horizontalNudgeTarget
+import com.worldgreen.app.ui.scrollnudge.NudgeWeight
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -124,7 +127,14 @@ fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> U
                 }
                 Section(stringResource(R.string.sec_collection), WgIcons.Leaf) {
                     if (s.seen.isEmpty()) Muted(stringResource(R.string.collection_empty))
-                    else LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 4.dp)) {
+                    else {
+                    val collectionRow = rememberLazyListState()
+                    LazyRow(
+                        state = collectionRow,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        contentPadding = PaddingValues(end = 4.dp),
+                        modifier = Modifier.horizontalNudgeTarget(collectionRow, NudgeWeight.GALLERY),
+                    ) {
                         items(s.seen, key = { it.id }) { p ->
                             Column(Modifier.width(76.dp).clickable { onOpen(p.id) }, horizontalAlignment = Alignment.CenterHorizontally) {
                                 PlantPhoto(p.id, p.plante.famille, Modifier.size(76.dp).sharedPlantPhoto(p.id).clip(RoundedCornerShape(14.dp)))
@@ -132,6 +142,7 @@ fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> U
                                     modifier = Modifier.padding(top = 4.dp))
                             }
                         }
+                    }
                     }
                 }
                 Section(stringResource(R.string.sec_favorites), WgIcons.BmOn) {

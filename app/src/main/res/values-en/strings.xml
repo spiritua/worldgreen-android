@@ -573,4 +573,9 @@
     <string name="food_pro_note_catalogue">State: %1$s. n/a: not available in the source.</string>
     <string name="photo_kind_herbarium">Herbarium specimen</string>
     <string name="photo_kind_illustration">Historical illustration</string>
+    <!-- Horizontal scroll button -->
+    <string name="nudge_cd">Scroll button: drag right or left to move from one image to the next, hold to keep scrolling, double-tap to hide it</string>
+    <string name="nudge_next">Next image</string>
+    <string name="nudge_prev">Previous image</string>
+    <string name="nudge_hide">Hide the scroll button</string>
 </resources>
