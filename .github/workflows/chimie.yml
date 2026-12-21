@@ -1,0 +1,124 @@
+name: Chimie des plantes
+
+# Pilier « Chimie » : Dr Duke (USDA, CC0) + LOTUS (CC BY 4.0) + PubChem (domaine public), rapprochés du WCVP.
+# 1. Télécharge les sources ; 2. enrichit les composés via PubChem PUG-REST (≤ 5 req/s) avec un cache
+#    incrémental conservé sur la branche « chimie-data » (reprise si le passage est interrompu) ;
+# 3. si le cache est complet (ou build=true), construit assets/chimie/chimie.db.gz (scripts/build_chimie.py),
+#    le commit sur main et relance la compilation de l'APK. Sinon, le workflow se relance lui-même.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Construire l'asset même si le cache PubChem est incomplet"
+        type: boolean
+        default: false
+      budget:
+        description: "Budget PubChem (minutes)"
+        default: "290"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/chimie.yml
+      - scripts/build_chimie.py
+      - scripts/chimie_pubchem.py
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: chimie
+  cancel-in-progress: false
+
+jobs:
+  chimie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      DUKE_URL: https://ndownloader.figshare.com/files/43363335
+      LOTUS_URL: https://zenodo.org/api/records/19360665/files/260413_frozen_metadata.csv.gz/content
+      LOTUS_VERSION: "260413 (Zenodo 19360665)"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Branche de données (cache)
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@users.noreply.github.com"
+          if git ls-remote --exit-code origin chimie-data > /dev/null; then
+            git clone -q --depth 1 --branch chimie-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+          else
+            mkdir data && git -C data init -q -b chimie-data
+            git -C data remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          fi
+          mkdir -p data/sources && touch data/pubchem.jsonl
+          wc -l data/pubchem.jsonl; ls -l data/sources
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Télécharger les sources (Dr Duke, LOTUS)
+        run: |
+          if curl -fsSL --retry 4 --retry-delay 10 --max-time 600 -o /tmp/duke.zip "$DUKE_URL" && unzip -tq /tmp/duke.zip; then
+            cp /tmp/duke.zip data/sources/duke.zip
+          else echo "Dr Duke indisponible : copie de la branche de données"; fi
+          if curl -fsSL --retry 4 --retry-delay 10 --max-time 900 -o /tmp/lotus.gz "$LOTUS_URL" && gzip -t /tmp/lotus.gz; then
+            python3 - <<'PY'
+          import csv, gzip
+          csv.field_size_limit(10**8)
+          keep = ['structure_inchikey','structure_smiles_2D','structure_molecular_formula','structure_exact_mass','structure_cid',
+                  'structure_nameTraditional','structure_taxonomy_npclassifier_01pathway','structure_taxonomy_npclassifier_02superclass',
+                  'structure_taxonomy_npclassifier_03class','organism_name','organism_taxonomy_06family','organism_taxonomy_09species','reference_doi']
+          r = csv.DictReader(gzip.open('/tmp/lotus.gz', 'rt', encoding='utf-8'))
+          with gzip.GzipFile('/tmp/lotus_plantes.csv.gz', 'wb', compresslevel=9, mtime=0) as g:
+              import io
+              t = io.TextIOWrapper(g, encoding='utf-8', newline='')
+              w = csv.writer(t); w.writerow(keep); n = 0
+              for row in r:
+                  if row['organism_taxonomy_03phylum'] != 'Streptophyta':
+                      continue
+                  w.writerow([row[k] for k in keep]); n += 1
+              t.flush()
+          print('LOTUS plantes :', n)
+          PY
+            cp /tmp/lotus_plantes.csv.gz data/sources/lotus_plantes.csv.gz
+          else echo "LOTUS indisponible : copie de la branche de données"; fi
+          ls -l data/sources; sha256sum data/sources/*
+      - name: Enrichissement PubChem (cache incrémental)
+        run: |
+          python3 -u scripts/chimie_pubchem.py --duke data/sources/duke.zip --lotus data/sources/lotus_plantes.csv.gz \
+            --cache data/pubchem.jsonl --budget-min "${{ inputs.budget || '290' }}" --status /tmp/status.txt
+          cat /tmp/status.txt
+      - name: Sauvegarder le cache (branche chimie-data)
+        if: always()
+        run: |
+          cd data
+          git add -A sources pubchem.jsonl
+          if git diff --cached --quiet; then echo "Cache inchangé"; exit 0; fi
+          git commit -qm "Cache chimie : sources + PubChem ($(wc -l < pubchem.jsonl) lignes)"
+          git push -q origin chimie-data
+      - name: Construire l'asset chimie
+        id: build
+        run: |
+          LEFT=$(grep -oE '[0-9]+' /tmp/status.txt || echo 1)
+          echo "left=$LEFT" >> "$GITHUB_OUTPUT"
+          if [ "$LEFT" != "0" ] && [ "${{ inputs.build }}" != "true" ]; then echo "Cache incomplet ($LEFT) : pas de construction"; exit 0; fi
+          python3 -u scripts/build_chimie.py --duke data/sources/duke.zip --lotus data/sources/lotus_plantes.csv.gz \
+            --pubchem data/pubchem.jsonl --catalogue app/src/main/assets/catalogue --out app/src/main/assets/chimie \
+            --lotus-version "$LOTUS_VERSION"
+          ls -la app/src/main/assets/chimie
+          git add -A app/src/main/assets/chimie
+          if git diff --cached --quiet; then echo "Asset inchangé"; exit 0; fi
+          git commit -qm "Chimie des plantes : Dr Duke (CC0) + LOTUS (CC BY 4.0) + PubChem, rapprochés du WCVP"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 15
+          done
+          echo "built=1" >> "$GITHUB_OUTPUT"
+      - name: Relancer l'APK ou la suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.build.outputs.built }}" = "1" ]; then
+            gh workflow run build.yml --ref main --repo "$GITHUB_REPOSITORY"
+          elif [ "${{ steps.build.outputs.left }}" != "0" ]; then
+            gh workflow run chimie.yml --ref main --repo "$GITHUB_REPOSITORY"
+          fi
