@@ -9,15 +9,14 @@ Pour chaque nom scientifique (P225 « nom scientifique du taxon ») on récupèr
 Le filtrage (noms latins, doublons…) est fait ensuite par build_noms.py.
 
 Entrée : fichier texte, un nom scientifique par ligne.
-Sortie : TSV (gzip) : sci \t qid \t type \t langue \t nom ; reprise possible (lots déjà faits ignorés).
+Sortie : TSV texte (ajout ligne à ligne, sûr en cas de coupure) : sci \t qid \t type \t langue \t nom ; reprise possible (lots déjà faits ignorés).
 
-Usage : python3 scripts/noms_wikidata.py --names names.txt --out wd.tsv.gz [--batch 250] [--workers 2]
+Usage : python3 scripts/noms_wikidata.py --names names.txt --out wd.tsv [--batch 250] [--workers 2]
 Bibliothèque standard uniquement.
 """
 from __future__ import annotations
 
 import argparse
-import gzip
 import json
 import os
 import sys
@@ -105,7 +104,7 @@ def main() -> int:
     lock = threading.Lock()
     t0 = time.time()
     rows = 0
-    with gzip.open(args.out, "at", encoding="utf-8") as out, open(done_path, "a") as dn, \
+    with open(args.out, "a", encoding="utf-8") as out, open(done_path, "a") as dn, \
             ThreadPoolExecutor(args.workers) as ex:
         futs = {}
         it = iter(todo)

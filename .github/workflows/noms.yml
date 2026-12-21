@@ -79,26 +79,26 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: /tmp/wd
-          key: noms-wd-v1-${{ github.run_id }}
-          restore-keys: noms-wd-v1-
+          key: noms-wd-v2-${{ github.run_id }}
+          restore-keys: noms-wd-v2-
       - name: Noms Wikidata (SPARQL, lots polis)
         if: env.ETAPES == 'all'
         id: wd
         run: |
           mkdir -p /tmp/wd
-          python3 scripts/noms_wikidata.py --names /tmp/src/names.txt --out /tmp/wd/wd.tsv.gz --batch 250 --workers 2 --max-minutes 220
+          python3 scripts/noms_wikidata.py --names /tmp/src/names.txt --out /tmp/wd/wd.tsv --batch 250 --workers 2 --max-minutes 220
           ls -la /tmp/wd
       - name: Sauver le cache Wikidata
         if: always() && env.ETAPES == 'all'
         uses: actions/cache/save@v4
         with:
           path: /tmp/wd
-          key: noms-wd-v1-${{ github.run_id }}
+          key: noms-wd-v2-${{ github.run_id }}
       - name: Construire la base des noms locaux
         if: env.ETAPES == 'all'
         run: |
           python3 scripts/build_noms.py --catalogue /tmp/src/catalogue.db --wcvp /tmp/src/wcvp.zip \
-            --gbif /tmp/src/backbone.zip --gbif-version "(version du $GBIF_DATE)" --wikidata /tmp/wd/wd.tsv.gz \
+            --gbif /tmp/src/backbone.zip --gbif-version "(version du $GBIF_DATE)" --wikidata /tmp/wd/wd.tsv \
             --geo3 /tmp/src/level3.geojson --geo4 /tmp/src/level4.geojson --cldr /tmp/src/cldr \
             --out app/src/main/assets/noms
           ls -la app/src/main/assets/noms

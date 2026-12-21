@@ -252,6 +252,21 @@ def main() -> int:
         stat["wafct"] += 1
     print(f"WAFCT : {len(wafct)} aliments rattachés à une espèce ; {dict(stat)}", flush=True)
 
+    # Partie non précisée dans le libellé : si tous les autres aliments de l'espèce désignent une seule et
+    # même partie (ex. épinard -> feuilles), on la reprend.
+    by_id0 = {fd["id"]: fd for fd in foods + wafct}
+    per_sp = defaultdict(set)
+    for sp, fid, *_ in links:
+        per_sp[sp].add(fid)
+    for sp, fids in per_sp.items():
+        known = {by_id0[f]["part"] for f in fids if by_id0[f]["part"] != "autre"}
+        if len(known) == 1:
+            p = next(iter(known))
+            for f in fids:
+                if by_id0[f]["part"] == "autre":
+                    by_id0[f]["part"] = p
+                    stat["partie_deduite"] += 1
+
     # ------------------------------------------------------------- base
     linked_ids = {l[1] for l in links}
     keep = [fd for fd in foods if fd["id"] in linked_ids] + wafct

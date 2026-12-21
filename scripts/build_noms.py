@@ -164,6 +164,8 @@ def wcvp_maps(path: str, accepted_names: set[str]):
 
 def looks_latin(name: str, sci: str, all_keys: set[str], genera: set[str], kind: int) -> bool:
     k = key(name)
+    if not re.search(r"[A-Za-z]", name):
+        return False             # autre écriture (cyrillique, devanagari…) : jamais un nom latin
     if not k:
         return True
     if k in all_keys or k == key(sci) or k.startswith(key(sci) + " "):
@@ -239,7 +241,8 @@ def main() -> int:
     print("Wikidata…", flush=True)
     n = 0
     qids: dict[str, str] = {}
-    with gzip.open(args.wikidata, "rt", encoding="utf-8") as f:
+    opener = gzip.open if args.wikidata.endswith(".gz") else open
+    with opener(args.wikidata, "rt", encoding="utf-8", errors="replace") as f:
         for line in f:
             p = line.rstrip("\n").split("\t")
             if len(p) != 5:
