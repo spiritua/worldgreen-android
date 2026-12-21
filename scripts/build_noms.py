@@ -71,8 +71,21 @@ def fold(s: str) -> str:
     return " ".join(s.split())
 
 
+def fix_mojibake(s: str) -> str:
+    """Répare l'UTF-8 lu comme Mac Roman (« hiond√® ») ou Latin-1 (« cafÃ© ») dans certaines sources."""
+    for enc, marks in (("latin-1", "ÃÂ"), ("mac_roman", "√≈∫ƒ")):
+        if any(m in s for m in marks):
+            try:
+                t = s.encode(enc).decode("utf-8")
+                if t != s:
+                    return t
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                pass
+    return s
+
+
 def clean_name(s: str) -> str:
-    s = unicodedata.normalize("NFC", s or "").strip().strip('"').strip()
+    s = fix_mojibake(unicodedata.normalize("NFC", s or "").strip().strip('"').strip())
     s = re.sub(r"\s+", " ", s)
     return s
 
