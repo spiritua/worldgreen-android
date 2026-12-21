@@ -222,6 +222,10 @@ def main() -> int:
             stat["rejet_latin"] += 1
             return
         lang = norm_lang(lang)
+        if lang == "arz" and kind in (2, 3):
+            # Wikipédia en arabe égyptien : beaucoup de libellés sont des translittérations du nom latin.
+            stat["rejet_arz_translitteration"] += 1
+            return
         if not lang or lang in ("mul", "und", "zxx", "la"):
             stat["rejet_langue"] += 1
             return

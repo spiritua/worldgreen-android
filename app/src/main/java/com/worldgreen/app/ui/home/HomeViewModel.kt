@@ -25,6 +25,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.transformLatest
@@ -165,7 +166,14 @@ class HomeViewModel(
             )
         }.combine(reverseSuggestion) { st, rev -> st.copy(reverse = rev) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
-    init { setLang(lang) }
+    init {
+        setLang(lang)
+        // Noms locaux : décompression en tâche de fond une fois le catalogue prêt (la 1re recherche reste rapide).
+        viewModelScope.launch {
+            catalogue.state.first { it is CatalogueState.Ready }
+            localNames?.open()
+        }
+    }
 
     /** Langue des noms du catalogue (rappelée après un changement de langue : le ViewModel survit). */
     fun setLang(lang: String) { viewModelScope.launch { foodCatalogue.load(lang) } }
