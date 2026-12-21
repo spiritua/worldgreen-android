@@ -104,6 +104,9 @@ fun MoleculeScreen(id: Long, onBack: () -> Unit, onOpenSpecies: (Long) -> Unit) 
             plants = repo.plantsOf(id)
         }
         loading = false
+        if (c != null && (c.smiles == null || c.inchikey == null)) {
+            repo.onlineIds(c)?.let { (smi, ik) -> comp = c.copy(smiles = c.smiles ?: smi, inchikey = c.inchikey ?: ik) }
+        }
         structure = c?.let { repo.structure(it) }
         structLoading = false
     }

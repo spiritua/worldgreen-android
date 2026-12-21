@@ -296,6 +296,27 @@ class ChimieRepository private constructor(private val context: Context) {
         null
     }
 
+    /**
+     * SMILES et InChIKey depuis PubChem (en ligne) quand l'asset ne les contient pas (asset compact : SMILES gardés
+     * pour les composés Dr Duke seulement, InChIKey seulement sans CID). null hors ligne.
+     */
+    suspend fun onlineIds(c: Compound): Pair<String?, String?>? = withContext(Dispatchers.IO) {
+        val id = when {
+            c.cid != null -> "cid/${c.cid}"
+            !c.inchikey.isNullOrBlank() -> "inchikey/${c.inchikey}"
+            else -> return@withContext null
+        }
+        val url = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/$id/property/SMILES,InChIKey/JSON"
+        runCatching {
+            Net.client.newCall(Request.Builder().url(url).build()).execute().use { r ->
+                if (!r.isSuccessful) return@use null
+                val p = org.json.JSONObject(r.body?.string() ?: return@use null)
+                    .getJSONObject("PropertyTable").getJSONArray("Properties").getJSONObject(0)
+                p.optString("SMILES").ifBlank { null } to p.optString("InChIKey").ifBlank { null }
+            }
+        }.getOrNull()
+    }
+
     private fun Cursor.str(i: Int): String? = if (isNull(i)) null else getString(i)?.takeIf { it.isNotBlank() }
     private fun Cursor.dbl(i: Int): Double? = if (isNull(i)) null else getDouble(i)
     private fun Cursor.list(i: Int): List<String> = str(i)?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
