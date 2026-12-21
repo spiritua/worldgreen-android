@@ -16,6 +16,8 @@ aucune efficacité pour un usage donné.
 from __future__ import annotations
 
 import argparse
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 import os
@@ -30,14 +32,21 @@ TRIALS = '"{n}"[tiab] AND (clinical trial[pt] OR randomized controlled trial[pt]
 LAB = ('"{n}"[tiab] AND (plant extracts[mh] OR phytochemicals[mh] OR plant oils[mh] OR plant preparations[mh]) '
        'NOT (clinical trial[pt] OR randomized controlled trial[pt])')
 _last = [0.0]
+_rate = threading.Lock()
 
 
-def count(term: str) -> int:
-    for i in range(6):
+def _slot():
+    """Au plus ~2,8 requêtes par seconde au total (limite NCBI sans clé : 3/s)."""
+    with _rate:
         wait = 0.36 - (time.time() - _last[0])
         if wait > 0:
             time.sleep(wait)
         _last[0] = time.time()
+
+
+def count(term: str) -> int:
+    for i in range(6):
+        _slot()
         q = urllib.parse.urlencode({"db": "pubmed", "term": term, "rettype": "count", "retmode": "json", "tool": TOOL})
         try:
             with urllib.request.urlopen(ESEARCH + "?" + q, timeout=60) as r:
@@ -70,23 +79,28 @@ def main() -> int:
     end = time.time() + a.budget_min * 60
     day = time.strftime("%Y-%m-%d")
     done = errors = 0
-    try:
-        for n in todo:
-            if time.time() > end:
-                break
-            try:
-                t = count(TRIALS.format(n=n))
-                lab = count(LAB.format(n=n)) if t == 0 else -1
-            except Exception as e:  # noqa: BLE001
+    lock = threading.Lock()
+
+    def one(n):
+        nonlocal done, errors
+        if time.time() > end or errors > 50:
+            return
+        try:
+            t = count(TRIALS.format(n=n))
+            lab = count(LAB.format(n=n)) if t == 0 else -1
+        except Exception:  # noqa: BLE001
+            with lock:
                 errors += 1
-                if errors > 50:
-                    print("Trop d'erreurs PubMed, arrêt", flush=True)
-                    break
-                continue
+            return
+        with lock:
             cache[n] = (str(t), str(lab), day)
             done += 1
             if done % 500 == 0:
                 print(f"  {done} espèces interrogées", flush=True)
+
+    try:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            list(ex.map(one, todo))
     finally:
         tmp = a.cache + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="") as f:

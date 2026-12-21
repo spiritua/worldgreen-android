@@ -11,7 +11,7 @@ on:
     inputs:
       pubmed_budget:
         description: "Minutes consacrées aux requêtes PubMed"
-        default: "45"
+        default: "80"
   push:
     branches: [main]
     paths:
@@ -54,6 +54,12 @@ jobs:
           curl -fL --retry 4 --retry-delay 10 --max-time 300 -A "WorldGreenBuild/1.0" -o /tmp/src/ema.xlsx "$EMA_XLSX"
           curl -fL --retry 4 --retry-delay 10 --max-time 900 -o /tmp/src/wcvp.zip "$WCVP_URL"
           ls -la /tmp/src; sha256sum /tmp/src/*
+      - name: Cache des monographies EMA
+        uses: actions/cache@v4
+        with:
+          path: /tmp/ema
+          key: ema-v1-${{ github.run_id }}
+          restore-keys: ema-v1-
       - name: Monographies EMA
         run: python3 scripts/medecine/fetch_ema.py --xlsx /tmp/src/ema.xlsx --out /tmp/ema --delay 0.7
       - name: Liste des espèces
@@ -63,7 +69,7 @@ jobs:
       - name: PubMed (cache incrémental)
         run: |
           python3 scripts/medecine/pubmed_counts.py --species /tmp/species.txt --cache scripts/medecine/pubmed_cache.tsv \
-            --budget-min "${{ github.event.inputs.pubmed_budget || '45' }}"
+            --budget-min "${{ github.event.inputs.pubmed_budget || '80' }}"
       - name: Construire la base
         run: |
           python3 scripts/medecine/build_medecine.py --stage build --duke /tmp/src/duke.zip --wcvp /tmp/src/wcvp.zip \
@@ -82,17 +88,18 @@ jobs:
                   r = d.execute('SELECT id, research, trials, lab, n_uses, central FROM species WHERE name=?', (name,)).fetchone()
                   f.write(f'##### {name} {r}\n')
                   if not r: continue
-                  for g in d.execute('SELECT kind, text, country, s.title FROM guard g JOIN source s ON s.id=g.source_id WHERE species_id=? LIMIT 12', (r[0],)):
+                  for g in d.execute('SELECT g.kind, g.text, g.country, s.title FROM guard g JOIN source s ON s.id=g.source_id WHERE species_id=? LIMIT 12', (r[0],)):
                       f.write(f'  G{g[0]} {g[1][:700]} | {g[2]} | {g[3][:120]}\n')
                   for u in d.execute('SELECT i.en, i.fr, u.region, u.country, u.local_name, u.level, u.detail, s.title FROM usage u JOIN indication i ON i.id=u.indication_id JOIN source s ON s.id=u.source_id WHERE species_id=? LIMIT 40', (r[0],)):
                       f.write(f'  U {u}\n'[:600])
           PY
       - name: Commit et push
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A app/src/main/assets/medecine scripts/medecine/pubmed_cache.tsv scripts/medecine/controle
-          if git diff --cached --quiet; then echo "Base inchangée"; exit 0; fi
+          if git diff --cached --quiet; then echo "Rien à commiter"; exit 0; fi
           git commit -m "Médecine traditionnelle : base des usages et garde-fous (Duke/USDA CC0, EMA/HMPC, PubMed)"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin HEAD:main && break

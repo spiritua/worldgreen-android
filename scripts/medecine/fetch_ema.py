@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import html
+import json
 import os
 import re
 import subprocess
@@ -76,12 +77,20 @@ def main() -> int:
             n_skip += 1
             continue
         slug = url.rstrip("/").rsplit("/", 1)[-1]
+        meta_path = os.path.join(a.out, slug + ".meta.json")
+        if os.path.exists(meta_path) and os.path.exists(os.path.join(a.out, slug + ".txt")):
+            meta = json.load(open(meta_path, encoding="utf-8"))
+            if meta.get("updated") == r.get("Last updated date", ""):
+                out_rows.append(meta)   # cache : monographie inchangée depuis le dernier passage
+                n_ok += 1
+                continue
         try:
             page = get(url)
             links = re.findall(r'href="([^"]*/documents/herbal-monograph/[^"]+\.pdf)"', page)
             links = [html.unescape(l) for l in links]
             links = [l if l.startswith("http") else BASE + l for l in links]
-            final = [l for l in links if "/final-" in l and "draft" not in l and "superseded" not in l]
+            ok = [l for l in links if "draft" not in l.lower() and "superseded" not in l.lower()]
+            final = [l for l in ok if "/final-" in l] or ok
             if not final:
                 print(f"  pas de monographie finale : {slug}", flush=True)
                 n_fail += 1
@@ -95,7 +104,7 @@ def main() -> int:
             subprocess.run(["pdftotext", "-enc", "UTF-8", pdf_path, txt_path], check=True)
             os.remove(pdf_path)
             m = re.search(r"EMA/HMPC/\d+/\d{4}", open(txt_path, encoding="utf-8", errors="replace").read())
-            out_rows.append({
+            meta = {
                 "slug": slug,
                 "latin": r.get("Latin name", ""),
                 "common_en": r.get("English common name", ""),
@@ -106,7 +115,9 @@ def main() -> int:
                 "pdf_url": pdf_url,
                 "doc_ref": m.group(0) if m else "",
                 "updated": r.get("Last updated date", ""),
-            })
+            }
+            json.dump(meta, open(meta_path, "w", encoding="utf-8"))
+            out_rows.append(meta)
             n_ok += 1
         except Exception as e:  # noqa: BLE001
             print(f"  échec {slug}: {e}", flush=True)
