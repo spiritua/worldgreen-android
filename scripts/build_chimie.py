@@ -29,7 +29,10 @@ import zipfile
 csv.field_size_limit(10**8)
 
 TOXIC = re.compile(r"toxic|poison|carcinogen|mutagen|teratogen|lethal|abortifacient", re.I)
-NOT_TOXIC = re.compile(r"anti-?\w*(toxic|poison|carcinogen|mutagen|teratogen)|detox|chemoprevent|-?protect", re.I)
+# Exclus : activités contre une toxicité, toxicité pour d'autres organismes (champignons, plantes) ou activité
+# cellulaire in vitro (cytotoxique, cible souvent anticancéreuse), et « oxytoxic » (= ocytocique).
+NOT_TOXIC = re.compile(r"anti|detox|desmutagen|chemoprevent|protect|cytotoxic|fungitoxic|phytotoxic|autotoxic|"
+                       r"topoisomerase|oxytoxic|intoxicant", re.I)
 
 
 def is_toxic(act):

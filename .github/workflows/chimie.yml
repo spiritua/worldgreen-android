@@ -14,7 +14,7 @@ on:
         default: false
       budget:
         description: "Budget PubChem (minutes)"
-        default: "290"
+        default: "100"
   push:
     branches: [main]
     paths:
@@ -85,7 +85,7 @@ jobs:
       - name: Enrichissement PubChem (cache incrémental)
         run: |
           python3 -u scripts/chimie_pubchem.py --duke data/sources/duke.zip --lotus data/sources/lotus_plantes.csv.gz \
-            --cache data/pubchem.jsonl --budget-min "${{ inputs.budget || '290' }}" --status /tmp/status.txt
+            --cache data/pubchem.jsonl --budget-min "${{ inputs.budget || '100' }}" --status /tmp/status.txt
           cat /tmp/status.txt
       - name: Sauvegarder le cache (branche chimie-data)
         if: always()
