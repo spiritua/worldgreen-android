@@ -1,0 +1,331 @@
+country	region
+Cameroon	AFC
+Cameroun	AFC
+Congo	AFC
+Congo Brazzaville	AFC
+Zaire	AFC
+Belgian Congo	AFC
+Gabon	AFC
+Central African Republic	AFC
+Central Africa	AFC
+Chad	AFC
+Equatorial Guinea	AFC
+Fernando Po	AFC
+Bioko	AFC
+Rio Muni	AFC
+Sao Tome	AFC
+Angola	AFC
+Cabinda	AFC
+Rwanda	AFC
+Burundi	AFC
+Ruanda	AFC
+Congo(Brazzaville)	AFC
+Congo-Brazzaville	AFC
+Kinshasa	AFC
+Ubangi	AFC
+French Equatorial Africa	AFC
+Ghana	AFO
+Nigeria	AFO
+Ivory Coast	AFO
+Cote d'Ivoire	AFO
+Senegal	AFO
+Mali	AFO
+Upper Volta	AFO
+Burkina Faso	AFO
+Niger	AFO
+Guinea	AFO
+Guinea-Bissau	AFO
+Sierra Leone	AFO
+Liberia	AFO
+Togo	AFO
+Benin	AFO
+Dahomey	AFO
+Gambia	AFO
+Mauritania	AFO
+West Africa	AFO
+Cape Verde	AFO
+Gold Coast	AFO
+French West Africa	AFO
+Portuguese Guinea	AFO
+Kenya	AFE
+Tanzania	AFE
+Tanganyika	AFE
+Zanzibar	AFE
+Uganda	AFE
+Ethiopia	AFE
+Somalia	AFE
+Sudan	AFE
+Eritrea	AFE
+Djibouti	AFE
+East Africa	AFE
+Madagascar	AFE
+Mauritius	AFE
+Reunion	AFE
+Seychelles	AFE
+Comoros	AFE
+Malawi	AFE
+Mozambique	AFE
+Zambia	AFE
+Rhodesia	AFE
+Zimbabwe	AFE
+Nyasaland	AFE
+South Sudan	AFE
+South Africa	AFA
+Lesotho	AFA
+Botswana	AFA
+Swaziland	AFA
+Namibia	AFA
+Transvaal	AFA
+Natal	AFA
+Zululand	AFA
+Cape	AFA
+Southern Africa	AFA
+Basutoland	AFA
+Egypt	AFN
+Morocco	AFN
+Algeria	AFN
+Tunisia	AFN
+Libya	AFN
+North Africa	AFN
+Canary Islands	AFN
+Sahara	AFN
+Africa	AFX
+Tropical Africa	AFX
+Trop. Africa	AFX
+African	AFX
+Turkey	MOY
+Iraq	MOY
+Iran	MOY
+Persia	MOY
+Syria	MOY
+Lebanon	MOY
+Israel	MOY
+Palestine	MOY
+Jordan	MOY
+Saudi Arabia	MOY
+Arabia	MOY
+Yemen	MOY
+Oman	MOY
+Kuwait	MOY
+Bahrain	MOY
+Qatar	MOY
+Gulf	MOY
+Middle East	MOY
+Cyprus	MOY
+Anatolia	MOY
+Kurdistan	MOY
+UAE	MOY
+India	ASS
+Pakistan	ASS
+Sri Lanka	ASS
+Ceylon	ASS
+Nepal	ASS
+Bangladesh	ASS
+Bhutan	ASS
+Sikkim	ASS
+Kashmir	ASS
+Punjab	ASS
+Himalaya	ASS
+Afghanistan	ASS
+Maldives	ASS
+Bengal	ASS
+Assam	ASS
+China	ASE
+Japan	ASE
+Korea	ASE
+Taiwan	ASE
+Formosa	ASE
+Hong Kong	ASE
+Mongolia	ASE
+Tibet	ASE
+Manchuria	ASE
+Hunan	ASE
+Ainu	ASE
+Okinawa	ASE
+Ryukyu	ASE
+Malaya	ASO
+Malaysia	ASO
+Java	ASO
+Indonesia	ASO
+Sumatra	ASO
+Borneo	ASO
+Sarawak	ASO
+Sabah	ASO
+Celebes	ASO
+Moluccas	ASO
+Philippines	ASO
+Thailand	ASO
+Siam	ASO
+Vietnam	ASO
+Indochina	ASO
+Cambodia	ASO
+Laos	ASO
+Burma	ASO
+Myanmar	ASO
+Singapore	ASO
+Bali	ASO
+New Guinea	ASO
+Papua New Guinea	ASO
+Timor	ASO
+Brunei	ASO
+Amboina	ASO
+Annam	ASO
+Tonkin	ASO
+Russia	ASC
+USSR	ASC
+Siberia	ASC
+Central Asia	ASC
+Kazakhstan	ASC
+Uzbekistan	ASC
+Turkmenistan	ASC
+Tajikistan	ASC
+Kyrgyzstan	ASC
+Caucasus	ASC
+Georgia	ASC
+Armenia	ASC
+Azerbaijan	ASC
+Europe	EUR
+Spain	EUR
+France	EUR
+Italy	EUR
+Germany	EUR
+Greece	EUR
+Portugal	EUR
+England	EUR
+Britain	EUR
+UK	EUR
+Ireland	EUR
+Scotland	EUR
+Wales	EUR
+Netherlands	EUR
+Belgium	EUR
+Switzerland	EUR
+Austria	EUR
+Poland	EUR
+Romania	EUR
+Bulgaria	EUR
+Hungary	EUR
+Yugoslavia	EUR
+Albania	EUR
+Czechoslovakia	EUR
+Sweden	EUR
+Norway	EUR
+Denmark	EUR
+Finland	EUR
+Iceland	EUR
+Scandinavia	EUR
+Baltic	EUR
+Balkans	EUR
+Crete	EUR
+Sardinia	EUR
+Sicily	EUR
+Corsica	EUR
+Malta	EUR
+Mediterranean	EUR
+Ukraine	EUR
+Serbia	EUR
+Croatia	EUR
+Bosnia	EUR
+Lapland	EUR
+Russia(Europe)	EUR
+US	AMN
+USA	AMN
+United States	AMN
+Canada	AMN
+North America	AMN
+Alaska	AMN
+US(Amerindian)	AMN
+Amerindian	AMN
+Appalachia	AMN
+Ozarks	AMN
+Mexico	AMC
+Guatemala	AMC
+Honduras	AMC
+Belize	AMC
+British Honduras	AMC
+El Salvador	AMC
+Salvador	AMC
+Nicaragua	AMC
+Costa Rica	AMC
+Panama	AMC
+Central America	AMC
+Yucatan	AMC
+Maya	AMC
+Haiti	CAR
+Trinidad	CAR
+Tobago	CAR
+Dominican Republic	CAR
+Cuba	CAR
+Jamaica	CAR
+Puerto Rico	CAR
+Bahamas	CAR
+Barbados	CAR
+Curacao	CAR
+Aruba	CAR
+Martinique	CAR
+Guadeloupe	CAR
+Dominica	CAR
+St. Lucia	CAR
+Grenada	CAR
+Virgin Islands	CAR
+Antilles	CAR
+West Indies	CAR
+Caribbean	CAR
+Hispaniola	CAR
+Montserrat	CAR
+St. Vincent	CAR
+Antigua	CAR
+Lesser Antilles	CAR
+Greater Antilles	CAR
+Cayman	CAR
+Venezuela	AMS
+Brazil	AMS
+Peru	AMS
+Colombia	AMS
+Ecuador	AMS
+Bolivia	AMS
+Chile	AMS
+Argentina	AMS
+Paraguay	AMS
+Uruguay	AMS
+Guyana	AMS
+Guiana	AMS
+French Guiana	AMS
+Surinam	AMS
+Suriname	AMS
+British Guiana	AMS
+South America	AMS
+Amazonia	AMS
+Amazon	AMS
+Patagonia	AMS
+Andes	AMS
+Latin America	AMS
+Samoa	OCE
+Fiji	OCE
+Tonga	OCE
+Hawaii	OCE
+Tahiti	OCE
+Polynesia	OCE
+Melanesia	OCE
+Micronesia	OCE
+New Caledonia	OCE
+Vanuatu	OCE
+New Hebrides	OCE
+Solomon Islands	OCE
+Australia	OCE
+New Zealand	OCE
+Guam	OCE
+Pacific	OCE
+Cook Islands	OCE
+Marquesas	OCE
+Rotuma	OCE
+Niue	OCE
+Kiribati	OCE
+Palau	OCE
+Marshall Islands	OCE
+Oceania	OCE
+Elsewhere	NA
+Widespread	NA
+Cosmopolitan	NA
+Tropics	NA
+Pantropical	NA

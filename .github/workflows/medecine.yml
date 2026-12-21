@@ -1,0 +1,104 @@
+name: Médecine traditionnelle
+
+# Construit assets/medecine/medecine.db.gz (scripts/medecine/build_medecine.py) à partir de sources ouvertes :
+#   - Dr. Duke's Phytochemical and Ethnobotanical Databases (USDA-ARS, Ag Data Commons, CC0)
+#   - monographies de l'UE de l'EMA/HMPC (réutilisation autorisée, source citée)
+#   - PubMed (NCBI E-utilities) : nombre d'articles par espèce, cache incrémental scripts/medecine/pubmed_cache.tsv
+#   - WCVP (Kew, CC BY 4.0) pour rattacher les noms au nom accepté
+# Le cache PubMed se complète à chaque passage (budget de temps) : relancer le workflow pour l'étendre.
+on:
+  workflow_dispatch:
+    inputs:
+      pubmed_budget:
+        description: "Minutes consacrées aux requêtes PubMed"
+        default: "45"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/medecine.yml
+      - scripts/medecine/build_medecine.py
+      - scripts/medecine/fetch_ema.py
+      - scripts/medecine/pubmed_counts.py
+      - scripts/medecine/regions.tsv
+      - scripts/medecine/indications.tsv
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: medecine
+  cancel-in-progress: false
+
+jobs:
+  medecine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      DUKE_URL: https://ndownloader.figshare.com/files/43363335
+      EMA_XLSX: https://www.ema.europa.eu/en/documents/report/medicines-output-herbal_medicines-report_en.xlsx
+      WCVP_URL: https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Outils
+        run: |
+          pip install -q openpyxl
+          command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y -q poppler-utils)
+      - name: Télécharger Duke, EMA, WCVP
+        run: |
+          mkdir -p /tmp/src
+          curl -fL --retry 4 --retry-delay 10 --max-time 600 -o /tmp/src/duke.zip "$DUKE_URL"
+          curl -fL --retry 4 --retry-delay 10 --max-time 300 -A "WorldGreenBuild/1.0" -o /tmp/src/ema.xlsx "$EMA_XLSX"
+          curl -fL --retry 4 --retry-delay 10 --max-time 900 -o /tmp/src/wcvp.zip "$WCVP_URL"
+          ls -la /tmp/src; sha256sum /tmp/src/*
+      - name: Monographies EMA
+        run: python3 scripts/medecine/fetch_ema.py --xlsx /tmp/src/ema.xlsx --out /tmp/ema --delay 0.7
+      - name: Liste des espèces
+        run: |
+          python3 scripts/medecine/build_medecine.py --stage list --duke /tmp/src/duke.zip --wcvp /tmp/src/wcvp.zip \
+            --ema /tmp/ema --species-out /tmp/species.txt --dump scripts/medecine/controle
+      - name: PubMed (cache incrémental)
+        run: |
+          python3 scripts/medecine/pubmed_counts.py --species /tmp/species.txt --cache scripts/medecine/pubmed_cache.tsv \
+            --budget-min "${{ github.event.inputs.pubmed_budget || '45' }}"
+      - name: Construire la base
+        run: |
+          python3 scripts/medecine/build_medecine.py --stage build --duke /tmp/src/duke.zip --wcvp /tmp/src/wcvp.zip \
+            --ema /tmp/ema --out app/src/main/assets/medecine
+          ls -la app/src/main/assets/medecine
+          mkdir -p scripts/medecine/controle
+          head -c 400000 /tmp/ema/index.tsv > scripts/medecine/controle/ema_index.tsv
+          # Échantillon de contrôle des extraits EMA (vérification humaine du découpage des sections)
+          python3 - <<'PY'
+          import gzip, sqlite3, shutil
+          shutil.copy('app/src/main/assets/medecine/medecine.db.gz', '/tmp/m.db.gz')
+          open('/tmp/m.db','wb').write(gzip.open('/tmp/m.db.gz').read())
+          d = sqlite3.connect('/tmp/m.db')
+          with open('scripts/medecine/controle/echantillon.txt', 'w') as f:
+              for name in ('Glycyrrhiza glabra', 'Garcinia kola', 'Senna occidentalis', 'Valeriana officinalis', 'Hypericum perforatum', 'Tabernanthe iboga', 'Moringa oleifera'):
+                  r = d.execute('SELECT id, research, trials, lab, n_uses, central FROM species WHERE name=?', (name,)).fetchone()
+                  f.write(f'##### {name} {r}\n')
+                  if not r: continue
+                  for g in d.execute('SELECT kind, text, country, s.title FROM guard g JOIN source s ON s.id=g.source_id WHERE species_id=? LIMIT 12', (r[0],)):
+                      f.write(f'  G{g[0]} {g[1][:700]} | {g[2]} | {g[3][:120]}\n')
+                  for u in d.execute('SELECT i.en, i.fr, u.region, u.country, u.local_name, u.level, u.detail, s.title FROM usage u JOIN indication i ON i.id=u.indication_id JOIN source s ON s.id=u.source_id WHERE species_id=? LIMIT 40', (r[0],)):
+                      f.write(f'  U {u}\n'[:600])
+          PY
+      - name: Commit et push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A app/src/main/assets/medecine scripts/medecine/pubmed_cache.tsv scripts/medecine/controle
+          if git diff --cached --quiet; then echo "Base inchangée"; exit 0; fi
+          git commit -m "Médecine traditionnelle : base des usages et garde-fous (Duke/USDA CC0, EMA/HMPC, PubMed)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 15
+          done
+      - name: Relancer la compilation de l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main --repo "$GITHUB_REPOSITORY"
