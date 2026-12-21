@@ -26,6 +26,9 @@ import sqlite3
 import sys
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chimie_pubchem import is_lookup_candidate  # noqa: E402  (même règle que l'enrichissement)
+
 csv.field_size_limit(10**8)
 
 TOXIC = re.compile(r"toxic|poison|carcinogen|mutagen|teratogen|lethal|abortifacient", re.I)
@@ -191,7 +194,7 @@ def main():
     def duke_comp(chem):
         if chem in duke_key:
             return comps[duke_key[chem]]
-        o = pc.get(f"duke:{chem}")
+        o = pc.get(f"duke:{chem}") if is_lookup_candidate(chem) else None
         cid = o.get("cid") if o else None
         key = f"cid:{cid}" if cid else f"duke:{chem}"
         c = comp(key)
