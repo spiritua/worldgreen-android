@@ -1,1 +1,334 @@
 en	fr	cat
+Fever	Fièvre	use
+Diuretic	Diurétique	use
+Tonic	Tonique	use
+Poison	Poison	tox
+Sore	Plaies, ulcérations	use
+Tumor	Tumeur	use
+Rheumatism	Rhumatismes	use
+Astringent	Astringent	use
+Vermifuge	Vermifuge (vers intestinaux)	use
+Dysentery	Dysenterie	use
+Diarrhea	Diarrhée	use
+Cancer	Cancer	use
+Cough	Toux	use
+Wound	Blessures, plaies	use
+Stimulant	Stimulant	use
+Purgative	Purgatif	use
+Stomachic	Stomachique (estomac)	use
+Anodyne	Calmant de la douleur	use
+Expectorant	Expectorant	use
+Carminative	Carminatif (ballonnements)	use
+Skin	Peau	use
+Laxative	Laxatif	use
+Emmenagogue	Emménagogue (règles)	use
+Ache(Head)	Maux de tête	use
+Cold	Rhume	use
+Emetic	Vomitif	use
+Depurative	Dépuratif	use
+Piscicide	Poison de pêche	tox
+Asthma	Asthme	use
+Sedative	Sédatif	use
+Spasm	Spasmes	use
+Bite(Snake)	Morsure de serpent	use
+Malaria	Paludisme	use
+Sudorific	Sudorifique	use
+Swelling	Enflure	use
+Ache(Tooth)	Maux de dents	use
+Antiseptic	Antiseptique	use
+Boil	Furoncle	use
+Dyspepsia	Dyspepsie (digestion difficile)	use
+Wart	Verrues	use
+Ache(Stomach)	Maux d'estomac	use
+Medicine	Médicinal (usage non précisé)	use
+Colic	Coliques	use
+Refrigerant	Rafraîchissant	use
+Parturition	Accouchement	use
+Inflammation	Inflammation	use
+Bronchitis	Bronchite	use
+Aphrodisiac	Aphrodisiaque	use
+Diaphoretic	Diaphorétique (transpiration)	use
+Gonorrhea	Blennorragie (gonorrhée)	use
+Dropsy	Hydropisie (œdème)	use
+Piles	Hémorroïdes	use
+Demulcent	Émollient des muqueuses	use
+Eye	Yeux	use
+Alterative	Altérant (dépuratif)	use
+Stomach	Estomac	use
+Hemostat	Hémostatique (saignements)	use
+Syphilis	Syphilis	use
+Emollient	Émollient	use
+Insecticide	Insecticide	skip
+Soap	Savon	skip
+Narcotic	Narcotique	tox
+Cyanogenetic	Cyanogène (libère du cyanure)	tox
+Vulnerary	Vulnéraire (cicatrisation)	use
+Bactericide	Bactéricide	use
+Sore(Throat)	Maux de gorge	use
+Jaundice	Jaunisse	use
+Catarrh	Catarrhe	use
+Scurvy	Scorbut	use
+Venereal	Maladies vénériennes	use
+Pectoral	Pectoral (poitrine)	use
+Tuberculosis	Tuberculose	use
+Tea	Thé, infusion	skip
+Itch	Démangeaisons	use
+Antidote	Antidote	use
+Leprosy	Lèpre	use
+Kidney	Reins	use
+Apertif	Apéritif (appétit)	use
+Chest	Poitrine	use
+Abortifacient	Abortif	tox
+Abscess	Abcès	use
+Flu	Grippe	use
+Urogenital	Troubles urogénitaux	use
+Ophthalmia	Ophtalmie	use
+Burn	Brûlures	use
+Arthritis	Arthrite	use
+Digestive	Digestif	use
+Fumitory	Fumigation	use
+Nausea	Nausées	use
+Bruise	Contusions	use
+Dysmenorrhea	Règles douloureuses	use
+Puerperium	Suites de couches	use
+Diabetes	Diabète	use
+Cholera	Choléra	use
+Hemorrhage	Hémorragie	use
+Epilepsy	Épilepsie	use
+Liver	Foie	use
+Nervine	Nervin (nerfs)	use
+Intoxicant	Enivrant	tox
+Bilious	Troubles biliaires	use
+Lung	Poumons	use
+Cathartic	Cathartique (purgatif)	use
+Hypertension	Hypertension	use
+Cardiotonic	Cardiotonique	use
+Aperient	Laxatif doux	use
+Poultice	Cataplasme	use
+Abdomen	Abdomen	use
+Nerves	Nerfs	use
+Dysuria	Mictions douloureuses	use
+Lactogogue	Montée de lait	use
+Debility	Faiblesse	use
+Gout	Goutte	use
+Bladder	Vessie	use
+Rubefacient	Rubéfiant	use
+Repellant(Insect)	Répulsif à insectes	skip
+Intestine	Intestins	use
+Convulsion	Convulsions	use
+Scabies	Gale	use
+Tumor(Abdomen)	Tumeur (abdomen)	use
+Ringworm	Teigne	use
+Neuralgia	Névralgie	use
+Styptic	Hémostatique local	use
+Ache(Ear)	Maux d'oreille	use
+Liqueur	Liqueur	skip
+Amenorrhea	Absence de règles	use
+Scrofula	Scrofule	use
+Thirst	Soif	use
+Corn	Cors aux pieds	use
+Smallpox	Variole	use
+Pneumonia	Pneumonie	use
+Hepatitis	Hépatite	use
+Alexiteric	Alexitère (contre-poison)	use
+Dermatosis	Dermatose	use
+Masticatory	Masticatoire	use
+Vesicant	Vésicant (provoque des cloques)	tox
+Collyrium	Collyre	use
+Eruption	Éruption cutanée	use
+Spice	Épice	skip
+Analgesic	Analgésique	use
+Pertussis	Coqueluche	use
+Pediculicide	Contre les poux	use
+Heart	Cœur	use
+Hysteria	Hystérie	use
+Parasiticide	Antiparasitaire	use
+Leucorrhea	Pertes blanches	use
+Menorrhagia	Règles abondantes	use
+Edema	Œdème	use
+Stomatitis	Stomatite	use
+Carbuncle	Anthrax (furoncle)	use
+Poison(Arrow)	Poison de flèche	tox
+Cosmetic	Cosmétique	skip
+Eczema	Eczéma	use
+Erysipelas	Érysipèle	use
+Vertigo	Vertiges	use
+Conjunctivitis	Conjonctivite	use
+Bite(Bug)	Piqûres d'insectes	use
+Constipation	Constipation	use
+Dentifrice	Dentifrice	use
+Deobstruent	Désobstruant	use
+Gravel	Gravelle (calculs)	use
+Lumbago	Lumbago	use
+Febrifuge	Fébrifuge (fièvre)	use
+Cholagogue	Cholagogue (bile)	use
+Hemoptysis	Crachats de sang	use
+Sprain	Entorse	use
+Coffee	Café	skip
+Hematuria	Sang dans les urines	use
+Enteritis	Entérite	use
+Gastritis	Gastrite	use
+Throat	Gorge	use
+Cancer(Stomach)	Cancer (estomac)	use
+Shampoo	Shampooing	skip
+Trauma	Traumatisme	use
+Ulcer	Ulcère	use
+Ache(Back)	Mal de dos	use
+Antitussive	Antitussif (toux)	use
+Cancer(Breast)	Cancer (sein)	use
+Fungicide	Fongicide	skip
+Resolvent	Résolutif	use
+Alopecia	Chute des cheveux	use
+Epistaxis	Saignement de nez	use
+Measles	Rougeole	use
+Flux	Flux (diarrhée)	use
+Phthisis	Phtisie (tuberculose)	use
+Fatality	Mortel	tox
+Antiphlogistic	Anti-inflammatoire	use
+Circulation	Circulation	use
+Gargle	Gargarisme	use
+Pimple	Boutons	use
+Fracture	Fracture	use
+Gum	Gencives	use
+Labor	Accouchement (travail)	use
+Uterus	Utérus	use
+Antispasmodic	Antispasmodique	use
+Perfume	Parfum	skip
+Thrush	Muguet (candidose)	use
+Splenitis	Inflammation de la rate	use
+Metrorrhagia	Saignements utérins	use
+Pleurisy	Pleurésie	use
+Sclerosis	Sclérose	use
+Hair-Oil	Huile capillaire	skip
+Hallucinogen	Hallucinogène	tox
+Insomnia	Insomnie	use
+Paralysis	Paralysie	use
+Suppurative	Suppuratif	use
+Anemia	Anémie	use
+Pregnancy	Grossesse	use
+Ague	Fièvre intermittente	use
+Contraceptive	Contraceptif	use
+Herpes	Herpès	use
+Hematemesis	Vomissement de sang	use
+Gingivitis	Gingivite	use
+Snuff	Tabac à priser	skip
+Splenomegaly	Grosse rate	use
+Anasarca	Anasarque (œdème généralisé)	use
+Evil eye	Mauvais œil	skip
+Sialogogue	Sialagogue (salive)	use
+Bite(Dog)	Morsure de chien	use
+Charm	Charme	skip
+Hemostatic	Hémostatique	use
+Hypnotic	Hypnotique (sommeil)	use
+Stone	Calculs	use
+Cachexia	Cachexie	use
+Rash	Éruption cutanée	use
+Respiratory	Voies respiratoires	use
+Whitlow	Panaris	use
+Cardiac	Cardiaque	use
+Potherb	Légume-feuille	skip
+Rabies	Rage	use
+Myalgia	Douleurs musculaires	use
+Oliguria	Oligurie	use
+Cystitis	Cystite	use
+Hematochezia	Sang dans les selles	use
+Tetanus	Tétanos	use
+Blennorrhagia	Blennorragie	use
+Breast	Seins	use
+Calculus	Calculs	use
+Adenopathy	Ganglions	use
+Chill	Frissons	use
+Fumigant	Fumigation	use
+Impotency	Impuissance	use
+Mouthwash	Bain de bouche	use
+Nephritis	Néphrite	use
+Prolapse	Prolapsus	use
+Palpitation	Palpitations	use
+Rinderpest	Peste bovine	skip
+Cicatrizant	Cicatrisant	use
+Congestion	Congestion	use
+Fistula	Fistule	use
+Hernia	Hernie	use
+Larvicide	Larvicide	skip
+Pain	Douleur	use
+Restorative	Fortifiant	use
+Tumor(Breast)	Tumeur (sein)	use
+Yaws	Pian	use
+Blood	Sang	use
+Psoriasis	Psoriasis	use
+Decoagulant	Anticoagulant	use
+Soporific	Soporifique	use
+Spleen	Rate	use
+Anesthetic	Anesthésiant	use
+Female	Troubles féminins	use
+Halitosis	Mauvaise haleine	use
+Infection	Infection	use
+Lactagogue	Montée de lait	use
+Leukemia	Leucémie	use
+Scald	Brûlure (liquide)	use
+Sternutatory	Sternutatoire (éternuement)	use
+Internulcer	Ulcère interne	use
+Marasmus	Marasme	use
+Urethritis	Urétrite	use
+Ascites	Ascite	use
+Cancer(Uterus)	Cancer (utérus)	use
+Detergent	Détergent	use
+Hyperglycemia	Hyperglycémie	use
+Raticide	Mort-aux-rats	tox
+Taenifuge	Ténifuge (ténia)	use
+Uterotonic	Utérotonique	use
+Spermatorrhea	Spermatorrhée	use
+Tonsillitis	Angine (amygdalite)	use
+Witchcraft	Sorcellerie	skip
+Cataplasm	Cataplasme	use
+Ear	Oreilles	use
+Hair-Tonic	Tonique capillaire	use
+Anthelminthic	Vermifuge (anthelminthique)	use
+Chest-Cold	Rhume de poitrine	use
+Elephantiasis	Éléphantiasis	use
+Homeopathy	Homéopathie	skip
+Tumor(Lung)	Tumeur (poumon)	use
+Condyloma	Condylome	use
+Dandruff	Pellicules	use
+Amebiasis	Amibiase	use
+Laryngitis	Laryngite	use
+Yellow Fever	Fièvre jaune	use
+Hoarseness	Enrouement	use
+Sterility	Stérilité	use
+Deafness	Surdité	use
+Numbness	Engourdissement	use
+Orchitis	Orchite	use
+Panacea	Panacée	use
+Scorpion	Piqûre de scorpion	use
+Typhoid	Typhoïde	use
+Antifertility	Antifertilité	use
+Cancer(Cervix)	Cancer (col de l'utérus)	use
+Cold(Head)	Rhume de cerveau	use
+Homicide	Homicide (poison)	tox
+Polyp(Nose)	Polypes du nez	use
+Sweetener	Édulcorant	skip
+Antidote(Scorpion)	Antidote (scorpion)	use
+Caries	Caries	use
+Delirium	Délire	use
+Deodorant	Déodorant	skip
+Antidiarrheic	Antidiarrhéique	use
+Enema	Lavement	use
+Rennet	Présure	skip
+Carcinoma	Carcinome	use
+Liniment	Liniment	use
+Mastitis	Mastite	use
+Polyuria	Polyurie	use
+Tranquilizer	Tranquillisant	use
+Callus	Callosités	use
+Dermatitis	Dermatite	use
+Mouth	Bouche	use
+Pharyngitis	Pharyngite	use
+Beri-Beri	Béribéri	use
+Hiccup	Hoquet	use
+Insanity	Troubles mentaux	use
+Sciatica	Sciatique	use
+Antibiotic	Antibiotique	use
+Earache	Maux d'oreille	use
+Neurasthenia	Neurasthénie	use
+Alcoholism	Alcoolisme	use
+Root	Racine	skip
