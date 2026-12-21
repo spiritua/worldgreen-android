@@ -51,6 +51,9 @@ import com.worldgreen.app.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.worldgreen.app.ui.detail.DetailScreen
 import com.worldgreen.app.ui.catalogue.CatalogueDetailScreen
+import com.worldgreen.app.ui.chimie.LocalOpenCompound
+import com.worldgreen.app.ui.chimie.MoleculeRoute
+import com.worldgreen.app.ui.chimie.MoleculeScreen
 import com.worldgreen.app.ui.catalogue.FamiliesScreen
 import com.worldgreen.app.ui.catalogue.FamilyScreen
 import com.worldgreen.app.ui.food.FoodDetailScreen
@@ -109,7 +112,9 @@ fun WorldGreenNavHost(
     // Signature 7 : spores « ajout à la collection » qui rejoignent l'onglet Profil.
     val spores = remember { SporeHost() }
 
-    CompositionLocalProvider(LocalSporeHost provides spores) {
+    // Pilier Chimie : ouverture de l'écran molécule depuis n'importe quelle fiche ou la recherche.
+    val openCompound = remember(navController) { { id: Long -> navController.navigate(MoleculeRoute(id)) } }
+    CompositionLocalProvider(LocalSporeHost provides spores, LocalOpenCompound provides openCompound) {
     // Bouton de défilement horizontal : registre des zones + bouton flottant par-dessus tout l'écran.
     ScrollNudgeScope {
     Box(Modifier.fillMaxSize()) {
@@ -276,6 +281,16 @@ fun WorldGreenNavHost(
                                     navController.popBackStack()
                                 }
                             },
+                        )
+                    }
+                    composable<MoleculeRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        MoleculeScreen(
+                            id = entry.toRoute<MoleculeRoute>().id,
+                            onBack = { navController.popBackStack() },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
                     composable<GuideRoute>(

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pilier « Chimie » (base Dr Duke + LOTUS + PubChem). FR = langue par défaut, EN = values-en/strings_chimie.xml. -->
+<resources>
+    <string name="chimie_title">Chimie</string>
+    <string name="chimie_loading">Chargement des composés…</string>
+    <string name="chimie_none">Aucun composé connu pour cette espèce dans les bases ouvertes utilisées (Dr Duke, LOTUS).</string>
+    <string name="chimie_unavailable">Base chimique absente de cette version de l\'appli.</string>
+    <plurals name="chimie_count">
+        <item quantity="one">%1$d composé référencé</item>
+        <item quantity="other">%1$d composés référencés</item>
+    </plurals>
+    <plurals name="chimie_toxic_count">
+        <item quantity="one">dont %1$d avec une activité toxique signalée</item>
+        <item quantity="other">dont %1$d avec une activité toxique signalée</item>
+    </plurals>
+    <string name="chimie_show_more">Afficher %1$d de plus</string>
+    <string name="chimie_class">Classe</string>
+    <string name="chimie_class_src">Classe (%1$s)</string>
+    <string name="chimie_part">Partie</string>
+    <string name="chimie_ppm">%1$s ppm</string>
+    <string name="chimie_activities">Activités connues</string>
+    <string name="chimie_toxic">Toxique</string>
+    <string name="chimie_toxic_banner">Au moins une activité toxique est signalée pour ce composé (Dr Duke). Ces données décrivent la molécule isolée, pas la plante ni une dose consommée.</string>
+    <string name="chimie_source">Source</string>
+    <string name="chimie_refs">Références</string>
+    <string name="chimie_notice">Données brutes des bases ouvertes : présence d\'un composé signalée dans la littérature, sans validation par WorldGreen. Les activités sont celles du Dr Duke (souvent in vitro ou chez l\'animal) — ce ne sont pas des conseils de santé.</string>
+    <string name="chimie_search_title">Molécules</string>
+    <string name="chimie_search_in_plants">dans %1$d plantes</string>
+    <string name="molecule_title">Molécule</string>
+    <string name="molecule_formula">Formule brute</string>
+    <string name="molecule_mass">Masse molaire</string>
+    <string name="molecule_mass_value">%1$s g/mol</string>
+    <string name="molecule_exact_mass">Masse monoisotopique (LOTUS)</string>
+    <string name="molecule_duke_name">Nom dans la base Dr Duke</string>
+    <string name="molecule_smiles">SMILES</string>
+    <string name="molecule_inchikey">InChIKey</string>
+    <string name="molecule_cid">PubChem CID</string>
+    <string name="molecule_open_pubchem">Ouvrir dans PubChem</string>
+    <string name="molecule_structure">Structure</string>
+    <string name="molecule_structure_3d">Structure 3D (PubChem, conformère calculé) — glisser pour tourner, pincer pour zoomer</string>
+    <string name="molecule_structure_2d">Pas de conformère 3D dans PubChem : structure 2D</string>
+    <string name="molecule_structure_loading">Téléchargement de la structure depuis PubChem…</string>
+    <string name="molecule_structure_none">Structure indisponible (hors ligne ou absente de PubChem).</string>
+    <string name="molecule_no_activity">Aucune activité biologique répertoriée dans la base Dr Duke.</string>
+    <string name="molecule_plants">Plantes qui le contiennent (%1$d)</string>
+    <string name="molecule_identity_src">Identité : %1$s</string>
+    <string name="molecule_not_found">Composé introuvable.</string>
+    <string name="chimie_sources_title">Sources et licences</string>
+    <string name="chimie_dosage">Dose : %1$s</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chimie_title">Chemistry</string>
+    <string name="chimie_loading">Loading compounds…</string>
+    <string name="chimie_none">No known compound for this species in the open databases used (Dr Duke, LOTUS).</string>
+    <string name="chimie_unavailable">Chemistry database missing from this app version.</string>
+    <plurals name="chimie_count">
+        <item quantity="one">%1$d recorded compound</item>
+        <item quantity="other">%1$d recorded compounds</item>
+    </plurals>
+    <plurals name="chimie_toxic_count">
+        <item quantity="one">including %1$d with a reported toxic activity</item>
+        <item quantity="other">including %1$d with a reported toxic activity</item>
+    </plurals>
+    <string name="chimie_show_more">Show %1$d more</string>
+    <string name="chimie_class">Class</string>
+    <string name="chimie_class_src">Class (%1$s)</string>
+    <string name="chimie_part">Part</string>
+    <string name="chimie_ppm">%1$s ppm</string>
+    <string name="chimie_activities">Known activities</string>
+    <string name="chimie_toxic">Toxic</string>
+    <string name="chimie_toxic_banner">At least one toxic activity is reported for this compound (Dr Duke). These data describe the isolated molecule, not the plant or an ingested dose.</string>
+    <string name="chimie_source">Source</string>
+    <string name="chimie_refs">References</string>
+    <string name="chimie_notice">Raw data from open databases: occurrence of a compound reported in the literature, not validated by WorldGreen. Activities come from Dr Duke (often in vitro or animal studies) — not health advice.</string>
+    <string name="chimie_search_title">Molecules</string>
+    <string name="chimie_search_in_plants">in %1$d plants</string>
+    <string name="molecule_title">Molecule</string>
+    <string name="molecule_formula">Molecular formula</string>
+    <string name="molecule_mass">Molar mass</string>
+    <string name="molecule_mass_value">%1$s g/mol</string>
+    <string name="molecule_exact_mass">Monoisotopic mass (LOTUS)</string>
+    <string name="molecule_duke_name">Name in the Dr Duke database</string>
+    <string name="molecule_smiles">SMILES</string>
+    <string name="molecule_inchikey">InChIKey</string>
+    <string name="molecule_cid">PubChem CID</string>
+    <string name="molecule_open_pubchem">Open in PubChem</string>
+    <string name="molecule_structure">Structure</string>
+    <string name="molecule_structure_3d">3D structure (PubChem computed conformer) — drag to rotate, pinch to zoom</string>
+    <string name="molecule_structure_2d">No 3D conformer in PubChem: 2D structure</string>
+    <string name="molecule_structure_loading">Downloading the structure from PubChem…</string>
+    <string name="molecule_structure_none">Structure unavailable (offline or not in PubChem).</string>
+    <string name="molecule_no_activity">No biological activity listed in the Dr Duke database.</string>
+    <string name="molecule_plants">Plants containing it (%1$d)</string>
+    <string name="molecule_identity_src">Identity: %1$s</string>
+    <string name="molecule_not_found">Compound not found.</string>
+    <string name="chimie_sources_title">Sources and licences</string>
+    <string name="chimie_dosage">Dose: %1$s</string>
+</resources>

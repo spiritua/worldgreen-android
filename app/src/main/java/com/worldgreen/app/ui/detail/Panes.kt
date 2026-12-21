@@ -258,6 +258,8 @@ private fun NutrientBar(target: Float, index: Int, modifier: Modifier) {
 @Composable
 fun PaneChemistry(item: PlantItem) {
     val mols = item.plante.chimie.filter { !it.molecule.isNullOrBlank() }
+    // Base chimique ouverte (Dr Duke, LOTUS, PubChem) pour la même espèce.
+    item.plante.nomScientifique?.takeIf { it.isNotBlank() }?.let { com.worldgreen.app.ui.chimie.ChimieSectionForName(it) }
     if (mols.isEmpty()) { EmptyState(WgIcons.Info, stringResource(R.string.chem_none_title), stringResource(R.string.chem_none_msg)); return }
     val cs = MaterialTheme.colorScheme
     val uri = LocalUriHandler.current

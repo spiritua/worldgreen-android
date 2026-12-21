@@ -343,6 +343,11 @@ fun CatalogueDetailScreen(
                 }
             }
         }
+        item(key = "chimie") {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                com.worldgreen.app.ui.chimie.ChimieSection(sp.name, com.worldgreen.app.ui.chimie.LocalOpenCompound.current)
+            }
+        }
         if (sp.synonyms.isNotEmpty()) {
             item(key = "syn") {
                 Column(Modifier.padding(horizontal = 16.dp)) {

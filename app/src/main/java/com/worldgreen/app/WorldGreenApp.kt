@@ -26,7 +26,11 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         container = AppContainer(this)
         // Catalogue mondial : décompression en tâche de fond (une seule fois par version), progression sur l'Accueil.
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { container.catalogue.prepare() }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            container.catalogue.prepare()
+            // Base chimique (pilier Chimie) : décompression + index, après le catalogue.
+            com.worldgreen.app.data.chimie.ChimieRepository.get(this@WorldGreenApp).prepare()
+        }
 
         // osmdroid : configuration + User-Agent identifiant l'appli (exigé par les serveurs de tuiles OSM).
         Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
