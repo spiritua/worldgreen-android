@@ -10,21 +10,35 @@ on:
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
-      - name: Duke
-        run: |
-          mkdir -p /tmp/d && cd /tmp/d
-          curl -fsSL --retry 3 -o duke.zip https://ndownloader.figshare.com/files/43363335
-          curl -fsSL --retry 3 -o dict.csv https://ndownloader.figshare.com/files/43363338
-          unzip -o -q duke.zip
-          find . -type f -exec ls -l {} \;
-          for f in $(find . -name '*.csv' -o -name '*.CSV'); do echo "=== $f ($(wc -l < "$f") lignes)"; head -c 1200 "$f" | head -n 4; echo; done
-          echo "=== DICT"; cat dict.csv | head -c 21000
-      - name: PubChem
-        run: |
-          curl -sS -w '\n%{http_code}\n' "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/quercetin/property/MolecularFormula,MolecularWeight,IsomericSMILES,InChIKey/JSON"
-          curl -sS -o /tmp/q.sdf -w '%{http_code}\n' "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5280343/SDF?record_type=3d"; head -5 /tmp/q.sdf
       - name: LOTUS
         run: |
-          curl -sS "https://zenodo.org/api/records/?q=lotus%20frozen&size=5" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(h['id'],h['metadata']['title'],h['metadata'].get('license'),[(f['key'],f['size']) for f in h.get('files',[])]) for h in d['hits']['hits']]" || true
+          for r in 5794106 7534071; do
+            curl -sSL -H 'Accept: application/json' "https://zenodo.org/api/records/$r" -o r.json
+            python3 - <<'PY'
+          import json
+          d=json.load(open('r.json'))
+          print(d.get('id'), d['metadata']['title'], d['metadata'].get('version'), d['metadata'].get('license'), d['metadata'].get('publication_date'))
+          print('latest', d.get('links',{}).get('latest'))
+          for f in d.get('files',[]): print(f['key'], f['size'], f['links']['self'])
+          PY
+          done
+          curl -sSL -H 'Accept: application/json' "https://zenodo.org/api/records/7534071/versions/latest" -o l.json
+          python3 -c "import json;d=json.load(open('l.json'));print('LATEST',d.get('id'),d['metadata'].get('version'),d['metadata'].get('publication_date'));[print(f['key'],f['size'],f['links']['self']) for f in d.get('files',[])]"
+      - name: LOTUS entête
+        run: |
+          U=$(python3 -c "import json;d=json.load(open('l.json'));print([f['links']['self'] for f in d['files'] if 'metadata' in f['key']][0])")
+          echo $U
+          curl -sSL "$U" -o lotus.gz && ls -l lotus.gz
+          zcat lotus.gz | head -3
+          zcat lotus.gz | wc -l
+          python3 - <<'PY'
+          import csv,gzip,collections
+          r=csv.DictReader(gzip.open('lotus.gz','rt'))
+          k=collections.Counter(); st=set(); org=set(); n=0
+          for row in r:
+              n+=1; st.add(row['structure_inchikey']); 
+              if row.get('organism_taxonomy_02kingdom')=='Archaeplastida' or row.get('organism_taxonomy_03phylum')=='Streptophyta': org.add(row['organism_name']); k['plant']+=1
+          print(n,len(st),len(org),k)
+          PY
