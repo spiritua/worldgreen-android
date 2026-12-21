@@ -130,7 +130,15 @@ jobs:
           git checkout --orphan apk
           git rm -rf --cached . > /dev/null
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp /tmp/out/WorldGreen.apk /tmp/out/WorldGreen-debug.apk .
-          git add WorldGreen.apk WorldGreen-debug.apk
-          git commit -m "APK ${GITHUB_SHA::7} (release + debug)"
+          # GitHub refuse les fichiers de plus de 100 Mo : au-delà de 95 Mo, l'APK debug reste seulement
+          # dans l'artefact « WorldGreen-apk » du run (30 jours) et n'est pas copié sur la branche apk.
+          cp /tmp/out/WorldGreen.apk .
+          FILES="WorldGreen.apk"
+          if [ "$(stat -c %s /tmp/out/WorldGreen-debug.apk)" -lt 99614720 ]; then
+            cp /tmp/out/WorldGreen-debug.apk . && FILES="$FILES WorldGreen-debug.apk"
+          else
+            echo "APK debug trop gros pour la branche ($(stat -c %s /tmp/out/WorldGreen-debug.apk) octets) : artefact seulement."
+          fi
+          git add $FILES
+          git commit -m "APK ${GITHUB_SHA::7} ($FILES)"
           git push -f origin apk

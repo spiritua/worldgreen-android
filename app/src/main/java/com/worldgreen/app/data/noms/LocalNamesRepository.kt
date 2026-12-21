@@ -59,6 +59,7 @@ class LocalNamesRepository(private val context: Context) {
     private var shapeCache: List<RegionShape>? = null
     private var regionIsoCache: Map<String, Set<String>>? = null
     private var langTerrCache: Map<String, Set<String>>? = null
+    private var countryCache: List<Triple<String, String, Set<String>>>? = null
 
     suspend fun open(): SQLiteDatabase? {
         db?.let { return it }
@@ -142,7 +143,7 @@ class LocalNamesRepository(private val context: Context) {
     suspend fun search(query: String, limit: Int = 60): List<LocalNameHit> = withContext(Dispatchers.IO) {
         val d = open() ?: return@withContext emptyList()
         val toks = fold(query).split(' ').filter { it.isNotEmpty() }.take(6)
-        if (toks.isEmpty() || toks.joinToString("").length < 2) return@withContext emptyList()
+        if (toks.isEmpty() || toks.joinToString("").length < 3) return@withContext emptyList()
         val match = toks.joinToString(" ") { "${it.replace("\"", "")}*" }
         val out = LinkedHashMap<String, LocalNameHit>()
         runCatching {
@@ -205,6 +206,7 @@ class LocalNamesRepository(private val context: Context) {
 
     /** Pays (noms CLDR FR/EN) -> régions WGSRPD niveau 3 qui les couvrent (recherche par pays). */
     suspend fun countryRegions(): List<Triple<String, String, Set<String>>> = withContext(Dispatchers.IO) {
+        countryCache?.let { return@withContext it }
         val d = open() ?: return@withContext emptyList()
         val byIso = HashMap<String, MutableSet<String>>()
         regionCountries().forEach { (code, isos) -> isos.forEach { byIso.getOrPut(it) { HashSet() } += code } }
@@ -219,7 +221,7 @@ class LocalNamesRepository(private val context: Context) {
                 if (regs != null && a != null && b != null) out += Triple(a, b, regs)
             }
         }
-        out
+        out.also { countryCache = it }
     }
 
     /** Noms valables dans une région : pays indiqué par la source, ou langue parlée dans un pays de la région. */
