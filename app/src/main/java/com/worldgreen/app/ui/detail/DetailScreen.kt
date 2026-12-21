@@ -261,7 +261,11 @@ fun DetailScreen(
                                 PlantTab.IDENTITE -> PaneIdentity(p) { harm = true }
                                 PlantTab.NUTRITION -> PaneNutrition(p, food, onOpenFood)
                                 PlantTab.CHIMIE -> PaneChemistry(p)
-                                PlantTab.MEDECINE -> PaneMedicine(p)
+                                PlantTab.MEDECINE -> {
+                                    PaneMedicine(p)
+                                    // Compléments sourcés de la base ouverte (Duke/USDA, EMA, PubMed), sous le contenu de la fiche.
+                                    com.worldgreen.app.ui.medecine.MedecineSection(p.plante.nomScientifique, Modifier.padding(top = 16.dp))
+                                }
                                 PlantTab.LEGAL -> PaneLegal(p) { reportIndex = it }
                                 PlantTab.SOURCES -> PaneSources(p)
                             }

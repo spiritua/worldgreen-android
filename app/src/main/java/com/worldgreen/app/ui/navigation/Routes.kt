@@ -48,3 +48,6 @@ data class GuideRoute(
 
 /** Recherche inverse : plantes riches en un nutriment et/ou d'une zone WGSRPD (codes séparés par « + »). */
 @Serializable data class ReverseRoute(val nutrient: String? = null, val region: String? = null, val regionLabel: String? = null)
+
+/** Recherche inverse par usage traditionnel (« contre la toux »), avec niveaux de preuve. */
+@Serializable data class MedecineSearchRoute(val query: String = "")

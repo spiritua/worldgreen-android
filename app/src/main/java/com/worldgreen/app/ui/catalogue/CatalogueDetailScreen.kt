@@ -343,6 +343,9 @@ fun CatalogueDetailScreen(
                 }
             }
         }
+        item(key = "medecine") {
+            Column(Modifier.padding(horizontal = 16.dp)) { com.worldgreen.app.ui.medecine.MedecineSection(sp.name) }
+        }
         item(key = "chimie") {
             Column(Modifier.padding(horizontal = 16.dp)) {
                 com.worldgreen.app.ui.chimie.ChimieSection(sp.name, com.worldgreen.app.ui.chimie.LocalOpenCompound.current)

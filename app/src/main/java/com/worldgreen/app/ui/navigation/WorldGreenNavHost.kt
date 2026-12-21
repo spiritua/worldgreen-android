@@ -114,7 +114,12 @@ fun WorldGreenNavHost(
 
     // Pilier Chimie : ouverture de l'écran molécule depuis n'importe quelle fiche ou la recherche.
     val openCompound = remember(navController) { { id: Long -> navController.navigate(MoleculeRoute(id)) } }
-    CompositionLocalProvider(LocalSporeHost provides spores, LocalOpenCompound provides openCompound) {
+    // Pilier Médecine traditionnelle : recherche inverse par usage, ouverte depuis la recherche principale.
+    val openMedecine = remember(navController) { { q: String -> navController.navigate(MedecineSearchRoute(q)) } }
+    CompositionLocalProvider(
+        LocalSporeHost provides spores, LocalOpenCompound provides openCompound,
+        com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch provides openMedecine,
+    ) {
     // Bouton de défilement horizontal : registre des zones + bouton flottant par-dessus tout l'écran.
     ScrollNudgeScope {
     Box(Modifier.fillMaxSize()) {
@@ -166,6 +171,13 @@ fun WorldGreenNavHost(
                             onOpenComplete = { navController.navigate(DetailRoute(it)) },
                             onOpenFamily = { fid, name -> navController.navigate(FamilyRoute(fid, name)) },
                             onOpenFood = { navController.navigate(FoodRoute(it)) },
+                        )
+                    }
+                    composable<MedecineSearchRoute> { entry ->
+                        com.worldgreen.app.ui.medecine.MedecineSearchScreen(
+                            initialQuery = entry.toRoute<MedecineSearchRoute>().query,
+                            onBack = { navController.popBackStack() },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
                     composable<ReverseRoute> { entry ->

@@ -461,6 +461,9 @@ private fun PlantsPage(
                                 com.worldgreen.app.ui.reverse.ReverseSuggestionCard(rev, onOpenReverse)
                             }
                         }
+                        if (searching) item(span = { GridItemSpan(maxLineSpan) }, key = "medecine") {
+                            com.worldgreen.app.ui.medecine.MedecineSearchShortcut(state.query, com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch.current)
+                        }
                         if (searching) item(span = { GridItemSpan(maxLineSpan) }, key = "molecules") {
                             com.worldgreen.app.ui.chimie.ChimieSearchResults(state.query, com.worldgreen.app.ui.chimie.LocalOpenCompound.current)
                         }

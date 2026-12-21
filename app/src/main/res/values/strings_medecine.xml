@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Médecine traditionnelle et garde-fous santé (fichier séparé pour limiter les conflits). -->
+<resources>
+    <string name="mt_title">Médecine traditionnelle</string>
+    <string name="mt_disclaimer">Ne remplace pas un avis médical. Ne consommez jamais une plante sur la seule foi de l\'appli.</string>
+    <string name="mt_not_reviewed">Fiche santé non relue par un professionnel de santé (relecture par un pharmacien prévue).</string>
+    <string name="mt_no_posology">Aucune posologie n\'est donnée : les usages ci-dessous sont des usages rapportés par des sources citées, pas des traitements.</string>
+    <string name="mt_none">Aucun usage médicinal ni garde-fou documenté pour cette espèce dans les sources ouvertes retenues (base ethnobotanique du Dr Duke / USDA, monographies de l\'EMA). L\'absence de données ne signifie pas que la plante est sans danger.</string>
+    <string name="mt_guards_title">Sécurité : toxicité, interactions, contre-indications</string>
+    <string name="mt_guards_none">Aucune donnée de toxicité, d\'interaction ou de contre-indication dans les sources retenues. Cela ne signifie pas que la plante est sans danger.</string>
+    <string name="mt_guards_partial">Ces informations proviennent uniquement des sources citées et peuvent être incomplètes. Grossesse, allaitement, enfants, traitement en cours : demandez l\'avis d\'un médecin ou d\'un pharmacien.</string>
+    <string name="mt_guard_1">Signaux de toxicité rapportés</string>
+    <string name="mt_guard_2">Contre-indications (EMA)</string>
+    <string name="mt_guard_3">Interactions médicamenteuses (EMA)</string>
+    <string name="mt_guard_4">Grossesse et allaitement (EMA)</string>
+    <string name="mt_guard_5">Mises en garde, dont enfants (EMA)</string>
+    <string name="mt_guard_tox_note">Usage ou propriété noté par la source (poison, poison de pêche, abortif…) : signale une toxicité possible.</string>
+    <string name="mt_original_en">Texte original de la monographie de l\'UE (anglais) :</string>
+    <string name="mt_research_title">Recherche publiée sur cette plante (PubMed)</string>
+    <string name="mt_research_2">Essais chez l\'humain : %1$d publication(s)</string>
+    <string name="mt_research_1">Études en laboratoire seulement : %1$d publication(s)</string>
+    <string name="mt_research_0">Aucune étude trouvée : usage traditionnel seul</string>
+    <string name="mt_research_m1">Recherche publiée : pas encore évaluée</string>
+    <string name="mt_research_note">Comptage automatique des articles PubMed citant la plante dans leur titre ou résumé, tous usages confondus (relevé du %1$s). Ce nombre ne prouve pas l\'efficacité pour un usage précis.</string>
+    <string name="mt_open_pubmed">Voir les articles sur PubMed</string>
+    <string name="mt_uses_title">Usages documentés, par région</string>
+    <string name="mt_level_0">Usage traditionnel</string>
+    <string name="mt_level_1">Usage traditionnel reconnu (EMA)</string>
+    <string name="mt_level_2">Usage bien établi (EMA, essais cliniques)</string>
+    <string name="mt_local_name">nom donné par la source : %1$s</string>
+    <string name="mt_part">partie : %1$s</string>
+    <string name="mt_prep">préparation : %1$s</string>
+    <string name="mt_as_name">cité sous le nom %1$s</string>
+    <string name="mt_show_all">Voir les %1$d usages</string>
+    <string name="mt_show_less">Réduire</string>
+    <string name="mt_detail_en">Indication (texte EMA, anglais) :</string>
+    <string name="mt_source_prefix">Source :</string>
+    <string name="mt_label_en">libellé anglais de la source</string>
+    <string name="mt_sources_title">Sources santé</string>
+    <string name="mt_sources_note">Base ethnobotanique du Dr Duke (Dr. Duke\'s Phytochemical and Ethnobotanical Databases, USDA-ARS, domaine public CC0, doi:10.15482/USDA.ADC/1239279) ; monographies de l\'Union européenne (EMA, comité HMPC ; réutilisation autorisée avec mention de la source) ; PubMed (NCBI). Noms rattachés au nom accepté de la WCVP (Kew). Usages traditionnels groupés par région du pays cité par la source.</string>
+    <string name="mt_search_title">Plantes et usages traditionnels</string>
+    <string name="mt_search_hint">Un usage : toux, fièvre, paludisme…</string>
+    <string name="mt_search_note">Les résultats listent des usages rapportés et sourcés, pas des traitements. Vérifiez toujours les garde-fous sur la fiche de la plante.</string>
+    <string name="mt_search_entry">Usages traditionnels « %1$s » : %2$d mentions, voir les plantes</string>
+    <string name="mt_search_open">Voir</string>
+    <string name="mt_search_none">Aucun usage documenté ne correspond.</string>
+    <string name="mt_search_count">%1$d plantes documentées pour cet usage</string>
+    <string name="mt_entries">%1$d mention(s)</string>
+    <string name="mt_has_guards">Garde-fous à lire</string>
+</resources>
