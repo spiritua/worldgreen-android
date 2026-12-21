@@ -56,6 +56,8 @@ data class HomeUiState(
     val scope: PlantScope = PlantScope.ALL,
     val catalogue: CatalogueState = CatalogueState.Preparing(0f),
     val search: CatalogueSearch? = null,
+    /** Recherche inverse détectée dans la saisie (nutriment / zone), sinon null. */
+    val reverse: com.worldgreen.app.ui.reverse.ReverseSuggestion? = null,
 ) {
     /** Le catalogue mondial est affiché (portée « Toutes » et aucun filtre propre aux fiches complètes). */
     val showCatalogue: Boolean get() = scope == PlantScope.ALL && filters.isEmpty()
@@ -86,7 +88,9 @@ class HomeViewModel(
     private val catalogue: CatalogueRepository,
     private val foodCatalogue: FoodCatalogueRepository,
     lang: String,
+    private val localNames: com.worldgreen.app.data.noms.LocalNamesRepository? = null,
 ) : ViewModel() {
+    private val fr = lang != "en"
     private val query = MutableStateFlow("")
     private val scope = MutableStateFlow(PlantScope.ALL)
     /** Texte de recherche Plantes (exposé directement pour le champ, sans latence). */
@@ -117,7 +121,29 @@ class HomeViewModel(
             if (!ready || CatalogueRepository.normalize(q).length < 2) { emit(null); return@transformLatest }
             emit(CatalogueSearch(q, emptyList(), searching = true))
             delay(250)
-            emit(CatalogueSearch(q, catalogue.search(q).map { CatalogueRow(it, null) }, searching = false))
+            val sci = catalogue.search(q)
+            // Noms locaux (toutes langues, hors ligne) : espèces trouvées par un nom vernaculaire.
+            val local = localNames?.let { ln ->
+                val hits = ln.search(q)
+                val known = sci.map { it.id }.toHashSet()
+                val byName = catalogue.hitsForNames(hits.map { it.scientific }).associateBy { it.name.lowercase() }
+                hits.mapNotNull { h -> byName[h.scientific.lowercase()]?.takeIf { it.id !in known }?.copy(viaLocal = h.matched) }
+            }.orEmpty()
+            // Un nom local exact passe devant les noms scientifiques approchants.
+            val nq = com.worldgreen.app.data.noms.LocalNamesRepository.fold(q)
+            val (exact, rest) = local.partition { com.worldgreen.app.data.noms.LocalNamesRepository.fold(it.viaLocal.orEmpty()) == nq }
+            emit(CatalogueSearch(q, (exact + sci + rest).map { CatalogueRow(it, null) }, searching = false))
+        }
+
+    /** Recherche inverse : nutriment (« riche en fer », « vitamin C ») et/ou zone (« Cameroun »). */
+    private val reverseSuggestion = combine(query, catalogue.state.map { it is CatalogueState.Ready }.distinctUntilChanged()) { q, ready -> q.trim() to ready }
+        .mapLatest { (q, ready) ->
+            if (!ready || q.length < 3) return@mapLatest null
+            val n = com.worldgreen.app.ui.reverse.ReverseSearch.nutrient(q)
+            val r = com.worldgreen.app.ui.reverse.ReverseSearch.region(
+                q, catalogue.allRegions(), localNames?.countryRegions().orEmpty(), fr,
+            )
+            if (n == null && r == null) null else com.worldgreen.app.ui.reverse.ReverseSuggestion(n, r?.first, r?.second)
         }
 
     private val plantRows = combine(repo.observePlants(), repo.ready, query, filters) { plants, ready, q, f ->
@@ -137,7 +163,7 @@ class HomeViewModel(
                 catalogue = cs,
                 search = search?.copy(rows = search.rows.map { it.copy(enrichedId = links[it.hit.id]) }),
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
+        }.combine(reverseSuggestion) { st, rev -> st.copy(reverse = rev) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     init { setLang(lang) }
 

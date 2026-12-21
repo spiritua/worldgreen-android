@@ -141,6 +141,7 @@ fun WorldGreenNavHost(
                                 onOpenFood = { navController.navigate(FoodRoute(it)) },
                                 onOpenCatalogue = { navController.navigate(CatalogueRoute(it)) },
                                 onOpenFamilies = { navController.navigate(FamiliesRoute) },
+                                onOpenReverse = { n, r, l -> navController.navigate(ReverseRoute(n, r, l)) },
                             )
                         }
                     }
@@ -159,6 +160,17 @@ fun WorldGreenNavHost(
                             onBack = { navController.popBackStack() },
                             onOpenComplete = { navController.navigate(DetailRoute(it)) },
                             onOpenFamily = { fid, name -> navController.navigate(FamilyRoute(fid, name)) },
+                            onOpenFood = { navController.navigate(FoodRoute(it)) },
+                        )
+                    }
+                    composable<ReverseRoute> { entry ->
+                        val route = entry.toRoute<ReverseRoute>()
+                        com.worldgreen.app.ui.reverse.ReverseSearchScreen(
+                            nutrient = route.nutrient,
+                            region = route.region,
+                            regionLabel = route.regionLabel,
+                            onBack = { navController.popBackStack() },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
                     composable<FamiliesRoute>(

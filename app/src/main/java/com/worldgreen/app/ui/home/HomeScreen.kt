@@ -167,10 +167,11 @@ fun HomeScreen(
     onOpenFood: (String) -> Unit,
     onOpenCatalogue: (Long) -> Unit = {},
     onOpenFamilies: () -> Unit = {},
+    onOpenReverse: (String?, String?, String?) -> Unit = { _, _, _ -> },
 ) {
     val container = appContainer()
     val lang = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
-    val vm: HomeViewModel = viewModel { HomeViewModel(container.plants, container.settings, container.catalogue, container.foodCatalogue, lang) }
+    val vm: HomeViewModel = viewModel { HomeViewModel(container.plants, container.settings, container.catalogue, container.foodCatalogue, lang, container.localNames) }
     LaunchedEffect(lang) { vm.setLang(lang) }
     val state by vm.state.collectAsStateWithLifecycle()
     val query by vm.queryText.collectAsStateWithLifecycle()
@@ -224,7 +225,7 @@ fun HomeScreen(
                         if (motion.rich) applyVortexPage(vortexIntensity(pager.currentPage + pager.currentPageOffsetFraction), blur, ix)
                     },
                 ) {
-                    if (page == 0) PlantsPage(state, plantGrid, vm, onOpen, onOpenCatalogue, onOpenFamilies, plantWind, intro)
+                    if (page == 0) PlantsPage(state, plantGrid, vm, onOpen, onOpenCatalogue, onOpenFamilies, plantWind, intro, onOpenReverse)
                     else FoodsPage(food, foodGrid, vm, onOpenFood, onCompare = { sheet = SHEET_COMPARE }, onRank = { sheet = SHEET_RANK }, wind = foodWind)
                 }
             }
@@ -338,6 +339,7 @@ private fun PlantsPage(
     onOpenFamilies: () -> Unit,
     wind: WindState,
     intro: IntroController,
+    onOpenReverse: (String?, String?, String?) -> Unit = { _, _, _ -> },
 ) {
     val context = LocalContext.current
     val ready = state.catalogueReady
@@ -453,6 +455,11 @@ private fun PlantsPage(
                     if (state.showCatalogue && ready != null) {
                         item(span = { GridItemSpan(maxLineSpan) }, key = "h-catalogue") {
                             SectionTitle(stringResource(R.string.section_catalogue), WgIcons.Tree)
+                        }
+                        state.reverse?.let { rev ->
+                            if (searching) item(span = { GridItemSpan(maxLineSpan) }, key = "reverse") {
+                                com.worldgreen.app.ui.reverse.ReverseSuggestionCard(rev, onOpenReverse)
+                            }
                         }
                         if (!searching) {
                             item(span = { GridItemSpan(maxLineSpan) }, key = "families") {

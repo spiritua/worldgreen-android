@@ -30,6 +30,8 @@ data class CatalogueHit(
     val viaSynonym: Boolean = false,
     /** Photo principale précalculée (null : aucune photo libre connue). */
     val photo: WebPhoto? = null,
+    /** Trouvée par ce nom local (noms vernaculaires hors ligne), sinon null. */
+    val viaLocal: String? = null,
 )
 
 data class FamilyRow(val id: Long, val name: String, val count: Int)
@@ -244,6 +246,47 @@ class CatalogueRepository(private val context: Context) {
             arrayOf(id.toString()),
         ).use { c -> while (c.moveToNext()) photoAt(c, 0)?.let(out::add) }
         out
+    }
+
+    /** Lignes de liste pour des noms scientifiques acceptés (ordre conservé, noms inconnus ignorés). */
+    suspend fun hitsForNames(names: List<String>): List<CatalogueHit> = withContext(Dispatchers.IO) {
+        val d = requireDb() ?: return@withContext emptyList()
+        val found = HashMap<String, CatalogueHit>()
+        names.distinct().chunked(400).forEach { chunk ->
+            d.rawQuery(
+                "SELECT s.id, s.name, s.author, COALESCE(f.name, ''), $photoCols FROM species s LEFT JOIN family f ON f.id = s.family_id " +
+                    "$photoJoin WHERE s.name IN (${chunk.joinToString(",") { "?" }})",
+                chunk.toTypedArray(),
+            ).use { c -> while (c.moveToNext()) found[c.getString(1).lowercase()] = CatalogueHit(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), photo = photoAt(c, 4)) }
+        }
+        names.mapNotNull { found[it.lowercase()] }.distinctBy { it.id }
+    }
+
+    /** Espèces indigènes d'une région WGSRPD niveau 3 (pagination). */
+    suspend fun speciesInRegion(code: String, offset: Int, limit: Int): List<CatalogueHit> = withContext(Dispatchers.IO) {
+        val d = requireDb() ?: return@withContext emptyList()
+        val out = ArrayList<CatalogueHit>(limit)
+        d.rawQuery(
+            "SELECT s.id, s.name, s.author, COALESCE(f.name, ''), $photoCols FROM species s LEFT JOIN family f ON f.id = s.family_id $photoJoin " +
+                "WHERE (',' || s.native || ',') LIKE ? ORDER BY (p.src IS NULL), s.id LIMIT ? OFFSET ?".let { if (hasPhotos) it else it.replace("(p.src IS NULL), ", "") },
+            arrayOf("%,$code,%", limit.toString(), offset.toString()),
+        ).use { c -> while (c.moveToNext()) out += CatalogueHit(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), photo = photoAt(c, 4)) }
+        out
+    }
+
+    /** Noms de toutes les espèces indigènes d'une région (filtre de la recherche inverse). */
+    suspend fun namesInRegion(code: String): Set<String> = withContext(Dispatchers.IO) {
+        val d = requireDb() ?: return@withContext emptySet()
+        val out = HashSet<String>()
+        d.rawQuery("SELECT name FROM species WHERE (',' || native || ',') LIKE ?", arrayOf("%,$code,%"))
+            .use { c -> while (c.moveToNext()) out += c.getString(0) }
+        out
+    }
+
+    /** Toutes les régions WGSRPD niveau 3 (noms FR/EN). */
+    suspend fun allRegions(): List<Region> = withContext(Dispatchers.IO) {
+        val d = requireDb() ?: return@withContext emptyList()
+        regions(d).values.toList()
     }
 
     private fun photoAt(c: android.database.Cursor, i: Int): WebPhoto? {

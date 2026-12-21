@@ -45,3 +45,6 @@ data class GuideRoute(
 
 /** Espèces d'une famille botanique. */
 @Serializable data class FamilyRoute(val id: Long, val name: String)
+
+/** Recherche inverse : plantes riches en un nutriment et/ou d'une zone WGSRPD (codes séparés par « + »). */
+@Serializable data class ReverseRoute(val nutrient: String? = null, val region: String? = null, val regionLabel: String? = null)

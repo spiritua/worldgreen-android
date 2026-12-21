@@ -170,6 +170,7 @@ fun CatalogueDetailScreen(
     onBack: () -> Unit,
     onOpenComplete: (String) -> Unit,
     onOpenFamily: (Long, String) -> Unit,
+    onOpenFood: (String) -> Unit = {},
 ) {
     val container = appContainer()
     val lang = LocalConfiguration.current.locales[0].language
@@ -266,7 +267,9 @@ fun CatalogueDetailScreen(
         item(key = "head") {
             Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp)) {
                 val vern = data?.let { if (fr) it.vernacularFr.ifEmpty { it.vernacularEn } else it.vernacularEn.ifEmpty { it.vernacularFr } }.orEmpty()
-                vern.firstOrNull()?.let {
+                // Hors ligne : nom principal de la base des noms locaux.
+                val offlineVern = rememberVernacular(sp.name)
+                (vern.firstOrNull() ?: offlineVern)?.let {
                     Text(it.replaceFirstChar { c -> c.uppercase() }, style = MaterialTheme.typography.headlineSmall, color = cs.onSurface)
                 }
                 ScatterText(sp.name, style = ScientificStyle.copy(fontSize = 22.sp), color = cs.onSurface, delayMs = 160L, spreadDp = 34f)
@@ -316,6 +319,12 @@ fun CatalogueDetailScreen(
         }
         item(key = "online") {
             Column(Modifier.padding(horizontal = 16.dp)) { OnlinePart(st.online, fr, onRetry = vm::retry) }
+        }
+        item(key = "noms-locaux") {
+            Column(Modifier.padding(horizontal = 16.dp)) { com.worldgreen.app.ui.noms.LocalNamesSection(sp, fr) }
+        }
+        item(key = "nutrition") {
+            Column(Modifier.padding(horizontal = 16.dp)) { com.worldgreen.app.ui.nutrition.PlantNutritionSection(sp.name, fr, onOpenFood) }
         }
         item(key = "dist") {
             Column(Modifier.padding(horizontal = 16.dp)) {

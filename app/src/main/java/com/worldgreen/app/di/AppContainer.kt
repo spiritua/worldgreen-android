@@ -24,4 +24,8 @@ class AppContainer(context: Context) {
     val photos: PhotoRepository by lazy { PhotoRepository(app) }
     /** Catalogue complet des aliments végétaux (USDA FoodData Central + Ciqual), lecture seule. */
     val foodCatalogue: com.worldgreen.app.data.foods.FoodCatalogueRepository by lazy { com.worldgreen.app.data.foods.FoodCatalogueRepository(app) }
+    /** Noms locaux multilingues hors ligne (Wikidata + GBIF), carte des noms. */
+    val localNames: com.worldgreen.app.data.noms.LocalNamesRepository by lazy { com.worldgreen.app.data.noms.LocalNamesRepository(app) }
+    /** Nutrition des plantes (liens espèces <-> aliments USDA / Ciqual / FAO-INFOODS WAFCT). */
+    val plantNutrition: com.worldgreen.app.data.nutrition.PlantNutritionRepository by lazy { com.worldgreen.app.data.nutrition.PlantNutritionRepository(app) }
 }

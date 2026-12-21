@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +64,13 @@ fun CatalogueListRow(hit: CatalogueHit, complete: Boolean, modifier: Modifier = 
                         Text(" $it", fontSize = 12.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
+                // Nom vernaculaire principal (FR/EN, hors ligne) ou nom local qui a permis de trouver l'espèce.
+                val vern = rememberVernacular(hit.name)
+                if (hit.viaLocal != null) {
+                    Text(stringResource(R.string.noms_via_local, hit.viaLocal), fontSize = 13.sp, color = cs.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                } else if (vern != null) {
+                    Text(vern, fontSize = 13.sp, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
                 Text(
                     if (hit.viaSynonym) stringResource(R.string.catalogue_via_synonym, hit.family) else hit.family,
                     fontSize = 12.sp, color = if (hit.viaSynonym) cs.primary else cs.onSurfaceVariant, maxLines = 1,
@@ -74,4 +82,15 @@ fun CatalogueListRow(hit: CatalogueHit, complete: Boolean, modifier: Modifier = 
             }
         }
     }
+}
+
+/** Nom vernaculaire principal d'une espèce (langue de l'appareil, FR par défaut), lu hors ligne et mis en cache. */
+@Composable
+fun rememberVernacular(scientific: String): String? {
+    val repo = com.worldgreen.app.ui.appContainer().localNames
+    val fr = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language != "en"
+    val v by androidx.compose.runtime.produceState(repo.cachedVernacular(scientific, fr), scientific, fr) {
+        value = repo.vernacular(scientific, fr)
+    }
+    return v
 }

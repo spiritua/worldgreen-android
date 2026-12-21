@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="noms_title">Local names</string>
+    <string name="noms_summary">%1$d names in %2$d languages</string>
+    <string name="noms_summary_african">%1$d African languages</string>
+    <string name="noms_africa">Africa</string>
+    <string name="noms_all_langs">All languages (%1$d)</string>
+    <string name="noms_sources">Sources: Wikidata (CC0), GBIF Backbone Taxonomy (CC BY 4.0). Country shown when the source gives it. Names not checked one by one.</string>
+    <string name="noms_via_local">Local name: %1$s</string>
+    <string name="noms_map_title">Map of local names</string>
+    <string name="noms_map_hint">Tap an area to see the names used there. Two fingers to zoom.</string>
+    <string name="noms_map_native">Native</string>
+    <string name="noms_map_introduced">Introduced</string>
+    <string name="noms_map_named">Names known</string>
+    <string name="noms_map_none">No local name known for this area.</string>
+    <string name="noms_map_lang_note">* Language spoken in this area (Unicode CLDR); the source gives no country.</string>
+    <string name="noms_map_reset">Whole map</string>
+
+    <string name="part_fruit">Fruit</string>
+    <string name="part_leaf">Leaves</string>
+    <string name="part_seed">Seeds</string>
+    <string name="part_root">Root / tuber</string>
+    <string name="part_stem">Stem / shoots</string>
+    <string name="part_flower">Flowers</string>
+    <string name="part_bulb">Bulb</string>
+    <string name="part_other">Part not specified</string>
+    <string name="etat_raw">raw</string>
+    <string name="etat_cooked">cooked</string>
+    <string name="etat_dried">dried</string>
+    <string name="etat_flour">flour</string>
+    <string name="etat_juice">juice</string>
+    <string name="etat_canned">canned</string>
+    <string name="etat_frozen">frozen</string>
+    <string name="etat_other">other</string>
+
+    <string name="pnut_title">Nutrition</string>
+    <string name="pnut_intro">%1$d food(s) linked to this species (USDA, Ciqual, FAO/INFOODS).</string>
+    <string name="pnut_part">Part: %1$s</string>
+    <string name="pnut_per100">Per 100 g of edible portion</string>
+    <string name="pnut_no_values">No value in the source table.</string>
+    <string name="pnut_source">Source: %1$s (%2$s)</string>
+    <string name="pnut_link_sr28">species given by the USDA (“%1$s”)</string>
+    <string name="pnut_link_wafct">species given by the FAO/INFOODS table (“%1$s”)</string>
+    <string name="pnut_link_wikidata">species inferred via Wikidata (“%1$s”)</string>
+    <string name="pnut_to_verify">Link to be checked</string>
+    <string name="pnut_open_food">Open the food page</string>
+    <string name="pnut_compare_title">Compare with another plant</string>
+    <string name="pnut_compare_pick">Plant (common or scientific name)</string>
+    <string name="pnut_compare_hint">E.g. spinach, Spinacia oleracea…</string>
+    <string name="pnut_compare_none">No plant with nutrition data matches.</string>
+    <string name="pnut_compare_note">Best value among each plant\'s raw foods (otherwise cooked), per 100 g.</string>
+    <string name="pnut_compare_change">Change plant</string>
+
+    <string name="rev_rich_in">Plants rich in %1$s</string>
+    <string name="rev_plants_of">Plants of the area</string>
+    <string name="rev_zone">Area: %1$s</string>
+    <string name="rev_card_both">Plants rich in %1$s — %2$s</string>
+    <string name="rev_card_region">Native plants: %1$s</string>
+    <string name="rev_none">No native species known for this area.</string>
+    <string name="rev_none_nutrient">No plant with this data (in this area).</string>
+    <string name="rev_note_nutrient">%1$d plants, ranked by the best content of a raw (otherwise cooked) food, per 100 g.</string>
+    <string name="rev_note_region">Native species according to WCVP (Kew); those with a photo first.</string>
+    <string name="rev_more">Show more</string>
+</resources>

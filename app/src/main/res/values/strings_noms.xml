@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Noms locaux, nutrition des plantes et recherche inverse (fichier séparé pour limiter les conflits). -->
+<resources>
+    <string name="noms_title">Noms locaux</string>
+    <string name="noms_summary">%1$d noms dans %2$d langues</string>
+    <string name="noms_summary_african">%1$d langues africaines</string>
+    <string name="noms_africa">Afrique</string>
+    <string name="noms_all_langs">Toutes les langues (%1$d)</string>
+    <string name="noms_sources">Sources : Wikidata (CC0), GBIF Backbone Taxonomy (CC BY 4.0). Pays indiqué quand la source le précise. Noms non vérifiés un à un.</string>
+    <string name="noms_via_local">Nom local : %1$s</string>
+    <string name="noms_map_title">Carte des noms locaux</string>
+    <string name="noms_map_hint">Touchez une zone pour voir les noms qui y sont donnés. Deux doigts pour zoomer.</string>
+    <string name="noms_map_native">Indigène</string>
+    <string name="noms_map_introduced">Introduite</string>
+    <string name="noms_map_named">Noms connus</string>
+    <string name="noms_map_none">Aucun nom local connu pour cette zone.</string>
+    <string name="noms_map_lang_note">* Langue parlée dans cette zone (Unicode CLDR) ; la source ne précise pas le pays.</string>
+    <string name="noms_map_reset">Vue entière</string>
+
+    <string name="part_fruit">Fruit</string>
+    <string name="part_leaf">Feuilles</string>
+    <string name="part_seed">Graines</string>
+    <string name="part_root">Racine / tubercule</string>
+    <string name="part_stem">Tige / pousses</string>
+    <string name="part_flower">Fleurs</string>
+    <string name="part_bulb">Bulbe</string>
+    <string name="part_other">Partie non précisée</string>
+    <string name="etat_raw">cru</string>
+    <string name="etat_cooked">cuit</string>
+    <string name="etat_dried">séché</string>
+    <string name="etat_flour">farine</string>
+    <string name="etat_juice">jus</string>
+    <string name="etat_canned">conserve</string>
+    <string name="etat_frozen">surgelé</string>
+    <string name="etat_other">autre</string>
+
+    <string name="pnut_title">Nutrition</string>
+    <string name="pnut_intro">%1$d aliment(s) relié(s) à cette espèce (USDA, Ciqual, FAO/INFOODS).</string>
+    <string name="pnut_part">Partie : %1$s</string>
+    <string name="pnut_per100">Pour 100 g de partie comestible</string>
+    <string name="pnut_no_values">Aucune valeur dans la table source.</string>
+    <string name="pnut_source">Source : %1$s (%2$s)</string>
+    <string name="pnut_link_sr28">espèce donnée par l\'USDA (« %1$s »)</string>
+    <string name="pnut_link_wafct">espèce donnée par la table FAO/INFOODS (« %1$s »)</string>
+    <string name="pnut_link_wikidata">espèce déduite via Wikidata (« %1$s »)</string>
+    <string name="pnut_to_verify">Lien à vérifier</string>
+    <string name="pnut_open_food">Ouvrir la fiche aliment</string>
+    <string name="pnut_compare_title">Comparer avec une autre plante</string>
+    <string name="pnut_compare_pick">Plante (nom ou nom scientifique)</string>
+    <string name="pnut_compare_hint">Ex. : épinard, Spinacia oleracea…</string>
+    <string name="pnut_compare_none">Aucune plante avec des données nutritionnelles ne correspond.</string>
+    <string name="pnut_compare_note">Meilleure valeur parmi les aliments crus de chaque plante (sinon cuits), pour 100 g.</string>
+    <string name="pnut_compare_change">Changer de plante</string>
+
+    <string name="rev_rich_in">Plantes riches en %1$s</string>
+    <string name="rev_plants_of">Plantes de la zone</string>
+    <string name="rev_zone">Zone : %1$s</string>
+    <string name="rev_card_both">Plantes riches en %1$s — %2$s</string>
+    <string name="rev_card_region">Plantes indigènes : %1$s</string>
+    <string name="rev_none">Aucune espèce indigène connue pour cette zone.</string>
+    <string name="rev_none_nutrient">Aucune plante avec cette donnée (dans cette zone).</string>
+    <string name="rev_note_nutrient">%1$d plantes, classées par la meilleure teneur d\'un aliment cru (sinon cuit), pour 100 g.</string>
+    <string name="rev_note_region">Espèces indigènes d\'après la WCVP (Kew) ; celles qui ont une photo d\'abord.</string>
+    <string name="rev_more">Afficher plus</string>
+</resources>
