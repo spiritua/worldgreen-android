@@ -1,7 +1,7 @@
 species=365813
 inat=166546
 wikidata=6850
-commons=1528
-gbif=0
-without_photo=0
-remaining=190889
+commons=2723
+gbif=46030
+without_photo=16625
+remaining=127039
