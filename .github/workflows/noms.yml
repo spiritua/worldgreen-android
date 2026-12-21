@@ -1,0 +1,125 @@
+name: Noms locaux et nutrition des plantes
+
+# Construit, hors de l'appli, deux bases ouvertes et sourcées :
+#  - assets/noms/noms.db.gz : noms vernaculaires multilingues (Wikidata CC0 + GBIF Backbone CC BY 4.0),
+#    rattachés aux espèces du catalogue (WCVP), contours WGSRPD simplifiés et langues par pays (CLDR) ;
+#  - assets/nutrition/nutrition.db.gz : liens espèces <-> aliments (USDA SR28 / Ciqual / FAO-INFOODS WAFCT 2019).
+# Les résultats Wikidata sont mis en cache (reprise si le service ralentit). À la fin : commit puis build.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      etapes:
+        description: "all = noms + nutrition ; nutrition = nutrition seule"
+        default: all
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/noms.yml
+      - scripts/build_noms.py
+      - scripts/noms_wikidata.py
+      - scripts/build_nutrition.py
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: noms
+  cancel-in-progress: true
+
+jobs:
+  noms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      WCVP_URL: https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+      GBIF_URL: https://hosted-datasets.gbif.org/datasets/backbone/current/backbone.zip
+      SR28_URL: https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip
+      WAFCT_URL: https://www.fao.org/3/CA7779B/WAFCT_2019.xlsx
+      GEO: https://raw.githubusercontent.com/tdwg/wgsrpd/master/geojson
+      CLDR: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json
+      ETAPES: ${{ github.event.inputs.etapes || 'all' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dépendances
+        run: pip install -q shapely pycountry openpyxl
+      - name: Catalogue (lecture seule) et liste des noms
+        run: |
+          mkdir -p /tmp/src
+          P=app/src/main/assets/catalogue
+          PARTS=$(grep '^parts=' $P/catalogue.properties | cut -d= -f2 | tr ',' ' ')
+          (cd $P && cat $PARTS) | gunzip > /tmp/src/catalogue.db
+          python3 -c "import sqlite3;d=sqlite3.connect('/tmp/src/catalogue.db');open('/tmp/src/names.txt','w').write('\n'.join(r[0] for r in d.execute('SELECT name FROM species ORDER BY id')))"
+          wc -l /tmp/src/names.txt
+      - name: Télécharger les sources
+        run: |
+          cd /tmp/src
+          dl() { curl -fL --retry 4 --retry-delay 15 --max-time 1500 -A "WorldGreenBuild/1.0" -o "$1" "$2"; }
+          dl wcvp.zip "$WCVP_URL"
+          dl sr28.zip "$SR28_URL"
+          dl wafct.xlsx "$WAFCT_URL"
+          if [ "$ETAPES" = "all" ]; then
+            dl backbone.zip "$GBIF_URL"
+            echo "GBIF_DATE=$(curl -fsIL "$GBIF_URL" | grep -i '^last-modified:' | tail -1 | cut -d' ' -f3-5 | tr -d '\r')" >> "$GITHUB_ENV"
+            dl level3.geojson "$GEO/level3.geojson"
+            dl level4.geojson "$GEO/level4.geojson"
+            mkdir -p cldr
+            dl cldr/territoryInfo.json "$CLDR/cldr-core/supplemental/territoryInfo.json"
+            for L in fr en; do
+              dl cldr/languages_$L.json "$CLDR/cldr-localenames-full/main/$L/languages.json"
+              dl cldr/territories_$L.json "$CLDR/cldr-localenames-full/main/$L/territories.json"
+            done
+          fi
+          ls -la /tmp/src /tmp/src/cldr || true
+      - name: Restaurer le cache Wikidata
+        if: env.ETAPES == 'all'
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/wd
+          key: noms-wd-v1-${{ github.run_id }}
+          restore-keys: noms-wd-v1-
+      - name: Noms Wikidata (SPARQL, lots polis)
+        if: env.ETAPES == 'all'
+        id: wd
+        run: |
+          mkdir -p /tmp/wd
+          python3 scripts/noms_wikidata.py --names /tmp/src/names.txt --out /tmp/wd/wd.tsv.gz --batch 250 --workers 2 --max-minutes 220
+          ls -la /tmp/wd
+      - name: Sauver le cache Wikidata
+        if: always() && env.ETAPES == 'all'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/wd
+          key: noms-wd-v1-${{ github.run_id }}
+      - name: Construire la base des noms locaux
+        if: env.ETAPES == 'all'
+        run: |
+          python3 scripts/build_noms.py --catalogue /tmp/src/catalogue.db --wcvp /tmp/src/wcvp.zip \
+            --gbif /tmp/src/backbone.zip --gbif-version "(version du $GBIF_DATE)" --wikidata /tmp/wd/wd.tsv.gz \
+            --geo3 /tmp/src/level3.geojson --geo4 /tmp/src/level4.geojson --cldr /tmp/src/cldr \
+            --out app/src/main/assets/noms
+          ls -la app/src/main/assets/noms
+      - name: Construire la base nutrition
+        run: |
+          python3 scripts/build_nutrition.py --aliments app/src/main/assets/aliments_catalogue/aliments.db.gz \
+            --catalogue /tmp/src/catalogue.db --wcvp /tmp/src/wcvp.zip --sr28 /tmp/src/sr28.zip \
+            --wafct /tmp/src/wafct.xlsx --out app/src/main/assets/nutrition
+          ls -la app/src/main/assets/nutrition
+      - name: Commit et push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A app/src/main/assets/noms app/src/main/assets/nutrition
+          if git diff --cached --quiet; then echo "Inchangé"; exit 0; fi
+          git commit -m "Noms locaux (Wikidata CC0, GBIF CC BY 4.0) et nutrition des plantes (USDA, Ciqual, FAO/INFOODS WAFCT)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 20
+          done
+      - name: Relancer la compilation de l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main --repo "$GITHUB_REPOSITORY"
