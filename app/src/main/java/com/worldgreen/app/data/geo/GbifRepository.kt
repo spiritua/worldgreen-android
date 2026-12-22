@@ -160,7 +160,7 @@ class GbifRepository(private val context: Context) {
 
     /**
      * Espèce localisable, avec sa règle. Ok(null) : absente de GBIF, ou interdite. Si la catégorie UICN n'a pas pu
-     * être lue, le statut reste inconnu et l'espèce est floutée.
+     * être lue (panne), l'espèce est floutée jusqu'à la prochaine lecture ; sans catégorie publiée, elle ne l'est pas.
      */
     suspend fun resolve(name: String, synonyms: List<String>, family: String?, localIucn: String?, ctx: GuardContext): GbifResult<LocatableSpecies?> {
         val names = listOf(name) + synonyms
@@ -173,7 +173,7 @@ class GbifRepository(private val context: Context) {
         val cached = prefs.getString("i:${t.key}", null)
         val iucn = cached?.ifEmpty { null } ?: if (cached != null) null else when (val r = text("species/${t.key}/iucnRedListCategory")) {
             is GbifResult.Ok -> r.value?.let(GbifParsing::iucn).also { prefs.edit().putString("i:${t.key}", it.orEmpty()).apply() }
-            else -> null
+            else -> LocationGuard.UNREAD
         }
         return GbifResult.Ok(LocatableSpecies.of(t, names, family, iucn, localIucn, ctx))
     }
@@ -258,7 +258,7 @@ class GbifRepository(private val context: Context) {
 
     /**
      * Espèces végétales autour d'un lieu. Deux requêtes : la première, alignée sur les mailles de floutage, trouve
-     * tout ; la seconde, resserrée, ne garde que les espèces LC non floutées. Un résultat flouté de la requête
+     * tout ; la seconde, resserrée, ne garde que les espèces non floutées. Un résultat flouté de la requête
      * resserrée est jeté, car sa seule présence donnerait une position plus fine que la maille.
      */
     suspend fun nearby(lat: Double, lon: Double, ctx: GuardContext): GbifResult<Pair<ObservationSet, ObservationSet?>> = coroutineScope {
@@ -266,7 +266,7 @@ class GbifRepository(private val context: Context) {
         val plants = "&taxonKey=$PLANTAE$since"
         val wide = async { load(BlurGrid.align(boxAround(lat, lon, NEARBY_M)), plants, "near", 1, { true }, null, ctx) }
         val close = async {
-            load(snap(boxAround(lat, lon, CLOSE_M), .01, .01), "$plants&iucnRedListCategory=LC", "close", 2, { it.precision != Precision.BLURRED }, null, ctx)
+            load(snap(boxAround(lat, lon, CLOSE_M), .01, .01), plants, "close", 2, { it.precision != Precision.BLURRED }, null, ctx)
         }
         when (val w = wide.await()) {
             is GbifResult.Ok -> GbifResult.Ok(w.value to (close.await() as? GbifResult.Ok)?.value)

@@ -59,7 +59,11 @@ fun PlantMapCard(scientific: String?, synonyms: List<String> = emptyList()) {
     when (forbidden) {
         null -> Unit
         true -> Notice(WgIcons.Lock, stringResource(R.string.carte_forbidden_t), stringResource(R.string.carte_forbidden_d))
-        false -> LinkCard(stringResource(R.string.carte_card_kicker), stringResource(R.string.carte_card_plant), null, onClick = { open(MapRequest(name)) }) { MapThumb() }
+        false -> {
+            val add = com.worldgreen.app.ui.community.LocalAddObservation.current
+            LinkCard(stringResource(R.string.carte_card_kicker), stringResource(R.string.carte_card_plant), null, onClick = { open(MapRequest(name)) }) { MapThumb() }
+            LinkCard(stringResource(R.string.communaute_add_card_kicker), stringResource(R.string.communaute_add_card), null, onClick = { add(name, null) }) { MapThumb(WgIcons.Add) }
+        }
     }
 }
 

@@ -140,7 +140,7 @@ espèces du catalogue : seules les fiches enrichies (vérifiées) en contiennent
   toute autre licence, ou une licence inconnue, écarte l'observation. Licence et jeu de données affichés pour chacune.
   Les données CC BY-NC excluent l'usage commercial : aucune publicité sur la carte.
 - **Statut de conservation** : catégorie UICN renvoyée par GBIF, fiches de l'appli, annexes CITES du 5 mars 2026
-  (genres et familles à risque de cueillette). Statut inconnu : position floutée.
+  (genres et familles à risque de cueillette). Espèce non évaluée ou DD : position publiée, non floutée.
 - **Plantes interdites** : arrêté français du 22 février 1990 (stupéfiants), fiches de l'appli, et par prudence des espèces
   contrôlées ailleurs (liste commentée dans `domain/LocationGuard.kt`).
 - **Fond de carte** : © les contributeurs d'OpenStreetMap (ODbL), serveur standard, sans préchargement.

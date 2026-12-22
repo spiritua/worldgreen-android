@@ -35,8 +35,8 @@ class LocalResult(
  * suivi de deux têtes linéaires (plantes ; fruits et légumes). Voir scripts/identification/README.md pour les mesures.
  */
 class LocalClassifier(private val context: Context) {
-    /** Tête linéaire : poids sur 8 bits, une échelle par classe. */
-    private class Head(val classes: Int, val dim: Int, val temperature: Float, val scale: FloatArray, val bias: FloatArray, val weights: ByteArray) {
+    /** Tête linéaire : poids sur 8 bits, une échelle par classe. [frozen] : nombre de sorties d'origine d'Iris, à normaliser d'abord. */
+    private class Head(val classes: Int, val dim: Int, val frozen: Int, val temperature: Float, val scale: FloatArray, val bias: FloatArray, val weights: ByteArray) {
         fun probabilities(f: FloatArray): FloatArray {
             val z = FloatArray(classes)
             for (c in 0 until classes) {
@@ -45,6 +45,7 @@ class LocalClassifier(private val context: Context) {
                 for (i in 0 until dim) s += weights[o + i] * f[i]
                 z[c] = s * scale[c] + bias[c]
             }
+            IdRules.normalizeFirst(z, frozen)
             return IdRules.softmax(z, temperature)
         }
     }
@@ -61,10 +62,10 @@ class LocalClassifier(private val context: Context) {
         val net = Interpreter(buf, Interpreter.Options().setNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4)))
         val b = ByteBuffer.wrap(a.open("$DIR/tetes.bin").use { it.readBytes() }).order(ByteOrder.LITTLE_ENDIAN)
         fun head(): Head {
-            val n = b.int; val d = b.int; val t = b.float
+            val n = b.int; val d = b.int; val frozen = b.int; val t = b.float
             val scale = FloatArray(n) { b.float }
             val bias = FloatArray(n) { b.float }
-            return Head(n, d, t, scale, bias, ByteArray(n * d).also { b.get(it) })
+            return Head(n, d, frozen, t, scale, bias, ByteArray(n * d).also { b.get(it) })
         }
         val hp = head(); val hf = head()
         val plants = a.open("$DIR/plantes.tsv").bufferedReader().useLines { ClassTables.plants(it) }

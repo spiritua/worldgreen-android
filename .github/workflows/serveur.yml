@@ -1,0 +1,50 @@
+name: Tests serveur (Supabase)
+
+# Règles de sécurité des observations partagées, sur un Postgres + PostGIS jetable. Ne touche jamais au projet réel.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/serveur.yml'
+      - 'app/src/main/java/com/worldgreen/app/domain/LocationGuard.kt'
+      - 'app/src/main/assets/plantes/**'
+      - 'app/src/main/assets/catalogue/**'
+
+permissions:
+  contents: read
+
+jobs:
+  serveur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_PASSWORD: local
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      ADMIN_URL: postgresql://postgres:local@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listes et catalogue à jour avec les sources de l'appli
+        run: python3 supabase/scripts/generer.py --verifier
+      - name: Migrations, règles et RLS
+        run: supabase/tests/lancer.sh
+      # Information : le format réel de GBIF est-il bien compris ? Une panne de GBIF ne doit pas bloquer.
+      - name: Réponses réelles de GBIF
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/gbif && : > /tmp/gbif/reponses.tsv
+          for n in "Prunus africana" "Taraxacum officinale" "Moringa oleifera" "Dacryodes edulis" "Pachylobus edulis" "Citrus × limon" "Encephalartos woodii" "Quercus robur" "Cedrus atlantica"; do
+            q=$(python3 -c 'import sys,urllib.parse as u; print(u.quote(sys.argv[1]))' "$n")
+            c1=$(curl -s -o /tmp/m -w '%{http_code}' "https://api.gbif.org/v1/species/match?strict=true&kingdom=Plantae&name=$q")
+            k=$(python3 -c 'import json; print(json.load(open("/tmp/m")).get("speciesKey",""))'); : > /tmp/u; c2=0
+            [ -n "$k" ] && c2=$(curl -s -o /tmp/u -w '%{http_code}' "https://api.gbif.org/v1/species/$k/iucnRedListCategory")
+            [ -n "$k" ] && printf '%s\t%s\t%s\t%s\t%s\n' "$n" "$c1" "$(tr -d '\n\t' < /tmp/m)" "$c2" "$(tr -d '\n\t' < /tmp/u)" | tee -a /tmp/gbif/reponses.tsv
+          done
+          REPONSES_GBIF=/tmp/gbif supabase/tests/lancer.sh | sed -n '/réponses réelles/,$p'

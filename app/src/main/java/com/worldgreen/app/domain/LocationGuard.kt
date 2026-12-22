@@ -5,8 +5,8 @@ package com.worldgreen.app.domain
  *
  * Aucune donnée de position ne doit arriver à l'écran sans être passée par ici :
  *  - plante interdite (stupéfiant) : rien, jamais (ni zone, ni tuile de densité, ni point, ni guidage) ;
- *  - espèce menacée, protégée ou de statut INCONNU : maille de plusieurs kilomètres, jamais de point ;
- *  - espèce évaluée « préoccupation mineure » (LC) et sans protection connue : point publié par GBIF.
+ *  - espèce CONNUE comme menacée (NT à EX) ou protégée : maille de plusieurs kilomètres, jamais de point ;
+ *  - toute autre espèce, y compris non évaluée ou aux données insuffisantes (décision du 22/12/2026) : point publié par GBIF.
  */
 enum class LocationPolicy { FORBIDDEN, BLURRED, EXACT }
 
@@ -116,8 +116,8 @@ object LocationGuard {
     }
 
     /**
-     * Règle unique. La position exacte n'est permise que si TOUS les statuts connus sont LC et qu'il y en a au moins un :
-     * absence de statut, DD, NE et NT restent floutés.
+     * Règle unique. On ne floute que sur une raison connue : statut NT, VU, EN, CR, EW ou EX, ou espèce protégée. L'absence
+     * de statut, NE et DD ne suffisent pas. Un code illisible, dont [UNREAD] (lecture échouée), reste flouté.
      */
     fun policy(names: Iterable<String?>, family: String?, iucn: Iterable<String?>, ctx: GuardContext = GuardContext()): LocationPolicy {
         val list = names.toList()
@@ -125,6 +125,11 @@ object LocationGuard {
         if (list.none { ' ' in binomial(it) }) return LocationPolicy.BLURRED
         if (isSensitive(list, family, ctx)) return LocationPolicy.BLURRED
         val codes = iucn.filter { !it.isNullOrBlank() }.map { iucnCode(it) }
-        return if (codes.isNotEmpty() && codes.all { it == "LC" }) LocationPolicy.EXACT else LocationPolicy.BLURRED
+        return if (codes.all { it in NOT_THREATENED }) LocationPolicy.EXACT else LocationPolicy.BLURRED
     }
+
+    private val NOT_THREATENED = setOf("LC", "DD", "NE")
+
+    /** Statut que GBIF n'a pas pu fournir (panne réseau) : à ne pas confondre avec une espèce sans statut. */
+    const val UNREAD = "UNREAD"
 }

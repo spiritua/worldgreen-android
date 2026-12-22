@@ -56,13 +56,14 @@ class LocationGuardTest {
 
     /* ---- espèces sensibles et statut inconnu ---- */
 
-    @Test fun exactOnlyWhenLeastConcern() {
+    @Test fun blurredOnlyForAKnownReason() {
         fun p(vararg c: String?) = LocationGuard.policy(listOf("Moringa oleifera"), "Moringaceae", c.toList())
         assertEquals(LocationPolicy.EXACT, p("LC"))
         assertEquals(LocationPolicy.EXACT, p("LEAST_CONCERN", null))
-        listOf("NT", "VU", "EN", "CR", "EW", "EX", "DD", "NE", "INCONNU").forEach { assertEquals(it, LocationPolicy.BLURRED, p(it)) }
-        assertEquals(LocationPolicy.BLURRED, p())
-        assertEquals(LocationPolicy.BLURRED, p(null))
+        listOf("DD", "DATA_DEFICIENT", "NE", null).forEach { assertEquals("$it", LocationPolicy.EXACT, p(it)) }
+        assertEquals(LocationPolicy.EXACT, p())
+        listOf("NT", "VU", "EN", "CR", "EW", "EX", LocationGuard.UNREAD).forEach { assertEquals(it, LocationPolicy.BLURRED, p(it)) }
+        assertEquals(LocationPolicy.BLURRED, p("DD", "EN"))
         assertEquals("la plus stricte l'emporte", LocationPolicy.BLURRED, p("LC", "VU"))
     }
 
@@ -112,7 +113,7 @@ class LocationGuardTest {
     @Test fun speciesRuleWinsOverRecord() {
         assertEquals(Precision.BLURRED, ObservationGuard.sanitize(raw(iucn = "LC"), LocationPolicy.BLURRED)!!.precision)
         assertEquals(Precision.BLURRED, ObservationGuard.sanitize(raw(iucn = "EN"), LocationPolicy.EXACT)!!.precision)
-        assertEquals(Precision.BLURRED, ObservationGuard.sanitize(raw(iucn = null), null)!!.precision)
+        assertEquals(Precision.EXACT, ObservationGuard.sanitize(raw(iucn = null), null)!!.precision)
         assertEquals(Precision.EXACT, ObservationGuard.sanitize(raw(iucn = null), LocationPolicy.EXACT)!!.precision)
     }
 

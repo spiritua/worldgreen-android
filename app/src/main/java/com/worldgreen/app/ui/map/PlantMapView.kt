@@ -95,6 +95,8 @@ class MapCamera {
         else { v.controller.setZoom(zoom); v.controller.setCenter(GeoPoint(lat, lon)) }
     }
 
+    fun redraw() { view?.invalidate() }
+
     fun center(): Pair<Double, Double>? = view?.mapCenter?.let { it.latitude to it.longitude }
 }
 
@@ -116,6 +118,8 @@ fun PlantMapView(
     onViewport: (Viewport) -> Unit,
     onSelect: (List<SafeObservation>) -> Unit,
     modifier: Modifier = Modifier,
+    /** Surcouche placée au-dessus (observations partagées). */
+    top: Overlay? = null,
 ) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
@@ -142,6 +146,7 @@ fun PlantMapView(
             controller.setZoom(3.0)
             controller.setCenter(GeoPoint(8.0, 18.0))
             overlays.add(overlay)
+            top?.let { overlays.add(it) }
             fun report(): Boolean {
                 if (height > 0) {
                     val b = boundingBox

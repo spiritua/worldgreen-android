@@ -16,7 +16,7 @@ class IdentificationTest {
         assertEquals(Certainty.NONE, IdRules.certainty(.09f, .08f))
         assertEquals(Certainty.UNCERTAIN, IdRules.certainty(.30f, .28f))
         assertEquals(Certainty.POSSIBLE, IdRules.certainty(.60f, .20f))
-        assertEquals(Certainty.LIKELY, IdRules.certainty(.92f, .03f))
+        assertEquals(Certainty.LIKELY, IdRules.certainty(.93f, .03f))
         assertEquals(Certainty.LIKELY, IdRules.certainty(.92f, null))
     }
 
@@ -27,6 +27,13 @@ class IdentificationTest {
         assertEquals(1f, p[3], 1e-5f)
         val sharp = IdRules.softmax(floatArrayOf(2f, 0f)); val soft = IdRules.softmax(floatArrayOf(2f, 0f), 2f)
         assertTrue(soft[0] < sharp[0] && soft[0] > .5f)
+    }
+
+    @Test fun frozenScoresAreNormalizedAlone() {
+        val z = floatArrayOf(-45f, -47f, -1f)
+        IdRules.normalizeFirst(z, 2)
+        assertEquals(1.0, Math.exp(z[0].toDouble()) + Math.exp(z[1].toDouble()), 1e-5)
+        assertEquals(-1f, z[2], 0f)
     }
 
     @Test fun severalPhotosAreAveraged() {
@@ -62,9 +69,10 @@ class IdentificationTest {
         val b = java.nio.ByteBuffer.wrap(File(dir, "tetes.bin").readBytes()).order(java.nio.ByteOrder.LITTLE_ENDIAN)
         val n1 = b.getInt(0); val d1 = b.getInt(4)
         assertEquals(plants.size + 1, n1)
-        val next = 12 + n1 * 8 + n1 * d1
+        assertEquals(1569, b.getInt(8)) // sorties d'origine d'Iris
+        val next = 16 + n1 * 8 + n1 * d1
         assertEquals(produce.size + 1, b.getInt(next))
-        assertEquals(b.capacity(), next + 12 + b.getInt(next) * 8 + b.getInt(next) * b.getInt(next + 4))
+        assertEquals(b.capacity(), next + 16 + b.getInt(next) * 8 + b.getInt(next) * b.getInt(next + 4))
         assertEquals(produce.size, produce.map { it.key }.toSet().size)
         assertTrue(plants.count { it.accepted != null } > 1500)
         assertTrue(plants.any { it.accepted == "Mangifera indica" } && produce.any { it.key == "mangue" })

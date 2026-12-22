@@ -9,7 +9,7 @@ enum class Precision {
     EXACT,
     /** Donnée imprécise ou d'incertitude inconnue : cercle d'incertitude. */
     APPROXIMATE,
-    /** Espèce sensible, statut inconnu ou position masquée par la source : maille de plusieurs kilomètres. */
+    /** Espèce menacée ou protégée, ou position masquée par la source : maille de plusieurs kilomètres. */
     BLURRED,
 }
 
@@ -102,10 +102,8 @@ object ObservationGuard {
         val unc = r.uncertaintyM?.takeIf { it.isFinite() && it >= 0 }
         if (unc != null && unc > USELESS_M) return null
 
-        // Statut : celui de l'enregistrement s'il existe, sinon celui déjà vérifié pour l'espèce demandée.
-        val own = if (r.iucn.isNullOrBlank() && expected == LocationPolicy.EXACT) {
-            if (LocationGuard.isSensitive(names, r.family, ctx)) LocationPolicy.BLURRED else LocationPolicy.EXACT
-        } else LocationGuard.policy(names, r.family, listOf(r.iucn), ctx)
+        // Statut de l'enregistrement ; celui de l'espèce demandée est dans [expected], et le plus strict l'emporte.
+        val own = LocationGuard.policy(names, r.family, listOf(r.iucn), ctx)
         val masked = !r.informationWithheld.isNullOrBlank() || !r.dataGeneralizations.isNullOrBlank()
 
         val base = SafeObservation(

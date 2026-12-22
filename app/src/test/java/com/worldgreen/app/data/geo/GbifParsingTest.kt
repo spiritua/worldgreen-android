@@ -1,5 +1,6 @@
 package com.worldgreen.app.data.geo
 
+import com.worldgreen.app.domain.LocationGuard
 import com.worldgreen.app.domain.LocationPolicy
 import com.worldgreen.app.domain.GuardContext
 import com.worldgreen.app.domain.ObservationGuard
@@ -55,7 +56,8 @@ class GbifParsingTest {
         assertNull(of("Nom inconnu", "Papaver somniferum", "LC"))
         assertNull(of("Tabernanthe iboga", "Tabernanthe iboga", "LC"))
         assertEquals(LocationPolicy.EXACT, of("Moringa oleifera", "Moringa oleifera", "LC")!!.policy)
-        assertEquals(LocationPolicy.BLURRED, of("Moringa oleifera", "Moringa oleifera", null)!!.policy)
+        assertEquals(LocationPolicy.EXACT, of("Moringa oleifera", "Moringa oleifera", null)!!.policy)
+        assertEquals(LocationPolicy.BLURRED, of("Moringa oleifera", "Moringa oleifera", LocationGuard.UNREAD)!!.policy)
         assertNotNull(of("Moringa oleifera", "Moringa oleifera", null)!!.plan)
     }
 }

@@ -1,6 +1,7 @@
 package com.worldgreen.app.domain
 
 import kotlin.math.exp
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 
@@ -30,11 +31,12 @@ object IdRules {
     const val MIN_SHOWN = 0.02f
 
     /**
-     * Seuils fixés sur les photos de contrôle (voir scripts/identification/README.md) : au-dessus de [LIKELY],
-     * plus de 9 premières réponses sur 10 étaient justes ; sous [POSSIBLE], moins d'une sur deux.
+     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], près de
+     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 7 sur 10. Une plante absente du modèle
+     * peut malgré tout obtenir un score élevé : jamais de certitude.
      */
-    const val LIKELY = 0.80f
-    const val POSSIBLE = 0.45f
+    const val LIKELY = 0.90f
+    const val POSSIBLE = 0.50f
     /** Écart minimal avec le deuxième candidat pour dire « probable ». */
     const val MARGIN = 0.25f
     /** Sous ce score, aucun candidat n'est crédible. */
@@ -56,6 +58,17 @@ object IdRules {
         for (i in logits.indices) { val e = exp(((logits[i] - m) / temperature).toDouble()); out[i] = e.toFloat(); sum += e }
         for (i in out.indices) out[i] = (out[i] / sum).toFloat()
         return out
+    }
+
+    /** Transforme les [n] premiers scores en log-probabilités (somme des probabilités = 1), sans toucher aux suivants. */
+    fun normalizeFirst(z: FloatArray, n: Int) {
+        if (n <= 0) return
+        var m = Float.NEGATIVE_INFINITY
+        for (i in 0 until n) m = max(m, z[i])
+        var sum = 0.0
+        for (i in 0 until n) sum += exp((z[i] - m).toDouble())
+        val lse = m + ln(sum).toFloat()
+        for (i in 0 until n) z[i] -= lse
     }
 
     /** Moyenne des probabilités de plusieurs photos d'une même plante. */

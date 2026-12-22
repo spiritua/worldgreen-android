@@ -258,9 +258,9 @@ private fun ReadyCard(t: TargetState.Ready, points: PointsState, onRetry: () -> 
                     Muted(
                         when {
                             sp.policy == LocationPolicy.EXACT -> stringResource(R.string.carte_policy_exact)
-                            sp.iucn != null && LocationGuard.iucnCode(sp.iucn) !in setOf(null, "LC", "NE") -> stringResource(R.string.carte_policy_blurred_iucn, sp.iucn)
-                            sp.iucn == "LC" -> stringResource(R.string.carte_policy_blurred_protected)
-                            else -> stringResource(R.string.carte_policy_blurred_unknown)
+                            sp.iucn != null && LocationGuard.iucnCode(sp.iucn) !in setOf(null, "LC", "DD", "NE") -> stringResource(R.string.carte_policy_blurred_iucn, sp.iucn)
+                            sp.iucn == LocationGuard.UNREAD -> stringResource(R.string.carte_policy_blurred_unknown)
+                            else -> stringResource(R.string.carte_policy_blurred_protected)
                         },
                         small = true,
                     )
