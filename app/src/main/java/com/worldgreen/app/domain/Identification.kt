@@ -1,0 +1,179 @@
+package com.worldgreen.app.domain
+
+import kotlin.math.exp
+import kotlin.math.ln
+import kotlin.math.max
+import kotlin.math.min
+
+/* Règles pures de l'identification par photo (aucune dépendance Android : testées en JVM). */
+
+/** Ce que l'utilisateur dit photographier. */
+enum class IdMode { PLANT, PRODUCE }
+
+/** Partie photographiée ; [api] = valeur attendue par l'API Pl@ntNet v2. */
+enum class PlantOrgan(val api: String) { AUTO("auto"), LEAF("leaf"), FLOWER("flower"), FRUIT("fruit"), BARK("bark") }
+
+/** Où l'analyse a eu lieu. */
+enum class IdMethod { ON_DEVICE, PLANTNET }
+
+/** Confiance affichée : jamais « certain », une photo ne suffit pas à le dire. */
+enum class Certainty { LIKELY, POSSIBLE, UNCERTAIN, NONE }
+
+/** Score d'une classe : indice dans la liste des classes et probabilité 0..1. */
+data class ClassScore(val index: Int, val score: Float)
+
+object IdRules {
+    /** Nombre de candidats affichés. */
+    const val SHOWN = 5
+    /** Pl@ntNet : 5 photos au plus par requête. */
+    const val MAX_PHOTOS = 5
+    /** Sous ce score, un candidat n'apprend rien : il n'est pas affiché. */
+    const val MIN_SHOWN = 0.02f
+
+    /**
+     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], près de
+     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 7 sur 10. Une plante absente du modèle
+     * peut malgré tout obtenir un score élevé : jamais de certitude.
+     */
+    const val LIKELY = 0.90f
+    const val POSSIBLE = 0.50f
+    /** Écart minimal avec le deuxième candidat pour dire « probable ». */
+    const val MARGIN = 0.25f
+    /** Sous ce score, aucun candidat n'est crédible. */
+    const val NOTHING = 0.10f
+
+    fun certainty(best: Float?, second: Float?): Certainty = when {
+        best == null || best < NOTHING -> Certainty.NONE
+        best >= LIKELY && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
+        best >= POSSIBLE -> Certainty.POSSIBLE
+        else -> Certainty.UNCERTAIN
+    }
+
+    fun softmax(logits: FloatArray, temperature: Float = 1f): FloatArray {
+        if (logits.isEmpty()) return logits
+        var m = Float.NEGATIVE_INFINITY
+        for (v in logits) m = max(m, v)
+        val out = FloatArray(logits.size)
+        var sum = 0.0
+        for (i in logits.indices) { val e = exp(((logits[i] - m) / temperature).toDouble()); out[i] = e.toFloat(); sum += e }
+        for (i in out.indices) out[i] = (out[i] / sum).toFloat()
+        return out
+    }
+
+    /** Transforme les [n] premiers scores en log-probabilités (somme des probabilités = 1), sans toucher aux suivants. */
+    fun normalizeFirst(z: FloatArray, n: Int) {
+        if (n <= 0) return
+        var m = Float.NEGATIVE_INFINITY
+        for (i in 0 until n) m = max(m, z[i])
+        var sum = 0.0
+        for (i in 0 until n) sum += exp((z[i] - m).toDouble())
+        val lse = m + ln(sum).toFloat()
+        for (i in 0 until n) z[i] -= lse
+    }
+
+    /** Moyenne des probabilités de plusieurs photos d'une même plante. */
+    fun average(all: List<FloatArray>): FloatArray {
+        require(all.isNotEmpty() && all.all { it.size == all[0].size }) { "tailles différentes" }
+        val out = FloatArray(all[0].size)
+        for (p in all) for (i in out.indices) out[i] += p[i] / all.size
+        return out
+    }
+
+    /**
+     * Regroupe les classes portant la même clé (synonymes d'une même espèce : les scores s'additionnent)
+     * et rend les [n] meilleures, score décroissant. Clé null : classe ignorée.
+     */
+    fun <K : Any> best(probabilities: FloatArray, n: Int, keyOf: (Int) -> K?): List<Pair<K, Float>> {
+        val sum = LinkedHashMap<K, Float>()
+        for (i in probabilities.indices) { val k = keyOf(i) ?: continue; sum[k] = (sum[k] ?: 0f) + probabilities[i] }
+        return sum.entries.sortedByDescending { it.value }.take(n).map { it.key to it.value }
+    }
+}
+
+/* ------------------------------------------------------------------ toxicité */
+
+/** Gravité d'un signal de toxicité de la base médecine (libellés d'origine de la base Duke). */
+enum class ToxLevel { NONE, REPORTED, SEVERE }
+
+object ToxRules {
+    private val SEVERE = Regex("fatal|homicide|suicide|arrow|criminal|mortel", RegexOption.IGNORE_CASE)
+
+    /** [texts] : libellés d'origine des garde-fous de type « toxicité » d'une espèce. */
+    fun level(texts: List<String>): ToxLevel = when {
+        texts.isEmpty() -> ToxLevel.NONE
+        texts.any { SEVERE.containsMatchIn(it) } -> ToxLevel.SEVERE
+        else -> ToxLevel.REPORTED
+    }
+
+    /**
+     * Alertes à montrer AVANT les résultats : tous les candidats porteurs d'un signal de toxicité, quel que soit
+     * leur rang ; les plus graves d'abord, puis les plus probables.
+     */
+    fun <T> alerts(candidates: List<T>, level: (T) -> ToxLevel, score: (T) -> Float): List<T> =
+        candidates.filter { level(it) != ToxLevel.NONE }
+            .sortedWith(compareByDescending<T> { level(it).ordinal }.thenByDescending { score(it) })
+}
+
+/* ------------------------------------------------------------------ classes du modèle */
+
+/** Classe « plante » : [label] = nom du modèle, [accepted] = nom accepté WCVP (null si aucun rattachement sûr). */
+data class PlantClass(val label: String, val accepted: String?) {
+    val key: String get() = accepted ?: label
+}
+
+/** Classe « fruit ou légume » : nom courant, espèce acceptée et fiche aliment (null quand il n'y en a pas). */
+data class ProduceClass(val key: String, val fr: String, val en: String, val accepted: String?, val foodId: String?)
+
+object ClassTables {
+    /** Lignes « nom du modèle ⇥ nom accepté » ; le nom accepté vide veut dire « identique », « - » « non rattaché ». */
+    fun plants(lines: Sequence<String>): List<PlantClass> = lines.filter { it.isNotBlank() }.map { l ->
+        val p = l.split('\t')
+        PlantClass(p[0], when (val a = p.getOrNull(1).orEmpty()) { "" -> p[0]; "-" -> null; else -> a })
+    }.toList()
+
+    /** Lignes « clé ⇥ fr ⇥ en ⇥ espèce ⇥ aliment ». */
+    fun produce(lines: Sequence<String>): List<ProduceClass> = lines.filter { it.isNotBlank() }.map { l ->
+        val p = l.split('\t')
+        ProduceClass(p[0], p[1], p[2], p.getOrNull(3)?.takeIf { it.isNotBlank() }, p.getOrNull(4)?.takeIf { it.isNotBlank() })
+    }.toList()
+}
+
+/* ------------------------------------------------------------------ cadre de visée */
+
+/** Carré en pixels de l'image. */
+data class CropSquare(val left: Int, val top: Int, val size: Int)
+
+object Framing {
+    /**
+     * Zone de la photo qui correspond au cadre affiché. L'aperçu remplit la vue (FILL_CENTER) : même calcul que la
+     * photo ait été recadrée ou non par CameraX. [margin] élargit le cadre (le modèle rogne lui-même les bords).
+     * (cx, cy, side) : centre et côté du cadre, en pixels de la vue.
+     */
+    fun crop(viewW: Float, viewH: Float, cx: Float, cy: Float, side: Float, imgW: Int, imgH: Int, margin: Float = MODEL_MARGIN): CropSquare {
+        val short = min(imgW, imgH)
+        if (viewW <= 0f || viewH <= 0f || side <= 0f) return CropSquare((imgW - short) / 2, (imgH - short) / 2, short)
+        val scale = max(viewW / imgW, viewH / imgH)
+        val s = (side * margin / scale).toInt().coerceIn(1, short)
+        val x = imgW / 2f + (cx - viewW / 2f) / scale
+        val y = imgH / 2f + (cy - viewH / 2f) / scale
+        return CropSquare((x - s / 2f).toInt().coerceIn(0, imgW - s), (y - s / 2f).toInt().coerceIn(0, imgH - s), s)
+    }
+
+    /** Le modèle lit les 320 px centraux d'une image de 366 px. */
+    const val MODEL_MARGIN = 366f / 320f
+}
+
+/* ------------------------------------------------------------------ Pl@ntNet */
+
+enum class PlantNetError { NO_NETWORK, QUOTA, KEY, TOO_LARGE, SERVER }
+
+object PlantNetRules {
+    /** Traduit un code HTTP ; null = réponse exploitable (404 = « aucune espèce reconnue », pas une panne). */
+    fun errorOf(code: Int): PlantNetError? = when (code) {
+        in 200..299, 404 -> null
+        401, 403 -> PlantNetError.KEY
+        413 -> PlantNetError.TOO_LARGE
+        429 -> PlantNetError.QUOTA
+        else -> PlantNetError.SERVER
+    }
+}

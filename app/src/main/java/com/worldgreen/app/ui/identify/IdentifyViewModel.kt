@@ -1,76 +1,202 @@
 package com.worldgreen.app.ui.identify
 
+import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.worldgreen.app.data.PlantItem
-import com.worldgreen.app.data.PlantRepository
+import com.worldgreen.app.data.identify.CandidateResolver
+import com.worldgreen.app.data.identify.IdentificationHistory
+import com.worldgreen.app.data.identify.LocalClassifier
+import com.worldgreen.app.data.identify.PhotoFiles
+import com.worldgreen.app.data.identify.ResolvedCandidate
+import com.worldgreen.app.data.identify.SavedIdentification
+import com.worldgreen.app.data.identify.ViewFrame
 import com.worldgreen.app.data.remote.PlantNetClient
-import com.worldgreen.app.domain.sameSpecies
-import kotlinx.coroutines.delay
+import com.worldgreen.app.data.remote.PlantNetReply
+import com.worldgreen.app.domain.Certainty
+import com.worldgreen.app.domain.IdMethod
+import com.worldgreen.app.domain.IdMode
+import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.PlantNetError
+import com.worldgreen.app.domain.PlantOrgan
+import com.worldgreen.app.domain.ToxRules
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.Locale
-import kotlin.random.Random
 
-/** Une proposition : nom renvoyé par Pl@ntNet (ou démo) + fiche locale correspondante si elle existe. */
-data class Candidate(
-    val scientificName: String,
-    val commonName: String?,
-    val score: Double,
-    val local: PlantItem?,
+/** Photo de l'analyse en cours ; [organ] ne sert qu'à Pl@ntNet. */
+data class IdPhoto(val file: File, val organ: PlantOrgan = PlantOrgan.AUTO)
+
+/** Résultat affiché. [alerts] : candidats à signal de toxicité, à montrer avant tout le reste. */
+data class IdOutcome(
+    val mode: IdMode,
+    val method: IdMethod,
+    val candidates: List<ResolvedCandidate>,
+    val alerts: List<ResolvedCandidate>,
+    val certainty: Certainty,
+    /** Le modèle pense que la photo ne montre pas de plante (ou pas de fruit / légume connu). */
+    val nothingSeen: Boolean,
+    /** La base de toxicité n'a pas pu être lue : l'absence d'alerte ne veut alors rien dire. */
+    val toxicityUnknown: Boolean,
+    /** Entrée relue depuis l'historique. */
+    val fromHistory: Boolean = false,
 )
 
-sealed interface IdentifyState {
-    data object Idle : IdentifyState
-    data object Loading : IdentifyState
-    data class Done(val candidates: List<Candidate>, val demo: Boolean) : IdentifyState
-    data class Error(val network: Boolean) : IdentifyState
+enum class IdFailure { CAPTURE, READ, ENGINE }
+
+sealed interface IdPhase {
+    data object Camera : IdPhase
+    data class Analyzing(val photo: File, val online: Boolean) : IdPhase
+    data class Results(val outcome: IdOutcome, val photo: File) : IdPhase
+    data class Failed(val reason: IdFailure) : IdPhase
 }
 
+data class IdentifyUi(
+    val mode: IdMode = IdMode.PLANT,
+    val photos: List<IdPhoto> = emptyList(),
+    val phase: IdPhase = IdPhase.Camera,
+    /** Dernier résultat, pour y revenir depuis l'appareil photo (« ajouter une photo »). */
+    val previous: IdPhase.Results? = null,
+    val plantNetError: PlantNetError? = null,
+    val plantNetLeft: Int? = null,
+)
+
 class IdentifyViewModel(
-    private val repo: PlantRepository,
+    private val files: PhotoFiles,
+    private val classifier: LocalClassifier,
+    private val resolver: CandidateResolver,
     private val plantNet: PlantNetClient,
+    val history: IdentificationHistory,
+    private val lang: String,
 ) : ViewModel() {
-    private val _state = MutableStateFlow<IdentifyState>(IdentifyState.Idle)
-    val state: StateFlow<IdentifyState> = _state.asStateFlow()
+    private val _ui = MutableStateFlow(IdentifyUi())
+    val ui: StateFlow<IdentifyUi> = _ui.asStateFlow()
 
-    /** true si aucune clé Pl@ntNet n'est configurée : résultats simulés, clairement signalés. */
-    val demoMode: Boolean get() = !plantNet.hasKey
+    /** Vérification en ligne proposée seulement si une clé ou un relais est configuré. */
+    val plantNetAvailable: Boolean get() = plantNet.available
 
-    fun identify(photo: File?) {
-        if (_state.value == IdentifyState.Loading) return
-        _state.value = IdentifyState.Loading
-        viewModelScope.launch {
-            val plants = repo.observePlants().first()
-            _state.value = if (demoMode || photo == null) {
-                delay(1900) // même durée que l'animation d'analyse du prototype
-                val pick = plants.randomOrNull()
-                IdentifyState.Done(
-                    listOfNotNull(pick?.let {
-                        Candidate(it.plante.nomScientifique.orEmpty(), it.name, (68 + Random.nextInt(31)) / 100.0, it)
-                    }),
-                    demo = true,
-                )
-            } else {
-                runCatching { plantNet.identify(photo, Locale.getDefault().language.ifBlank { "fr" }) }
-                    .map { matches ->
-                        IdentifyState.Done(
-                            matches.map { m ->
-                                Candidate(m.scientificName, m.commonName, m.score,
-                                    plants.firstOrNull { sameSpecies(it.plante.nomScientifique, m.scientificName) })
-                            },
-                            demo = false,
-                        )
-                    }
-                    .getOrElse { IdentifyState.Error(network = it is java.io.IOException) }
+    private var session = 0L
+    private var job: Job? = null
+
+    init { viewModelScope.launch { history.load() } }
+
+    fun setMode(m: IdMode) = _ui.update { if (it.phase == IdPhase.Camera && it.photos.isEmpty()) it.copy(mode = m) else it }
+
+    fun newCapture(): File = files.newCapture()
+
+    fun captured(raw: File, frame: ViewFrame?) = add { files.fromCapture(raw, frame) }
+
+    fun captureFailed() = _ui.update { it.copy(phase = IdPhase.Failed(IdFailure.CAPTURE)) }
+
+    fun picked(uri: Uri) = add { files.fromUri(uri) }
+
+    private fun add(prepare: () -> File) {
+        if (job?.isActive == true || _ui.value.photos.size >= IdRules.MAX_PHOTOS) return
+        job = viewModelScope.launch {
+            val f = try { withContext(Dispatchers.IO) { prepare() } } catch (e: CancellationException) { throw e } catch (e: Throwable) {
+                Log.w(TAG, "photo illisible", e)
+                _ui.update { it.copy(phase = IdPhase.Failed(IdFailure.READ)) }
+                return@launch
             }
-            photo?.delete()
+            if (_ui.value.photos.isEmpty()) session = System.currentTimeMillis()
+            _ui.update { it.copy(photos = it.photos + IdPhoto(f), phase = IdPhase.Analyzing(f, online = false), plantNetError = null) }
+            analyse()
         }
     }
 
-    fun reset() { _state.value = IdentifyState.Idle }
+    /** Analyse sur le téléphone. L'animation dure exactement le temps du calcul. */
+    private suspend fun analyse() {
+        val s = _ui.value
+        try {
+            val r = classifier.classify(s.photos.map { it.file }, s.mode)
+            val list = if (s.mode == IdMode.PLANT) resolver.plants(r.plants.filter { it.second >= IdRules.MIN_SHOWN }.map { it.first.key to it.second }, lang)
+                else resolver.produce(r.produce.filter { it.second >= IdRules.MIN_SHOWN }, lang)
+            // Mode fruit ou légume : une plante dangereuse que la photo évoque aussi est signalée.
+            val lookalikes = if (s.mode == IdMode.PRODUCE) {
+                val known = list.mapNotNull { it.scientific }.toSet()
+                resolver.plants(r.plants.filter { it.second >= LOOKALIKE && it.first.key !in known }.map { it.first.key to it.second }, lang)
+                    .map { it.copy(lookalike = true) }
+            } else emptyList()
+            val nothing = if (s.mode == IdMode.PLANT) r.notPlant else r.notProduce
+            show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing >= .5f && nothing > (list.firstOrNull()?.score ?: 0f))
+        } catch (e: CancellationException) { throw e } catch (e: Throwable) {
+            Log.e(TAG, "analyse impossible", e)
+            _ui.update { it.copy(phase = IdPhase.Failed(IdFailure.ENGINE)) }
+        }
+    }
+
+    private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean) {
+        val s = _ui.value
+        val cert = if (nothingSeen) Certainty.NONE else IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score)
+        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable())
+        val photo = s.photos.first().file
+        val res = IdPhase.Results(out, photo)
+        _ui.update { it.copy(phase = res, previous = res) }
+        if (list.isNotEmpty()) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }), photo)
+    }
+
+    fun setOrgan(index: Int, organ: PlantOrgan) =
+        _ui.update { s -> s.copy(photos = s.photos.mapIndexed { i, p -> if (i == index) p.copy(organ = organ) else p }) }
+
+    /** Envoi à Pl@ntNet : uniquement sur ce geste, après l'information affichée à l'écran. */
+    fun sendToPlantNet() {
+        val s = _ui.value
+        if (job?.isActive == true || s.photos.isEmpty() || !plantNet.available || s.phase !is IdPhase.Results) return
+        val before = s.phase
+        job = viewModelScope.launch {
+            _ui.update { it.copy(phase = IdPhase.Analyzing(s.photos.first().file, online = true), plantNetError = null) }
+            when (val r = plantNet.identify(s.photos.map { it.file to it.organ }, lang)) {
+                is PlantNetReply.Failed -> _ui.update { it.copy(phase = before, plantNetError = r.error) }
+                is PlantNetReply.Ok -> {
+                    _ui.update { it.copy(plantNetLeft = r.remaining) }
+                    val names = r.matches.filter { it.score >= IdRules.MIN_SHOWN }.take(IdRules.SHOWN)
+                    val list = resolver.plants(names.map { it.scientificName to it.score.toFloat() }, lang, names.associate { it.scientificName to it.commonName })
+                    show(list, emptyList(), IdMethod.PLANTNET, nothingSeen = list.isEmpty())
+                }
+            }
+        }
+    }
+
+    /** Retour à l'appareil photo en gardant les photos déjà prises (même plante). */
+    fun addPhoto() = _ui.update { it.copy(phase = IdPhase.Camera, plantNetError = null) }
+
+    fun backToResults() = _ui.update { s -> s.previous?.let { s.copy(phase = it) } ?: s }
+
+    fun reset() {
+        job?.cancel()
+        val mode = _ui.value.mode
+        _ui.value = IdentifyUi(mode = mode)
+        viewModelScope.launch(Dispatchers.IO) { if (_ui.value.photos.isEmpty()) files.clear() }
+    }
+
+    fun openSaved(item: SavedIdentification) {
+        job?.cancel()
+        job = viewModelScope.launch {
+            val list = resolver.saved(item.candidates, lang)
+            val c = IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score)
+            val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list, { it.tox }, { it.score }), c, false, !resolver.toxicityAvailable(), fromHistory = true)
+            _ui.value = IdentifyUi(mode = item.idMode, phase = IdPhase.Results(out, history.photo(item.id)))
+        }
+    }
+
+    fun deleteSaved(id: Long) { viewModelScope.launch { history.delete(id) } }
+    fun clearHistory() { viewModelScope.launch { history.clear() } }
+
+    override fun onCleared() {
+        CoroutineScope(Dispatchers.IO).launch { files.clear(); classifier.close() }
+    }
+
+    private companion object {
+        const val TAG = "Identify"
+        /** Plante évoquée par la photo en mode fruit ou légume : à partir de ce score, on regarde sa toxicité. */
+        const val LOOKALIKE = .15f
+    }
 }

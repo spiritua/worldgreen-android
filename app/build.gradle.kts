@@ -7,12 +7,14 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Clé Pl@ntNet lue dans local.properties (jamais committée). Absente -> mode démo.
+// Clé Pl@ntNet lue dans local.properties (jamais committée). Absente -> identification sur le téléphone seulement.
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 val plantNetKey: String = (localProps.getProperty("PLANTNET_API_KEY") ?: "").trim()
+// Serveur relais Pl@ntNet (facultatif) : s'il est défini, la clé n'est PAS mise dans l'APK, c'est le relais qui l'ajoute.
+val plantNetRelay: String = (localProps.getProperty("PLANTNET_RELAY_URL") ?: "").trim()
 
 // Observations partagées (Supabase). La clé « publishable » est publique par conception : elle est faite pour être dans
 // l'appli et ne donne que les droits d'un visiteur (supabase/README.md). Surchargeable dans local.properties ; valeur
@@ -40,7 +42,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
-        buildConfigField("String", "PLANTNET_API_KEY", "\"$plantNetKey\"")
+        buildConfigField("String", "PLANTNET_API_KEY", "\"${if (plantNetRelay.isEmpty()) plantNetKey else ""}\"")
+        buildConfigField("String", "PLANTNET_RELAY_URL", "\"$plantNetRelay\"")
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$supabaseKey\"")
     }
@@ -117,6 +120,7 @@ dependencies {
     implementation(libs.camerax.camera2)
     implementation(libs.camerax.lifecycle)
     implementation(libs.camerax.view)
+    implementation(libs.litert) // reconnaissance de plantes sur le téléphone (modèle dans assets/identification)
 
     implementation(libs.osmdroid.android)
     implementation(libs.play.services.location)

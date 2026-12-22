@@ -38,6 +38,14 @@ class AppContainer(context: Context) {
     val mapIndex: com.worldgreen.app.data.geo.MapIndex by lazy {
         com.worldgreen.app.data.geo.MapIndex(plants, catalogue, localNames, plantNutrition, foodCatalogue)
     }
+    /** Identification par photo : modèle embarqué (hors ligne), fiches reliées, historique local. */
+    val classifier: com.worldgreen.app.data.identify.LocalClassifier by lazy { com.worldgreen.app.data.identify.LocalClassifier(app) }
+    val idPhotos: com.worldgreen.app.data.identify.PhotoFiles by lazy { com.worldgreen.app.data.identify.PhotoFiles(app) }
+    val idHistory: com.worldgreen.app.data.identify.IdentificationHistory by lazy { com.worldgreen.app.data.identify.IdentificationHistory(app) }
+    val idResolver: com.worldgreen.app.data.identify.CandidateResolver by lazy {
+        com.worldgreen.app.data.identify.CandidateResolver(plants, catalogue, foodCatalogue, localNames,
+            com.worldgreen.app.data.medecine.MedecineRepository.get(app)) { com.worldgreen.app.data.identify.CandidateResolver.produceTable(app) }
+    }
     /** Observations partagées par les utilisateurs (Supabase), brouillons et compte. */
     val community: com.worldgreen.app.data.community.CommunityRepository by lazy { com.worldgreen.app.data.community.CommunityRepository(app) }
 }

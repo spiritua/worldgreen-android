@@ -1,320 +1,174 @@
 package com.worldgreen.app.ui.identify
 
-import android.Manifest
-import android.content.pm.PackageManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageCapture
-import androidx.camera.core.ImageCaptureException
-import androidx.camera.view.CameraController
-import androidx.camera.view.LifecycleCameraController
-import androidx.camera.view.PreviewView
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.compose.AsyncImage
 import com.worldgreen.app.R
 import com.worldgreen.app.ui.appContainer
-import com.worldgreen.app.ui.components.DemoFlag
-import com.worldgreen.app.ui.components.Muted
-import com.worldgreen.app.ui.components.PlantPhoto
 import com.worldgreen.app.ui.components.WgTopBar
 import com.worldgreen.app.ui.icons.WgIcons
+import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.motion.ScanWave
-import com.worldgreen.app.ui.motion.rememberSpringPop
-import com.worldgreen.app.ui.motion.springPop
-import com.worldgreen.app.ui.navigation.sharedPlantPhoto
-import com.worldgreen.app.ui.theme.Motion
-import com.worldgreen.app.ui.theme.ScientificStyle
+import com.worldgreen.app.ui.profile.NewPlantSheet
+import com.worldgreen.app.ui.theme.WgTheme
 import java.io.File
-import kotlin.math.roundToInt
 
-/** Identifier : caméra (CameraX) + Pl@ntNet. Pas de publicité sur cet écran (règle). */
+/**
+ * Identifier : appareil photo ou galerie -> analyse sur le téléphone -> candidats comparables, puis vérification
+ * facultative par Pl@ntNet. Pas de publicité sur cet écran (règle).
+ */
 @Composable
-fun IdentifyScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit) {
+fun IdentifyScreen(
+    dark: Boolean,
+    onToggleDark: () -> Unit,
+    onOpen: (String) -> Unit,
+    onOpenCatalogue: (Long) -> Unit,
+    onOpenFood: (String) -> Unit,
+) {
     val c = appContainer()
-    val vm: IdentifyViewModel = viewModel { IdentifyViewModel(c.plants, c.plantNet) }
-    val state by vm.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    var granted by remember {
-        mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+    val lang = if (LocalConfiguration.current.locales[0].language == "en") "en" else "fr"
+    val vm: IdentifyViewModel = viewModel(key = "identify-$lang") {
+        IdentifyViewModel(c.idPhotos, c.classifier, c.idResolver, c.plantNet, c.idHistory, lang)
     }
-    val askCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted = it }
+    val ui by vm.ui.collectAsStateWithLifecycle()
+    var history by rememberSaveable { mutableStateOf(false) }
+    var newPlant by rememberSaveable { mutableStateOf(false) }
+
+    BackHandler(ui.phase !is IdPhase.Camera) { vm.reset() }
+    BackHandler(ui.phase is IdPhase.Camera && ui.previous != null) { vm.backToResults() }
 
     Column(Modifier.fillMaxSize()) {
         WgTopBar(stringResource(R.string.tab_identify), dark, onToggleDark)
         AnimatedContent(
-            targetState = state,
+            targetState = ui.phase,
             contentKey = { it::class },
-            transitionSpec = { (fadeIn(tween(220, 90)) + scaleIn(tween(220, 90), initialScale = .96f)) togetherWith fadeOut(tween(90)) },
+            transitionSpec = { (fadeIn(tween(220, 90)) + scaleIn(tween(220, 90), initialScale = .97f)) togetherWith fadeOut(tween(120)) },
             label = "identify",
             modifier = Modifier.weight(1f),
-        ) { s ->
-            when (s) {
-                is IdentifyState.Done -> ResultView(s, onOpen, vm::reset)
-                is IdentifyState.Error -> Column(
-                    Modifier.fillMaxSize().padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Icon(WgIcons.Warn, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.error)
-                    Text(stringResource(if (s.network) R.string.id_error_network else R.string.id_error_generic),
-                        modifier = Modifier.padding(vertical = 12.dp))
-                    OutlinedButton(onClick = vm::reset) { Text(stringResource(R.string.id_retry)) }
-                }
-                else -> CameraView(
-                    granted = granted,
-                    busy = s == IdentifyState.Loading,
-                    demo = vm.demoMode,
-                    onAskPermission = { askCamera.launch(Manifest.permission.CAMERA) },
-                    onPhoto = vm::identify,
+        ) { phase ->
+            when (phase) {
+                IdPhase.Camera -> CameraPane(ui, vm, onHistory = { history = true })
+                is IdPhase.Analyzing -> AnalyzingPane(phase)
+                is IdPhase.Results -> ResultsPane(
+                    ui, phase, vm, onOpen, onOpenCatalogue, onOpenFood,
+                    onNewPlant = { newPlant = true }, onReported = { c.settings.markReported() },
                 )
+                is IdPhase.Failed -> FailedPane(phase.reason, vm::reset)
             }
         }
+        // Avertissement permanent, visible à toutes les étapes.
+        SafetyStrip()
     }
+    if (history) HistorySheet(vm, onDismiss = { history = false }, onOpen = { history = false; vm.openSaved(it) })
+    if (newPlant) NewPlantSheet(onDismiss = { newPlant = false }, onDone = { c.settings.markReported(); newPlant = false })
 }
 
 @Composable
-private fun CameraView(
-    granted: Boolean,
-    busy: Boolean,
-    demo: Boolean,
-    onAskPermission: () -> Unit,
-    onPhoto: (File?) -> Unit,
-) {
-    val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val controller = remember {
-        LifecycleCameraController(context).apply {
-            cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
-            setEnabledUseCases(CameraController.IMAGE_CAPTURE)
-        }
-    }
-    DisposableEffect(granted, lifecycleOwner) {
-        if (granted) controller.bindToLifecycle(lifecycleOwner)
-        onDispose { controller.unbind() }
-    }
-
-    Box(
-        Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)
-            .clip(RoundedCornerShape(28.dp)).background(Color(0xFF0E140E)),
+private fun SafetyStrip() {
+    val w = WgTheme.colors
+    Row(
+        Modifier.fillMaxWidth().background(w.warnBg).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (granted) {
-            AndroidView(
-                factory = { ctx -> PreviewView(ctx).apply { this.controller = controller; scaleType = PreviewView.ScaleType.FILL_CENTER } },
-                modifier = Modifier.fillMaxSize(),
-            )
-        } else {
-            Column(
-                Modifier.align(Alignment.Center).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(WgIcons.Camera, null, Modifier.size(48.dp), tint = Color.White.copy(alpha = .8f))
-                Text(stringResource(R.string.id_permission), color = Color.White, modifier = Modifier.padding(vertical = 12.dp))
-                FilledTonalButton(onClick = onAskPermission) { Text(stringResource(R.string.id_allow_camera)) }
-            }
-        }
-        // Signature 4 : onde de scan organique sur l'aperçu pendant l'analyse (Android 13+), sinon ligne de balayage.
-        val organic = ScanWave(active = busy, color = Color(0xFFB4F1BE), modifier = Modifier.fillMaxSize())
-        Viewfinder(busy && !organic, Modifier.align(Alignment.Center).fillMaxWidth(.72f).aspectRatio(1f).padding(bottom = 60.dp))
+        Icon(WgIcons.Warn, null, Modifier.size(18.dp), tint = w.warnFg)
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.idn_never_eat), color = w.warnFg, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+    }
+}
 
+/** La photo figée, parcourue par l'onde de scan : l'animation s'arrête dès que le calcul (ou la réponse) est là. */
+@Composable
+private fun AnalyzingPane(phase: IdPhase.Analyzing) {
+    Box(
+        Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(28.dp)).background(CameraBlack),
+    ) {
+        WorkPhoto(phase.photo, null, Modifier.fillMaxSize())
+        val wave = ScanWave(active = true, color = Color(0xFFB4F1BE), modifier = Modifier.fillMaxSize())
         Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 18.dp),
+            Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp)
+                .background(Color.Black.copy(alpha = .55f), RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            if (busy) {
-                Text(stringResource(R.string.id_analyzing), color = Color.White, fontWeight = FontWeight.Medium)
-            } else {
-                Text(stringResource(R.string.id_hint), color = Color.White.copy(alpha = .9f), fontSize = 13.sp,
-                    modifier = Modifier.background(Color.Black.copy(alpha = .35f), RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 4.dp))
-                Spacer(Modifier.height(14.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    // Déclencheur
-                    Box(
-                        Modifier.size(72.dp).border(4.dp, Color.White, CircleShape).padding(6.dp)
-                            .background(if (granted) Color.White else Color.White.copy(alpha = .35f), CircleShape)
-                            .clickable(enabled = granted) {
-                                val file = File(context.cacheDir, "wg_capture_${System.currentTimeMillis()}.jpg")
-                                controller.takePicture(
-                                    ImageCapture.OutputFileOptions.Builder(file).build(),
-                                    ContextCompat.getMainExecutor(context),
-                                    object : ImageCapture.OnImageSavedCallback {
-                                        override fun onImageSaved(output: ImageCapture.OutputFileResults) = onPhoto(file)
-                                        override fun onError(exception: ImageCaptureException) = onPhoto(null)
-                                    },
-                                )
-                            },
-                    )
-                    if (demo) {
-                        FilledTonalButton(onClick = { onPhoto(null) }) {
-                            Icon(WgIcons.Camera, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.id_simulate))
-                        }
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    stringResource(if (demo) R.string.id_credit_demo else R.string.id_credit),
-                    color = Color.White.copy(alpha = .75f), fontSize = 11.5.sp,
-                )
+            // Sans shader (Android 12 et moins, mode calme) : indicateur sobre.
+            if (!wave && LocalMotion.current.rich) {
+                CircularProgressIndicator(Modifier.padding(bottom = 8.dp).size(22.dp), color = Color.White, strokeWidth = 2.dp)
             }
-        }
-    }
-}
-
-/** Coins du viseur + ligne de balayage animée pendant l'analyse. */
-@Composable
-private fun Viewfinder(busy: Boolean, modifier: Modifier) {
-    val scan = rememberInfiniteTransition(label = "scan")
-    val y by scan.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing), RepeatMode.Reverse), label = "y")
-    val accent = MaterialTheme.colorScheme.primaryContainer
-    Canvas(modifier) {
-        val l = size.minDimension * .16f
-        val sw = 4.dp.toPx()
-        val w = size.width; val h = size.height
-        listOf(
-            Offset(0f, 0f) to Offset(1f, 1f), Offset(w, 0f) to Offset(-1f, 1f),
-            Offset(0f, h) to Offset(1f, -1f), Offset(w, h) to Offset(-1f, -1f),
-        ).forEach { (o, d) ->
-            drawLine(Color.White, o, Offset(o.x + d.x * l, o.y), sw, StrokeCap.Round)
-            drawLine(Color.White, o, Offset(o.x, o.y + d.y * l), sw, StrokeCap.Round)
-        }
-        if (busy) {
-            val yy = h * y
-            drawRect(
-                Brush.verticalGradient(listOf(Color.Transparent, accent.copy(alpha = .35f)), startY = yy - 60f, endY = yy),
-                topLeft = Offset(0f, (yy - 60f).coerceAtLeast(0f)), size = Size(w, minOf(60f, yy)),
+            Text(
+                stringResource(if (phase.online) R.string.idn_analyzing_online else R.string.idn_analyzing_local),
+                color = Color.White, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
-            drawLine(accent, Offset(0f, yy), Offset(w, yy), sw * .75f, StrokeCap.Round)
         }
     }
 }
 
 @Composable
-private fun ResultView(s: IdentifyState.Done, onOpen: (String) -> Unit, onReset: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    // Signature 4 : la meilleure correspondance jaillit avec un ressort sous-amorti (raideur légèrement aléatoire).
-    val pop = rememberSpringPop(s)
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        if (s.demo) DemoFlag(stringResource(R.string.id_demo_flag), Modifier.padding(bottom = 10.dp))
-        if (s.candidates.isEmpty()) {
-            Text(stringResource(R.string.id_no_result), style = MaterialTheme.typography.titleMedium)
-            Muted(stringResource(R.string.id_no_result_msg), Modifier.padding(vertical = 8.dp))
-        }
-        s.candidates.forEachIndexed { i, cand ->
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = if (i == 0) cs.surfaceContainerLow else cs.surface,
-                border = BorderStroke(1.dp, cs.outlineVariant),
-                modifier = (if (i == 0) Modifier.springPop(pop) else Modifier).fillMaxWidth().padding(bottom = 10.dp),
-            ) {
-                Column(Modifier.padding(14.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val local = cand.local
-                        Box(Modifier.size(if (i == 0) 72.dp else 52.dp).clip(RoundedCornerShape(12.dp))) {
-                            if (local != null) PlantPhoto(local.id, local.plante.famille, Modifier.fillMaxSize().sharedPlantPhoto(local.id))
-                            else Box(Modifier.fillMaxSize().background(cs.surfaceContainerHigh), contentAlignment = Alignment.Center) {
-                                Icon(WgIcons.Leaf, null, tint = cs.outline)
-                            }
-                        }
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            if (i == 0) Muted(stringResource(R.string.id_best), small = true)
-                            Text(local?.name ?: cand.commonName ?: cand.scientificName, style = MaterialTheme.typography.titleMedium)
-                            Text(cand.scientificName, style = ScientificStyle.copy(fontSize = 14.sp), color = cs.onSurfaceVariant)
-                        }
-                    }
-                    ConfidenceBar(cand.score, animate = i == 0)
-                    if (cand.local != null) {
-                        Button(onClick = { onOpen(cand.local.id) }, modifier = Modifier.padding(top = 10.dp)) {
-                            Text(stringResource(R.string.id_open_sheet))
-                        }
-                    } else {
-                        Muted(stringResource(R.string.id_no_local_sheet), Modifier.padding(top = 8.dp), small = true)
-                    }
-                }
-            }
-        }
-        OutlinedButton(onClick = onReset, modifier = Modifier.padding(top = 4.dp)) {
-            Icon(WgIcons.Camera, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.id_retry))
-        }
-        Muted(stringResource(if (s.demo) R.string.id_credit_demo else R.string.id_credit), Modifier.padding(top = 12.dp), small = true)
+private fun FailedPane(reason: IdFailure, onRetry: () -> Unit) {
+    Column(
+        Modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(WgIcons.Warn, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.error)
+        Text(
+            stringResource(
+                when (reason) {
+                    IdFailure.CAPTURE -> R.string.idn_fail_capture
+                    IdFailure.READ -> R.string.idn_fail_read
+                    IdFailure.ENGINE -> R.string.idn_fail_engine
+                },
+            ),
+            textAlign = TextAlign.Center, modifier = Modifier.padding(vertical = 12.dp),
+        )
+        OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.idn_restart)) }
     }
 }
 
+/** Photo de travail (fichier local). */
 @Composable
-private fun ConfidenceBar(score: Double, animate: Boolean) {
-    val target = score.toFloat().coerceIn(0f, 1f)
-    val anim = remember { Animatable(if (animate) 0f else target) }
-    LaunchedEffect(target) { anim.animateTo(target, tween(1000, delayMillis = 420, easing = Motion.EmphasizedDecelerate)) }
-    Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f).height(8.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(4.dp))) {
-            Box(Modifier.fillMaxWidth(anim.value).height(8.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(4.dp)))
-        }
-        Spacer(Modifier.width(10.dp))
-        Text("${(anim.value * 100).roundToInt()} %", fontWeight = FontWeight.Medium, fontSize = 14.sp)
-    }
+internal fun WorkPhoto(file: File, description: String?, modifier: Modifier = Modifier) {
+    AsyncImage(model = file, contentDescription = description, contentScale = ContentScale.Crop, modifier = modifier)
 }
+
+internal val CameraBlack = Color(0xFF0E140E)
