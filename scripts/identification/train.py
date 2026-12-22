@@ -146,5 +146,34 @@ json.dump(rep, open(os.path.join(out, "report.json"), "w"), ensure_ascii=False, 
 with gzip.open(os.path.join(out, "attributions.tsv.gz"), "wt") as g:
     for M in (Mp, Mo, Mr):
         for m in M: g.write("\t".join(str(m.get(k, "")).replace("\t", " ").replace("\n", " ") for k in ("name", "src", "id", "lic", "by", "split")) + "\n")
+# Têtes sur 8 bits telles que l'appli les lit : la mesure doit être la même.
+import subprocess, sys, struct
+sys.stdout.flush()
+json.dump(dict(iris=labs, accepted=acc, new=new, produce=ku, version=os.environ.get("GITHUB_SHA", "local")[:7]), open(os.path.join(out, "classes.json"), "w"), ensure_ascii=False)
+import shutil; shutil.copy(os.path.join(W, "backbone.tflite"), out)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "export.py"), out, os.path.join(out, "assets")], check=True)
+raw = open(os.path.join(out, "assets", "tetes.bin"), "rb").read(); pos = 0
+
+
+def head():
+    global pos
+    n, d, t = struct.unpack_from("<iif", raw, pos); pos += 12
+    sc = np.frombuffer(raw, "<f4", n, pos); pos += 4 * n
+    bi = np.frombuffer(raw, "<f4", n, pos); pos += 4 * n
+    q = np.frombuffer(raw, np.int8, n * d, pos).reshape(n, d); pos += n * d
+    return q.astype(np.float32) * sc[:, None], bi, t
+
+
+qw, qb, qt = head(); fw, fb, ft = head()
+Q = lambda f: merged((f @ qw.T + qb) / qt)
+ix = [i for i, _ in allb]; t = np.array([col.get(Mp[i]["name"], 10 ** 6) for i in ix])
+report("appli_banc_tout", Q(Fp[ix]), t, rep["plantes"])
+for g in ("afrique", "courantes"):
+    k = [j for j, i in enumerate(ix) if Mp[i]["group"] == g]; report("appli_banc_" + g, Q(Fp[[ix[j] for j in k]]), t[k], rep["plantes"])
+inside = t < 10 ** 6; report("appli_banc_au_catalogue", Q(Fp[ix])[inside], t[inside], rep["plantes"])
+c = Q(Fp[ix])[~inside].max(1); rep["plantes"]["hors_catalogue"] = dict(n=int((~inside).sum()), au_dessus_de_0_8=round(100 * float((c >= .8).mean()), 1) if len(c) else None)
+report("appli_ajoutees_autres_auteurs", Q(sel(Fp, Mp, ("holdout",))[0]), sel(Fp, Mp, ("holdout",))[1], rep["plantes"])
+report("appli_tout", sm((Xe[o & ~isa] @ fw.T + fb) / ft), ye[o & ~isa], rep["fruits"])
+json.dump(rep, open(os.path.join(out, "report.json"), "w"), ensure_ascii=False, indent=1)
 # petit échantillon pour vérifier l'appli : vecteurs et résultats
 ix = [i for i, _ in allb][::20]; np.savez(os.path.join(out, "check.npz"), f=Fp[ix]); json.dump([Mp[i] for i in ix], open(os.path.join(out, "check.json"), "w"))

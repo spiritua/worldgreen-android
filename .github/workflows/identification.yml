@@ -65,6 +65,6 @@ jobs:
         run: |
           cp /tmp/wgml/backbone.tflite /tmp/out/
           R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
-          git clone -q --depth 1 -b camera-ml-out "$R" /tmp/o && cp /tmp/out/* /tmp/o/ && cd /tmp/o
+          git clone -q --depth 1 -b camera-ml-out "$R" /tmp/o && cp -r /tmp/out/* /tmp/o/ && cd /tmp/o
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add -A && git commit -qm "Têtes apprises ${GITHUB_SHA::7}" && git push -q origin camera-ml-out
