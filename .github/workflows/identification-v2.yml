@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [inat, banc]
+        lot: [banc]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +26,7 @@ jobs:
           pip install -q numpy pillow ai-edge-litert flatbuffers
           mkdir -p /tmp/wgml /tmp/v2
           U="https://github.com/${{ github.repository }}"
-          git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/oi_counts.json /tmp/o/test.json /tmp/wgml/
+          git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/oi_counts.json /tmp/o/test.json /tmp/o/iris_model.json /tmp/wgml/
           for l in produce plants old old2; do git clone -q --depth 1 -b camera-ml-vec-$l "$U" /tmp/p_$l && cp /tmp/p_$l/meta_*.json.gz /tmp/wgml/ && rm -rf /tmp/p_$l; done
           mkdir -p /tmp/wgml/autres && git clone -q --depth 1 -b camera-ml-v2-inat "$U" /tmp/pi && cp /tmp/pi/liste_inat.json.gz /tmp/wgml/autres/ || true
           git clone -q --depth 1 -b camera-ml-v2-${{ matrix.lot }} "$U" /tmp/q && cp /tmp/q/* /tmp/v2/ && (cd /tmp/v2 && for f in *.npz.aa; do [ -e "$f" ] && cat ${f%.aa}.a? > ${f%.aa} && rm ${f%.aa}.a?; done) || true
