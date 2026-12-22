@@ -90,12 +90,12 @@ base = np.concatenate([old(F_) for F_ in (Fp[a], Fo[b_], Fr[c])]).astype(np.floa
 hy, ho, hn = ys(Mp, "holdout"), ys(Mo, "holdout"), ys(Mr, "test", none)
 V = [(Fp[hy >= 0], hy[hy >= 0]), (Fo[ho >= 0], ho[ho >= 0])]
 best = None
-for rw in ((10,) if len(b_) < 20000 else (2, 4)):
+for rw in ((10,) if len(b_) < 20000 else (2,)):
     w = np.r_[np.ones(len(a)), np.full(len(b_), rw), np.ones(len(c))].astype(np.float32)
     wn, bn = fit(X, y, K - NO, base, w=w)
     for bias in (-6, -5, -4, -3, -2, -1, 0):
         s = [topk(merged(np.concatenate([old(f), f @ wn.T + bn + bias], 1)), t, k) for f, t in V for k in (1, 5)]
-        g = np.sqrt(s[0] * s[2]); print("rappel x", rw, "biais", bias, "ajoutées %.3f/%.3f Iris %.3f/%.3f" % tuple(s), flush=True)   # moyenne géométrique : aucun des deux groupes sacrifié
+        g = s[0] ** (1 / 3) * s[2] ** (2 / 3); print("rappel x", rw, "biais", bias, "ajoutées %.3f/%.3f Iris %.3f/%.3f" % tuple(s), flush=True)   # les espèces d'Iris (3/4 du modèle) comptent double
         if best is None or g > best[0]: best = (g, rw, bias, wn, bn + bias)
 _, rw, bias, wn, bn = best; print("retenu", rw, bias)
 Z = [(np.concatenate([old(f), f @ wn.T + bn], 1), t) for f, t in V]
