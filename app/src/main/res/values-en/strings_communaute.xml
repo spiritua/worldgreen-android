@@ -17,7 +17,7 @@
     <string name="communaute_t_signedout">Sign in to continue.</string>
     <string name="communaute_e_google_disabled">Google sign-in is not enabled on the server yet.</string>
     <string name="communaute_e_browser">No browser is available to open Google sign-in.</string>
-    <string name="communaute_e_denied">Sign-in cancelled.</string>
+    <string name="communaute_e_denied">Google did not grant access: sign-in was cancelled, or this address is not registered. Sign-in is in a test phase, limited to addresses added by the WorldGreen owner.</string>
     <string name="communaute_e_login">Sign-in did not go through. Please try again.</string>
     <string name="communaute_e_keystore">This phone cannot store your sign-in securely.</string>
     <string name="communaute_e_mail_not_allowed">The email service is not open to everyone yet: no code was sent to this address. Please use Google.</string>
@@ -45,6 +45,7 @@
     <string name="communaute_login_t">Share with WorldGreen</string>
     <string name="communaute_login_d">An account lets you edit or delete your sightings. Your Google name, photo and email are never published.</string>
     <string name="communaute_google">Continue with Google</string>
+    <string name="communaute_google_test">Does Google show “Access blocked” or “Error 403”? Sign-in is in a test phase: ask the WorldGreen owner to add your address. Your draft is kept.</string>
     <string name="communaute_email_instead">Get a code by email</string>
     <string name="communaute_email">Email address</string>
     <string name="communaute_send_code">Send code</string>

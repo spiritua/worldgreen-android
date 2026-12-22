@@ -46,7 +46,8 @@ migrations déjà appliquées ne rejouent pas : copier le contenu du nouveau fic
 1. **Authentication → URL Configuration** : ajouter `com.worldgreen.app://login-callback` aux *Redirect URLs*.
 2. **Authentication → Sign In / Providers → Google** : activer, avec l'identifiant et le secret d'un client OAuth « Application
    Web » créé dans Google Cloud. URI de redirection à y déclarer : `https://<ref>.supabase.co/auth/v1/callback`. Le secret se
-   saisit dans Supabase, jamais dans ce dépôt.
+   saisit dans Supabase, jamais dans ce dépôt. Tant que l'écran de consentement Google est « en test », seuls les testeurs
+   déclarés peuvent se connecter : le publier pour ouvrir à tous.
 3. **Anonymous sign-ins** : laisser désactivé (les fonctions refusent de toute façon ces comptes).
 4. **E-mail (facultatif)** : le service intégré n'écrit qu'aux membres de l'équipe du projet. Pour ouvrir le code par e-mail à
    tous, configurer un SMTP, puis mettre `{{ .Token }}` à la place du lien dans les modèles « Magic link or OTP » et « Confirm sign up ».

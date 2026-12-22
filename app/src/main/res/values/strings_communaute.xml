@@ -17,7 +17,7 @@
     <string name="communaute_t_signedout">Connectez-vous pour continuer.</string>
     <string name="communaute_e_google_disabled">La connexion avec Google n’est pas encore activée sur le serveur.</string>
     <string name="communaute_e_browser">Aucun navigateur n’est disponible pour ouvrir la connexion Google.</string>
-    <string name="communaute_e_denied">Connexion annulée.</string>
+    <string name="communaute_e_denied">Google n’a pas donné l’accès : connexion annulée, ou adresse non déclarée. La connexion est en phase de test, réservée aux adresses ajoutées par le responsable de WorldGreen.</string>
     <string name="communaute_e_login">La connexion n’a pas abouti. Réessayez.</string>
     <string name="communaute_e_keystore">Ce téléphone ne permet pas de garder la connexion en sécurité.</string>
     <string name="communaute_e_mail_not_allowed">Le service d’e-mail n’est pas encore ouvert à tous : aucun code n’a été envoyé à cette adresse. Utilisez Google.</string>
@@ -45,6 +45,7 @@
     <string name="communaute_login_t">Partager avec WorldGreen</string>
     <string name="communaute_login_d">Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés.</string>
     <string name="communaute_google">Continuer avec Google</string>
+    <string name="communaute_google_test">Google affiche « Accès bloqué » ou « erreur 403 » ? La connexion est en phase de test : demandez au responsable de WorldGreen d’ajouter votre adresse. Votre brouillon est conservé.</string>
     <string name="communaute_email_instead">Recevoir un code par e-mail</string>
     <string name="communaute_email">Adresse e-mail</string>
     <string name="communaute_send_code">Envoyer le code</string>

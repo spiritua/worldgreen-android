@@ -139,6 +139,8 @@ private fun SignIn() {
     var mail by rememberSaveable { mutableStateOf("") }
     var sent by rememberSaveable { mutableStateOf(false) }
     var code by rememberSaveable { mutableStateOf("") }
+    // Google refuse un compte non déclaré sur sa propre page, souvent sans retour vers l'appli : l'explication attend ici.
+    var opened by rememberSaveable { mutableStateOf(false) }
     fun run(block: suspend () -> Reply<Unit>) {
         busy = true; trouble = null
         scope.launch { val r = block(); busy = false; if (r is Reply.Failed) trouble = r.trouble }
@@ -150,13 +152,15 @@ private fun SignIn() {
         GoogleButton(!busy && !exchanging) {
             run {
                 when (val r = repo.startGoogle()) {
-                    is Reply.Ok -> if (openTab(context, r.value)) Reply.Ok(Unit) else Reply.Failed(Trouble.Refused("browser"))
+                    is Reply.Ok -> if (openTab(context, r.value)) { opened = true; Reply.Ok(Unit) } else Reply.Failed(Trouble.Refused("browser"))
                     is Reply.Failed -> r
                 }
             }
         }
         if (busy || exchanging) Busy(stringResource(R.string.communaute_connecting), Modifier.padding(top = 14.dp))
-        ErrorLine(trouble ?: (login as? LoginState.Failed)?.trouble)
+        val failure = trouble ?: (login as? LoginState.Failed)?.trouble
+        ErrorLine(failure)
+        if (opened && failure == null && !busy && !exchanging) Muted(stringResource(R.string.communaute_google_test), Modifier.padding(top = 12.dp), small = true)
         if (!byMail) TextButton(onClick = { byMail = true }, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 6.dp)) { Text(stringResource(R.string.communaute_email_instead)) }
         else Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!sent) {
