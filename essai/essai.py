@@ -41,7 +41,8 @@ def cherche(q, nom): adb('shell', 'input', 'text', q.replace(' ', '%s')); time.s
 P = 'com.worldgreen.app'
 adb('install', '-g', glob.glob('app/build/outputs/apk/debug/*.apk')[0]); adb('emu', 'geo', 'fix', '2.3522', '48.8566')
 adb('shell', 'cmd', 'locale', 'set-app-locales', P, '--locales', 'fr')
-adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(60)
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); tap('^Wait$', wait=5, must=False); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(60)
+tap('^Wait$', wait=4, must=False)
 tap(K('tab_map'), wait=90); time.sleep(8); shot('carte'); say('carte')
 tap(K('communaute_add_here')); time.sleep(2); shot('recherche'); cherche('moringa oleifera', 'Moringa oleifera'); time.sleep(5)
 tap(K('communaute_my_position')); time.sleep(8); shot('lieu'); say('lieu')
