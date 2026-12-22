@@ -71,7 +71,7 @@ internal fun HistorySheet(vm: IdentifyViewModel, onDismiss: () -> Unit, onOpen: 
                     val name = when {
                         top == null -> ""
                         top.produce -> (if (en) produce?.en else produce?.fr) ?: top.name
-                        else -> rememberVernacular(top.name) ?: top.common?.replaceFirstChar { c -> c.uppercase() } ?: top.name
+                        else -> top.common?.replaceFirstChar { c -> c.uppercase() } ?: rememberVernacular(top.name) ?: top.name
                     }
                     Row(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onOpen(it) }.padding(vertical = 8.dp),

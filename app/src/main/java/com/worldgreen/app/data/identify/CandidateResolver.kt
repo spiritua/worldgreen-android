@@ -89,15 +89,17 @@ class CandidateResolver(
         val fr = lang != "en"
         val guards = sci?.let { medecine.fiche(it) }?.guards.orEmpty().filter { it.kind == TOXICITY }
         val ban = plant?.plante?.statutLegal?.firstOrNull { lawClass(it.statut) == LawClass.BAN }
+        val shown = title ?: plant?.name ?: sci?.let { names.vernacular(it, fr) } ?: fallback?.replaceFirstChar { it.uppercase() } ?: sci.orEmpty()
+        val level = maxOf(ToxRules.level(guards.map { it.text }), if (plant?.flags?.toxique == true) ToxLevel.REPORTED else ToxLevel.NONE)
         return ResolvedCandidate(
-            score = score,
-            title = title ?: plant?.name ?: sci?.let { names.vernacular(it, fr) } ?: fallback?.replaceFirstChar { it.uppercase() } ?: sci.orEmpty(),
+            score = score, title = shown,
             scientific = sci, hit = hit, plant = plant, food = food,
-            tox = maxOf(ToxRules.level(guards.map { it.text }), if (plant?.flags?.toxique == true) ToxLevel.REPORTED else ToxLevel.NONE),
+            // Fruits et légumes courants : le signal reste affiché en tête, sans le ton d'alerte réservé aux plantes dangereuses.
+            tox = if (saved.produce) minOf(level, ToxLevel.REPORTED) else level,
             toxLabels = guards.map { if (fr) it.textFr ?: it.text else it.text }.distinct(),
             ban = ban,
             controlled = ban != null || LocationGuard.isForbidden(synonyms + sci + name),
-            saved = saved,
+            saved = if (saved.produce) saved else saved.copy(common = shown),
         )
     }
 

@@ -125,7 +125,7 @@ internal fun ResultsPane(
 
         if (o.mode == IdMode.PLANT) NoMatch(strong = o.certainty == Certainty.NONE, onNewPlant)
 
-        if (!o.fromHistory && canAdd && o.certainty == Certainty.LIKELY) {
+        if (canAdd && o.certainty == Certainty.LIKELY && !(o.mode == IdMode.PLANT && vm.plantNetAvailable)) {
             TextButton(onClick = vm::addPhoto) { Icon(WgIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.idn_add_photo)) }
         }
         OutlinedButton(onClick = vm::reset, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {

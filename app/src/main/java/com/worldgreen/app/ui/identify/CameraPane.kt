@@ -90,7 +90,7 @@ import java.util.Locale
 
 /** Part de la largeur occupée par le cadre, et hauteur de son centre dans l'aperçu. */
 private const val FRAME_W = .78f
-private const val FRAME_CY = .44f
+private const val FRAME_CY = .385f
 
 /** Appareil photo en direct : cadre de visée, choix plante / fruit, flash, zoom, mise au point au toucher, galerie. */
 @Composable
@@ -132,7 +132,7 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
     ) {
         val dens = LocalDensity.current
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
-        val side = minOf(w * FRAME_W, h * .52f)
+        val side = minOf(w * FRAME_W, h * .47f)
         val frame = ViewFrame(w, h, w / 2f, h * FRAME_CY, side)
 
         if (granted) {
