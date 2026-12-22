@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 os.makedirs('essai/out', exist_ok=True)
 def adb(*a, b=False):
     r = subprocess.run(['adb', *a], capture_output=True, timeout=120); return r.stdout if b else r.stdout.decode(errors='replace')
-n = 0
+n = 0; manques = 0
 def shot(name):
     global n; n += 1; open(f'essai/out/{n:02d}-{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', b=True))
 def nodes():
@@ -14,19 +14,27 @@ def nodes():
         except Exception: time.sleep(2)
     return []
 def texts(): return [x.get('text') or x.get('content-desc') for x in nodes() if x.get('text') or x.get('content-desc')]
-def tap(what, wait=60, nth=0):
+def tap(what, wait=30, nth=0):
     end = time.time() + wait
     while time.time() < end:
         hit = [x for x in nodes() if re.search(what, (x.get('text') or '') + '|' + (x.get('content-desc') or ''))]
         if len(hit) > nth:
             a, b, c, d = map(int, re.findall(r'\d+', hit[nth]['bounds'])); adb('shell', 'input', 'tap', str((a+c)//2), str((b+d)//2)); time.sleep(2); return True
         time.sleep(2)
-    print('INTROUVABLE :', what, '\n  écran :', texts()[:40]); shot('introuvable'); return False
+    print('INTROUVABLE :', what, '\n  écran :', texts()[:40]); shot('introuvable')
+    global manques; manques += 1
+    if manques > 4: sys.exit(3)
+    return False
 def say(t): print('==', t, '\n  ', ' | '.join(texts())[:1500], flush=True)
 P = 'com.worldgreen.app'
 adb('install', '-g', glob.glob('app/build/outputs/apk/debug/*.apk')[0])
 adb('shell', 'cmd', 'locale', 'set-app-locales', P, '--locales', 'fr'); adb('emu', 'geo', 'fix', '2.3522', '48.8566')
-adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(75); shot('accueil')
+adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(70)
+for _ in range(4):
+    if 'Accueil' in texts(): break
+    adb('shell', 'cmd', 'locale', 'set-app-locales', P, '--locales', 'fr'); time.sleep(8)
+else: print('langue non appliquée', adb('shell', 'cmd', 'locale', 'get-app-locales', P)); sys.exit(2)
+shot('accueil')
 tap('^Carte|Carte$'); time.sleep(8); shot('carte'); say('carte')
 tap('Ajouter une plante ici'); time.sleep(3); shot('recherche')
 adb('shell', 'input', 'text', 'moringa%soleifera'); time.sleep(6); shot('resultats'); say('recherche')
