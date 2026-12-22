@@ -13,7 +13,7 @@ def commons(q, key, n_max=120):
     out, cont = [], {}
     for _ in range(5):
         p = dict(action="query", format="json", generator="search", gsrsearch=q, gsrnamespace=6, gsrlimit=50, prop="imageinfo",
-                 iiprop="url|extmetadata|mime", iiextmetadatafilter="LicenseShortName|Artist", iiurlwidth=640, **cont)
+                 iiprop="url|extmetadata|mime", iiextmetadatafilter="LicenseShortName|Artist", iiurlwidth=500, **cont)
         try: d = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)))
         except Exception as e: print("commons", q, repr(e)[:80]); break
         for pg in ((d.get("query") or {}).get("pages") or {}).values():

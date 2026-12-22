@@ -1,0 +1,32 @@
+name: Modèle d'identification (lots de photos)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['.github/workflows/identification-lots.yml']
+permissions:
+  contents: read
+env:
+  WG_ML_DIR: /tmp/wgml
+jobs:
+  lot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [oi, commons, rare]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q numpy pillow ai-edge-litert flatbuffers
+          mkdir -p /tmp/wgml && git clone -q --depth 1 -b camera-ml-out "https://github.com/${{ github.repository }}" /tmp/o
+          cp /tmp/o/test.json /tmp/o/oi_counts.json /tmp/wgml/
+          python -u scripts/identification/produits.py ${{ matrix.lot }}
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            /tmp/wgml/feat_${{ matrix.lot }}.npz
+            /tmp/wgml/meta_${{ matrix.lot }}.json.gz
+          key: lot-${{ matrix.lot }}-1
