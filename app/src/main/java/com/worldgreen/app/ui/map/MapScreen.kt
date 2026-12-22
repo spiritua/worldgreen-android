@@ -98,6 +98,7 @@ fun MapScreen(
     onGuide: (GuideRoute) -> Unit,
     request: MapRequest? = null,
     onBack: (() -> Unit)? = null,
+    onEditShared: (String) -> Unit = {},
 ) {
     val c = appContainer()
     val context = LocalContext.current
@@ -109,6 +110,12 @@ fun MapScreen(
     val search by vm.search.collectAsStateWithLifecycle()
     val shapes by vm.shapes.collectAsStateWithLifecycle()
     val calm = LocalMotion.current.calm
+    val shared: com.worldgreen.app.ui.community.CommunityMapViewModel = viewModel { com.worldgreen.app.ui.community.CommunityMapViewModel(c) }
+    val layer by shared.state.collectAsStateWithLifecycle()
+    val addHere = com.worldgreen.app.ui.community.LocalAddObservation.current
+    var sharedSelected by remember { mutableStateOf<List<com.worldgreen.app.domain.community.SharedObservation>>(emptyList()) }
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val sharedOverlay = remember { com.worldgreen.app.ui.community.CommunityOverlay(density) { sharedSelected = it } }
 
     var searching by rememberSaveable { mutableStateOf(false) }
     var showRules by rememberSaveable { mutableStateOf(false) }
@@ -172,6 +179,20 @@ fun MapScreen(
         if (nearby.active) nearby.species.filter { c.mapIndex.matches(search.filter, it.foods) }.map { it.nearest } else points.items
     }
 
+    // Observations partagées : celles de la plante affichée, ou toutes ; aucune pour une plante interdite.
+    LaunchedEffect(target) {
+        when (val t = target) {
+            TargetState.None -> shared.target(null, false)
+            is TargetState.Ready -> shared.target(t.species.name, false)
+            else -> shared.target(null, true)
+        }
+    }
+    LaunchedEffect(layer.items, layer.shown, calm) {
+        sharedOverlay.calm = calm
+        sharedOverlay.set(if (layer.shown) layer.items else emptyList())
+        camera.redraw()
+    }
+
     BackHandler(enabled = searching) { searching = false }
     BackHandler(enabled = !searching && nearby.active) { vm.closeNearby() }
 
@@ -188,11 +209,15 @@ fun MapScreen(
             PlantMapView(
                 dark = dark, shapes = shapes,
                 native = ready?.native.orEmpty(), introduced = ready?.introduced.orEmpty(),
-                density = (ready?.online as? OnlineTarget.Ready)?.species,
-                points = shown, me = me, gbif = c.gbif, camera = camera,
-                onViewport = vm::onViewport, onSelect = { selected = it }, modifier = Modifier.fillMaxSize(),
+                density = (ready?.online as? OnlineTarget.Ready)?.species?.takeIf { layer.gbif },
+                points = if (layer.gbif || nearby.active) shown else emptyList(), me = me, gbif = c.gbif, camera = camera,
+                onViewport = { vm.onViewport(it); shared.onViewport(it) }, onSelect = { selected = it }, modifier = Modifier.fillMaxSize(), top = sharedOverlay,
             )
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+                if (target !is TargetState.Forbidden) com.worldgreen.app.ui.community.AddHereButton(Modifier.align(Alignment.End).padding(end = 10.dp, bottom = 8.dp)) {
+                    val v = vm.lastViewport
+                    addHere(ready?.species?.name, if (v != null && v.zoom >= 10) camera.center() else null)
+                }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
                     Attribution()
                     RoundButton(WgIcons.Gps, stringResource(R.string.carte_near)) { if (hasLocation(context)) aroundMe() else askWhy = true }
@@ -222,10 +247,13 @@ fun MapScreen(
                     }
                 }
             }
-            Row(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                SearchPill(Modifier.weight(1f)) { issue = null; searching = true }
-                Spacer(Modifier.width(8.dp))
-                RoundButton(WgIcons.Shield, stringResource(R.string.map_rules_title)) { showRules = true }
+            Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(10.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    SearchPill(Modifier.weight(1f)) { issue = null; searching = true }
+                    Spacer(Modifier.width(8.dp))
+                    RoundButton(WgIcons.Shield, stringResource(R.string.map_rules_title)) { showRules = true }
+                }
+                com.worldgreen.app.ui.community.SourceFilter(layer, shared::toggleShared, shared::toggleGbif)
             }
             androidx.compose.animation.AnimatedVisibility(
                 searching, Modifier.fillMaxSize(),
@@ -251,6 +279,12 @@ fun MapScreen(
             onShow = if (nearby.active) ({ name -> selected = emptyList(); vm.show(MapRequest(name)) }) else null,
         )
     }
+    if (sharedSelected.isNotEmpty()) com.worldgreen.app.ui.community.CommunitySheet(
+        sharedSelected, me, shared, onDismiss = { sharedSelected = emptyList() },
+        onOpenSpecies = { sharedSelected = emptyList(); onOpenSpecies(it) },
+        onGuide = { sharedSelected = emptyList(); onGuide(it) },
+        onEdit = { sharedSelected = emptyList(); onEditShared(it) },
+    )
     harm?.let { HarmReportSheet(plant = it, onDismiss = { harm = null }) }
     if (showRules) RulesSheet { showRules = false }
     if (askWhy) AlertDialog(

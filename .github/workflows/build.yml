@@ -44,6 +44,19 @@ jobs:
             echo "Pas de secret PLANTNET_API_KEY : l'appli reste en mode démo."
           fi
 
+      # Observations partagées : variables facultatives du dépôt (publiques), sinon valeurs par défaut de app/build.gradle.kts.
+      - name: Projet Supabase (variables SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY)
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$URL" ] && [ -n "$KEY" ]; then
+            printf 'SUPABASE_URL=%s\nSUPABASE_PUBLISHABLE_KEY=%s\n' "$URL" "$KEY" >> local.properties
+            echo "Projet Supabase des variables du dépôt."
+          else
+            echo "Projet Supabase par défaut."
+          fi
+
       # Signature release : vraie clé si le secret WG_KEYSTORE_BASE64 existe, sinon clé de TEST stable (cache).
       - name: Choisir la clé de signature
         id: sign
