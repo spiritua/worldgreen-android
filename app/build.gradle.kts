@@ -42,14 +42,11 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
-<<<<<<< HEAD
         buildConfigField("String", "PLANTNET_API_KEY", "\"${if (plantNetRelay.isEmpty()) plantNetKey else ""}\"")
         buildConfigField("String", "PLANTNET_RELAY_URL", "\"$plantNetRelay\"")
-=======
         buildConfigField("String", "PLANTNET_API_KEY", "\"$plantNetKey\"")
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$supabaseKey\"")
->>>>>>> origin/main
     }
 
     // Langues embarquées (FR par défaut, EN) + locale_config générée pour le choix de langue système (Android 13+)

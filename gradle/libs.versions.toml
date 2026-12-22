@@ -22,11 +22,8 @@ playServicesLocation = "21.3.0"
 okhttp = "4.12.0"
 coroutines = "1.10.2"
 junit = "4.13.2"
-<<<<<<< HEAD
 litert = "1.4.1"                   # LiteRT (ex-TensorFlow Lite), API Interpreter ; la 1.4 est nettement plus légère que la 2.x
-=======
 browser = "1.8.0"
->>>>>>> origin/main
 webkit = "1.15.0"                  # androidx.webkit (WebViewAssetLoader) : vue 3D locale. Si introuvable : dernière stable proposée par Android Studio
 
 [libraries]
