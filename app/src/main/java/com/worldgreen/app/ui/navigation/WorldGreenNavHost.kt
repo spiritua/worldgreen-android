@@ -233,7 +233,12 @@ fun WorldGreenNavHost(
                     }
                     composable<IdentifyRoute> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            IdentifyScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) })
+                            IdentifyScreen(
+                                dark, onToggleDark,
+                                onOpen = { navController.navigate(DetailRoute(it)) },
+                                onOpenCatalogue = { navController.navigate(CatalogueRoute(it)) },
+                                onOpenFood = { navController.navigate(FoodRoute(it)) },
+                            )
                         }
                     }
                     composable<MapRoute> {

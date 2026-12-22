@@ -47,3 +47,7 @@
 # ---- Coil 3 / Okio : avertissements de classes optionnelles (Coil fournit ses règles) ----
 -dontwarn coil3.**
 -dontwarn okio.**
+
+# ---- LiteRT (org.tensorflow.lite) : classes appelées depuis le C++ ----
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**
