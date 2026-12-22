@@ -44,7 +44,6 @@ android {
         versionName = "0.1.0"
         buildConfigField("String", "PLANTNET_API_KEY", "\"${if (plantNetRelay.isEmpty()) plantNetKey else ""}\"")
         buildConfigField("String", "PLANTNET_RELAY_URL", "\"$plantNetRelay\"")
-        buildConfigField("String", "PLANTNET_API_KEY", "\"$plantNetKey\"")
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$supabaseKey\"")
     }
