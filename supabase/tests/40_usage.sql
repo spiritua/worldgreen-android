@@ -50,6 +50,9 @@ select t.vrai(t.publique(null, id) is not null, 'deux comptes ne suffisent pas �
 select t.par('dan', format('select public.wg_signaler(%L, ''lieu_prive'')', id)) from c;
 select t.vrai(t.publique(null, id) is null and t.publique('ana', id) is null and t.voit(null, 'storage.object.get_authenticated') = '0', 'masquée au troisième, photo comprise') from c;
 select t.refuse('eve', format('select public.wg_confirmer(%L)', id), 'WG_INTROUVABLE') from c;
+select t.refuse('eve', 'select public.wg_moderation_file()', 'permission denied%'), t.refuse('eve', format('select public.wg_moderer(%L, ''retablir'')', id), 'permission denied%') from c;
+-- Droit ouvert seulement ici, comme le ferait un futur écran de modération : le rôle est vérifié par la fonction.
+grant execute on function public.wg_moderation_file(), public.wg_moderer(uuid, text, text) to authenticated;
 select t.refuse('eve', 'select public.wg_moderation_file()', 'WG_INTROUVABLE'), t.refuse('ana', format('select public.wg_moderer(%L, ''retablir'')', id), 'WG_INTROUVABLE') from c;
 insert into wg.moderateurs (compte) select id from t.comptes where nom = 'eve';
 select t.vrai(jsonb_array_length(f) = 1 and jsonb_array_length(f -> 0 -> 'signalements') = 3 and not exists (select 1 from t.comptes x where f::text like '%' || x.id || '%'), 'file de modération sans identité') from (select t.par('eve', 'select public.wg_moderation_file()')::jsonb f) x;

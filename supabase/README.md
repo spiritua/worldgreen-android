@@ -57,7 +57,8 @@ Nommer un modérateur (il doit déjà avoir un pseudonyme), dans l'éditeur SQL 
 
     insert into wg.moderateurs (compte) select id from wg.profils where pseudonyme = '…';
 
-Examiner et décider, sans écran dédié dans l'appli pour l'instant :
+Examiner et décider dans l'éditeur SQL. `wg_moderation_file` et `wg_moderer` existent pour un futur écran, mais restent fermées
+(aucun droit d'exécution) tant qu'il n'existe pas :
 
     select o.id, o.nom, s.motif, s.detail from wg.observations o join wg.signalements s on s.observation = o.id where o.statut = 'masquee' and s.traite_le is null;
     select wg.appliquer_moderation('<id>', 'retablir');            -- ou 'retirer', avec un motif en 3e valeur

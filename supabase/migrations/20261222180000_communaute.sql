@@ -721,9 +721,11 @@ create policy wg_photo_suppression on storage.objects for delete to authenticate
 -- Supabase donne par défaut l'exécution des fonctions à tous : tout est retiré, puis accordé fonction par fonction.
 revoke all on all functions in schema wg from public;
 revoke all on all tables in schema wg from public;
-do $$ declare f record; lecture text[] := array['wg_carte', 'wg_regle', 'wg_photo_visible']; begin
+do $$ declare f record; lecture text[] := array['wg_carte', 'wg_regle', 'wg_photo_visible']; ecran_absent text[] := array['wg_moderation_file', 'wg_moderer']; begin
   for f in select p.oid::regprocedure as sig, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'wg\_%' loop
     execute format('revoke all on function %s from public, anon, authenticated', f.sig);
+    -- Modération : fermée tant que l'appli n'a pas d'écran pour elle (décisions dans l'éditeur SQL, voir README).
+    if f.proname = any (ecran_absent) then continue; end if;
     execute format('grant execute on function %s to authenticated', f.sig);
     if f.proname = any (lecture) then execute format('grant execute on function %s to anon', f.sig); end if;
   end loop;
