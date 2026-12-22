@@ -95,7 +95,8 @@ object ObservationGuard {
         val lon = r.lon?.takeIf { it.isFinite() && it in -180.0..180.0 } ?: return null
         if (lat == 0.0 && lon == 0.0) return null
         if (r.issues.any { it in BAD_ISSUES }) return null
-        if (r.status != null && !r.status.equals("PRESENT", true)) return null
+        // GBIF renvoie « DETECTED » (constaté le 22/12/2026) même quand on filtre sur PRESENT ; toute autre valeur est rejetée.
+        if (r.status != null && !r.status.equals("PRESENT", true) && !r.status.equals("DETECTED", true)) return null
         if (r.basis == "FOSSIL_SPECIMEN") return null
         val license = gbifLicense(r.license) ?: return null
         val unc = r.uncertaintyM?.takeIf { it.isFinite() && it >= 0 }
