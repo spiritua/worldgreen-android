@@ -68,7 +68,16 @@ prendre la dernière version stable proposée.
    ```
 3. *Sync Gradle* puis relancez l'appli. La clé arrive dans `BuildConfig.PLANTNET_API_KEY`, elle n'est jamais écrite en dur.
 
-Sans clé, l'écran **Identifier** passe en **mode démo** : résultat simulé, clairement marqué « RÉSULTAT SIMULÉ — MODE DÉMO ».
+Sans clé, l'écran **Identifier** fonctionne quand même : la reconnaissance se fait sur le téléphone, hors ligne (voir
+`scripts/identification/README.md`). La clé ajoute seulement le bouton « Vérifier avec Pl@ntNet ». Il n'y a plus de mode démo.
+
+**Une clé placée dans un APK est extractible** par quiconque télécharge l'appli (R8 n'y change rien) : elle convient à des essais,
+pas à une publication. Pour le Play Store, mettre la clé sur un petit serveur relais qui reçoit la même requête
+(`POST /v2/identify/all`, mêmes champs, sans `api-key`), ajoute la clé, limite le débit par appareil et transmet à Pl@ntNet. Il suffit
+alors de définir `PLANTNET_RELAY_URL=https://…` dans `local.properties` : la clé n'est plus incluse dans l'APK, le code de l'appli ne change pas.
+L'accès gratuit est limité à 500 identifications par jour **pour toute l'appli** ; au-delà, Pl@ntNet demande un contrat payant.
+
+Vérifier la clé sans l'exposer : *Actions › Test de la clé Pl@ntNet (à la main) › Run workflow* (une seule requête, seul le code HTTP et l'espèce sont affichés).
 
 ## 2 bis. Compilation automatique, version release et signature
 
@@ -83,7 +92,7 @@ et publie sur la branche **`apk`** :
 Le fichier `mapping.txt` (pour décoder les traces de plantage de la release) est dans l'artefact du build.
 
 **Clé Pl@ntNet en CI** : dépôt GitHub › *Settings › Secrets and variables › Actions › New repository secret*,
-nom `PLANTNET_API_KEY`. Le workflow l'écrit dans `local.properties` sans l'afficher. Sans ce secret : mode démo.
+nom `PLANTNET_API_KEY`. Le workflow l'écrit dans `local.properties` sans l'afficher. Sans ce secret : identification sur le téléphone seulement.
 
 **Signature (clé de test en attendant)** : sans secret de signature, le workflow génère **une seule fois** une clé de
 TEST (mot de passe public `worldgreen-test`, jamais committée) et la garde dans le cache GitHub Actions : elle reste la
@@ -113,7 +122,7 @@ possibles hors Play App Signing) :
 1. Sur le téléphone : *Paramètres › À propos › Numéro de build* (7 appuis) → *Options pour les développeurs* → **Débogage USB**.
 2. Brancher le téléphone, accepter l'empreinte, le choisir dans la barre d'Android Studio, bouton ▶ *Run*.
 3. Android 8.0 (API 26) minimum. Au premier lancement, les 10 fiches et leurs photos sont importées dans la base Room :
-   tout est ensuite consultable sans réseau (seules l'identification Pl@ntNet, les tuiles de carte et la pub demandent Internet).
+   tout est ensuite consultable sans réseau (seules la vérification Pl@ntNet, les tuiles de carte et la pub demandent Internet).
 
 ## 4. Ce que fait l'appli
 
@@ -122,7 +131,7 @@ possibles hors Play App Signing) :
 | **Accueil** | Bascule Plantes \| Aliments, loupe flottante de recherche (nom courant, scientifique, synonyme, nom local, sans tenir compte des accents), filtres, grilles avec vraies photos. **Seul écran avec une bannière AdMob.** |
 | **Fiche aliment** | Composition pour 100 g (% AR UE), macronutriments, IG, allergènes, sources, mode pro + copie, comparateur, classement. Sans publicité. |
 | **Fiche** | Photo en élément partagé (grille → fiche), favoris, annonce « +10 XP » avec éclats de feuilles, onglets **Identité**, **Nutrition** (barres animées, apports de référence UE), **Chimie** (liens PubChem), **Médecine trad.** (bandeau **Sécurité avant tout** toujours en tête, niveaux de preuve, aucune posologie), **Légal** (statut par pays, bouton **Signaler** si interdit → parcours démo, rien n'est envoyé), **Sources** + crédits photo. |
-| **Identifier** | CameraX (aperçu + capture) → API Pl@ntNet v2 `/v2/identify/all` ; le résultat est relié à la fiche locale si l'espèce existe. Mode démo sans clé. |
+| **Identifier** | CameraX (cadre de visée, flash, zoom, mise au point au toucher) ou galerie → reconnaissance **sur le téléphone, hors ligne** (LiteRT, plantes ou fruits et légumes) → 5 candidats comparables à la photo du catalogue, signaux de toxicité toujours en tête, « Identification incertaine » sous le seuil. Vérification facultative par Pl@ntNet (1 à 5 photos, organe, sans métadonnées). Historique local supprimable. |
 | **Carte** | Localisations connues et réelles : zones d'origine et d'introduction WCVP (hors ligne), densité et observations GBIF (en ligne), recherche plante ou aliment, « Autour de moi », guidage à pied. Règles dans `domain/LocationGuard.kt` et `domain/ObservationGuard.kt` : **plantes interdites jamais localisées**, **position précise seulement pour une espèce LC non protégée**, sinon maille de plusieurs kilomètres. |
 | **Guidage à pied** | Boussole : capteur de rotation + localisation fusionnée → flèche vers le point, distance, temps à pied. Pour une plante rare, arrêt à l'entrée de la zone floutée. |
 | **Profil** | Niveau / XP, statistiques, collection, favoris, 6 badges, mode sombre, **langue FR/EN** (ressources `values/` et `values-en/`, changement immédiat via AppCompat), « Signaler une nouvelle plante » (parcours démo en 5 étapes). |
@@ -138,7 +147,7 @@ worldgreen-android/
 ├─ gradle/libs.versions.toml        versions (catalogue)
 ├─ gradle/wrapper/                  wrapper Gradle 9.6.0
 ├─ build.gradle.kts, settings.gradle.kts
-├─ local.properties.example         modèle pour la clé Pl@ntNet
+├─ local.properties.example         modèle pour la clé (ou le relais) Pl@ntNet
 └─ app/
    ├─ build.gradle.kts              BuildConfig.PLANTNET_API_KEY, Compose, KSP (Room)
    └─ src/

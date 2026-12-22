@@ -1,3 +1,5 @@
 # Copiez ce fichier en « local.properties » (Android Studio le crée et y met sdk.dir).
 # Clé Pl@ntNet (gratuite) : https://my.plantnet.org/ -> « API key ». Ne jamais la committer.
 PLANTNET_API_KEY=votre_cle_ici
+# Facultatif : serveur relais qui garde la clé à la place de l'APK (voir README, section 2).
+# PLANTNET_RELAY_URL=https://exemple.org
