@@ -2,7 +2,7 @@
   v2.py compte              tableau des photos disponibles, par source et par licence (aucune image téléchargée)
   v2.py liste <source>      liste des photos (toutes licences notées, usage décidé à l'étape suivante)
   v2.py vecteurs <source>   télécharge et lit les photos AUTORISÉES ; s'arrête avant la limite du job, reprend au suivant
-Licences utilisées : CC0, CC BY, CC BY-SA. Les photos NC ne sont lues que si WG_ALLOW_NC=1 (décision de l'utilisateur) ; ND et sans licence : jamais."""
+Licences utilisées : CC0, CC BY, CC BY-SA. Les photos NC ne sont lues que si WG_ALLOW_NC=1 (accord donné par l'utilisateur le 22 déc. 2026 pour la version d'essai seulement) ; ND et sans licence : jamais."""
 import collections, csv, gzip, io, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -193,7 +193,7 @@ def compter():
 def pick(L):
     """Photos autorisées, plafonnées par auteur et par observation pour rester variées."""
     by, ob, n, out = collections.Counter(), collections.Counter(), collections.Counter(), []
-    for x in L:
+    for x in sorted(L, key=lambda x: x["lic"] not in FREE):   # les photos libres d'abord : le modèle « libre » n'y perd rien
         if x["lic"] not in ALLOWED or not x["url"]: continue
         if by[x["name"], x["by"]] >= 15 or ob[x["name"], x["obs"]] >= 2 or n[x["name"]] >= (400 if x["src"] == "openimages" else 160): continue
         by[x["name"], x["by"]] += 1; ob[x["name"], x["obs"]] += 1; n[x["name"]] += 1; out.append(x)

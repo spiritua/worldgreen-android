@@ -8,6 +8,7 @@ permissions:
 env:
   WG_ML_DIR: /tmp/wgml
   WG_V2_DIR: /tmp/v2
+  WG_ALLOW_NC: '1'   # modèle « essai » ; train.py sait n'utiliser que les photos libres
 jobs:
   lot:
     runs-on: ubuntu-latest
@@ -15,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [compte, inat, gbif, commons, produits, flickr, oiflickr]
+        lot: [inat, gbif, commons, produits, flickr, oiflickr]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
