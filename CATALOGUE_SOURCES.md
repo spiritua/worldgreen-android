@@ -130,3 +130,17 @@ dans `app/src/main/assets/aliments_catalogue/` (`aliments.db.gz` + `aliments.pro
 
 Aucune donnée de nutrition, de chimie ou de médecine traditionnelle n'est déduite ni inventée pour les
 espèces du catalogue : seules les fiches enrichies (vérifiées) en contiennent.
+
+## Carte : localisation connue
+
+- **Zones botaniques** (hors ligne) : colonnes `native` et `introduced` du catalogue, WCVP (Kew, CC BY 4.0), régions WGSRPD
+  niveau 3. « Introduite » regroupe naturalisation et culture : la WCVP ne les distingue pas.
+- **Observations** (en ligne) : GBIF.org, `v1/species/match` (correspondance exacte seulement), `v1/occurrence/search`,
+  `v2/map/occurrence/density` (hexagones). Clés du GBIF Backbone. Licences acceptées : CC0 1.0, CC BY 4.0, CC BY-NC 4.0 ;
+  toute autre licence, ou une licence inconnue, écarte l'observation. Licence et jeu de données affichés pour chacune.
+  Les données CC BY-NC excluent l'usage commercial : aucune publicité sur la carte.
+- **Statut de conservation** : catégorie UICN renvoyée par GBIF, fiches de l'appli, annexes CITES du 5 mars 2026
+  (genres et familles à risque de cueillette). Espèce non évaluée ou DD : position publiée, non floutée.
+- **Plantes interdites** : arrêté français du 22 février 1990 (stupéfiants), fiches de l'appli, et par prudence des espèces
+  contrôlées ailleurs (liste commentée dans `domain/LocationGuard.kt`).
+- **Fond de carte** : © les contributeurs d'OpenStreetMap (ODbL), serveur standard, sans préchargement.

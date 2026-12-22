@@ -22,14 +22,27 @@ data class GuideRoute(
     val lonText: String,
     val rare: Boolean,
     val radiusText: String = "0",
+    /** Nom scientifique, recontrôlé à l'ouverture : sans lui, ou si la plante est interdite, pas de guidage. */
+    val scientific: String = "",
 ) {
-    constructor(plantId: String, label: String, lat: Double, lon: Double, rare: Boolean, radiusM: Double) :
-        this(plantId, label, lat.toString(), lon.toString(), rare, radiusM.toString())
+    constructor(plantId: String, label: String, lat: Double, lon: Double, rare: Boolean, radiusM: Double, scientific: String) :
+        this(plantId, label, lat.toString(), lon.toString(), rare, radiusM.toString(), scientific)
 
     val lat: Double get() = latText.toDouble()
     val lon: Double get() = lonText.toDouble()
     val radiusM: Double get() = radiusText.toDoubleOrNull() ?: 0.0
 }
+
+/** Carte d'une plante, ouverte depuis une fiche plante ou aliment ([food] : nom de l'aliment). */
+@Serializable data class PlantMapRoute(val scientific: String, val food: String? = null, val foodVerified: Boolean = true)
+
+/** Ajout d'une plante sur la carte, visible par tous. [draftId] : reprise d'un brouillon ; [editId] : observation publiée. */
+@Serializable data class AddObservationRoute(
+    val scientific: String? = null, val latText: String? = null, val lonText: String? = null, val draftId: String? = null, val editId: String? = null,
+)
+
+/** Mes observations partagées, brouillons et compte. */
+@Serializable data object MyObservationsRoute
 
 /** Fiche aliment. */
 @Serializable data class FoodRoute(val id: String)
@@ -51,3 +64,6 @@ data class GuideRoute(
 
 /** Recherche inverse par usage traditionnel (« contre la toux »), avec niveaux de preuve. */
 @Serializable data class MedecineSearchRoute(val query: String = "")
+
+/** Filtres des aliments ([foods]) ou des plantes ; [query] = texte déjà saisi dans la loupe. */
+@Serializable data class FiltersRoute(val foods: Boolean = false, val query: String = "")

@@ -1,12 +1,8 @@
 name: Test de la clé Pl@ntNet (à la main)
 
 # Une seule requête d'identification ; jamais lancé par les builds (quota de 500 requêtes par jour).
-# Le déclencheur « push » ne concerne que le fichier témoin ci-dessous sur la branche de travail.
 on:
   workflow_dispatch:
-  push:
-    branches: [camera-ml]
-    paths: [scripts/identification/plantnet_check.trigger]
 
 permissions:
   contents: read

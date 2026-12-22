@@ -116,9 +116,21 @@ fun WorldGreenNavHost(
     val openCompound = remember(navController) { { id: Long -> navController.navigate(MoleculeRoute(id)) } }
     // Pilier Médecine traditionnelle : recherche inverse par usage, ouverte depuis la recherche principale.
     val openMedecine = remember(navController) { { q: String -> navController.navigate(MedecineSearchRoute(q)) } }
+    val openFilters = remember(navController) { { foods: Boolean, q: String -> navController.navigate(FiltersRoute(foods, q)) } }
+    // Carte des localisations connues, ouverte depuis une fiche plante ou aliment.
+    val openPlantMap = remember(navController) {
+        { m: com.worldgreen.app.ui.map.MapRequest -> navController.navigate(PlantMapRoute(m.scientific, m.food, m.foodVerified)) }
+    }
+    // Ajout d'une observation partagée, depuis la carte ou une fiche plante.
+    val addObservation = remember(navController) {
+        { sci: String?, at: Pair<Double, Double>? -> navController.navigate(AddObservationRoute(sci, at?.first?.toString(), at?.second?.toString())) }
+    }
     CompositionLocalProvider(
+        com.worldgreen.app.ui.community.LocalAddObservation provides addObservation,
         LocalSporeHost provides spores, LocalOpenCompound provides openCompound,
         com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch provides openMedecine,
+        com.worldgreen.app.ui.map.LocalOpenPlantMap provides openPlantMap,
+        com.worldgreen.app.ui.filters.LocalOpenFilters provides openFilters,
     ) {
     // Bouton de défilement horizontal : registre des zones + bouton flottant par-dessus tout l'écran.
     ScrollNudgeScope {
@@ -180,6 +192,19 @@ fun WorldGreenNavHost(
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
+                    composable<FiltersRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        val route = entry.toRoute<FiltersRoute>()
+                        com.worldgreen.app.ui.filters.FiltersScreen(
+                            startFoods = route.foods, query = route.query,
+                            onBack = { navController.popBackStack() },
+                            onOpenFood = { navController.navigate(FoodRoute(it)) },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
+                            onOpenRich = { navController.navigate(ReverseRoute(nutrient = "fer_mg")) },
+                        )
+                    }
                     composable<ReverseRoute> { entry ->
                         val route = entry.toRoute<ReverseRoute>()
                         com.worldgreen.app.ui.reverse.ReverseSearchScreen(
@@ -213,23 +238,64 @@ fun WorldGreenNavHost(
                     }
                     composable<IdentifyRoute> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            IdentifyScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) })
+                            IdentifyScreen(
+                                dark, onToggleDark,
+                                onOpen = { navController.navigate(DetailRoute(it)) },
+                                onOpenCatalogue = { navController.navigate(CatalogueRoute(it)) },
+                                onOpenFood = { navController.navigate(FoodRoute(it)) },
+                            )
                         }
                     }
                     composable<MapRoute> {
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                             MapScreen(
                                 dark, onToggleDark,
-                                onOpen = { navController.navigate(DetailRoute(it)) },
+                                onOpenSheet = { navController.navigate(DetailRoute(it)) },
+                                onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                                 onGuide = { navController.navigate(it) },
+                                onEditShared = { navController.navigate(AddObservationRoute(editId = it)) },
                             )
                         }
+                    }
+                    composable<PlantMapRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        val r = entry.toRoute<PlantMapRoute>()
+                        MapScreen(
+                            dark, onToggleDark,
+                            onOpenSheet = { navController.navigate(DetailRoute(it)) },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
+                            onGuide = { navController.navigate(it) },
+                            request = remember(r) { com.worldgreen.app.ui.map.MapRequest(r.scientific, r.food, r.foodVerified) },
+                            onBack = { navController.popBackStack() },
+                            onEditShared = { navController.navigate(AddObservationRoute(editId = it)) },
+                        )
                     }
                     composable<ProfileRoute> {
                         LaunchedEffect(Unit) { spores.clearBadge() }
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) })
+                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) }, onMine = { navController.navigate(MyObservationsRoute) })
                         }
+                    }
+                    composable<AddObservationRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        com.worldgreen.app.ui.community.AddScreen(
+                            entry.toRoute<AddObservationRoute>(), dark,
+                            onClose = { if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack() },
+                            onFixDraft = { navController.popBackStack(); navController.navigate(AddObservationRoute(draftId = it)) },
+                        )
+                    }
+                    composable<MyObservationsRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) {
+                        com.worldgreen.app.ui.community.MineScreen(
+                            onBack = { navController.popBackStack() }, onAdd = { navController.navigate(AddObservationRoute()) },
+                            onEdit = { navController.navigate(AddObservationRoute(editId = it)) }, onFixDraft = { navController.navigate(AddObservationRoute(draftId = it)) },
+                        )
                     }
                     composable<DetailRoute>(
                         // La photo fait la « transformation de conteneur » (élément partagé) ; le reste glisse légèrement.

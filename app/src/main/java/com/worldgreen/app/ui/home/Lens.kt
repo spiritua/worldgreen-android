@@ -165,6 +165,8 @@ fun FloatingLens(
     initialYDp: Float?,
     onSavePosition: (left: Boolean, yDp: Float) -> Unit,
     modifier: Modifier = Modifier,
+    /** Ouvre les filtres avec la saisie en cours (bouton dans la barre déployée). */
+    onFilters: (() -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
     val context = LocalContext.current
@@ -525,6 +527,11 @@ fun FloatingLens(
                         fontSize = 12.sp, color = cs.onSurfaceVariant, maxLines = 1,
                         modifier = Modifier.padding(start = 6.dp).graphicsLayer { alpha = contentAlpha },
                     )
+                }
+                if (onFilters != null) {
+                    IconButton(onClick = { open = false; onFilters() }, modifier = Modifier.graphicsLayer { alpha = contentAlpha }) {
+                        Icon(com.worldgreen.app.ui.filters.TuneIcon, stringResource(R.string.flt_title), tint = cs.primary)
+                    }
                 }
                 IconButton(onClick = { open = false }, modifier = Modifier.graphicsLayer { alpha = contentAlpha }) {
                     Icon(WgIcons.Close, stringResource(R.string.lens_close), tint = cs.onSurfaceVariant)

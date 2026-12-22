@@ -33,6 +33,32 @@
             </intent-filter>
         </activity>
 
+        <!-- Retour de la connexion Google (Supabase) : com.worldgreen.app://login-callback, contrôlé par domain/community/Login. -->
+        <activity
+            android:name=".ui.community.AuthCallbackActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.WorldGreen">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${applicationId}" android:host="login-callback" />
+            </intent-filter>
+        </activity>
+
+        <!-- Photo prise pour une observation partagée : fichier temporaire du cache, prêté à l'appareil photo. -->
+        <provider
+            android:name=".ui.community.CaptureProvider"
+            android:authorities="${applicationId}.communaute.prise"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/communaute_prises" />
+        </provider>
+
         <!-- AdMob : identifiant d'application de TEST officiel Google. À remplacer avant publication. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

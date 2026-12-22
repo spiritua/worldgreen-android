@@ -208,7 +208,8 @@ class CatalogueRepository(private val context: Context) {
         d.rawQuery("SELECT id FROM species WHERE name = ? LIMIT 1", arrayOf(clean)).use { c -> if (c.moveToFirst()) c.getLong(0) else null }
             ?: runCatching {
                 // Nom devenu synonyme dans la WCVP (ex. Dacryodes edulis -> Pachylobus edulis).
-                d.rawQuery("SELECT docid FROM species_fts WHERE species_fts MATCH ? LIMIT 1", arrayOf("syn:\"${normalize(clean)}\""))
+                // FTS4 n'accepte pas « colonne:"expression" » : l'expression porte sur tout l'index, le nom accepté ayant déjà été écarté.
+                d.rawQuery("SELECT docid FROM species_fts WHERE species_fts MATCH ? LIMIT 1", arrayOf("\"${normalize(clean)}\""))
                     .use { c -> if (c.moveToFirst()) c.getLong(0) else null }
             }.getOrNull()
     }
@@ -260,6 +261,19 @@ class CatalogueRepository(private val context: Context) {
             ).use { c -> while (c.moveToNext()) found[c.getString(1).lowercase()] = CatalogueHit(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), photo = photoAt(c, 4)) }
         }
         names.mapNotNull { found[it.lowercase()] }.distinctBy { it.id }
+    }
+
+    /** Lignes de liste pour une page d'identifiants (ordre conservé). */
+    suspend fun hitsForIds(ids: List<Int>): List<CatalogueHit> = withContext(Dispatchers.IO) {
+        val d = requireDb() ?: return@withContext emptyList()
+        val found = HashMap<Int, CatalogueHit>()
+        ids.chunked(400).forEach { chunk ->
+            d.rawQuery(
+                "SELECT s.id, s.name, s.author, COALESCE(f.name, ''), $photoCols FROM species s LEFT JOIN family f ON f.id = s.family_id " +
+                    "$photoJoin WHERE s.id IN (${chunk.joinToString(",")})", null,
+            ).use { c -> while (c.moveToNext()) found[c.getInt(0)] = CatalogueHit(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), photo = photoAt(c, 4)) }
+        }
+        ids.mapNotNull { found[it] }
     }
 
     /** Espèces indigènes d'une région WGSRPD niveau 3 (pagination). */

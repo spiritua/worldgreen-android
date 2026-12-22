@@ -1,0 +1,46 @@
+name: Modèle d'identification v2 (lots reprenables)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['scripts/identification/v2.trigger']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+  WG_V2_DIR: /tmp/v2
+jobs:
+  lot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [compte, inat, gbif, commons, produits, flickr, oiflickr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Reprendre
+        run: |
+          pip install -q numpy pillow ai-edge-litert flatbuffers
+          mkdir -p /tmp/wgml /tmp/v2
+          U="https://github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/oi_counts.json /tmp/o/test.json /tmp/wgml/
+          git clone -q --depth 1 -b camera-ml-vec-produce "$U" /tmp/p && cp /tmp/p/meta_produce.json.gz /tmp/wgml/
+          git clone -q --depth 1 -b camera-ml-v2-${{ matrix.lot }} "$U" /tmp/q && cp /tmp/q/* /tmp/v2/ && (cd /tmp/v2 && for f in *.npz.aa; do [ -e "$f" ] && cat ${f%.aa}.a? > ${f%.aa} && rm ${f%.aa}.a?; done) || true
+          ls -la /tmp/v2
+      - name: Liste
+        run: |
+          if [ "${{ matrix.lot }}" = compte ]; then python -u scripts/identification/v2.py compte; else python -u scripts/identification/v2.py liste ${{ matrix.lot }}; fi
+      - &garder
+        name: Garder la liste
+        run: |
+          rm -rf /tmp/r && mkdir /tmp/r && U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-v2-${{ matrix.lot }} "$U" /tmp/r || (cd /tmp/r && git init -q -b camera-ml-v2-${{ matrix.lot }} && git remote add origin "$U")
+          cd /tmp/r && rm -f * && cp /tmp/v2/* . && for f in *.npz; do [ -e "$f" ] && split -b 45m "$f" "$f." && rm "$f"; done
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && (git commit -qm "Lot ${{ matrix.lot }}" && git push -q origin HEAD:camera-ml-v2-${{ matrix.lot }} || echo "rien de nouveau")
+      - name: Vecteurs
+        if: matrix.lot != 'compte'
+        run: python -u scripts/identification/v2.py vecteurs ${{ matrix.lot }} 60
+      - *garder

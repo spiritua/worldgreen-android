@@ -133,6 +133,7 @@ fun PaneIdentity(item: PlantItem, onReportHarm: () -> Unit = {}) {
         stringResource(R.string.kv_cultivated) to p.repartition?.cultivee,
     )
     Section(stringResource(R.string.sec_distribution), WgIcons.Map) { if (hasAny(rep)) KeyValues(rep) else NotDocumented() }
+    com.worldgreen.app.ui.map.PlantMapCard(p.nomScientifique, p.synonymes)
     val dec = listOf(
         stringResource(R.string.kv_described_by) to p.decouverte?.auteur,
         stringResource(R.string.kv_year) to p.decouverte?.annee?.toString(),

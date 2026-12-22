@@ -366,6 +366,9 @@ private fun ColumnScope.FoodBody(
         }
     }
 
+    // Carte de la plante d'où vient l'aliment (ou absence de localisation connue)
+    com.worldgreen.app.ui.map.FoodMapCard(f)
+
     val grams = a.portionGrams()
     val usePortion = portion && grams != null
     val k = if (usePortion) grams!! / 100.0 else 1.0

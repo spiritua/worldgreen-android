@@ -28,4 +28,24 @@ class AppContainer(context: Context) {
     val localNames: com.worldgreen.app.data.noms.LocalNamesRepository by lazy { com.worldgreen.app.data.noms.LocalNamesRepository(app) }
     /** Nutrition des plantes (liens espèces <-> aliments USDA / Ciqual / FAO-INFOODS WAFCT). */
     val plantNutrition: com.worldgreen.app.data.nutrition.PlantNutritionRepository by lazy { com.worldgreen.app.data.nutrition.PlantNutritionRepository(app) }
+    /** Filtres (aliments et plantes) : derniers choix mémorisés, index des espèces. */
+    val filters: com.worldgreen.app.data.filters.FilterStore by lazy { com.worldgreen.app.data.filters.FilterStore(app) }
+    val plantFilters: com.worldgreen.app.data.filters.PlantFilterRepository by lazy {
+        com.worldgreen.app.data.filters.PlantFilterRepository(app, catalogue, localNames, plantNutrition)
+    }
+    /** Localisations GBIF (densité, observations, « Autour de moi »), derrière les garde-fous de domain/LocationGuard. */
+    val gbif: com.worldgreen.app.data.geo.GbifRepository by lazy { com.worldgreen.app.data.geo.GbifRepository(app) }
+    val mapIndex: com.worldgreen.app.data.geo.MapIndex by lazy {
+        com.worldgreen.app.data.geo.MapIndex(plants, catalogue, localNames, plantNutrition, foodCatalogue)
+    }
+    /** Identification par photo : modèle embarqué (hors ligne), fiches reliées, historique local. */
+    val classifier: com.worldgreen.app.data.identify.LocalClassifier by lazy { com.worldgreen.app.data.identify.LocalClassifier(app) }
+    val idPhotos: com.worldgreen.app.data.identify.PhotoFiles by lazy { com.worldgreen.app.data.identify.PhotoFiles(app) }
+    val idHistory: com.worldgreen.app.data.identify.IdentificationHistory by lazy { com.worldgreen.app.data.identify.IdentificationHistory(app) }
+    val idResolver: com.worldgreen.app.data.identify.CandidateResolver by lazy {
+        com.worldgreen.app.data.identify.CandidateResolver(plants, catalogue, foodCatalogue, localNames,
+            com.worldgreen.app.data.medecine.MedecineRepository.get(app)) { com.worldgreen.app.data.identify.CandidateResolver.produceTable(app) }
+    }
+    /** Observations partagées par les utilisateurs (Supabase), brouillons et compte. */
+    val community: com.worldgreen.app.data.community.CommunityRepository by lazy { com.worldgreen.app.data.community.CommunityRepository(app) }
 }

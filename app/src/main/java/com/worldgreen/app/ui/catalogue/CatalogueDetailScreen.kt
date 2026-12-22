@@ -328,6 +328,7 @@ fun CatalogueDetailScreen(
         }
         item(key = "dist") {
             Column(Modifier.padding(horizontal = 16.dp)) {
+                com.worldgreen.app.ui.map.PlantMapCard(sp.name, sp.synonyms)
                 Section(stringResource(R.string.cat_native), WgIcons.Map) {
                     if (sp.native.isEmpty()) Muted(stringResource(R.string.cat_native_none), small = true)
                     else RegionGroups(sp.native, fr)
