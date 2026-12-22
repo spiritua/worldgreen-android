@@ -11,6 +11,7 @@ import com.worldgreen.app.data.model.StatutLegal
 import com.worldgreen.app.data.noms.LocalNamesRepository
 import com.worldgreen.app.domain.ClassTables
 import com.worldgreen.app.domain.LawClass
+import com.worldgreen.app.domain.LocationGuard
 import com.worldgreen.app.domain.ProduceClass
 import com.worldgreen.app.domain.ToxLevel
 import com.worldgreen.app.domain.ToxRules
@@ -33,6 +34,8 @@ data class ResolvedCandidate(
     val toxLabels: List<String>,
     /** Premier pays où l'espèce est interdite (fiches complètes seulement). */
     val ban: StatutLegal?,
+    /** Interdite ou contrôlée (fiche de l'appli ou liste de LocationGuard) : jamais de position, signalement proposé. */
+    val controlled: Boolean,
     val saved: SavedCandidate,
     /** Pas une réponse : plante dangereuse que la photo évoque aussi. */
     val lookalike: Boolean = false,
@@ -81,16 +84,19 @@ class CandidateResolver(
     ): ResolvedCandidate {
         val hit = name?.let { find(it) }
         val sci = hit?.name ?: name
+        val synonyms = hit?.let { catalogue.species(it.id)?.synonyms }.orEmpty()
         val plant = sci?.let { s -> enriched.firstOrNull { p -> sameSpecies(p.plante.nomScientifique, s) || p.plante.synonymes.any { sameSpecies(it, s) } } }
         val fr = lang != "en"
         val guards = sci?.let { medecine.fiche(it) }?.guards.orEmpty().filter { it.kind == TOXICITY }
+        val ban = plant?.plante?.statutLegal?.firstOrNull { lawClass(it.statut) == LawClass.BAN }
         return ResolvedCandidate(
             score = score,
             title = title ?: plant?.name ?: sci?.let { names.vernacular(it, fr) } ?: fallback?.replaceFirstChar { it.uppercase() } ?: sci.orEmpty(),
             scientific = sci, hit = hit, plant = plant, food = food,
             tox = maxOf(ToxRules.level(guards.map { it.text }), if (plant?.flags?.toxique == true) ToxLevel.REPORTED else ToxLevel.NONE),
             toxLabels = guards.map { if (fr) it.textFr ?: it.text else it.text }.distinct(),
-            ban = plant?.plante?.statutLegal?.firstOrNull { lawClass(it.statut) == LawClass.BAN },
+            ban = ban,
+            controlled = ban != null || LocationGuard.isForbidden(synonyms + sci + name),
             saved = saved,
         )
     }

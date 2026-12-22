@@ -47,6 +47,9 @@
     <string name="idn_tox_note">Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas.</string>
     <string name="idn_tox_unknown">La base de toxicité n\'est pas lisible : l\'absence d\'alerte ne veut rien dire.</string>
     <string name="idn_ban_title">%1$s : interdite (%2$s)</string>
+    <string name="idn_ban_title_controlled">%1$s : interdite ou contrôlée dans certains pays</string>
+    <string name="idn_ban_countries">certains pays</string>
+    <string name="idn_ban_status">interdite ou contrôlée</string>
     <string name="idn_ban_text">Aucune position n\'est enregistrée ni affichée pour cette espèce. Cette identification peut être fausse : vérifiez avant de signaler.</string>
     <string name="idn_ban_report">Signaler aux autorités</string>
     <string name="idn_pn_title">Vérifier avec Pl@ntNet</string>

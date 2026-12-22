@@ -47,6 +47,9 @@
     <string name="idn_tox_note">Signals reported by the entry\'s sources. They may concern one part of the plant, a dose or a past use. If in doubt, do not touch or taste.</string>
     <string name="idn_tox_unknown">The toxicity database cannot be read: no warning does not mean no danger.</string>
     <string name="idn_ban_title">%1$s: banned (%2$s)</string>
+    <string name="idn_ban_title_controlled">%1$s: banned or controlled in some countries</string>
+    <string name="idn_ban_countries">some countries</string>
+    <string name="idn_ban_status">banned or controlled</string>
     <string name="idn_ban_text">No location is recorded or shown for this species. This identification may be wrong: check before reporting.</string>
     <string name="idn_ban_report">Report to the authorities</string>
     <string name="idn_pn_title">Check with Pl@ntNet</string>

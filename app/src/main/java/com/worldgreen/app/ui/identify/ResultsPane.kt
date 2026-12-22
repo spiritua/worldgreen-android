@@ -54,7 +54,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.worldgreen.app.R
+import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.data.identify.ResolvedCandidate
+import com.worldgreen.app.data.model.Plante
+import com.worldgreen.app.data.model.StatutLegal
 import com.worldgreen.app.domain.Certainty
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
@@ -62,6 +65,7 @@ import com.worldgreen.app.domain.IdRules
 import com.worldgreen.app.domain.PlantNetError
 import com.worldgreen.app.domain.PlantOrgan
 import com.worldgreen.app.domain.ToxLevel
+import com.worldgreen.app.domain.flagsOf
 import com.worldgreen.app.ui.components.FoodPhoto
 import com.worldgreen.app.ui.components.LeafArt
 import com.worldgreen.app.ui.components.Muted
@@ -104,7 +108,7 @@ internal fun ResultsPane(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
         if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, open)
-        o.candidates.filter { it.ban != null }.forEach { c -> BannedPanel(c) { report = c } }
+        o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { report = c } }
 
         CertaintyHeader(o, canAdd, vm::addPhoto)
 
@@ -131,8 +135,12 @@ internal fun ResultsPane(
         MethodNote(o)
     }
     val r = report
-    val plant = r?.plant
-    if (r != null && plant != null) ReportSheet(plant = plant, law = r.ban, onDismiss = { report = null }, onSent = { report = null; onReported() })
+    if (r != null) {
+        // Espèce sans fiche complète : le parcours de signalement ne reçoit que son nom.
+        val plant = r.plant ?: Plante(id = "identification", nomCourant = r.title, nomScientifique = r.scientific).let { PlantItem(it, flagsOf(it), null, false, null) }
+        val law = r.ban ?: StatutLegal(pays = stringResource(R.string.idn_ban_countries), statut = stringResource(R.string.idn_ban_status))
+        ReportSheet(plant = plant, law = law, onDismiss = { report = null }, onSent = { report = null; onReported() })
+    }
 }
 
 /* ------------------------------------------------------------------ dangers */
@@ -182,7 +190,8 @@ private fun BannedPanel(c: ResolvedCandidate, onReport: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(WgIcons.Gavel, null, Modifier.size(20.dp), tint = cs.onErrorContainer)
             Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.idn_ban_title, c.title, c.ban?.pays.orEmpty()), color = cs.onErrorContainer, style = MaterialTheme.typography.titleSmall)
+            Text(
+                if (c.ban != null) stringResource(R.string.idn_ban_title, c.title, c.ban.pays.orEmpty()) else stringResource(R.string.idn_ban_title_controlled, c.title), color = cs.onErrorContainer, style = MaterialTheme.typography.titleSmall)
         }
         Text(stringResource(R.string.idn_ban_text), color = cs.onErrorContainer, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
         TextButton(onClick = onReport) {
