@@ -18,8 +18,8 @@ NOT_PLANTS = {"Chloris chloris", "Oenanthe picata", "Aegagropila linnaei", "Chon
 wp, bp, w0, b0 = z["wj"].copy(), z["bj"].copy(), z["w0"].copy(), z["b0"].copy()
 for i, n in enumerate(C["iris"]):
     if n in NOT_PLANTS: wp[i] = 0; bp[i] = -1000; w0[i] = 0; b0[i] = -1000
-# Format 2 : signature, part d'Iris, puis trois têtes (Iris d'origine ; toutes les espèces + « pas une plante » ; aliments + « autre »).
-open(os.path.join(OUT, "tetes.bin"), "wb").write(b"WG2\0" + struct.pack("<f", float(z["lam"])) + quant(w0, b0) + quant(wp, bp) + quant(z["wf"], z["bf"]))
+# Format 2 : signature, part maximale d'Iris et exposant, puis trois têtes (Iris d'origine ; toutes les espèces + « pas une plante » ; aliments + « autre »).
+open(os.path.join(OUT, "tetes.bin"), "wb").write(b"WG2\0" + struct.pack("<ff", float(z["lam"]), float(z["gam"])) + quant(w0, b0) + quant(wp, bp) + quant(z["wf"], z["bf"]))
 few = set(C["few"])   # troisième colonne « ? » : espèce apprise sur peu de photos
 rows = [n if a == n else f"{n}\t{a or '-'}" for n, a in zip(C["iris"], C["accepted"])] + [n + ("\t\t?" if n in few else "") for n in C["new"]]
 open(os.path.join(OUT, "plantes.tsv"), "w").write("\n".join(rows) + "\n")

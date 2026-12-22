@@ -2,7 +2,8 @@
   train2.py libre   photos CC0 / CC BY / CC BY-SA seulement
   train2.py essai   en plus, photos CC BY-NC et CC BY-NC-SA (version d'essai : à remplacer ou à valider avant le Play Store)
   ajouter « banc » pour la mesure finale : lue une seule fois, réglages figés ci-dessous.
-Réponse = LAMBDA x Iris d'origine + (1 - LAMBDA) x tête réapprise sur toutes les espèces."""
+Réponse = a x Iris d'origine + (1 - a) x tête réapprise, avec a = LAMBDA x (part que la tête réapprise donne aux espèces d'Iris) ^ GAMMA :
+Iris n'a pas voix au chapitre quand la photo semble montrer une espèce qu'il ne connaît pas."""
 import collections, csv, gzip, json, os, re, shutil, struct, subprocess, sys
 import numpy as np
 from common import W, Names
@@ -10,7 +11,7 @@ import features
 from v2 import PLANTS, PRODUCE, FREE, NC
 
 KIND = sys.argv[1]; FINAL = "banc" in sys.argv[2:]; OK = FREE | (NC if KIND == "essai" else set())
-LAMBDA, LR, EPOCHS, NOISE, CW = .35, 1e-3, 14, .3, .75        # figés le 23 déc. 2026, avant toute lecture du banc final
+LAMBDA, GAMMA, LR, EPOCHS, NOISE, CW = .6, .3, 1e-3, 14, .3, .75        # figés le 23 déc. 2026, avant toute lecture du banc final
 MIN_PHOTOS, MIN_AUTHORS, SURE = 8, 3, 25                      # moins de SURE photos d'apprentissage : espèce « peu sûre »
 V2 = os.environ.get("WG_V2_DIR", os.path.join(W, "v2")); OUT = os.path.join(os.environ.get("WG_ML_OUT", W), KIND); os.makedirs(OUT, exist_ok=True)
 
@@ -123,7 +124,7 @@ if FINAL:
     if drop: ku, kc, wf, bf = produce(drop)
 
 # ------------------------------------------------ export
-np.savez(os.path.join(OUT, "heads2.npz"), w0=W0, b0=b0, wj=wj, bj=bj, wf=wf, bf=bf, lam=LAMBDA)
+np.savez(os.path.join(OUT, "heads2.npz"), w0=W0, b0=b0, wj=wj, bj=bj, wf=wf, bf=bf, lam=LAMBDA, gam=GAMMA)
 json.dump(dict(iris=labs, accepted=acc, new=new, few=sorted(few), produce=ku, kind=KIND), open(os.path.join(OUT, "classes.json"), "w"), ensure_ascii=False)
 shutil.copy(os.path.join(W, "backbone.tflite"), OUT); sys.stdout.flush()
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "export2.py"), OUT, os.path.join(OUT, "assets")], check=True)
@@ -134,7 +135,7 @@ with gzip.open(os.path.join(OUT, "attributions.tsv.gz"), "wt") as g:
             if m.get("split") == "train": g.write("\t".join(re.sub(r"\s+", " ", str(m.get(k, ""))) for k in ("name", "src", "id", "lic", "by")) + "\n")
 
 # ------------------------------------------------ mesures sur les fichiers que l'appli lit
-raw = open(os.path.join(OUT, "assets", "tetes.bin"), "rb").read(); pos = 8; lam = struct.unpack_from("<f", raw, 4)[0]; heads = []
+raw = open(os.path.join(OUT, "assets", "tetes.bin"), "rb").read(); pos = 12; lam, gam = struct.unpack_from("<ff", raw, 4); heads = []
 for _ in range(3):
     n, dim = struct.unpack_from("<ii", raw, pos); pos += 8
     sc = np.frombuffer(raw, "<f4", n, pos); pos += 4 * n; bi = np.frombuffer(raw, "<f4", n, pos); pos += 4 * n
@@ -149,7 +150,13 @@ def group(P, accs):
 
 
 iris = lambda f: group(np.pad(sm(f @ heads[0][0].T + heads[0][1]), ((0, 0), (0, K - NO))), acc)
-mix = lambda f: lam * iris(f) + (1 - lam) * group(sm(f @ heads[1][0].T + heads[1][1]), acc)
+
+
+def mix(f):
+    J = sm(f @ heads[1][0].T + heads[1][1]); a = lam * J[:, :NO].sum(1, keepdims=True) ** gam
+    return a * iris(f) + (1 - a) * group(J, acc)
+
+
 O = np.load(os.path.join(W, "v1", "heads.npz")); CO = json.load(open(os.path.join(W, "v1", "classes.json")))   # version actuelle de l'appli
 
 
@@ -160,7 +167,7 @@ def current(f):
 
 
 def topk(P, t, k): return round(100 * float((np.argpartition(-P, k, 1)[:, :k] == t[:, None]).any(1).mean()), 1)
-rep = {"reglages": dict(LAMBDA=LAMBDA, LR=LR, EPOCHS=EPOCHS, NOISE=NOISE, CW=CW), "especes": len({x for x in acc if x}) + len(new), "ajoutees_v2": len(rare), "peu_sures": len(few), "aliments": len(ku), "mesures": {}, "par_espece": {}, "produits": {}}
+rep = {"reglages": dict(LAMBDA=LAMBDA, GAMMA=GAMMA, LR=LR, EPOCHS=EPOCHS, NOISE=NOISE, CW=CW), "especes": len({x for x in acc if x}) + len(new), "ajoutees_v2": len(rare), "peu_sures": len(few), "aliments": len(ku), "mesures": {}, "par_espece": {}, "produits": {}}
 
 
 def show(tag, F, t, models=(("nouveau", mix), ("actuel", current), ("iris_seul", iris))):
