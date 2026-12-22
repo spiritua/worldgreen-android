@@ -30,3 +30,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: essai, path: essai/out }
+      - name: Captures réduites dans le journal
+        if: always()
+        run: |
+          for f in essai/out/*.png; do echo "IMG $(basename "$f" .png) $(convert "$f" -resize 330x -quality 45 jpg:- | base64 -w0)"; done

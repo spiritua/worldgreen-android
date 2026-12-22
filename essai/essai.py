@@ -44,6 +44,10 @@ adb('shell', 'am', 'force-stop', P); adb('shell', 'am', 'start', '-n', P + '/.Ma
 tap('Profil'); time.sleep(3); tap('Plantes que vous avez ajoutées|Mes observations'); time.sleep(4); shot('mes-observations'); say('mes observations après redémarrage')
 adb('shell', 'input', 'keyevent', '4'); time.sleep(2); tap('^Carte|Carte$'); tap('Ajouter une plante ici'); time.sleep(2)
 adb('shell', 'input', 'text', 'cannabis%ssativa'); time.sleep(5); shot('interdite-recherche'); tap('Cannabis sativa', nth=1) or tap('Cannabis sativa'); time.sleep(4); shot('interdite'); say('interdite')
+adb('shell', 'input', 'keyevent', '4'); time.sleep(2); adb('shell', 'input', 'keyevent', '4'); time.sleep(2)
+adb('shell', 'cmd', 'uimode', 'night', 'yes'); time.sleep(3); tap('Ajouter une plante ici'); time.sleep(2)
+adb('shell', 'input', 'text', 'ophrys%sapifera'); time.sleep(5); tap('Ophrys apifera', nth=1) or tap('Ophrys apifera'); time.sleep(5); tap('Ma position'); time.sleep(6); shot('protegee-lieu-nuit')
+tap('Suivant'); tap('Suivant'); time.sleep(4); shot('protegee-relecture-nuit'); say('protégée')
 log = adb('logcat', '-d'); open('essai/out/logcat.txt', 'w').write(log)
 crash = [l for l in log.splitlines() if 'FATAL EXCEPTION' in l or 'ANR in ' + P in l or 'E AndroidRuntime' in l]
 print('PLANTAGES :', len(crash)); print('\n'.join(crash[:60]))
