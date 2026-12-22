@@ -24,9 +24,9 @@
     <string name="carte_from_food">Plante de l’aliment : %1$s</string>
     <string name="carte_from_food_unverified">Plante de l’aliment : %1$s (rattachement à confirmer)</string>
     <string name="carte_gbif_as">GBIF suit cette espèce sous le nom %1$s.</string>
-    <string name="carte_policy_exact">Espèce classée « préoccupation mineure » : les observations sont affichées telles que publiées.</string>
+    <string name="carte_policy_exact">Espèce sans menace connue : les observations sont affichées telles que publiées.</string>
     <string name="carte_policy_blurred_iucn">Statut UICN %1$s : position floutée sur plusieurs kilomètres.</string>
-    <string name="carte_policy_blurred_unknown">Statut de conservation inconnu : position floutée sur plusieurs kilomètres, par prudence.</string>
+    <string name="carte_policy_blurred_unknown">Statut de conservation illisible pour l’instant : position floutée. Réessayez avec une meilleure connexion.</string>
     <string name="carte_policy_blurred_protected">Espèce protégée ou recherchée : position floutée sur plusieurs kilomètres.</string>
     <string name="carte_zoom_in">Zoomez pour voir les observations une à une.</string>
     <string name="carte_loading_species">Recherche des observations…</string>
@@ -78,7 +78,7 @@
     <string name="carte_basis_living">Spécimen vivant (jardin, collection)</string>
     <string name="carte_basis_other">Autre donnée publiée</string>
     <string name="carte_zone_t">Position floutée</string>
-    <string name="carte_zone_d">L’espèce est protégée, menacée, de statut inconnu, ou la source masque sa position. Seule une zone de plusieurs kilomètres est montrée.</string>
+    <string name="carte_zone_d">L’espèce est protégée ou menacée, ou la source masque sa position. Seule une zone de plusieurs kilomètres est montrée.</string>
     <string name="carte_open_sheet">Voir la fiche</string>
     <string name="carte_open_gbif">Voir sur GBIF</string>
     <string name="carte_guide">M’y guider</string>
@@ -87,7 +87,7 @@
     <string name="carte_noguide_kind">Pas de guidage : ce n’est pas une observation de terrain.</string>
     <string name="carte_noguide_old">Pas de guidage : observation ancienne ou sans date.</string>
     <string name="carte_noguide_far">Pas de guidage à pied : plus de 25 km.</string>
-    <string name="carte_rule_status">Point précis seulement si l’espèce est classée « préoccupation mineure » par l’UICN et n’est pas protégée. Statut inconnu : zone floutée.</string>
+    <string name="carte_rule_status">Position floutée seulement si l’espèce est menacée, quasi menacée ou protégée. Une espèce non évaluée garde ses positions publiées.</string>
     <string name="carte_rule_source">Les positions masquées ou arrondies par la source restent floutées.</string>
     <string name="carte_rule_guide">Guidage à pied : observations de terrain de moins de 20 ans et à moins de 25 km. Pour une espèce floutée, il s’arrête au bord de la zone.</string>
     <string name="carte_sources_t">Sources</string>

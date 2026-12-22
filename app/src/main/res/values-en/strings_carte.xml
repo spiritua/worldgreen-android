@@ -24,9 +24,9 @@
     <string name="carte_from_food">Plant behind the food: %1$s</string>
     <string name="carte_from_food_unverified">Plant behind the food: %1$s (link to be confirmed)</string>
     <string name="carte_gbif_as">GBIF records this species as %1$s.</string>
-    <string name="carte_policy_exact">Species listed as Least Concern: observations are shown as published.</string>
+    <string name="carte_policy_exact">Species with no known threat: observations are shown as published.</string>
     <string name="carte_policy_blurred_iucn">IUCN status %1$s: location blurred over several kilometres.</string>
-    <string name="carte_policy_blurred_unknown">Conservation status unknown: location blurred over several kilometres, as a precaution.</string>
+    <string name="carte_policy_blurred_unknown">Conservation status could not be read for now: location blurred. Try again with a better connection.</string>
     <string name="carte_policy_blurred_protected">Protected or sought-after species: location blurred over several kilometres.</string>
     <string name="carte_zoom_in">Zoom in to see individual observations.</string>
     <string name="carte_loading_species">Looking for observations…</string>
@@ -78,7 +78,7 @@
     <string name="carte_basis_living">Living specimen (garden, collection)</string>
     <string name="carte_basis_other">Other published record</string>
     <string name="carte_zone_t">Blurred location</string>
-    <string name="carte_zone_d">The species is protected, threatened or of unknown status, or the source hides its location. Only an area several kilometres wide is shown.</string>
+    <string name="carte_zone_d">The species is protected or threatened, or the source hides its location. Only an area of several kilometres is shown.</string>
     <string name="carte_open_sheet">Open entry</string>
     <string name="carte_open_gbif">View on GBIF</string>
     <string name="carte_guide">Guide me</string>
@@ -87,7 +87,7 @@
     <string name="carte_noguide_kind">No guidance: this is not a field sighting.</string>
     <string name="carte_noguide_old">No guidance: old or undated sighting.</string>
     <string name="carte_noguide_far">No walking guidance: more than 25 km away.</string>
-    <string name="carte_rule_status">Exact point only if the species is listed as Least Concern by the IUCN and is not protected. Unknown status: blurred area.</string>
+    <string name="carte_rule_status">Location blurred only if the species is threatened, near threatened or protected. A species not yet assessed keeps its published locations.</string>
     <string name="carte_rule_source">Locations hidden or rounded by the source stay blurred.</string>
     <string name="carte_rule_guide">Walking guidance: field sightings under 20 years old and within 25 km. For a blurred species it stops at the edge of the area.</string>
     <string name="carte_sources_t">Sources</string>
