@@ -255,6 +255,12 @@ class CommunityRepository(private val context: Context) {
         scope.launch { sync() }
     }
 
+    suspend fun dropDraft(d: Draft) {
+        store.delete(d.id)
+        d.photoUploaded?.let { deletePhotos(listOf(it)) }
+        sync()
+    }
+
     suspend fun sync() = sendLock.withLock {
         val todo = store.drafts.value.filter { it.state == DraftState.WAITING }.sortedBy { it.createdAt }
         if (todo.isEmpty()) { _waiting.value = null; return@withLock }
@@ -273,6 +279,10 @@ class CommunityRepository(private val context: Context) {
                 is Reply.Failed -> (r.trouble as? Trouble.Refused)?.let { SendOutcome.Refused(it.code) } ?: SendOutcome.Later
             }
             if (outcome is SendOutcome.Sent) _published.update { it + (d.id to outcome.public) }
+            // Refus définitif : la photo déjà déposée ne servira pas, elle est retirée du serveur et sera redéposée au besoin.
+            if (d.after(outcome)?.state == DraftState.REFUSED) store.drafts.value.firstOrNull { it.id == d.id }?.photoUploaded?.let { p ->
+                deletePhotos(listOf(p)); store.update(d.id) { it.copy(photoUploaded = null) }
+            }
             if (d.after(outcome) == null) { store.delete(d.id); bumped() } else store.update(d.id) { it.after(outcome) }
             if (r is Reply.Failed && d.after(outcome)?.state == DraftState.WAITING) { _waiting.value = r.trouble; break }
         }

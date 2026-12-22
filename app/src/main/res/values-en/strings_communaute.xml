@@ -7,6 +7,7 @@
     <string name="communaute_add_here">Add a plant here</string>
     <string name="communaute_add_card_kicker">WorldGreen sightings</string>
     <string name="communaute_add_card">Add this plant to the map</string>
+    <string name="communaute_map_rule">Purple diamonds: plants added by WorldGreen users. White centre: not yet confirmed by two other accounts. The same blurring rules apply.</string>
     <string name="communaute_truncated">WorldGreen: zoom in to see every shared sighting.</string>
     <string name="communaute_map_trouble">WorldGreen sightings unavailable. %1$s</string>
     <string name="communaute_t_notconfigured">Sharing is not enabled in this version of the app.</string>

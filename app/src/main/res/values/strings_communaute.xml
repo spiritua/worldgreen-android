@@ -7,6 +7,7 @@
     <string name="communaute_add_here">Ajouter une plante ici</string>
     <string name="communaute_add_card_kicker">Observations WorldGreen</string>
     <string name="communaute_add_card">Ajouter cette plante sur la carte</string>
+    <string name="communaute_map_rule">Losanges violets : plantes ajoutées par les utilisateurs de WorldGreen. Cœur blanc : pas encore confirmée par deux autres comptes. Les mêmes règles de floutage s’appliquent.</string>
     <string name="communaute_truncated">WorldGreen : zoomez pour voir toutes les observations partagées.</string>
     <string name="communaute_map_trouble">Observations WorldGreen indisponibles. %1$s</string>
     <string name="communaute_t_notconfigured">Le partage n’est pas activé dans cette version de l’appli.</string>

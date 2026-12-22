@@ -152,7 +152,11 @@ class AddViewModel(private val c: AppContainer, private val lang: String, privat
         val a = ceil(accuracy.toDouble()).toInt().coerceIn(5, 5000)
         it.copy(pin = la to lo, fromGps = true, accuracyM = a, focus = Focus(la, lo, if (a > 500) 14.0 else 17.0, it.focus.n + 1))
     }
-    fun approximate(v: Boolean) = _state.update { it.copy(approximate = v) }
+    /** Le serveur n'a gardé que le centre d'une zone : la rendre « exacte » demande de replacer le repère. */
+    fun approximate(v: Boolean) = _state.update { s ->
+        val old = s.editing
+        s.copy(approximate = v, pin = if (!v && old != null && old.approximate && s.pin == old.lat to old.lon) null else s.pin)
+    }
     fun kind(k: PlantKind) = _state.update { it.copy(kind = k) }
     fun day(d: LocalDate) = _state.update { it.copy(day = d) }
     fun note(n: String) = _state.update { it.copy(note = n.replace('\n', ' ').take(com.worldgreen.app.domain.community.NOTE_MAX)) }

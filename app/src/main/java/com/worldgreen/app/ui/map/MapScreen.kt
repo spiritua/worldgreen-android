@@ -364,7 +364,7 @@ private fun RulesSheet(onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(stringResource(R.string.map_rules_title), style = MaterialTheme.typography.titleLarge)
-            listOf(R.string.map_rule_banned, R.string.carte_rule_status, R.string.carte_rule_source, R.string.carte_rule_guide)
+            listOf(R.string.map_rule_banned, R.string.carte_rule_status, R.string.carte_rule_source, R.string.carte_rule_guide, R.string.communaute_map_rule)
                 .forEach { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium) }
             Text(stringResource(R.string.carte_sources_t), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp))
             Muted(stringResource(R.string.carte_sources_d), small = true)

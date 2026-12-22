@@ -208,3 +208,9 @@ play-services-location 21.3.0, OkHttp 4.12.0, coroutines 1.10.2, JUnit 4.13.2.
 - Contenu des fiches en anglais (aujourd'hui seule l'interface est traduite).
 - Migration **Room 3** (`androidx.room3`, pilote SQLite obligatoire) et vraies migrations de schéma avant la 1re mise à jour publique.
 - Icône d'appli définitive, écran de démarrage, tests instrumentés (Compose UI).
+
+## Observations partagées
+
+Un utilisateur peut ajouter une plante qu'il a trouvée sur la carte, visible par tous. Serveur Supabase, règles, mise en
+service et modération : [`supabase/README.md`](supabase/README.md). L'adresse du projet et sa clé publique ont une valeur par
+défaut dans `app/build.gradle.kts`, remplaçable par les variables de dépôt `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY`.

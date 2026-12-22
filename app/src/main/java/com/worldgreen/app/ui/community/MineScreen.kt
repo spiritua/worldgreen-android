@@ -173,7 +173,7 @@ fun MineScreen(onBack: () -> Unit, onAdd: () -> Unit, onEdit: (String) -> Unit, 
     }
     val del = stringResource(R.string.communaute_delete)
     when (val d = danger) {
-        is Danger.DropDraft -> ConfirmDialog(del, stringResource(R.string.communaute_delete_draft_d), del, true, { danger = null }) { scope.launch { repo.store.delete(d.d.id); repo.sync() } }
+        is Danger.DropDraft -> ConfirmDialog(del, stringResource(R.string.communaute_delete_draft_d), del, true, { danger = null }) { scope.launch { repo.dropDraft(d.d) } }
         is Danger.Remove -> ConfirmDialog(del, stringResource(R.string.communaute_delete_d), del, true, { danger = null }) { run { repo.delete(d.o.id, d.o.photo) } }
         Danger.Account -> ConfirmDialog(stringResource(R.string.communaute_delete_account), stringResource(R.string.communaute_delete_account_d), del, true, { danger = null }) {
             run { repo.deleteAccount().also { if (it is Reply.Ok) Toast.makeText(context, R.string.communaute_account_deleted, Toast.LENGTH_LONG).show() } }
