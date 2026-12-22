@@ -1,0 +1,55 @@
+{
+  "format": "ONNX",
+  "source_model": "PlantNet/mobilenetv4-conv-s-plantclef2024",
+  "source_weights": "model.safetensors",
+  "source_weights_sha256": "61b49d6f81b2afbe07bda80c4695aecd936298c6097c989cbf0a62c5a8c46966",
+  "onnx_sha256": "46cc7ef8d1321a2e1458bfc7e2fa07d808149a7ffc515f3ef09fbbac1d02ceeb",
+  "opset": 17,
+  "precision": "float32",
+  "input": {
+    "name": "pixel_values",
+    "shape": [
+      "batch",
+      3,
+      512,
+      512
+    ],
+    "dtype": "float32"
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      "batch",
+      7806
+    ],
+    "dtype": "float32"
+  },
+  "preprocessing": {
+    "resize": [
+      512,
+      512
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "color_space": "RGB",
+    "pixel_scale": "[0, 1]"
+  },
+  "validation": {
+    "batch_sizes": [
+      1,
+      2
+    ],
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "max_abs_diff": 4.57763671875e-05
+  }
+}
