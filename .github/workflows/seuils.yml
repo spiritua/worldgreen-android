@@ -1,0 +1,40 @@
+name: Teneurs Ciqual « traces » et « < x »
+
+# Extrait de la table Ciqual 2020 (dépôt officiel de l'ANSES sur Zenodo, CC BY 4.0) les teneurs notées « traces »
+# ou « < x », pour les filtres (assets/filtres/ciqual_seuils.tsv). Ne touche pas à la base aliments.db.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/seuils.yml
+      - scripts/build_ciqual_seuils.py
+
+permissions:
+  contents: write
+
+jobs:
+  seuils:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CIQUAL_URL: https://zenodo.org/records/4770600/files/XML_2020_07_07.zip?download=1
+      OUT: app/src/main/assets/filtres/ciqual_seuils.tsv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extraire
+        run: |
+          curl -fL --retry 4 --retry-delay 10 --max-time 600 -o /tmp/ciqual.zip "$CIQUAL_URL"
+          python3 scripts/build_ciqual_seuils.py --ciqual /tmp/ciqual.zip --out "$OUT"
+          head -5 "$OUT"
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "$OUT"
+          git diff --cached --quiet && { echo "Inchangé"; exit 0; }
+          git commit -m "Filtres : teneurs Ciqual « traces » et « < x » (ANSES-CIQUAL 2020, CC BY 4.0)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
