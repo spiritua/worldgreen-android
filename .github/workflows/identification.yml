@@ -1,34 +1,70 @@
-name: Modèle d'identification (évaluation)
+name: Modèle d'identification (apprentissage et mesure)
 
-# Travail de recherche sur la branche camera-ml uniquement : télécharge les modèles, les mesure, publie les résultats sur camera-ml-out.
+# Travail sur la branche camera-ml uniquement ; résultats sur camera-ml-out. Les builds de l'appli n'en dépendent pas.
 on:
   push:
     branches: [camera-ml]
+    paths: ['scripts/identification/**.py', 'scripts/identification/produce.tsv', '.github/workflows/identification.yml']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+env:
+  WG_ML_DIR: /tmp/wgml
+
 jobs:
-  ml:
+  features:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
-    env:
-      WG_ML_DIR: /tmp/wgml
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [plants, old, produce]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -q numpy pillow onnxruntime ai-edge-litert
-      - run: python -u scripts/identification/scout.py
-      - run: python -u scripts/identification/evaluate.py
-      - name: Publier
-        if: always()
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow ai-edge-litert flatbuffers
+      - name: Reprendre les listes déjà faites
         run: |
-          mkdir -p /tmp/out && cp /tmp/wgml/*.json /tmp/wgml/*.txt /tmp/wgml/*.csv /tmp/wgml/iris9.tflite /tmp/out/ || true
-          rm -f /tmp/out/wcvp_syn.json
+          mkdir -p /tmp/wgml && git clone -q --depth 1 -b camera-ml-out "https://github.com/${{ github.repository }}" /tmp/o
+          cp /tmp/o/test.json /tmp/o/oi_counts.json /tmp/wgml/
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/wgml/feat_${{ matrix.lot }}.npz
+            /tmp/wgml/meta_${{ matrix.lot }}.json.gz
+          key: feat-${{ matrix.lot }}-${{ hashFiles('scripts/identification/features.py', 'scripts/identification/common.py', 'scripts/identification/produce.tsv') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: python -u scripts/identification/features.py ${{ matrix.lot }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feat-${{ matrix.lot }}
+          path: |
+            /tmp/wgml/feat_*.npz
+            /tmp/wgml/meta_*.json.gz
+          retention-days: 7
+
+  train:
+    needs: features
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow ai-edge-litert flatbuffers && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/wgml, merge-multiple: true }
+      - run: |
+          git clone -q --depth 1 -b camera-ml-out "https://github.com/${{ github.repository }}" /tmp/o0 && cp /tmp/o0/test.json /tmp/o0/oi_counts.json /tmp/wgml/
+          mkdir -p /tmp/out && cd scripts/identification && python -u -c "import backbone; backbone.cut()" && WG_ML_OUT=/tmp/out python -u train.py
+      - name: Publier
+        run: |
+          cp /tmp/wgml/backbone.tflite /tmp/out/
           R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           git clone -q --depth 1 -b camera-ml-out "$R" /tmp/o && cp /tmp/out/* /tmp/o/ && cd /tmp/o
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add -A && git commit -qm "Résultats ${GITHUB_SHA::7}" && git push -q origin camera-ml-out
+          git add -A && git commit -qm "Têtes apprises ${GITHUB_SHA::7}" && git push -q origin camera-ml-out

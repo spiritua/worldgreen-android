@@ -54,8 +54,8 @@ class Names:
             csv.field_size_limit(10 ** 9)
             rd = csv.DictReader(io.TextIOWrapper(z.open("wcvp_names.csv"), "utf-8"), delimiter="|", quoting=csv.QUOTE_NONE)
             for r in rd:
-                if r["taxon_status"] == "Accepted" and r["taxon_rank"] == "Species":
-                    acc[r["plant_name_id"]] = r["taxon_name"]
+                if r["taxon_status"] == "Accepted" and r["genus"] and r["species"]:  # sous-espèce / variété acceptée -> son espèce
+                    acc[r["plant_name_id"]] = r["taxon_name"] if r["taxon_rank"] == "Species" else r["genus"] + " " + r["species"]
                 elif r["taxon_rank"] == "Species" and r["accepted_plant_name_id"]:
                     syn.append((r["taxon_name"], r["accepted_plant_name_id"], r["taxon_status"]))
             m, bad = {}, set()
