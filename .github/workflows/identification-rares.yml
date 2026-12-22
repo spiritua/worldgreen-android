@@ -1,0 +1,25 @@
+name: Modèle d'identification (espèces rares, Wikimedia Commons)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['.github/workflows/identification-rares.yml']
+permissions:
+  contents: read
+env:
+  WG_ML_DIR: /tmp/wgml
+jobs:
+  rare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow ai-edge-litert flatbuffers && mkdir -p /tmp/wgml
+      - run: python -u scripts/identification/rares.py
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            /tmp/wgml/feat_rare.npz
+            /tmp/wgml/meta_rare.json.gz
+          key: feat-rare-1

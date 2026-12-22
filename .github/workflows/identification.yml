@@ -4,7 +4,7 @@ name: Modèle d'identification (apprentissage et mesure)
 on:
   push:
     branches: [camera-ml]
-    paths: ['scripts/identification/**.py', 'scripts/identification/produce.tsv', '.github/workflows/identification.yml']
+    paths: ['scripts/identification/train.trigger']
   workflow_dispatch:
 
 permissions:
@@ -58,6 +58,12 @@ jobs:
       - run: pip install -q numpy pillow ai-edge-litert flatbuffers && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
       - uses: actions/download-artifact@v4
         with: { path: /tmp/wgml, merge-multiple: true }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/wgml/feat_rare.npz
+            /tmp/wgml/meta_rare.json.gz
+          key: feat-rare-1
       - run: |
           git clone -q --depth 1 -b camera-ml-out "https://github.com/${{ github.repository }}" /tmp/o0 && cp /tmp/o0/test.json /tmp/o0/oi_counts.json /tmp/wgml/
           mkdir -p /tmp/out && cd scripts/identification && python -u -c "import backbone; backbone.cut()" && WG_ML_OUT=/tmp/out python -u train.py

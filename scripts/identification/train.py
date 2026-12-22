@@ -15,6 +15,8 @@ def lot(n):
 
 names = Names()
 Fp, Mp = lot("plants"); Fo, Mo = lot("old"); Fr, Mr = lot("produce")
+if os.path.exists(os.path.join(W, "feat_rare.npz")):  # espèces complétées par Wikimedia Commons
+    Fx, Mx = lot("rare"); Fp = np.concatenate([Fp, Fx]); Mp = Mp + Mx
 H = np.load(os.path.join(W, "iris_head.npz")); W0, b0 = H["w"], H["b"]
 mj = json.load(open(os.path.join(W, "iris_model.json")))
 labs = [mj["species"].get(l, l) for l in open(os.path.join(W, "iris_labels.txt")).read().split()]
