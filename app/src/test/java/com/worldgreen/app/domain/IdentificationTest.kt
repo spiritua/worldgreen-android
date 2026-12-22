@@ -29,11 +29,16 @@ class IdentificationTest {
         assertTrue(soft[0] < sharp[0] && soft[0] > .5f)
     }
 
-    @Test fun frozenScoresAreNormalizedAlone() {
-        val z = floatArrayOf(-45f, -47f, -1f)
-        IdRules.normalizeFirst(z, 2)
-        assertEquals(1.0, Math.exp(z[0].toDouble()) + Math.exp(z[1].toDouble()), 1e-5)
-        assertEquals(-1f, z[2], 0f)
+    @Test fun twoHeadsAreBlended() {
+        val p = IdRules.blend(floatArrayOf(.9f, .1f), floatArrayOf(.1f, .1f, .8f), .35f)
+        assertArrayEquals(floatArrayOf(.38f, .1f, .52f), p, 1e-5f)
+        assertEquals(1f, p.sum(), 1e-5f)
+    }
+
+    @Test fun fragileSpeciesAreNeverLikely() {
+        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.97f, .01f, fragile = true))
+        val c = ClassTables.plants(sequenceOf("Garcinia kola\t\t?", "Mangifera indica"))
+        assertTrue(c[0].fragile && c[0].accepted == "Garcinia kola" && !c[1].fragile)
     }
 
     @Test fun severalPhotosAreAveraged() {
@@ -67,12 +72,14 @@ class IdentificationTest {
         val plants = File(dir, "plantes.tsv").useLines { ClassTables.plants(it) }
         val produce = File(dir, "aliments.tsv").useLines { ClassTables.produce(it) }
         val b = java.nio.ByteBuffer.wrap(File(dir, "tetes.bin").readBytes()).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-        val n1 = b.getInt(0); val d1 = b.getInt(4)
-        assertEquals(plants.size + 1, n1)
-        assertEquals(1569, b.getInt(8)) // sorties d'origine d'Iris
-        val next = 16 + n1 * 8 + n1 * d1
-        assertEquals(produce.size + 1, b.getInt(next))
-        assertEquals(b.capacity(), next + 16 + b.getInt(next) * 8 + b.getInt(next) * b.getInt(next + 4))
+        assertEquals("WG2", String(ByteArray(3) { b.get(it) }))
+        assertTrue(b.getFloat(4) in 0f..1f)
+        var pos = 8
+        val sizes = List(3) { val n = b.getInt(pos); val d = b.getInt(pos + 4); assertEquals(960, d); pos += 8 + n * 8 + n * d; n }
+        assertEquals(b.capacity(), pos)
+        assertEquals(1569, sizes[0]) // sorties d'origine d'Iris
+        assertEquals(plants.size + 1, sizes[1])
+        assertEquals(produce.size + 1, sizes[2])
         assertEquals(produce.size, produce.map { it.key }.toSet().size)
         assertTrue(plants.count { it.accepted != null } > 1500)
         assertTrue(plants.any { it.accepted == "Mangifera indica" } && produce.any { it.key == "mangue" })

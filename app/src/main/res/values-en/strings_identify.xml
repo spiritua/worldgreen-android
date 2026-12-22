@@ -83,4 +83,5 @@
     <string name="idn_history_clear">Delete all</string>
     <string name="idn_history_clear_title">Delete the whole history?</string>
     <string name="idn_history_clear_text">Saved photos and results will be erased from this phone. This cannot be undone.</string>
+    <string name="idn_fragile">Less reliable: the model learned this species from few photos</string>
 </resources>

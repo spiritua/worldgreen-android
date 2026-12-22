@@ -39,7 +39,10 @@ data class ResolvedCandidate(
     val saved: SavedCandidate,
     /** Pas une réponse : plante dangereuse que la photo évoque aussi. */
     val lookalike: Boolean = false,
-)
+) {
+    /** Espèce apprise par le modèle sur peu de photos : réponse à prendre avec plus de prudence. */
+    val fragile: Boolean get() = saved.fragile
+}
 
 class CandidateResolver(
     private val plantsRepo: PlantRepository,
@@ -52,12 +55,12 @@ class CandidateResolver(
     suspend fun toxicityAvailable(): Boolean = medecine.available()
 
     /** Espèces : (nom scientifique, score). [common] : nom courant de secours rendu par Pl@ntNet. */
-    suspend fun plants(list: List<Pair<String, Float>>, lang: String, common: Map<String, String?> = emptyMap()): List<ResolvedCandidate> {
+    suspend fun plants(list: List<Pair<String, Float>>, lang: String, common: Map<String, String?> = emptyMap(), fragile: Set<String> = emptySet()): List<ResolvedCandidate> {
         if (list.isEmpty()) return emptyList()
         // Premier lancement : le catalogue peut encore se décompresser (tâche démarrée avec l'appli).
         withTimeoutOrNull(6_000) { catalogue.prepare() }
         val enriched = plantsRepo.observePlants().first()
-        return list.map { (n, score) -> species(n, score, null, null, enriched, lang, common[n], SavedCandidate(n, score, common[n])) }
+        return list.map { (n, score) -> species(n, score, null, null, enriched, lang, common[n], SavedCandidate(n, score, common[n], fragile = n in fragile)) }
     }
 
     /** Fruits et légumes. */
@@ -76,7 +79,7 @@ class CandidateResolver(
         val (fruits, species) = list.partition { it.produce }
         val table = if (fruits.isEmpty()) emptyMap() else produceTable().associateBy { it.key }
         return produce(fruits.mapNotNull { s -> table[s.name]?.let { it to s.score } }, lang) +
-            plants(species.map { it.name to it.score }, lang, species.associate { it.name to it.common })
+            plants(species.map { it.name to it.score }, lang, species.associate { it.name to it.common }, species.filter { it.fragile }.map { it.name }.toSet())
     }
 
     private suspend fun species(

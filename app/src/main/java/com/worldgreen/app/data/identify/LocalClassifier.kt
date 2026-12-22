@@ -32,11 +32,11 @@ class LocalResult(
 
 /**
  * Reconnaissance sur le téléphone, sans réseau : tronc du modèle Iris 9 (MobileNetV3-Large, CC BY 4.0) exécuté par LiteRT,
- * suivi de deux têtes linéaires (plantes ; fruits et légumes). Voir scripts/identification/README.md pour les mesures.
+ * suivi de têtes linéaires (plantes ; fruits et légumes). Voir scripts/identification/README.md pour les mesures.
  */
 class LocalClassifier(private val context: Context) {
-    /** Tête linéaire : poids sur 8 bits, une échelle par classe. [frozen] : nombre de sorties d'origine d'Iris, à normaliser d'abord. */
-    private class Head(val classes: Int, val dim: Int, val frozen: Int, val temperature: Float, val scale: FloatArray, val bias: FloatArray, val weights: ByteArray) {
+    /** Tête linéaire : poids sur 8 bits, une échelle par classe. */
+    private class Head(val classes: Int, val dim: Int, val scale: FloatArray, val bias: FloatArray, val weights: ByteArray) {
         fun probabilities(f: FloatArray): FloatArray {
             val z = FloatArray(classes)
             for (c in 0 until classes) {
@@ -45,12 +45,17 @@ class LocalClassifier(private val context: Context) {
                 for (i in 0 until dim) s += weights[o + i] * f[i]
                 z[c] = s * scale[c] + bias[c]
             }
-            IdRules.normalizeFirst(z, frozen)
-            return IdRules.softmax(z, temperature)
+            return IdRules.softmax(z)
         }
     }
 
-    private class Model(val net: Interpreter, val plantHead: Head, val produceHead: Head, val plants: List<PlantClass>, val produce: List<ProduceClass>)
+    /** Deux têtes « plantes » combinées : celle d'Iris, intacte ([irisShare] de la réponse), et celle réapprise sur toutes les espèces. */
+    private class Model(
+        val net: Interpreter, val irisShare: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head,
+        val plants: List<PlantClass>, val produce: List<ProduceClass>,
+    ) {
+        fun plantProbabilities(f: FloatArray) = IdRules.blend(irisHead.probabilities(f), plantHead.probabilities(f), irisShare)
+    }
 
     private val lock = Mutex()
     private var model: Model? = null
@@ -61,18 +66,21 @@ class LocalClassifier(private val context: Context) {
         val buf = ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder()).apply { put(bytes); rewind() }
         val net = Interpreter(buf, Interpreter.Options().setNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4)))
         val b = ByteBuffer.wrap(a.open("$DIR/tetes.bin").use { it.readBytes() }).order(ByteOrder.LITTLE_ENDIAN)
+        check(b.get() == 'W'.code.toByte() && b.get() == 'G'.code.toByte() && b.get() == '2'.code.toByte()) { "format de têtes inconnu" }
+        b.get()
+        val share = b.float
         fun head(): Head {
-            val n = b.int; val d = b.int; val frozen = b.int; val t = b.float
+            val n = b.int; val d = b.int
             val scale = FloatArray(n) { b.float }
             val bias = FloatArray(n) { b.float }
-            return Head(n, d, frozen, t, scale, bias, ByteArray(n * d).also { b.get(it) })
+            return Head(n, d, scale, bias, ByteArray(n * d).also { b.get(it) })
         }
-        val hp = head(); val hf = head()
+        val hi = head(); val hp = head(); val hf = head()
         val plants = a.open("$DIR/plantes.tsv").bufferedReader().useLines { ClassTables.plants(it) }
         val produce = a.open("$DIR/aliments.tsv").bufferedReader().useLines { ClassTables.produce(it) }
         // Dernière sortie de chaque tête : « pas une plante » / « autre ».
-        check(hp.classes == plants.size + 1 && hf.classes == produce.size + 1) { "classes et têtes incohérentes" }
-        return Model(net, hp, hf, plants, produce)
+        check(hi.classes < hp.classes && hp.classes == plants.size + 1 && hf.classes == produce.size + 1) { "classes et têtes incohérentes" }
+        return Model(net, share, hi, hp, hf, plants, produce)
     }
 
     /** Nombre d'espèces et de fruits / légumes que le modèle peut proposer (fiche « À propos »). */
@@ -85,7 +93,7 @@ class LocalClassifier(private val context: Context) {
         withContext(Dispatchers.Default) {
             val m = model ?: load().also { model = it }
             val feats = photos.map { features(m, it) }
-            val p = IdRules.average(feats.map { m.plantHead.probabilities(it) })
+            val p = IdRules.average(feats.map { m.plantProbabilities(it) })
             val q = IdRules.average(feats.map { m.produceHead.probabilities(it) })
             LocalResult(
                 plants = IdRules.best(p, IdRules.SHOWN) { i -> m.plants.getOrNull(i)?.key }
