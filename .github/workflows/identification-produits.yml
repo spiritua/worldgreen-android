@@ -25,16 +25,46 @@ jobs:
           sys.path.insert(0, "scripts/identification")
           import features as F
           from common import W, Names, fetch
+          # Autres catégories et recherches de titres, pour les produits peu présents dans Open Images.
+          MORE = {
+              "cacao": ["Theobroma cacao (fruit)", "Theobroma cacao fruits", "Cacao pods", "Cocoa fruit", "?cocoa pod", "?cacao pod", "?cabosse"],
+              "datte": ["Dates", "Phoenix dactylifera (fruit)", "Phoenix dactylifera fruits", "?dates fruit", "?dattes"],
+              "igname": ["Yam tubers", "Yams", "Dioscorea alata", "Dioscorea cayenensis", "Yams as food", "?yam tuber", "?yam tubers", "?yams market", "?igname", "?ignames"],
+              "manioc": ["Manihot esculenta (roots)", "Manihot esculenta (tubers)", "Cassava tubers", "Manihot esculenta roots", "?cassava root", "?cassava roots", "?cassava tubers", "?manioc racine"],
+              "kola": ["Kola nut", "Cola nuts", "Cola acuminata", "Cola nitida", "?kola nut", "?kola nuts", "?cola nuts", "?noix de kola"],
+              "safou": ["Pachylobus edulis", "?safou", "?safous", "?dacryodes edulis", "?african pear fruit"],
+              "taro": ["Taro", "Colocasia esculenta (corms)", "Colocasia esculenta (tubers)", "Taro roots", "?taro corm", "?taro root", "?taro corms", "?cocoyam tubers", "?macabo"],
+              "gombo": ["Abelmoschus esculentus (fruit)", "Abelmoschus esculentus fruits", "Okra as food", "?okra pods", "?gombo", "?okra vegetable"],
+              "banane-plantain": ["Plantain (cooking)", "Cooking plantains", "?plantain bananas", "?plantains market", "?banane plantain"],
+              "corossol": ["Annona muricata fruits", "?soursop fruit", "?corossol"],
+              "goyave": ["Psidium guajava fruits", "Guavas", "?guava fruit", "?goyave"],
+              "tamarin": ["Tamarindus indica fruits", "Tamarinds", "?tamarind pods", "?tamarind fruit"],
+              "fruit-a-pain": ["Breadfruit", "Artocarpus altilis fruits", "?breadfruit"],
+              "mangoustan": ["Garcinia mangostana (fruit)", "Garcinia mangostana fruits", "Mangosteen", "?mangosteen"],
+              "aubergine-africaine": ["?solanum aethiopicum", "?african eggplant", "?garden eggs", "?djakattou"],
+              "papaye": ["Carica papaya fruits", "Papayas", "?papaya fruit"], "mangue": ["Mangifera indica (fruit)", "Mangifera indica fruits", "Mangos", "?mango fruit"],
+              "avocat": ["Persea americana (fruit)", "Avocado", "?avocado fruit"], "gingembre": ["Ginger", "Zingiber officinale (rhizomes)", "?ginger root"],
+              "patate-douce": ["Ipomoea batatas (tubers)", "Sweet potato", "?sweet potato tubers", "?sweet potatoes"], "navet": ["Turnip", "?turnips"],
+              "litchi": ["Litchi chinensis (fruit)", "Litchi chinensis fruits", "?lychee fruit"], "chataigne": ["?chestnuts castanea"], "pistache": ["?pistachio nuts"],
+          }
           def commons(cat, key, n_max=160):
+              out = one(cat, key, n_max)
+              for c in MORE.pop(key, []):
+                  if len(out) >= 260: break
+                  e = one(c, key, n_max); have = {p["id"] for p in out}; e = [p for p in e if p["id"] not in have]
+                  print("   +", c, len(e)); out += e
+              return out
+          def one(cat, key, n_max=160):
               out, cont = [], {}
               for _ in range(8):
-                  p = dict(action="query", format="json", generator="categorymembers", gcmtitle="Category:" + cat, gcmtype="file", gcmlimit=50,
+                  p = dict(action="query", format="json", **(dict(generator="search", gsrsearch='intitle:"%s" filetype:bitmap' % cat[1:], gsrnamespace=6, gsrlimit=50) if cat[0] == "?"
+                               else dict(generator="categorymembers", gcmtitle="Category:" + cat, gcmtype="file", gcmlimit=50)),
                            prop="imageinfo", iiprop="url|extmetadata|mime", iiextmetadatafilter="LicenseShortName|Artist", iiurlwidth=640, **cont)
                   try: d = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)))
                   except Exception as e: print("commons", cat, repr(e)[:80]); break
                   for pg in (d.get("query", {}).get("pages") or {}).values():
                       if not pg.get("imageinfo"): continue
-                      ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {})
+                      ii = pg["imageinfo"][0]; md = ii.get("extmetadata") or {}
                       lic = (md.get("LicenseShortName", {}).get("value") or "").lower()
                       ok = "cc0" if "cc0" in lic or "public domain" in lic else "cc-by-sa" if lic.startswith("cc by-sa") else "cc-by" if lic.startswith("cc by") else None
                       if ok and "nc" not in lic and "nd" not in lic and ii.get("mime") == "image/jpeg":
