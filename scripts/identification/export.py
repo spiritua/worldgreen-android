@@ -7,10 +7,10 @@ z = np.load(os.path.join(SRC, "heads.npz")); C = json.load(open(os.path.join(SRC
 os.makedirs(OUT, exist_ok=True)
 
 
-def quant(w, b, t):
+def quant(w, b, t, frozen=0):
     s = np.abs(w).max(1) / 127; s[s == 0] = 1
     q = np.clip(np.round(w / s[:, None]), -127, 127).astype(np.int8)
-    return struct.pack("<iif", w.shape[0], w.shape[1], float(t)) + s.astype("<f4").tobytes() + b.astype("<f4").tobytes() + q.tobytes()
+    return struct.pack("<iiif", w.shape[0], w.shape[1], frozen, float(t)) + s.astype("<f4").tobytes() + b.astype("<f4").tobytes() + q.tobytes()
 
 
 # Sorties d'Iris qui ne sont pas des plantes (oiseaux, algues) : poids nuls et biais très bas, jamais proposées.
@@ -18,7 +18,7 @@ NOT_PLANTS = {"Chloris chloris", "Oenanthe picata", "Aegagropila linnaei", "Chon
 wp, bp = z["wp"].copy(), z["bp"].copy()
 for i, n in enumerate(C["iris"]):
     if n in NOT_PLANTS: wp[i] = 0; bp[i] = -1000
-open(os.path.join(OUT, "tetes.bin"), "wb").write(quant(wp, bp, z["tp"]) + quant(z["wf"], z["bf"], z["tf"]))
+open(os.path.join(OUT, "tetes.bin"), "wb").write(quant(wp, bp, z["tp"], int(z["no"])) + quant(z["wf"], z["bf"], z["tf"]))
 rows = [n if a == n else f"{n}\t{a or '-'}" for n, a in zip(C["iris"], C["accepted"])] + C["new"]
 open(os.path.join(OUT, "plantes.tsv"), "w").write("\n".join(rows) + "\n")
 foods = dict(l.rstrip("\n").split("\t") for l in open(os.path.join(here, "aliments_lies.tsv")) if l.strip() and l[0] != "#")
