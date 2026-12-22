@@ -289,7 +289,6 @@ fun NearbyPanel(
     st: NearbyState, filter: MapFilter, index: MapIndex, onFilter: (MapFilter) -> Unit, onRetry: () -> Unit, onClose: () -> Unit,
     onPick: (NearbySpecies) -> Unit,
 ) {
-    val cs = MaterialTheme.colorScheme
     val calm = LocalMotion.current.calm
     var open by rememberSaveable { mutableStateOf(true) }
     val list = remember(st.species, filter) { st.species.filter { index.matches(filter, it.foods) } }

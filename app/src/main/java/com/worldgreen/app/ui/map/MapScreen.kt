@@ -11,7 +11,6 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -227,7 +226,7 @@ fun MapScreen(
                 Spacer(Modifier.width(8.dp))
                 RoundButton(WgIcons.Shield, stringResource(R.string.map_rules_title)) { showRules = true }
             }
-            AnimatedVisibility(
+            androidx.compose.animation.AnimatedVisibility(
                 searching, Modifier.fillMaxSize(),
                 enter = if (calm) fadeIn(tween(120)) else fadeIn(tween(Motion.SHORT)) + slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { -it / 14 },
                 exit = if (calm) fadeOut(tween(90)) else fadeOut(tween(120)) + slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { -it / 18 },

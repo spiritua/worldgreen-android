@@ -23,7 +23,7 @@ import kotlinx.coroutines.withContext
 enum class MapFilter { ALL, PLANTS, FRUITS, VEGETABLES, OTHER }
 
 /** Résultat de recherche de la carte. */
-data class MapHit(val hit: CatalogueHit, val foods: Set<FoodCat>, val forbidden: Boolean)
+data class MapHit(val hit: CatalogueHit, val foods: Set<FoodCat>)
 
 data class MapSearchResult(val hits: List<MapHit>, /** Aliments trouvés mais sans espèce reliée : aucune localisation connue. */ val unlinked: List<String>)
 
@@ -91,7 +91,7 @@ class MapIndex(
     }
 
     /** Recherche par nom courant, local, scientifique ou nom d'aliment. Saisie vide + filtre d'aliment : toute la catégorie. */
-    suspend fun search(query: String, filter: MapFilter, lang: String, ctx: GuardContext): MapSearchResult {
+    suspend fun search(query: String, filter: MapFilter, lang: String): MapSearchResult {
         val idx = load()
         val toks = CatalogueRepository.normalize(query).split(' ').filter { it.isNotEmpty() }
         val foodOnly = filter != MapFilter.ALL && filter != MapFilter.PLANTS
@@ -108,7 +108,7 @@ class MapIndex(
             }
             catalogue.search(query, 60).forEach { if (it.id !in hits) hits[it.id] = it }
         }
-        val list = hits.values.map { h -> MapHit(h, cats[h.name.lowercase()].orEmpty(), LocationGuard.isForbidden(listOf(h.name), ctx)) }
+        val list = hits.values.map { h -> MapHit(h, cats[h.name.lowercase()].orEmpty()) }
             .filter { matches(filter, it.foods) }
         val limit = if (toks.isEmpty()) 200 else 80
         val unlinked = if (toks.joinToString("").length < 3 || filter == MapFilter.PLANTS) emptyList() else

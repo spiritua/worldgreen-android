@@ -246,7 +246,7 @@ class MapViewModel(private val c: AppContainer, private val lang: String) : View
             _search.update { it.copy(searching = true) }
             delay(wait)
             val s = _search.value
-            val r = c.mapIndex.search(s.query, s.filter, lang, ctx())
+            val r = c.mapIndex.search(s.query, s.filter, lang)
             _search.update { it.copy(searching = false, result = r) }
         }
     }
