@@ -154,6 +154,8 @@ class LocationGuardTest {
         assertNull(ObservationGuard.sanitize(raw(lat = 0.0, lon = 0.0), LocationPolicy.EXACT))
         assertNull(ObservationGuard.sanitize(raw(lat = 95.0), LocationPolicy.EXACT))
         assertNull(ObservationGuard.sanitize(raw(status = "ABSENT"), LocationPolicy.EXACT))
+        assertNull(ObservationGuard.sanitize(raw(status = "NOT_DETECTED"), LocationPolicy.EXACT))
+        assertTrue(ObservationGuard.sanitize(raw(status = "DETECTED"), LocationPolicy.EXACT) != null)
         assertNull(ObservationGuard.sanitize(raw(basis = "FOSSIL_SPECIMEN"), LocationPolicy.EXACT))
         assertNull(ObservationGuard.sanitize(raw(issues = listOf("COUNTRY_COORDINATE_MISMATCH")), LocationPolicy.EXACT))
         assertNull(ObservationGuard.sanitize(raw(species = ""), LocationPolicy.EXACT))
