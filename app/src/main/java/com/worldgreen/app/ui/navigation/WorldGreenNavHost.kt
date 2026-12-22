@@ -116,9 +116,11 @@ fun WorldGreenNavHost(
     val openCompound = remember(navController) { { id: Long -> navController.navigate(MoleculeRoute(id)) } }
     // Pilier Médecine traditionnelle : recherche inverse par usage, ouverte depuis la recherche principale.
     val openMedecine = remember(navController) { { q: String -> navController.navigate(MedecineSearchRoute(q)) } }
+    val openFilters = remember(navController) { { foods: Boolean, q: String -> navController.navigate(FiltersRoute(foods, q)) } }
     CompositionLocalProvider(
         LocalSporeHost provides spores, LocalOpenCompound provides openCompound,
         com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch provides openMedecine,
+        com.worldgreen.app.ui.filters.LocalOpenFilters provides openFilters,
     ) {
     // Bouton de défilement horizontal : registre des zones + bouton flottant par-dessus tout l'écran.
     ScrollNudgeScope {
@@ -178,6 +180,19 @@ fun WorldGreenNavHost(
                             initialQuery = entry.toRoute<MedecineSearchRoute>().query,
                             onBack = { navController.popBackStack() },
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
+                        )
+                    }
+                    composable<FiltersRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        val route = entry.toRoute<FiltersRoute>()
+                        com.worldgreen.app.ui.filters.FiltersScreen(
+                            startFoods = route.foods, query = route.query,
+                            onBack = { navController.popBackStack() },
+                            onOpenFood = { navController.navigate(FoodRoute(it)) },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
+                            onOpenRich = { navController.navigate(ReverseRoute(nutrient = "fer_mg")) },
                         )
                     }
                     composable<ReverseRoute> { entry ->

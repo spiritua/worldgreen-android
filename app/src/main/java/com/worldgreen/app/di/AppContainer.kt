@@ -28,4 +28,9 @@ class AppContainer(context: Context) {
     val localNames: com.worldgreen.app.data.noms.LocalNamesRepository by lazy { com.worldgreen.app.data.noms.LocalNamesRepository(app) }
     /** Nutrition des plantes (liens espèces <-> aliments USDA / Ciqual / FAO-INFOODS WAFCT). */
     val plantNutrition: com.worldgreen.app.data.nutrition.PlantNutritionRepository by lazy { com.worldgreen.app.data.nutrition.PlantNutritionRepository(app) }
+    /** Filtres (aliments et plantes) : derniers choix mémorisés, index des espèces. */
+    val filters: com.worldgreen.app.data.filters.FilterStore by lazy { com.worldgreen.app.data.filters.FilterStore(app) }
+    val plantFilters: com.worldgreen.app.data.filters.PlantFilterRepository by lazy {
+        com.worldgreen.app.data.filters.PlantFilterRepository(app, catalogue, localNames, plantNutrition)
+    }
 }

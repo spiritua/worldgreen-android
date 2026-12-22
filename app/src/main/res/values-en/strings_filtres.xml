@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filtres : aliments et plantes -->
+<resources>
+    <string name="flt_title">Filters</string>
+    <string name="flt_edit">Edit filters</string>
+    <string name="flt_edit_n">Edit filters · %1$d</string>
+    <string name="flt_clear">Clear all</string>
+    <string name="flt_remove">Remove %1$s</string>
+    <string name="flt_selected">Selected</string>
+    <string name="flt_most">Most</string>
+    <string name="flt_least">Least</string>
+    <string name="flt_bounds">Min / max</string>
+    <string name="flt_min">Minimum</string>
+    <string name="flt_max">Maximum</string>
+    <string name="flt_traces">traces</string>
+    <string name="flt_chip_most">Most: %1$s</string>
+    <string name="flt_chip_least">Least: %1$s</string>
+    <string name="flt_chip_between">%1$s %2$s to %3$s %4$s</string>
+    <string name="flt_chip_allergen">Allergen listed: %1$s</string>
+    <string name="flt_score">%1$d/100</string>
+    <string name="flt_sort_score">Ranking</string>
+    <string name="flt_sort_name">Name, A to Z</string>
+    <string name="flt_sort_photo">With photo first</string>
+    <string name="flt_sort_family">By family</string>
+    <string name="flt_sort_cd">Sort: %1$s</string>
+    <string name="flt_empty_title">No results</string>
+    <string name="flt_empty_msg">Remove a filter to get results back:</string>
+    <string name="flt_empty_all">No single filter brings results back when removed.</string>
+    <string name="flt_empty_remove">Remove “%1$s” (%2$s)</string>
+    <string name="flt_preparing">Preparing the catalogue…</string>
+    <string name="flt_searching">Searching…</string>
+    <string name="flt_index_building">Preparing filters (first use)…</string>
+    <string name="flt_no_catalogue">The world plant catalogue is not available in this version.</string>
+    <string name="flt_nothing">Nothing matches this text.</string>
+    <string name="flt_sec_nutrients">Rank by nutrient</string>
+    <string name="flt_method">With several criteria, each food gets a score from 0 to 100 for each one: the share of foods in the list that it beats. The ranking follows the average of these scores.</string>
+    <string name="flt_add_nutrient">Add a nutrient</string>
+    <string name="flt_nutrient_hint">Iron, sugars, vitamin C…</string>
+    <string name="flt_salt_words">salt</string>
+    <string name="flt_note_carbs">The tables do not count carbohydrates the same way: USDA includes fibre, Ciqual does not. For a safe comparison, pick a single source.</string>
+    <string name="flt_note_energy">Each table calculates energy with its own factors.</string>
+    <string name="flt_note_vita">Content in retinol equivalents. Ciqual does not publish it in this form, so its foods have no data.</string>
+    <string name="flt_note_salt">Salt is read through sodium: 1 g of sodium equals 2.5 g of salt.</string>
+    <string name="flt_sec_form">Form of the food</string>
+    <string name="flt_form_all">All forms</string>
+    <string name="flt_form_light">No dried foods, powders or spices</string>
+    <string name="flt_form_fresh">Fresh foods only</string>
+    <string name="flt_form_all_note">Dried foods, powders and spices often come first because they contain very little water.</string>
+    <string name="flt_form_light_note">Also leaves out flours and prepared products with less than 15% water. Nuts and seeds stay.</string>
+    <string name="flt_form_fresh_note">Raw foods with at least 50% water, excluding spices and herbs.</string>
+    <string name="flt_sec_basis">Compare</string>
+    <string name="flt_basis_100g">Per 100 g</string>
+    <string name="flt_basis_100kcal">Per 100 kcal</string>
+    <string name="flt_basis_portion">Per portion</string>
+    <string name="flt_basis_kcal_note">Limits also apply per 100 kcal. Foods with unknown energy, or under 5 kcal per 100 g, are left out.</string>
+    <string name="flt_portion_none">No portion size is published for these foods.</string>
+    <string name="flt_sec_category">Category</string>
+    <string name="flt_sec_state">State</string>
+    <string name="flt_sec_source">Data source</string>
+    <string name="flt_src_enriched">Reviewed entries</string>
+    <string name="flt_src_sr">USDA SR Legacy</string>
+    <string name="flt_src_foundation">USDA Foundation</string>
+    <string name="flt_src_ciqual">Ciqual</string>
+    <string name="flt_sec_gi">Glycaemic index</string>
+    <string name="flt_gi_low">Low (55 or less)</string>
+    <string name="flt_gi_medium">Medium (56 to 69)</string>
+    <string name="flt_gi_high">High (70 or more)</string>
+    <string name="flt_sec_allergens">Allergen listed</string>
+    <string name="flt_allergens_note">Shows entries that mention this allergen. Very few entries carry this information: its absence does not mean the food is free of it.</string>
+    <string name="flt_sec_zone">Region</string>
+    <string name="flt_add_zone">Add a region</string>
+    <string name="flt_zone_hint">Cameroon, Caribbean…</string>
+    <string name="flt_introduced">Also count regions where it was introduced</string>
+    <string name="flt_zone_note">WGSRPD botanical regions. With several regions, the plant grows in at least one of them.</string>
+    <string name="flt_sec_family">Family</string>
+    <string name="flt_add_family">Add a family</string>
+    <string name="flt_family_hint">Fabaceae, Asteraceae…</string>
+    <string name="flt_sec_molecule">Contains a molecule</string>
+    <string name="flt_add_molecule">Add a molecule</string>
+    <string name="flt_molecule_hint">Quercetin, caffeine, C15H10O7…</string>
+    <string name="flt_molecule_start">Type at least 2 letters (name or formula).</string>
+    <string name="flt_molecule_note">Presence reported in Dr. Duke or LOTUS. With several molecules, the plant contains all of them.</string>
+    <string name="flt_sec_use">Traditional uses and level of evidence</string>
+    <string name="flt_use_reported">Reported use</string>
+    <string name="flt_use_recognised">Recognised traditional use (EMA)</string>
+    <string name="flt_use_established">Well-established use (EMA)</string>
+    <string name="flt_human_trials">Published human trials</string>
+    <string name="flt_use_note">Uses reported by cited sources, not treatments. Trials are counted on PubMed for all uses combined: they do not prove that a given use works.</string>
+    <string name="flt_by_use">Search by use (cough, fever…)</string>
+    <string name="flt_sec_safety">Safety</string>
+    <string name="flt_toxicity">Toxicity signal</string>
+    <string name="flt_toxicity_note">A plant with no toxicity signal in our sources is not necessarily safe.</string>
+    <string name="flt_sec_info">Available information</string>
+    <string name="flt_food_linked">Linked to a food</string>
+    <string name="flt_photo">With photo</string>
+    <string name="flt_local_name">With local name</string>
+    <string name="flt_food_note">“Linked to a food”: one part of the plant appears in a food composition table. Other parts may not be edible.</string>
+    <string name="flt_by_nutrient">Search plants rich in a nutrient</string>
+    <string name="flt_p_iron">Rich in iron</string>
+    <string name="flt_p_protein">Rich in protein</string>
+    <string name="flt_p_vitc">Rich in vitamin C</string>
+    <string name="flt_p_sugar">Low in sugars</string>
+    <string name="flt_p_salt">Low in salt</string>
+    <string name="flt_p_fibre">Rich in fibre</string>
+    <string name="flt_p_protein_sugar">Protein, low sugars</string>
+    <string name="flt_p_calcium">Rich in calcium</string>
+    <string name="flt_p_potassium">Rich in potassium</string>
+    <string name="flt_p_energy">Low in calories</string>
+    <string name="flt_p_saturated">Low in saturated fat</string>
+    <string name="flt_p_food">Linked to a food</string>
+    <string name="flt_p_recognised">Recognised uses (EMA)</string>
+    <string name="flt_p_toxicity">Toxicity signal</string>
+    <string name="flt_p_photo_name">Photo and local name</string>
+    <plurals name="flt_open_active">
+        <item quantity="one">Filters, %1$d active</item>
+        <item quantity="other">Filters, %1$d active</item>
+    </plurals>
+    <plurals name="flt_foods">
+        <item quantity="one">%1$s food</item>
+        <item quantity="other">%1$s foods</item>
+    </plurals>
+    <plurals name="flt_plants">
+        <item quantity="one">%1$s plant</item>
+        <item quantity="other">%1$s plants</item>
+    </plurals>
+    <plurals name="flt_see_foods">
+        <item quantity="one">See %1$s food</item>
+        <item quantity="other">See %1$s foods</item>
+    </plurals>
+    <plurals name="flt_see_plants">
+        <item quantity="one">See %1$s plant</item>
+        <item quantity="other">See %1$s plants</item>
+    </plurals>
+    <plurals name="flt_species">
+        <item quantity="one">%1$s species</item>
+        <item quantity="other">%1$s species</item>
+    </plurals>
+    <plurals name="flt_known">
+        <item quantity="one">Published for %1$s food</item>
+        <item quantity="other">Published for %1$s foods</item>
+    </plurals>
+    <plurals name="flt_missing">
+        <item quantity="one">%1$s food without data, not ranked: %2$s</item>
+        <item quantity="other">%1$s foods without data, not ranked: %2$s</item>
+    </plurals>
+    <plurals name="flt_not_comparable">
+        <item quantity="one">%1$s food not comparable on this basis</item>
+        <item quantity="other">%1$s foods not comparable on this basis</item>
+    </plurals>
+    <plurals name="flt_gi_note">
+        <item quantity="one">Known for only %1$d entry.</item>
+        <item quantity="other">Known for only %1$d entries.</item>
+    </plurals>
+</resources>

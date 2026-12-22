@@ -51,3 +51,6 @@ data class GuideRoute(
 
 /** Recherche inverse par usage traditionnel (« contre la toux »), avec niveaux de preuve. */
 @Serializable data class MedecineSearchRoute(val query: String = "")
+
+/** Filtres des aliments ([foods]) ou des plantes ; [query] = texte déjà saisi dans la loupe. */
+@Serializable data class FiltersRoute(val foods: Boolean = false, val query: String = "")

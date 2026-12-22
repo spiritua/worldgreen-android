@@ -235,6 +235,7 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxSize(),
             )
             val foods = pager.currentPage == 1
+            val openFilters = com.worldgreen.app.ui.filters.LocalOpenFilters.current
             FloatingLens(
                 query = if (foods) foodQuery else query,
                 onQueryChange = { if (foods) vm.setFoodQuery(it) else vm.setQuery(it) },
@@ -243,6 +244,7 @@ fun HomeScreen(
                 initialLeft = vm.lensLeft,
                 initialYDp = vm.lensYDp,
                 onSavePosition = vm::saveLens,
+                onFilters = { openFilters(foods, if (foods) foodQuery else query) },
                 modifier = Modifier.fillMaxSize(),
             )
         }
@@ -349,11 +351,13 @@ private fun PlantsPage(
     Column(Modifier.fillMaxSize()) {
         CatalogueProgress(state.catalogue)
         val chipsRow = rememberLazyListState()
+        Row(verticalAlignment = Alignment.CenterVertically) {
+        com.worldgreen.app.ui.filters.FiltersButton(foods = false, query = state.query, modifier = Modifier.padding(start = 16.dp))
         LazyRow(
             state = chipsRow,
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            contentPadding = PaddingValues(start = 8.dp, end = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 6.dp, bottom = 6.dp).horizontalNudgeTarget(chipsRow),
+            modifier = Modifier.weight(1f).padding(top = 6.dp, bottom = 6.dp).horizontalNudgeTarget(chipsRow),
         ) {
             // Portée : tout le catalogue mondial ou seulement les fiches complètes (vérifiées).
             item(key = "scope-all") {
@@ -387,6 +391,7 @@ private fun PlantsPage(
                     colors = chipColors(),
                 )
             }
+        }
         }
         Box(Modifier.weight(1f)) {
             val searchBusy = state.showCatalogue && state.search?.searching == true
@@ -569,11 +574,13 @@ private fun FoodsPage(
     val cs = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize()) {
         val catsRow = rememberLazyListState()
+        Row(verticalAlignment = Alignment.CenterVertically) {
+        com.worldgreen.app.ui.filters.FiltersButton(foods = true, query = state.query, modifier = Modifier.padding(start = 16.dp))
         LazyRow(
             state = catsRow,
-            contentPadding = PaddingValues(horizontal = 16.dp),
+            contentPadding = PaddingValues(start = 8.dp, end = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp).horizontalNudgeTarget(catsRow),
+            modifier = Modifier.weight(1f).padding(top = 6.dp, bottom = 2.dp).horizontalNudgeTarget(catsRow),
         ) {
             items(FOOD_FILTER_CATS, key = { it.name }) { c ->
                 val on = c in state.cats
@@ -588,6 +595,7 @@ private fun FoodsPage(
                     colors = chipColors(),
                 )
             }
+        }
         }
         // États (cru, cuit, séché…) : filtre sur tout le catalogue.
         val statesRow = rememberLazyListState()
