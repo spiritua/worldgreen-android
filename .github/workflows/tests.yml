@@ -10,6 +10,8 @@ on:
       - 'app/src/main/res/**'
       - 'app/build.gradle.kts'
       - 'gradle/**'
+      - 'supabase/migrations/**'
+      - 'supabase/tests/mailles.csv'
       - '.github/workflows/tests.yml'
 
 permissions:

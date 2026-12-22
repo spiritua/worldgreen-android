@@ -84,7 +84,7 @@ private val BADGES = mapOf(
 )
 
 @Composable
-fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit) {
+fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit, onMine: () -> Unit = {}) {
     val c = appContainer()
     val vm: ProfileViewModel = viewModel { ProfileViewModel(c.plants, c.settings) }
     val s by vm.state.collectAsStateWithLifecycle()
@@ -124,6 +124,9 @@ fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> U
                 Button(onClick = { newPlant = true }, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
                     Icon(WgIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.new_plant_button))
+                }
+                com.worldgreen.app.ui.food.LinkCard(stringResource(R.string.communaute_mine), stringResource(R.string.communaute_mine_d), null, onClick = onMine) {
+                    Box(Modifier.fillMaxSize().background(cs.primaryContainer), contentAlignment = Alignment.Center) { Icon(WgIcons.Pin, null, Modifier.size(24.dp), tint = cs.onPrimaryContainer) }
                 }
                 Section(stringResource(R.string.sec_collection), WgIcons.Leaf) {
                     if (s.seen.isEmpty()) Muted(stringResource(R.string.collection_empty))

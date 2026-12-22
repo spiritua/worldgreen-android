@@ -36,6 +36,14 @@ data class GuideRoute(
 /** Carte d'une plante, ouverte depuis une fiche plante ou aliment ([food] : nom de l'aliment). */
 @Serializable data class PlantMapRoute(val scientific: String, val food: String? = null, val foodVerified: Boolean = true)
 
+/** Ajout d'une plante sur la carte, visible par tous. [draftId] : reprise d'un brouillon ; [editId] : observation publiée. */
+@Serializable data class AddObservationRoute(
+    val scientific: String? = null, val latText: String? = null, val lonText: String? = null, val draftId: String? = null, val editId: String? = null,
+)
+
+/** Mes observations partagées, brouillons et compte. */
+@Serializable data object MyObservationsRoute
+
 /** Fiche aliment. */
 @Serializable data class FoodRoute(val id: String)
 

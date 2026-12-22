@@ -38,4 +38,6 @@ class AppContainer(context: Context) {
     val mapIndex: com.worldgreen.app.data.geo.MapIndex by lazy {
         com.worldgreen.app.data.geo.MapIndex(plants, catalogue, localNames, plantNutrition, foodCatalogue)
     }
+    /** Observations partagées par les utilisateurs (Supabase), brouillons et compte. */
+    val community: com.worldgreen.app.data.community.CommunityRepository by lazy { com.worldgreen.app.data.community.CommunityRepository(app) }
 }

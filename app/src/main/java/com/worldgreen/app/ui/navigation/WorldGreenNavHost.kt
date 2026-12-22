@@ -121,7 +121,12 @@ fun WorldGreenNavHost(
     val openPlantMap = remember(navController) {
         { m: com.worldgreen.app.ui.map.MapRequest -> navController.navigate(PlantMapRoute(m.scientific, m.food, m.foodVerified)) }
     }
+    // Ajout d'une observation partagée, depuis la carte ou une fiche plante.
+    val addObservation = remember(navController) {
+        { sci: String?, at: Pair<Double, Double>? -> navController.navigate(AddObservationRoute(sci, at?.first?.toString(), at?.second?.toString())) }
+    }
     CompositionLocalProvider(
+        com.worldgreen.app.ui.community.LocalAddObservation provides addObservation,
         LocalSporeHost provides spores, LocalOpenCompound provides openCompound,
         com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch provides openMedecine,
         com.worldgreen.app.ui.map.LocalOpenPlantMap provides openPlantMap,
@@ -243,6 +248,7 @@ fun WorldGreenNavHost(
                                 onOpenSheet = { navController.navigate(DetailRoute(it)) },
                                 onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                                 onGuide = { navController.navigate(it) },
+                                onEditShared = { navController.navigate(AddObservationRoute(editId = it)) },
                             )
                         }
                     }
@@ -258,13 +264,33 @@ fun WorldGreenNavHost(
                             onGuide = { navController.navigate(it) },
                             request = remember(r) { com.worldgreen.app.ui.map.MapRequest(r.scientific, r.food, r.foodVerified) },
                             onBack = { navController.popBackStack() },
+                            onEditShared = { navController.navigate(AddObservationRoute(editId = it)) },
                         )
                     }
                     composable<ProfileRoute> {
                         LaunchedEffect(Unit) { spores.clearBadge() }
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) })
+                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) }, onMine = { navController.navigate(MyObservationsRoute) })
                         }
+                    }
+                    composable<AddObservationRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        com.worldgreen.app.ui.community.AddScreen(
+                            entry.toRoute<AddObservationRoute>(), dark,
+                            onClose = { if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack() },
+                            onFixDraft = { navController.popBackStack(); navController.navigate(AddObservationRoute(draftId = it)) },
+                        )
+                    }
+                    composable<MyObservationsRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) {
+                        com.worldgreen.app.ui.community.MineScreen(
+                            onBack = { navController.popBackStack() }, onAdd = { navController.navigate(AddObservationRoute()) },
+                            onEdit = { navController.navigate(AddObservationRoute(editId = it)) }, onFixDraft = { navController.navigate(AddObservationRoute(draftId = it)) },
+                        )
                     }
                     composable<DetailRoute>(
                         // La photo fait la « transformation de conteneur » (élément partagé) ; le reste glisse légèrement.
