@@ -33,4 +33,9 @@ class AppContainer(context: Context) {
     val plantFilters: com.worldgreen.app.data.filters.PlantFilterRepository by lazy {
         com.worldgreen.app.data.filters.PlantFilterRepository(app, catalogue, localNames, plantNutrition)
     }
+    /** Localisations GBIF (densité, observations, « Autour de moi »), derrière les garde-fous de domain/LocationGuard. */
+    val gbif: com.worldgreen.app.data.geo.GbifRepository by lazy { com.worldgreen.app.data.geo.GbifRepository(app) }
+    val mapIndex: com.worldgreen.app.data.geo.MapIndex by lazy {
+        com.worldgreen.app.data.geo.MapIndex(plants, catalogue, localNames, plantNutrition, foodCatalogue)
+    }
 }

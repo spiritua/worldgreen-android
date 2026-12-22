@@ -47,6 +47,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -71,7 +72,8 @@ import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.worldgreen.app.R
-import com.worldgreen.app.ui.components.DemoFlag
+import com.worldgreen.app.domain.LocationGuard
+import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.navigation.GuideRoute
@@ -90,16 +92,9 @@ fun formatDistance(m: Double): String = when {
 
 /**
  * Guidage à pied « boussole » : flèche vers le point (cap GPS initial), distance et temps à pied.
- * Plante rare : la cible est le centre de la zone floutée et le guidage s'arrête à l'entrée de la zone.
+ * Position floutée ou imprécise : la cible est le centre de la zone et le guidage s'arrête à son bord.
+ * Dernier garde-fou : sans nom scientifique, ou pour une plante interdite, l'écran refuse de guider.
  * Pas de publicité sur cet écran (règle).
- *
- * TODO itinéraire piéton (tracé rue par rue, comme le prototype) :
- *  - Option A : OSRM (profil « foot ») — GET https://<serveur-osrm>/route/v1/foot/{lon1},{lat1};{lon2},{lat2}?overview=full&steps=true
- *    Le serveur public router.project-osrm.org n'est pas destiné à la production : héberger son instance (données OSM).
- *  - Option B : GraphHopper — POST /route avec profile=foot (clé API, offre gratuite limitée) ou instance auto-hébergée.
- *  - Afficher la polyligne (org.osmdroid.views.overlay.Polyline) et les instructions (steps/maneuver) ;
- *    pour une plante rare, router vers le point d'entrée de la zone, jamais vers son centre réel.
- *  - Refuser tout itinéraire traversant un terrain privé connu.
  */
 @Composable
 fun GuideScreen(route: GuideRoute, onClose: () -> Unit) {
@@ -108,8 +103,13 @@ fun GuideScreen(route: GuideRoute, onClose: () -> Unit) {
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
         granted = res.values.any { it }
     }
-    LaunchedEffect(Unit) {
-        if (!granted) ask.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+    val rules = appContainer().mapIndex
+    val permitted by produceState<Boolean?>(null, route) {
+        value = route.scientific.isNotBlank() && !LocationGuard.isForbidden(listOf(route.scientific, route.label), rules.guard())
+    }
+    val zone = route.radiusM > 0.0
+    LaunchedEffect(permitted) {
+        if (permitted == true && !granted) ask.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
     }
     val location = rememberLocationUpdates(granted)
     val heading = rememberHeading(location)
@@ -124,12 +124,15 @@ fun GuideScreen(route: GuideRoute, onClose: () -> Unit) {
             IconButton(onClick = onClose) { Icon(WgIcons.Close, stringResource(R.string.cd_close), tint = cs.onPrimaryContainer) }
             Column(Modifier.weight(1f)) {
                 Text(
-                    stringResource(if (route.rare) R.string.guide_to_zone else R.string.guide_to, route.label),
+                    stringResource(if (zone) R.string.guide_to_zone else R.string.guide_to, route.label),
                     style = MaterialTheme.typography.titleMedium, color = cs.onPrimaryContainer,
                 )
                 Text(stringResource(R.string.guide_compass_mode), fontSize = 12.sp, color = cs.onPrimaryContainer.copy(alpha = .8f))
             }
-            DemoFlag(stringResource(R.string.demo))
+        }
+        if (permitted != true) {
+            if (permitted == false) CenterMessage(stringResource(R.string.carte_guide_refused)) { OutlinedButton(onClick = onClose) { Text(stringResource(R.string.guide_finish)) } }
+            return@Column
         }
 
         val loc = location
@@ -147,13 +150,13 @@ fun GuideScreen(route: GuideRoute, onClose: () -> Unit) {
         Location.distanceBetween(loc.latitude, loc.longitude, route.lat, route.lon, res)
         val toCenter = res[0].toDouble()
         val bearing = res[1]
-        val remaining = (toCenter - if (route.rare) route.radiusM else 0.0).coerceAtLeast(0.0)
-        val arrived = if (route.rare) toCenter <= route.radiusM else toCenter <= ARRIVAL_M
+        val remaining = (toCenter - route.radiusM).coerceAtLeast(0.0)
+        val arrived = if (zone) toCenter <= route.radiusM else toCenter <= ARRIVAL_M
 
         AnimatedContent(arrived, transitionSpec = { (fadeIn() + scaleIn(initialScale = .9f)) togetherWith fadeOut() }, label = "arrive") { done ->
             if (done) {
                 CenterMessage(
-                    stringResource(if (route.rare) R.string.guide_arrived_zone else R.string.guide_arrived),
+                    stringResource(if (route.rare) R.string.guide_arrived_zone else if (zone) R.string.carte_guide_arrived_area else R.string.guide_arrived),
                     title = stringResource(R.string.guide_arrived_title),
                 ) { OutlinedButton(onClick = onClose) { Text(stringResource(R.string.guide_finish)) } }
             } else {
@@ -169,7 +172,8 @@ fun GuideScreen(route: GuideRoute, onClose: () -> Unit) {
                         Muted(stringResource(R.string.guide_walk_time, minutes))
                         if (heading == null) Muted(stringResource(R.string.guide_no_compass, bearing.roundToInt().mod(360)), Modifier.padding(top = 8.dp), small = true)
                         if (route.rare) Muted(stringResource(R.string.guide_rare_note), Modifier.padding(top = 8.dp), small = true)
-                        Muted(stringResource(R.string.guide_route_todo), Modifier.padding(top = 8.dp), small = true)
+                        else if (zone) Muted(stringResource(R.string.carte_guide_area), Modifier.padding(top = 8.dp), small = true)
+                        Muted(stringResource(R.string.carte_guide_direct), Modifier.padding(top = 8.dp), small = true)
                     }
                     OutlinedButton(onClick = onClose) { Text(stringResource(R.string.guide_stop)) }
                 }

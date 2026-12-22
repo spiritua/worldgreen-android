@@ -2,10 +2,24 @@ package com.worldgreen.app.ui.map
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.drawable.GradientDrawable
 import android.location.Location
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,23 +27,25 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,294 +56,306 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import com.google.android.gms.tasks.CancellationTokenSource
 import com.worldgreen.app.R
+import com.worldgreen.app.data.PlantItem
+import com.worldgreen.app.domain.GeoBox
+import com.worldgreen.app.domain.SafeObservation
 import com.worldgreen.app.ui.appContainer
-import com.worldgreen.app.ui.components.DemoFlag
 import com.worldgreen.app.ui.components.Muted
-import com.worldgreen.app.ui.components.PlantPhoto
 import com.worldgreen.app.ui.components.WgTopBar
-import com.worldgreen.app.ui.detail.HarmButton
 import com.worldgreen.app.ui.detail.HarmReportSheet
-import com.worldgreen.app.domain.isProtected
-import com.worldgreen.app.ui.guide.formatDistance
 import com.worldgreen.app.ui.icons.WgIcons
+import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.navigation.GuideRoute
-import com.worldgreen.app.ui.theme.ScientificStyle
+import com.worldgreen.app.ui.theme.Motion
 import com.worldgreen.app.ui.theme.WgTheme
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory
-import org.osmdroid.util.GeoPoint
-import org.osmdroid.views.CustomZoomButtonsController
-import org.osmdroid.views.MapView
-import org.osmdroid.views.overlay.Marker
-import org.osmdroid.views.overlay.Polygon
-import org.osmdroid.views.overlay.TilesOverlay
 
-/** Carte (osmdroid + tuiles OpenStreetMap). Données de démonstration, règles d'affichage du prototype. */
+/** Problème de position à expliquer dans la carte du bas. */
+private enum class PositionIssue { DENIED, UNAVAILABLE }
+
+/**
+ * Carte des localisations connues : zones botaniques WCVP (hors ligne) et observations GBIF (en ligne).
+ * [request] non nul : ouverte depuis une fiche, avec un bouton retour. Aucune publicité sur cet écran.
+ */
 @Composable
-fun MapScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit, onGuide: (GuideRoute) -> Unit) {
+fun MapScreen(
+    dark: Boolean,
+    onToggleDark: () -> Unit,
+    onOpenSheet: (String) -> Unit,
+    onOpenSpecies: (Long) -> Unit,
+    onGuide: (GuideRoute) -> Unit,
+    request: MapRequest? = null,
+    onBack: (() -> Unit)? = null,
+) {
     val c = appContainer()
-    val vm: MapViewModel = viewModel { MapViewModel(c.plants, c.settings) }
-    val state by vm.state.collectAsStateWithLifecycle()
-    var selected by rememberSaveable { mutableStateOf<Int?>(null) }
-    var showRules by rememberSaveable { mutableStateOf(false) }
-    /** Plante visée par un signalement d'atteinte (espèce protégée), ouvert depuis la fiche d'un point. */
-    var harmId by rememberSaveable { mutableStateOf<String?>(null) }
-    val myLocation = rememberLastLocation()
+    val context = LocalContext.current
+    val lang = LocalConfiguration.current.locales[0].language
+    val vm: MapViewModel = viewModel { MapViewModel(c, lang) }
+    val target by vm.target.collectAsStateWithLifecycle()
+    val points by vm.points.collectAsStateWithLifecycle()
+    val nearby by vm.nearby.collectAsStateWithLifecycle()
+    val search by vm.search.collectAsStateWithLifecycle()
+    val shapes by vm.shapes.collectAsStateWithLifecycle()
+    val calm = LocalMotion.current.calm
 
-    Column(Modifier.fillMaxSize()) {
-        WgTopBar(stringResource(R.string.tab_map), dark, onToggleDark)
-        Box(
-            Modifier.weight(1f).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
-                .clip(MaterialTheme.shapes.medium).background(WgTheme.colors.sea),
-        ) {
-            OsmMap(state.observations, dark, onSelect = { selected = it.index }, modifier = Modifier.fillMaxSize())
-            DemoFlag(stringResource(R.string.map_demo), Modifier.align(Alignment.TopStart).padding(10.dp))
-            IconButton(
-                onClick = { showRules = true },
-                colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = .9f)),
-                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
-            ) { Icon(WgIcons.Shield, stringResource(R.string.map_rules_title), tint = MaterialTheme.colorScheme.primary) }
-            // Attribution obligatoire des tuiles OSM
-            Text(
-                "© OpenStreetMap contributors",
-                fontSize = 10.sp,
-                color = Color(0xFF333333),
-                modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp)
-                    .background(Color.White.copy(alpha = .75f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp, vertical = 1.dp),
-            )
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var showRules by rememberSaveable { mutableStateOf(false) }
+    var askWhy by rememberSaveable { mutableStateOf(false) }
+    var issue by remember { mutableStateOf<PositionIssue?>(null) }
+    var me by remember { mutableStateOf<Pair<Double, Double>?>(null) }
+    var selected by remember { mutableStateOf<List<SafeObservation>>(emptyList()) }
+    var harm by remember { mutableStateOf<PlantItem?>(null) }
+    val camera = remember { MapCamera() }
+
+    var started by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(request) { if (request != null && !started) { started = true; vm.show(request) } }
+    // Retour d'une fiche : même cadrage qu'au départ.
+    LaunchedEffect(Unit) {
+        vm.lastViewport?.let { v ->
+            val y = (com.worldgreen.app.domain.mercY(v.box.north) + com.worldgreen.app.domain.mercY(v.box.south)) / 2
+            camera.goTo(com.worldgreen.app.domain.latOfMercY(y), (v.box.west + v.box.east) / 2, v.zoom, false)
         }
-        Legend()
     }
 
-    val obs = state.observations.firstOrNull { it.index == selected }
-    if (obs != null) {
-        PointSheet(
-            obs, myLocation,
-            onDismiss = { selected = null },
-            onOpen = { selected = null; onOpen(it) },
-            onGuide = { selected = null; onGuide(it) },
-            onHarm = { selected = null; harmId = it },
+    // Position déjà autorisée : distances affichées sans rien demander.
+    LaunchedEffect(Unit) { if (hasLocation(context)) locate(context, fresh = false) { l -> if (l != null) me = l } }
+
+    fun aroundMe() {
+        searching = false
+        issue = null
+        vm.locating()
+        locate(context, fresh = true) { l ->
+            if (l == null) { vm.closeNearby(); issue = PositionIssue.UNAVAILABLE } else {
+                me = l
+                camera.goTo(l.first, l.second, 13.0, !calm)
+                vm.searchAround(l.first, l.second, true)
+            }
+        }
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+        if (res.values.any { it }) aroundMe() else issue = PositionIssue.DENIED
+    }
+    fun aroundCenter() {
+        issue = null
+        camera.center()?.let { (la, lo) ->
+            camera.goTo(la, lo, 12.0, !calm)
+            vm.searchAround(la, lo, false)
+        }
+    }
+
+    val ready = target as? TargetState.Ready
+    // Cadrage sur la zone d'origine (à défaut, d'introduction) à l'arrivée d'une espèce.
+    LaunchedEffect(ready?.species?.id, shapes.isEmpty()) {
+        val r = ready ?: return@LaunchedEffect
+        if (shapes.isEmpty() || vm.fitted == r.species.id) return@LaunchedEffect
+        vm.fitted = r.species.id
+        val codes = r.native.ifEmpty { r.introduced }
+        val sel = shapes.filter { it.code in codes }
+        if (sel.isNotEmpty()) camera.fit(
+            GeoBox(sel.minOf { it.minY }.toDouble(), sel.minOf { it.minX }.toDouble(), sel.maxOf { it.maxY }.toDouble(), sel.maxOf { it.maxX }.toDouble()), !calm,
         )
     }
-    val harmPlant = harmId?.let { id -> state.observations.firstOrNull { it.item?.id == id }?.item }
-    if (harmPlant != null) HarmReportSheet(plant = harmPlant, onDismiss = { harmId = null })
-    if (showRules) RulesSheet(state.hiddenBanned) { showRules = false }
-}
-
-@Composable
-private fun Legend() {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        LegendItem({ Box(Modifier.size(10.dp).background(cs.primary, CircleShape)) }, stringResource(R.string.legend_obs))
-        LegendItem({ Box(Modifier.size(13.dp).background(WgTheme.colors.rareZone.copy(alpha = .6f), CircleShape)) }, stringResource(R.string.legend_rare))
-        LegendItem({ Box(Modifier.size(10.dp).background(cs.outline, RoundedCornerShape(2.5.dp))) }, stringResource(R.string.legend_private))
+    val shown = remember(points, nearby, search.filter) {
+        if (nearby.active) nearby.species.filter { c.mapIndex.matches(search.filter, it.foods) }.map { it.nearest } else points.items
     }
-}
 
-@Composable
-private fun LegendItem(swatch: @Composable () -> Unit, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        swatch(); Spacer(Modifier.width(6.dp))
-        Text(label, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
+    BackHandler(enabled = searching) { searching = false }
+    BackHandler(enabled = !searching && nearby.active) { vm.closeNearby() }
 
-@Composable
-private fun OsmMap(observations: List<Observation>, dark: Boolean, onSelect: (Observation) -> Unit, modifier: Modifier) {
-    val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val density = LocalDensity.current
-    val primary = MaterialTheme.colorScheme.primary.toArgb()
-    val outline = MaterialTheme.colorScheme.outline.toArgb()
-    val surface = MaterialTheme.colorScheme.surface.toArgb()
-    val rare = WgTheme.colors.rareZone
-
-    val mapView = remember {
-        MapView(context).apply {
-            setTileSource(TileSourceFactory.MAPNIK)
-            setMultiTouchControls(true)
-            zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
-            isTilesScaledToDpi = true
-            minZoomLevel = 2.5
-            controller.setZoom(3.4)
-            controller.setCenter(GeoPoint(2.0, 18.0))
+    Column(Modifier.fillMaxSize()) {
+        if (onBack == null) WgTopBar(stringResource(R.string.tab_map), dark, onToggleDark)
+        else Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(WgIcons.Back, stringResource(R.string.cd_back)) }
+            Text(stringResource(R.string.carte_title), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-    }
-    DisposableEffect(lifecycleOwner) {
-        val obs = LifecycleEventObserver { _, e ->
-            when (e) {
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                else -> Unit
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(obs)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(obs); mapView.onDetach() }
-    }
-    LaunchedEffect(dark) {
-        mapView.overlayManager.tilesOverlay.setColorFilter(if (dark) TilesOverlay.INVERT_COLORS else null)
-        mapView.invalidate()
-    }
-    LaunchedEffect(observations, primary) {
-        mapView.overlays.clear()
-        val px = { dp: Int -> with(density) { dp.dp.roundToPx() } }
-        observations.forEach { o ->
-            val point = GeoPoint(o.lat, o.lon)
-            when (o.kind) {
-                ObsKind.RARE_ZONE -> {
-                    // « Flou » : cercles concentriques semi-transparents, aucun point exact.
-                    listOf(1.0, .78, .56, .34).forEach { f ->
-                        mapView.overlays.add(Polygon(mapView).apply {
-                            setPoints(Polygon.pointsAsCircle(point, o.radiusM * f))
-                            fillPaint.color = rare.copy(alpha = .16f).toArgb()
-                            outlinePaint.color = android.graphics.Color.TRANSPARENT
-                            outlinePaint.strokeWidth = 0f
-                            setOnClickListener { _, _, _ -> onSelect(o); true }
-                        })
-                    }
+        Box(
+            Modifier.weight(1f).fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)
+                .clip(RoundedCornerShape(22.dp)).background(WgTheme.colors.sea),
+        ) {
+            PlantMapView(
+                dark = dark, shapes = shapes,
+                native = ready?.native.orEmpty(), introduced = ready?.introduced.orEmpty(),
+                density = (ready?.online as? OnlineTarget.Ready)?.species,
+                points = shown, me = me, gbif = c.gbif, camera = camera,
+                onViewport = vm::onViewport, onSelect = { selected = it }, modifier = Modifier.fillMaxSize(),
+            )
+            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Attribution()
+                    RoundButton(WgIcons.Gps, stringResource(R.string.carte_near)) { if (hasLocation(context)) aroundMe() else askWhy = true }
                 }
-                ObsKind.EXACT, ObsKind.PRIVATE -> mapView.overlays.add(Marker(mapView).apply {
-                    position = point
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                    icon = GradientDrawable().apply {
-                        shape = if (o.kind == ObsKind.PRIVATE) GradientDrawable.RECTANGLE else GradientDrawable.OVAL
-                        if (o.kind == ObsKind.PRIVATE) cornerRadius = px(3).toFloat()
-                        setColor(if (o.kind == ObsKind.PRIVATE) outline else primary)
-                        setStroke(px(2), surface)
-                        setSize(px(16), px(16))
-                    }
-                    setOnMarkerClickListener { _, _ -> onSelect(o); true }
-                })
-            }
-        }
-        mapView.invalidate()
-    }
-    AndroidView(factory = { mapView }, modifier = modifier)
-}
-
-/** Dernière position connue (si l'utilisateur l'a autorisée), pour afficher une distance indicative. */
-@SuppressLint("MissingPermission")
-@Composable
-private fun rememberLastLocation(): Location? {
-    val context = LocalContext.current
-    var loc by remember { mutableStateOf<Location?>(null) }
-    LaunchedEffect(Unit) {
-        val ok = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        if (ok) LocationServices.getFusedLocationProviderClient(context).lastLocation.addOnSuccessListener { loc = it }
-    }
-    return loc
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun PointSheet(
-    o: Observation,
-    me: Location?,
-    onDismiss: () -> Unit,
-    onOpen: (String) -> Unit,
-    onGuide: (GuideRoute) -> Unit,
-    onHarm: (String) -> Unit,
-) {
-    val cs = MaterialTheme.colorScheme
-    val wg = WgTheme.colors
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text(stringResource(R.string.map_obs_title, o.zone), style = MaterialTheme.typography.titleLarge)
-            DemoFlag(stringResource(R.string.demo), Modifier.padding(vertical = 8.dp))
-            val p = o.item
-            if (p == null) { Muted(stringResource(R.string.map_obs_empty)); return@Column }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(64.dp).clip(RoundedCornerShape(12.dp))) { PlantPhoto(p.id, p.plante.famille, Modifier.fillMaxSize()) }
-                Spacer(Modifier.width(12.dp))
-                Column {
-                    Text(p.name, fontSize = 17.sp, fontWeight = FontWeight.Medium)
-                    Text(p.plante.nomScientifique.orEmpty(), style = ScientificStyle.copy(fontSize = 14.sp), color = cs.onSurfaceVariant)
-                    val dist = me?.let {
-                        val r = FloatArray(1)
-                        Location.distanceBetween(it.latitude, it.longitude, o.lat, o.lon, r)
-                        (r[0] - if (o.kind == ObsKind.RARE_ZONE) o.radiusM.toFloat() else 0f).coerceAtLeast(0f)
-                    }
-                    Row(
-                        Modifier.padding(top = 6.dp).background(cs.secondaryContainer, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(WgIcons.Walk, null, Modifier.size(16.dp), tint = cs.onSecondaryContainer)
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            if (dist == null) stringResource(R.string.map_dist_unknown)
-                            else stringResource(if (o.kind == ObsKind.RARE_ZONE) R.string.map_dist_zone else R.string.map_dist_you, formatDistance(dist.toDouble())),
-                            fontSize = 12.5.sp, color = cs.onSecondaryContainer,
+                Spacer(Modifier.size(8.dp))
+                MapPanel(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp)) {
+                    val pb = issue
+                    when {
+                        pb != null -> IssueCard(
+                            title = stringResource(if (pb == PositionIssue.DENIED) R.string.carte_denied_t else R.string.carte_near),
+                            body = stringResource(if (pb == PositionIssue.DENIED) R.string.carte_denied_d else R.string.carte_noposition_d),
+                            onCenter = ::aroundCenter,
+                            onSettings = if (pb == PositionIssue.DENIED) ({ openAppSettings(context) }) else null,
+                            onClose = { issue = null },
+                        )
+                        nearby.active -> NearbyPanel(
+                            nearby, search.filter, c.mapIndex, onFilter = vm::setFilter, onRetry = vm::retry, onClose = vm::closeNearby,
+                            onPick = { s ->
+                                camera.goTo(s.nearest.lat, s.nearest.lon, if (s.nearest.radiusM > 3000) 11.0 else 15.0, !calm)
+                                selected = listOf(s.nearest)
+                            },
+                        )
+                        else -> TargetCard(
+                            target, points, onRetry = vm::retry, onClear = if (request == null) vm::clearTarget else null,
+                            onOpen = { r -> r.sheet?.let { onOpenSheet(it.id) } ?: onOpenSpecies(r.species.id) },
                         )
                     }
                 }
             }
-            when (o.kind) {
-                ObsKind.PRIVATE -> Note(WgIcons.Lock, stringResource(R.string.map_private_t), stringResource(R.string.map_private_d), cs.surfaceContainerHigh, cs.onSurface)
-                ObsKind.RARE_ZONE -> Note(WgIcons.Star, stringResource(R.string.map_rare_t), stringResource(R.string.map_rare_d), wg.warnBg, wg.warnFg)
-                ObsKind.EXACT -> Unit
+            Row(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                SearchPill(Modifier.weight(1f)) { issue = null; searching = true }
+                Spacer(Modifier.width(8.dp))
+                RoundButton(WgIcons.Shield, stringResource(R.string.map_rules_title)) { showRules = true }
             }
-            // Espèce protégée : « Signaler une atteinte » (abattage, arrachage, trafic…), comme dans le prototype.
-            if (isProtected(p.plante)) HarmButton({ onHarm(p.id) }, Modifier.padding(top = 12.dp))
-            Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.End) {
-                FilledTonalButton(onClick = { onOpen(p.id) }) { Text(stringResource(R.string.map_open_sheet)) }
-                if (o.kind != ObsKind.PRIVATE) { // jamais de guidage vers un terrain privé
-                    Spacer(Modifier.width(8.dp))
-                    Button(onClick = {
-                        onGuide(GuideRoute(p.id, p.name, o.lat, o.lon, rare = o.kind == ObsKind.RARE_ZONE, radiusM = o.radiusM))
-                    }) {
-                        Icon(WgIcons.Nav, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
-                        Text(stringResource(if (o.kind == ObsKind.RARE_ZONE) R.string.map_guide_zone else R.string.map_guide))
-                    }
+            AnimatedVisibility(
+                searching, Modifier.fillMaxSize(),
+                enter = if (calm) fadeIn(tween(120)) else fadeIn(tween(Motion.SHORT)) + slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { -it / 14 },
+                exit = if (calm) fadeOut(tween(90)) else fadeOut(tween(120)) + slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { -it / 18 },
+            ) {
+                MapSearchPanel(search, vm::setQuery, vm::setFilter, onClose = { searching = false }) { hit ->
+                    searching = false
+                    vm.show(MapRequest(hit.hit.name))
                 }
             }
+        }
+    }
+
+    if (selected.isNotEmpty()) {
+        ObservationSheet(
+            selected, me, vm,
+            onDismiss = { selected = emptyList() },
+            onOpenSheet = { selected = emptyList(); onOpenSheet(it) },
+            onOpenSpecies = { selected = emptyList(); onOpenSpecies(it) },
+            onGuide = { selected = emptyList(); onGuide(it) },
+            onHarm = { selected = emptyList(); harm = it },
+            onShow = if (nearby.active) ({ name -> selected = emptyList(); vm.show(MapRequest(name)) }) else null,
+        )
+    }
+    harm?.let { HarmReportSheet(plant = it, onDismiss = { harm = null }) }
+    if (showRules) RulesSheet { showRules = false }
+    if (askWhy) AlertDialog(
+        onDismissRequest = { askWhy = false },
+        icon = { Icon(WgIcons.Gps, null) },
+        title = { Text(stringResource(R.string.carte_near_why_t)) },
+        text = { Text(stringResource(R.string.carte_near_why_d)) },
+        confirmButton = {
+            TextButton(onClick = {
+                askWhy = false
+                permission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+            }) { Text(stringResource(R.string.carte_continue)) }
+        },
+        dismissButton = { TextButton(onClick = { askWhy = false }) { Text(stringResource(R.string.carte_cancel)) } },
+    )
+}
+
+/** Attribution obligatoire des tuiles et des observations, toujours visible sur la carte. */
+@Composable
+private fun Attribution() {
+    val uri = LocalUriHandler.current
+    Text(
+        stringResource(R.string.carte_attribution), fontSize = 10.sp, color = Color(0xFF333333),
+        modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = .82f))
+            .clickable { uri.openUri("https://www.openstreetmap.org/copyright") }.padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+@Composable
+private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(onClick = onClick, shape = CircleShape, color = cs.surface, contentColor = cs.primary, border = BorderStroke(1.dp, cs.outlineVariant), shadowElevation = 2.dp) {
+        Icon(icon, label, Modifier.padding(12.dp).size(24.dp))
+    }
+}
+
+@Composable
+private fun SearchPill(modifier: Modifier, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(onClick = onClick, modifier = modifier, shape = CircleShape, color = cs.surface, border = BorderStroke(1.dp, cs.outlineVariant), shadowElevation = 2.dp) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(WgIcons.Search, stringResource(R.string.carte_search_open), Modifier.size(22.dp), tint = cs.onSurfaceVariant)
+            Spacer(Modifier.width(10.dp))
+            Text(stringResource(R.string.carte_search_hint), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
 @Composable
-private fun Note(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, body: String, bg: Color, fg: Color) {
-    Row(Modifier.fillMaxWidth().padding(top = 14.dp).background(bg, RoundedCornerShape(12.dp)).padding(12.dp)) {
-        Icon(icon, null, Modifier.size(20.dp), tint = fg)
-        Spacer(Modifier.width(10.dp))
-        Column {
-            Text(title, fontWeight = FontWeight.Medium, color = fg, fontSize = 14.sp)
-            Text(body, color = fg, fontSize = 13.sp)
+private fun MapPanel(modifier: Modifier, content: @Composable () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = cs.surface, border = BorderStroke(1.dp, cs.outlineVariant), shadowElevation = 3.dp) { content() }
+}
+
+@Composable
+private fun IssueCard(title: String, body: String, onCenter: () -> Unit, onSettings: (() -> Unit)?, onClose: () -> Unit) {
+    Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            IconButton(onClick = onClose) { Icon(WgIcons.Close, stringResource(R.string.cd_close), Modifier.size(20.dp)) }
+        }
+        Muted(body, Modifier.padding(end = 8.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            if (onSettings != null) TextButton(onClick = onSettings) { Text(stringResource(R.string.carte_settings)) }
+            TextButton(onClick = onCenter) { Text(stringResource(R.string.carte_near_map)) }
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RulesSheet(hidden: Int, onDismiss: () -> Unit) {
+private fun RulesSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp)) {
-            Text(stringResource(R.string.map_rules_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 12.dp))
-            Text(stringResource(R.string.map_rule_rare), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp))
-            Text(stringResource(R.string.map_rule_banned), style = MaterialTheme.typography.bodyMedium)
-            if (hidden > 0) Muted(pluralStringResource(R.plurals.map_hidden, hidden, hidden), Modifier.padding(bottom = 8.dp), small = true)
-            Text(stringResource(R.string.map_rule_guide), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
-            Muted(stringResource(R.string.map_demo_note), Modifier.padding(top = 12.dp), small = true)
+        Column(
+            Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(stringResource(R.string.map_rules_title), style = MaterialTheme.typography.titleLarge)
+            listOf(R.string.map_rule_banned, R.string.carte_rule_status, R.string.carte_rule_source, R.string.carte_rule_guide)
+                .forEach { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium) }
+            Text(stringResource(R.string.carte_sources_t), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp))
+            Muted(stringResource(R.string.carte_sources_d), small = true)
         }
+    }
+}
+
+private fun hasLocation(c: Context) =
+    ContextCompat.checkSelfPermission(c, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+        ContextCompat.checkSelfPermission(c, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+/** Position actuelle (précision équilibrée : l'approximative suffit), sinon la dernière connue ; null si aucune. */
+@SuppressLint("MissingPermission")
+private fun locate(context: Context, fresh: Boolean, onResult: (Pair<Double, Double>?) -> Unit) {
+    val client = LocationServices.getFusedLocationProviderClient(context)
+    fun Location?.pair() = this?.let { it.latitude to it.longitude }
+    fun last() { client.lastLocation.addOnSuccessListener { onResult(it.pair()) }.addOnFailureListener { onResult(null) } }
+    if (!fresh) { last(); return }
+    client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, CancellationTokenSource().token)
+        .addOnSuccessListener { l -> if (l != null) onResult(l.pair()) else last() }
+        .addOnFailureListener { last() }
+}
+
+private fun openAppSettings(context: Context) {
+    runCatching {
+        context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
     }
 }

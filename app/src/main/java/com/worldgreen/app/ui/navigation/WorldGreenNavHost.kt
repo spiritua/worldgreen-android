@@ -117,9 +117,14 @@ fun WorldGreenNavHost(
     // Pilier Médecine traditionnelle : recherche inverse par usage, ouverte depuis la recherche principale.
     val openMedecine = remember(navController) { { q: String -> navController.navigate(MedecineSearchRoute(q)) } }
     val openFilters = remember(navController) { { foods: Boolean, q: String -> navController.navigate(FiltersRoute(foods, q)) } }
+    // Carte des localisations connues, ouverte depuis une fiche plante ou aliment.
+    val openPlantMap = remember(navController) {
+        { m: com.worldgreen.app.ui.map.MapRequest -> navController.navigate(PlantMapRoute(m.scientific, m.food, m.foodVerified)) }
+    }
     CompositionLocalProvider(
         LocalSporeHost provides spores, LocalOpenCompound provides openCompound,
         com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch provides openMedecine,
+        com.worldgreen.app.ui.map.LocalOpenPlantMap provides openPlantMap,
         com.worldgreen.app.ui.filters.LocalOpenFilters provides openFilters,
     ) {
     // Bouton de défilement horizontal : registre des zones + bouton flottant par-dessus tout l'écran.
@@ -235,10 +240,25 @@ fun WorldGreenNavHost(
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                             MapScreen(
                                 dark, onToggleDark,
-                                onOpen = { navController.navigate(DetailRoute(it)) },
+                                onOpenSheet = { navController.navigate(DetailRoute(it)) },
+                                onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                                 onGuide = { navController.navigate(it) },
                             )
                         }
+                    }
+                    composable<PlantMapRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        val r = entry.toRoute<PlantMapRoute>()
+                        MapScreen(
+                            dark, onToggleDark,
+                            onOpenSheet = { navController.navigate(DetailRoute(it)) },
+                            onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
+                            onGuide = { navController.navigate(it) },
+                            request = remember(r) { com.worldgreen.app.ui.map.MapRequest(r.scientific, r.food, r.foodVerified) },
+                            onBack = { navController.popBackStack() },
+                        )
                     }
                     composable<ProfileRoute> {
                         LaunchedEffect(Unit) { spores.clearBadge() }

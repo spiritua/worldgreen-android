@@ -102,6 +102,22 @@ class PlantNutritionRepository(private val context: Context) {
         out.distinctBy { it.id }
     }
 
+    /** Espèce reliée à un aliment (lien inverse), avec la fiabilité du rattachement ; null si aucune. */
+    suspend fun speciesOfFood(foodId: String): Pair<String, Boolean>? = withContext(Dispatchers.IO) {
+        val d = open() ?: return@withContext null
+        d.rawQuery("SELECT sp, verified FROM link WHERE food = ? ORDER BY verified DESC LIMIT 1", arrayOf(foodId))
+            .use { c -> if (c.moveToFirst()) c.getString(0) to (c.getInt(1) == 1) else null }
+    }
+
+    /** Tous les liens espèce / aliment : espèce, id de l'aliment, catégorie, noms FR et EN (index de la carte). */
+    suspend fun allLinks(): List<List<String>> = withContext(Dispatchers.IO) {
+        val d = open() ?: return@withContext emptyList()
+        val out = ArrayList<List<String>>(1500)
+        d.rawQuery("SELECT l.sp, f.id, COALESCE(f.cat, ''), COALESCE(f.name_fr, ''), COALESCE(f.name_en, '') FROM link l JOIN food f ON f.id = l.food", null)
+            .use { c -> while (c.moveToNext()) out += List(5) { c.getString(it) } }
+        out
+    }
+
     /** Plantes classées par teneur (meilleur aliment cru, sinon cuit) ; filtre facultatif sur une liste d'espèces. */
     suspend fun richIn(key: String, fr: Boolean, limit: Int = 300, among: Set<String>? = null): List<RichPlant> = withContext(Dispatchers.IO) {
         val d = open() ?: return@withContext emptyList()

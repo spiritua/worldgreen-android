@@ -22,14 +22,19 @@ data class GuideRoute(
     val lonText: String,
     val rare: Boolean,
     val radiusText: String = "0",
+    /** Nom scientifique, recontrôlé à l'ouverture : sans lui, ou si la plante est interdite, pas de guidage. */
+    val scientific: String = "",
 ) {
-    constructor(plantId: String, label: String, lat: Double, lon: Double, rare: Boolean, radiusM: Double) :
-        this(plantId, label, lat.toString(), lon.toString(), rare, radiusM.toString())
+    constructor(plantId: String, label: String, lat: Double, lon: Double, rare: Boolean, radiusM: Double, scientific: String) :
+        this(plantId, label, lat.toString(), lon.toString(), rare, radiusM.toString(), scientific)
 
     val lat: Double get() = latText.toDouble()
     val lon: Double get() = lonText.toDouble()
     val radiusM: Double get() = radiusText.toDoubleOrNull() ?: 0.0
 }
+
+/** Carte d'une plante, ouverte depuis une fiche plante ou aliment ([food] : nom de l'aliment). */
+@Serializable data class PlantMapRoute(val scientific: String, val food: String? = null, val foodVerified: Boolean = true)
 
 /** Fiche aliment. */
 @Serializable data class FoodRoute(val id: String)
