@@ -51,7 +51,10 @@ import attendu
 for k in IMG: print('PYTHON', k, attendu.run(f'/tmp/img/{k}.jpg'), flush=True)
 adb('install', '-g', glob.glob('app/build/outputs/apk/release/*.apk')[0])
 adb('shell', 'cmd', 'locale', 'set-app-locales', P, '--locales', 'fr')
-adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(45)
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(40)
+for _ in range(4):
+    if not tap('^Wait$', wait=6, must=False): break
+adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(10); tap('^Wait$', wait=4, must=False)
 def pick(k):
     adb('push', f'/tmp/img/{k}.jpg', f'/sdcard/Pictures/{k}.jpg'); adb('shell', 'touch', f'/sdcard/Pictures/{k}.jpg')
     adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', f'file:///sdcard/Pictures/{k}.jpg'); adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary'); time.sleep(4)
