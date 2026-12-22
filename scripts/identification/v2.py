@@ -150,6 +150,33 @@ def lister(src):
         for k, (terms, _, _) in PRODUCE.items():
             for t in terms[:4]: L += s_openverse(t, k)
         for sp in PLANTS: L += s_openverse(sp, sp)
+    elif src == "banc":   # banc final : photos publiées depuis le 2026-10-01, d'auteurs absents de TOUTES les listes précédentes ; lu une seule fois, réglages figés
+        from evaluate import AFRICA, COMMON
+        import glob, random
+        seen_by, seen_id = set(), set()
+        for f in glob.glob(os.path.join(W, "meta_*.json.gz")) + glob.glob(os.path.join(W, "autres", "liste_*.json.gz")):
+            for m in json.load(gzip.open(f, "rt")):
+                if m["src"] == "inat": seen_by.add(m["by"]); seen_id.add(m["id"])
+        for m in json.load(open(os.path.join(W, "test.json"))): seen_by.add(m["by"]); seen_id.add(m["pid"])
+        print("auteurs exclus", len(seen_by), flush=True)
+        groups = [("afrique", [x.strip() for x in AFRICA.split(";")]), ("courantes", [x.strip() for x in COMMON.split(";")])]
+        iris = sorted({names.accepted(v) for v in json.load(open(os.path.join(W, "iris_model.json")))["species"].values()} - {None}); random.Random(23).shuffle(iris)
+        groups.append(("tirage", iris[:120]))   # espèces d'Iris tirées au sort : le banc ne dépend pas de ma sélection
+        for g, lst in groups:
+            for n in lst:
+                sp = names.accepted(n); k = collections.Counter(); c = 0
+                if not sp: print("sans nom accepté", n); continue
+                for pg in (1, 2):
+                    try: r = inat("observations", taxon_name=n, photo_license="cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa", photos="true", quality_grade="research,casual", identifications="most_agree", per_page=200, page=pg, created_d1="2026-10-01", order_by="created_at")["results"]
+                    except Exception as e: print(n, repr(e)[:60]); break
+                    for o in r:
+                        t = o.get("taxon") or {}; who = o["user"].get("login") or "?"
+                        if who in seen_by or k[who] >= 2 or c >= 20 or names.accepted(" ".join(t.get("name", "").split()[:2])) != sp: continue
+                        ph = (o.get("photos") or [{}])[0]
+                        if ph.get("license_code") in FREE | NC and ph["id"] not in seen_id:
+                            k[who] += 1; c += 1; L.append(dict(name=sp, url=common.inat_url(ph["id"], ph["url"].rsplit(".", 1)[-1].split("?")[0], "large"), src="inat", id=ph["id"], lic=ph["license_code"], by=who, obs=o["id"], date=o["created_at"][:10], q=g))
+                    if len(r) < 200 or c >= 20: break
+        print(collections.Counter(x["q"] for x in L), {g: len({x["name"] for x in L if x["q"] == g}) for g, _ in groups})
     elif src == "oiflickr":   # images d'Open Images absentes du miroir S3 : adresse Flickr d'origine, licence CC BY 2.0, auteur
         counts = json.load(open(os.path.join(W, "oi_counts.json"))); mid = {}
         extra = {"betterave": "Beetroot|Beet", "haricot-sec": "Kidney bean|Pinto bean|Navy bean|Black Beans", "kaki": "Persimmon|Common persimmon", "navet": "Turnip", "pistache": "Pistachio", "poireau": "Leek", "rambutan": "Rambutan", "taro": "Taro", "manioc": "Cassava"}
@@ -195,7 +222,7 @@ def pick(L):
     by, ob, n, out = collections.Counter(), collections.Counter(), collections.Counter(), []
     for x in sorted(L, key=lambda x: x["lic"] not in FREE):   # les photos libres d'abord : le modèle « libre » n'y perd rien
         if x["lic"] not in ALLOWED or not x["url"]: continue
-        if by[x["name"], x["by"]] >= 15 or ob[x["name"], x["obs"]] >= 2 or n[x["name"]] >= (400 if x["src"] == "openimages" else 160): continue
+        if by[x["name"], x["by"]] >= 15 or ob[x["name"], x["obs"]] >= 2 or n[x["name"]] >= (400 if x["src"] == "openimages" else 160 if x["lic"] in FREE else 100): continue
         by[x["name"], x["by"]] += 1; ob[x["name"], x["obs"]] += 1; n[x["name"]] += 1; out.append(x)
     return out
 

@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [inat, gbif, commons, produits, flickr, oiflickr]
+        lot: [inat, banc]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,8 @@ jobs:
           mkdir -p /tmp/wgml /tmp/v2
           U="https://github.com/${{ github.repository }}"
           git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/oi_counts.json /tmp/o/test.json /tmp/wgml/
-          git clone -q --depth 1 -b camera-ml-vec-produce "$U" /tmp/p && cp /tmp/p/meta_produce.json.gz /tmp/wgml/
+          for l in produce plants old old2; do git clone -q --depth 1 -b camera-ml-vec-$l "$U" /tmp/p_$l && cp /tmp/p_$l/meta_*.json.gz /tmp/wgml/ && rm -rf /tmp/p_$l; done
+          mkdir -p /tmp/wgml/autres && git clone -q --depth 1 -b camera-ml-v2-inat "$U" /tmp/pi && cp /tmp/pi/liste_inat.json.gz /tmp/wgml/autres/ || true
           git clone -q --depth 1 -b camera-ml-v2-${{ matrix.lot }} "$U" /tmp/q && cp /tmp/q/* /tmp/v2/ && (cd /tmp/v2 && for f in *.npz.aa; do [ -e "$f" ] && cat ${f%.aa}.a? > ${f%.aa} && rm ${f%.aa}.a?; done) || true
           ls -la /tmp/v2
       - name: Liste
@@ -43,5 +44,5 @@ jobs:
           git add -A && (git commit -qm "Lot ${{ matrix.lot }}" && git push -q origin HEAD:camera-ml-v2-${{ matrix.lot }} || echo "rien de nouveau")
       - name: Vecteurs
         if: matrix.lot != 'compte'
-        run: python -u scripts/identification/v2.py vecteurs ${{ matrix.lot }} 60
+        run: python -u scripts/identification/v2.py vecteurs ${{ matrix.lot }} 130
       - *garder
