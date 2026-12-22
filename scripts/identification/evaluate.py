@@ -94,14 +94,14 @@ def models():
                 except Exception as e:
                     print("AIY", u, repr(e)[:150])
         csv = open(dl("https://www.gstatic.com/aihub/tfhub/labelmaps/aiy_plants_V1_labelmap.csv", "aiy.csv")).read().splitlines()[1:]
-        labs = [l.split(",", 1)[1].strip().strip('"') for l in csv]
+        labs = [n for _, n in sorted((int(l.split(",", 1)[0]), l.split(",", 1)[1].strip().strip('"')) for l in csv)]
         return labs, tfl(p), pre_u8
     def clef():
         b = HF + "PlantNet/mobilenetv4-conv-s-plantclef2024/resolve/main/"
         labs = json.load(open(dl(b + "labels.json", "clef_labels.json")))
         labs = [" ".join(l["species"].replace("×", "× ").split()[: 3 if "×" in l["species"] else 2]) for l in labs]
         print(json.load(open(dl(b + "onnx/metadata.json", "clef_meta.json"))))
-        return labs, onnx(dl(b + "onnx/model.onnx", "clef.onnx")), lambda im: pre_torch(im, 512, 512)
+        return labs, onnx(dl(b + "onnx/model.onnx", "clef.onnx")), lambda im: pre_squash(im, 512)
     def pn300():
         b = HF + "cpoisson/plantnet300k-mobilenetv3-small/resolve/main/"
         j = json.load(open(dl(HF + "litert-community/PlantNet-300K-ResNet18-LiteRT/resolve/main/plantnet300K_species_id_2_name.json", "pn_labels.json")))
@@ -121,7 +121,6 @@ def aar():
 
 
 if __name__ == "__main__":
-    aar()
     T = testset()
     def get(t):
         try: return load(fetch(inat_url(t["pid"], t["ext"], "large")))

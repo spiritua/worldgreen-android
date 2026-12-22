@@ -21,11 +21,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q numpy pillow onnxruntime ai-edge-litert
+      - run: python -u scripts/identification/scout.py
       - run: python -u scripts/identification/evaluate.py
       - name: Publier
         if: always()
         run: |
           mkdir -p /tmp/out && cp /tmp/wgml/*.json /tmp/wgml/*.txt /tmp/wgml/*.csv /tmp/wgml/iris9.tflite /tmp/out/ || true
-          cd /tmp/out && git init -q -b camera-ml-out && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add -A && git commit -qm "Résultats d'évaluation ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" camera-ml-out
+          rm -f /tmp/out/wcvp_syn.json
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-out "$R" /tmp/o && cp /tmp/out/* /tmp/o/ && cd /tmp/o
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Résultats ${GITHUB_SHA::7}" && git push -q origin camera-ml-out

@@ -32,41 +32,44 @@ def db(name, sub):
 
 
 class Names:
-    """Nom quelconque -> nom accepté WCVP (nom exact, forme hybride, puis synonyme)."""
+    """Nom quelconque -> nom accepté du catalogue de l'appli (nom exact, hybride, puis synonyme WCVP complet, version Kew)."""
     def __init__(self):
-        self.c = db("catalogue", "catalogue")
-        self.cache = {}
+        self.cat = {}
+        for (n,) in db("catalogue", "catalogue").execute("SELECT name FROM species"):
+            self.cat[self.norm(n)] = n
+        self.syn = json.load(open(self._wcvp()))
 
     @staticmethod
     def norm(s):
         s = "".join(ch for ch in unicodedata.normalize("NFKD", s) if not unicodedata.combining(ch))
-        return re.sub(r"[^0-9a-z]+", " ", s.replace("×", " ").lower()).strip()
+        return re.sub(r"[^0-9a-z]+", " ", re.sub(r"(^| )[x×] ", " ", s.lower()).replace("×", " ")).strip()
+
+    def _wcvp(self):
+        """Index synonyme (norme) -> nom accepté (norme), à partir du fichier complet de la WCVP (CC BY, Kew)."""
+        out = os.path.join(W, "wcvp_syn.json")
+        if not os.path.exists(out):
+            import csv, zipfile
+            z = zipfile.ZipFile(io.BytesIO(fetch("https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip", timeout=600)))
+            acc, syn = {}, []
+            csv.field_size_limit(10 ** 9)
+            rd = csv.DictReader(io.TextIOWrapper(z.open("wcvp_names.csv"), "utf-8"), delimiter="|", quoting=csv.QUOTE_NONE)
+            for r in rd:
+                if r["taxon_status"] == "Accepted" and r["taxon_rank"] == "Species":
+                    acc[r["plant_name_id"]] = r["taxon_name"]
+                elif r["taxon_rank"] == "Species" and r["accepted_plant_name_id"]:
+                    syn.append((r["taxon_name"], r["accepted_plant_name_id"], r["taxon_status"]))
+            m, bad = {}, set()
+            for n, a, st in sorted(syn, key=lambda t: t[2] != "Synonym"):
+                if a in acc:
+                    k, v = self.norm(n), self.norm(acc[a])
+                    if m.setdefault(k, v) != v: bad.add(k)  # homonymes : ambigu, on n'invente pas
+            for k in bad: m.pop(k)
+            json.dump(m, open(out, "w"))
+        return out
 
     def accepted(self, name):
-        if name not in self.cache:
-            self.cache[name] = self._acc(name)
-        return self.cache[name]
-
-    def _acc(self, name):
-        name = re.sub(r"\s+", " ", name.replace(" x ", " × ")).strip()
-        cands = [name]
-        t = name.split(" ")
-        if len(t) == 2:
-            cands.append(f"{t[0]} × {t[1]}")
-        if len(t) >= 3 and t[1] == "×":
-            cands.append(f"{t[0]} {t[2]}")
-        for n in cands:
-            r = self.c.execute("SELECT name FROM species WHERE name = ? LIMIT 1", (n,)).fetchone()
-            if r:
-                return r[0]
-        for n in cands:
-            q = self.norm(n)
-            rows = self.c.execute("SELECT s.name, s.synonyms FROM species_fts x JOIN species s ON s.id = x.docid "
-                                  "WHERE species_fts MATCH ? LIMIT 40", (f'syn:"{q}"',)).fetchall()
-            for nm, syn in rows:  # synonyme exact (pas une sous-espèce ou un nom plus long)
-                if any(self.norm(s) == q for s in (syn or "").split("|")):
-                    return nm
-        return None
+        k = self.norm(name)
+        return self.cat.get(k) or self.cat.get(self.syn.get(k, ""))
 
 
 INAT = "https://api.inaturalist.org/v1/"
@@ -135,6 +138,11 @@ def pre_torch(im, size, resize, bicubic=True):
     im = im.resize((round(im.width * k), round(im.height * k)), Image.BICUBIC if bicubic else Image.BILINEAR)
     l, t = (im.width - size) // 2, (im.height - size) // 2
     x = np.asarray(im.crop((l, t, l + size, t + size)), np.float32) / 255
+    return ((x - MEAN) / STD).transpose(2, 0, 1)[None].astype(np.float32)
+
+
+def pre_squash(im, size):
+    x = np.asarray(im.resize((size, size), Image.BICUBIC), np.float32) / 255
     return ((x - MEAN) / STD).transpose(2, 0, 1)[None].astype(np.float32)
 
 

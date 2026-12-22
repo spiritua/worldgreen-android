@@ -1,0 +1,23 @@
+name: Test de la clé Pl@ntNet (à la main)
+
+# Une seule requête d'identification ; jamais lancé par les builds (quota de 500 requêtes par jour).
+# Le déclencheur « push » ne concerne que le fichier témoin ci-dessous sur la branche de travail.
+on:
+  workflow_dispatch:
+  push:
+    branches: [camera-ml]
+    paths: [scripts/identification/plantnet_check.trigger]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Une identification d'essai
+        env:
+          PLANTNET_API_KEY: ${{ secrets.PLANTNET_API_KEY }}
+        run: python3 scripts/identification/plantnet_check.py
