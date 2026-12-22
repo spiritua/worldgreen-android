@@ -1,0 +1,61 @@
+name: Modèle d'identification (photos de fruits et légumes)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['.github/workflows/identification-produits.yml']
+permissions:
+  contents: read
+env:
+  WG_ML_DIR: /tmp/wgml
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow ai-edge-litert flatbuffers
+      - run: |
+          mkdir -p /tmp/wgml && git clone -q --depth 1 -b camera-ml-out "https://github.com/${{ github.repository }}" /tmp/o
+          cp /tmp/o/test.json /tmp/o/oi_counts.json /tmp/wgml/
+      - run: |
+          cat > /tmp/run.py <<'P'
+          import sys, json, gzip, re, urllib.parse, multiprocessing as mp, numpy as np, os
+          sys.path.insert(0, "scripts/identification")
+          import features as F
+          from common import W, Names, fetch
+          def commons(cat, key, n_max=160):
+              out, cont = [], {}
+              for _ in range(8):
+                  p = dict(action="query", format="json", generator="categorymembers", gcmtitle="Category:" + cat, gcmtype="file", gcmlimit=50,
+                           prop="imageinfo", iiprop="url|extmetadata|mime", iiextmetadatafilter="LicenseShortName|Artist", iiurlwidth=640, **cont)
+                  try: d = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)))
+                  except Exception as e: print("commons", cat, repr(e)[:80]); break
+                  for pg in (d.get("query", {}).get("pages") or {}).values():
+                      if not pg.get("imageinfo"): continue
+                      ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {})
+                      lic = (md.get("LicenseShortName", {}).get("value") or "").lower()
+                      ok = "cc0" if "cc0" in lic or "public domain" in lic else "cc-by-sa" if lic.startswith("cc by-sa") else "cc-by" if lic.startswith("cc by") else None
+                      if ok and "nc" not in lic and "nd" not in lic and ii.get("mime") == "image/jpeg":
+                          by = re.sub("<[^>]+>", "", md.get("Artist", {}).get("value") or "?").strip()[:60]
+                          out.append(dict(name=key, url=ii.get("thumburl") or ii["url"], src="commons", id=pg["title"], lic=ok, by=by, date=""))
+                  cont = d.get("continue")
+                  if not cont or len(out) >= n_max: break
+              return out[:n_max]
+          F.commons_photos = commons
+          if __name__ == "__main__":
+              from backbone import cut
+              cut(); L = F.list_produce(Names()); X = list(enumerate(L)); print("photos", len(X), flush=True)
+              with mp.Pool(4) as p: R = p.map(F.work, [(X[k::4], k) for k in range(4)])
+              idx = [j for ok, _ in R for j in ok]
+              np.savez_compressed(os.path.join(W, "feat_produce.npz"), f=np.stack([f for _, fs in R for f in fs]))
+              json.dump([L[j] for j in idx], gzip.open(os.path.join(W, "meta_produce.json.gz"), "wt")); print("lus", len(idx))
+          P
+          python -u /tmp/run.py
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            /tmp/wgml/feat_produce.npz
+            /tmp/wgml/meta_produce.json.gz
+          key: feat-produce-${{ hashFiles('scripts/identification/features.py', 'scripts/identification/common.py', 'scripts/identification/produce.tsv') }}
