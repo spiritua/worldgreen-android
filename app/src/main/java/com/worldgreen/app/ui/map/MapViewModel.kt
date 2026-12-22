@@ -126,9 +126,7 @@ class MapViewModel(private val c: AppContainer, private val lang: String) : View
             val ctx = ctx()
             // Premier contrôle, avant toute lecture ou requête.
             if (LocationGuard.isForbidden(listOf(req.scientific), ctx)) { _target.value = TargetState.Forbidden(req); return@launch }
-            c.catalogue.prepare()
-            val sp = c.catalogue.idOfName(req.scientific)?.let { c.catalogue.species(it) }
-                ?: c.catalogue.hitsForNames(listOf(req.scientific)).firstOrNull()?.let { c.catalogue.species(it.id) }
+            val sp = c.mapIndex.find(req.scientific)
             if (sp == null) { _target.value = TargetState.NotFound(req); return@launch }
             // Second contrôle avec le nom accepté et tous ses synonymes.
             if (LocationGuard.isForbidden(listOf(sp.name) + sp.synonyms, ctx)) { _target.value = TargetState.Forbidden(req); return@launch }

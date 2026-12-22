@@ -5,6 +5,7 @@ import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.data.PlantRepository
 import com.worldgreen.app.data.catalogue.CatalogueHit
 import com.worldgreen.app.data.catalogue.CatalogueRepository
+import com.worldgreen.app.data.catalogue.CatalogueSpecies
 import com.worldgreen.app.data.foods.FoodCatalogueRepository
 import com.worldgreen.app.data.noms.LocalNamesRepository
 import com.worldgreen.app.data.nutrition.PlantNutritionRepository
@@ -122,21 +123,38 @@ class MapIndex(
     suspend fun plantOf(food: FoodItem): FoodPlant? {
         val link = food.aliment.plante?.nomScientifique?.let { LocationGuard.speciesNameOrNull(it) }?.let { FoodPlant(it, true) }
             ?: nutrition.speciesOfFood(food.id)?.let { FoodPlant(it.first, it.second) } ?: return null
+        return find(link.scientific)?.let { link.copy(scientific = it.name) }
+    }
+
+    /**
+     * Espèce du catalogue pour un nom accepté, un hybride (« Citrus × limon ») ou un synonyme. Le résultat est vérifié :
+     * il doit vraiment porter ce nom, sinon null (jamais la carte d'une autre plante).
+     */
+    suspend fun find(name: String): CatalogueSpecies? {
         catalogue.prepare()
-        val id = catalogue.idOfName(link.scientific) ?: catalogue.hitsForNames(listOf(link.scientific)).firstOrNull()?.id ?: return null
-        val accepted = catalogue.species(id)?.name ?: return null
-        return link.copy(scientific = accepted)
+        exact(listOf(name))[name]?.let { return catalogue.species(it.id) }
+        if ('×' in name) return null
+        val sp = catalogue.idOfName(name)?.let { catalogue.species(it) } ?: return null
+        val key = LocationGuard.binomial(name)
+        return sp.takeIf { s -> (s.synonyms + s.name).any { LocationGuard.binomial(it) == key } }
+    }
+
+    /** Noms acceptés, y compris les hybrides que GBIF écrit sans signe ou sans espace (« Citrus ×limon »). */
+    private suspend fun exact(list: List<String>): Map<String, CatalogueHit> {
+        fun forms(n: String): List<String> {
+            val p = n.replace("×", " ").trim().split(Regex("\\s+"))
+            return if (p.size < 2) listOf(n) else listOf(n, "${p[0]} ${p[1]}", "${p[0]} × ${p[1]}")
+        }
+        val byName = catalogue.hitsForNames(list.flatMap(::forms)).associateBy { it.name.lowercase() }
+        return list.mapNotNull { n -> forms(n).firstNotNullOfOrNull { byName[it.lowercase()] }?.let { n to it } }.toMap()
     }
 
     /** Espèces du catalogue pour des noms GBIF (nom accepté, sinon synonyme). */
     suspend fun hitsForGbif(gbif: List<String>): Map<String, CatalogueHit> {
         catalogue.prepare()
-        val direct = catalogue.hitsForNames(gbif).associateBy { it.name.lowercase() }
-        val out = HashMap<String, CatalogueHit>()
-        gbif.forEach { n -> direct[n.lowercase()]?.let { out[n] = it } }
+        val out = HashMap(exact(gbif))
         gbif.filter { it !in out }.take(60).forEach { n ->
-            val id = catalogue.idOfName(n) ?: return@forEach
-            val name = catalogue.species(id)?.name ?: return@forEach
+            val name = find(n)?.name ?: return@forEach
             catalogue.hitsForNames(listOf(name)).firstOrNull()?.let { out[n] = it }
         }
         return out

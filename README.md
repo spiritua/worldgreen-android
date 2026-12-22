@@ -123,7 +123,7 @@ possibles hors Play App Signing) :
 | **Fiche aliment** | Composition pour 100 g (% AR UE), macronutriments, IG, allergènes, sources, mode pro + copie, comparateur, classement. Sans publicité. |
 | **Fiche** | Photo en élément partagé (grille → fiche), favoris, annonce « +10 XP » avec éclats de feuilles, onglets **Identité**, **Nutrition** (barres animées, apports de référence UE), **Chimie** (liens PubChem), **Médecine trad.** (bandeau **Sécurité avant tout** toujours en tête, niveaux de preuve, aucune posologie), **Légal** (statut par pays, bouton **Signaler** si interdit → parcours démo, rien n'est envoyé), **Sources** + crédits photo. |
 | **Identifier** | CameraX (aperçu + capture) → API Pl@ntNet v2 `/v2/identify/all` ; le résultat est relié à la fiche locale si l'espèce existe. Mode démo sans clé. |
-| **Carte** | osmdroid + tuiles OpenStreetMap (attribution affichée). **Plantes interdites jamais affichées**, **plantes rares en zone floutée** (cercles diffus, centre décalé, jamais de point exact), terrain privé sans guidage. Points de **démonstration** (les fiches n'ont pas encore d'observations géolocalisées). |
+| **Carte** | Localisations connues et réelles : zones d'origine et d'introduction WCVP (hors ligne), densité et observations GBIF (en ligne), recherche plante ou aliment, « Autour de moi », guidage à pied. Règles dans `domain/LocationGuard.kt` et `domain/ObservationGuard.kt` : **plantes interdites jamais localisées**, **position précise seulement pour une espèce LC non protégée**, sinon maille de plusieurs kilomètres. |
 | **Guidage à pied** | Boussole : capteur de rotation + localisation fusionnée → flèche vers le point, distance, temps à pied. Pour une plante rare, arrêt à l'entrée de la zone floutée. |
 | **Profil** | Niveau / XP, statistiques, collection, favoris, 6 badges, mode sombre, **langue FR/EN** (ressources `values/` et `values-en/`, changement immédiat via AppCompat), « Signaler une nouvelle plante » (parcours démo en 5 étapes). |
 
@@ -201,7 +201,6 @@ play-services-location 21.3.0, OkHttp 4.12.0, coroutines 1.10.2, JUnit 4.13.2.
 
 - **Consentement RGPD (UMP)** avant toute pub réelle : procédure détaillée dans `ads/AdsConsent.kt`. Remplacer ensuite les ID AdMob de test.
 - **Itinéraire piéton** rue par rue : OSRM (profil `foot`, instance auto-hébergée) ou GraphHopper ; détails dans `ui/guide/GuideScreen.kt`.
-- **Observations réelles** pour la carte (serveur) : ne jamais envoyer la position exacte d'une plante rare ni d'une plante interdite.
 - **Signalements** (plante interdite, nouvelle plante) : back-end, comptes vérifiés (e-mail + téléphone), envoi chiffré.
 - **Signalement d'atteinte** : back-end réel (comptes vérifiés, envoi chiffré des photos et de la position aux autorités), vraie localisation (aujourd'hui simulée comme dans le prototype).
 - **Portions courantes** des aliments : aucune fiche n'en donne encore (le choix « Portion » reste désactivé).

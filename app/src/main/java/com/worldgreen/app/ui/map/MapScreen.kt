@@ -137,6 +137,7 @@ fun MapScreen(
         issue = null
         vm.locating()
         locate(context, fresh = true) { l ->
+            if (!vm.nearby.value.active) return@locate // fermé entre-temps
             if (l == null) { vm.closeNearby(); issue = PositionIssue.UNAVAILABLE } else {
                 me = l
                 camera.goTo(l.first, l.second, 13.0, !calm)

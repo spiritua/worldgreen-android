@@ -138,7 +138,7 @@ fun ObservationSheet(
                 if (s != null) FilledTonalButton(onClick = { onOpenSheet(s.id) }) { Text(stringResource(R.string.carte_open_sheet)) }
                 else if (h != null) FilledTonalButton(onClick = { onOpenSpecies(h.id) }) { Text(stringResource(R.string.carte_open_sheet)) }
                 if (decision is GuideDecision.Allowed) Button(onClick = {
-                    onGuide(GuideRoute(h?.id?.toString().orEmpty(), name, decision.lat, decision.lon, decision.sensitive, decision.radiusM, scientific = o.species))
+                    onGuide(GuideRoute(h?.id?.toString() ?: "0", name, decision.lat, decision.lon, decision.sensitive, decision.radiusM, scientific = o.species))
                 }) {
                     Icon(WgIcons.Nav, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                     Text(stringResource(if (decision.zone) R.string.carte_guide_zone else R.string.carte_guide))
