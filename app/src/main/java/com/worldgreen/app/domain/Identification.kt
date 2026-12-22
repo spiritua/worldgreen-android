@@ -3,6 +3,7 @@ package com.worldgreen.app.domain
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /* Règles pures de l'identification par photo (aucune dépendance Android : testées en JVM). */
 
@@ -30,11 +31,11 @@ object IdRules {
     const val MIN_SHOWN = 0.02f
 
     /**
-     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], près de
-     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 7 sur 10. Une plante absente du modèle
+     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], plus de
+     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 8 sur 10. Une plante absente du modèle
      * peut malgré tout obtenir un score élevé : jamais de certitude.
      */
-    const val LIKELY = 0.90f
+    const val LIKELY = 0.80f
     const val POSSIBLE = 0.50f
     /** Écart minimal avec le deuxième candidat pour dire « probable ». */
     const val MARGIN = 0.25f
@@ -60,10 +61,17 @@ object IdRules {
         return out
     }
 
-    /** Mélange de deux réponses : [first] (moins de classes, mêmes indices) compte pour [share], [all] pour le reste. */
-    fun blend(first: FloatArray, all: FloatArray, share: Float): FloatArray {
+    /**
+     * Combine la réponse d'Iris ([first], mêmes premiers indices) et celle de la tête réapprise ([all]). Iris compte pour
+     * [share] × (part que [all] donne aux espèces d'Iris) ^ [power] : il ne pèse presque rien quand la photo semble
+     * montrer une espèce qu'il ne connaît pas.
+     */
+    fun blend(first: FloatArray, all: FloatArray, share: Float, power: Float): FloatArray {
         require(first.size <= all.size && share in 0f..1f)
-        return FloatArray(all.size) { i -> (if (i < first.size) share * first[i] else 0f) + (1 - share) * all[i] }
+        var mass = 0f
+        for (i in first.indices) mass += all[i]
+        val a = share * mass.coerceIn(0f, 1f).pow(power)
+        return FloatArray(all.size) { i -> (if (i < first.size) a * first[i] else 0f) + (1 - a) * all[i] }
     }
 
     /** Moyenne des probabilités de plusieurs photos d'une même plante. */

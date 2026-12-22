@@ -30,9 +30,13 @@ class IdentificationTest {
     }
 
     @Test fun twoHeadsAreBlended() {
-        val p = IdRules.blend(floatArrayOf(.9f, .1f), floatArrayOf(.1f, .1f, .8f), .35f)
-        assertArrayEquals(floatArrayOf(.38f, .1f, .52f), p, 1e-5f)
-        assertEquals(1f, p.sum(), 1e-5f)
+        val iris = floatArrayOf(.9f, .1f)
+        // Tête réapprise sûre d'une espèce inconnue d'Iris : Iris ne pèse rien.
+        assertArrayEquals(floatArrayOf(0f, 0f, 1f), IdRules.blend(iris, floatArrayOf(0f, 0f, 1f), .6f, .3f), 1e-5f)
+        // Espèce connue d'Iris : il pèse sa part entière.
+        val p = IdRules.blend(iris, floatArrayOf(.5f, .5f, 0f), .6f, .3f)
+        assertArrayEquals(floatArrayOf(.74f, .26f, 0f), p, 1e-5f)
+        assertEquals(1f, IdRules.blend(iris, floatArrayOf(.2f, .3f, .5f), .6f, .3f).sum(), 1e-5f)
     }
 
     @Test fun fragileSpeciesAreNeverLikely() {
@@ -74,7 +78,7 @@ class IdentificationTest {
         val b = java.nio.ByteBuffer.wrap(File(dir, "tetes.bin").readBytes()).order(java.nio.ByteOrder.LITTLE_ENDIAN)
         assertEquals("WG2", String(ByteArray(3) { b.get(it) }))
         assertTrue(b.getFloat(4) in 0f..1f)
-        var pos = 8
+        var pos = 12
         val sizes = List(3) { val n = b.getInt(pos); val d = b.getInt(pos + 4); assertEquals(960, d); pos += 8 + n * 8 + n * d; n }
         assertEquals(b.capacity(), pos)
         assertEquals(1569, sizes[0]) // sorties d'origine d'Iris

@@ -49,12 +49,12 @@ class LocalClassifier(private val context: Context) {
         }
     }
 
-    /** Deux têtes « plantes » combinées : celle d'Iris, intacte ([irisShare] de la réponse), et celle réapprise sur toutes les espèces. */
+    /** Deux têtes « plantes » combinées : celle d'Iris, intacte, et celle réapprise sur toutes les espèces (voir IdRules.blend). */
     private class Model(
-        val net: Interpreter, val irisShare: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head,
+        val net: Interpreter, val irisShare: Float, val irisPower: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head,
         val plants: List<PlantClass>, val produce: List<ProduceClass>,
     ) {
-        fun plantProbabilities(f: FloatArray) = IdRules.blend(irisHead.probabilities(f), plantHead.probabilities(f), irisShare)
+        fun plantProbabilities(f: FloatArray) = IdRules.blend(irisHead.probabilities(f), plantHead.probabilities(f), irisShare, irisPower)
     }
 
     private val lock = Mutex()
@@ -68,7 +68,7 @@ class LocalClassifier(private val context: Context) {
         val b = ByteBuffer.wrap(a.open("$DIR/tetes.bin").use { it.readBytes() }).order(ByteOrder.LITTLE_ENDIAN)
         check(b.get() == 'W'.code.toByte() && b.get() == 'G'.code.toByte() && b.get() == '2'.code.toByte()) { "format de têtes inconnu" }
         b.get()
-        val share = b.float
+        val share = b.float; val power = b.float
         fun head(): Head {
             val n = b.int; val d = b.int
             val scale = FloatArray(n) { b.float }
@@ -80,7 +80,7 @@ class LocalClassifier(private val context: Context) {
         val produce = a.open("$DIR/aliments.tsv").bufferedReader().useLines { ClassTables.produce(it) }
         // Dernière sortie de chaque tête : « pas une plante » / « autre ».
         check(hi.classes < hp.classes && hp.classes == plants.size + 1 && hf.classes == produce.size + 1) { "classes et têtes incohérentes" }
-        return Model(net, share, hi, hp, hf, plants, produce)
+        return Model(net, share, power, hi, hp, hf, plants, produce)
     }
 
     /** Nombre d'espèces et de fruits / légumes que le modèle peut proposer (fiche « À propos »). */
