@@ -123,7 +123,10 @@ fun AddScreen(route: AddObservationRoute, dark: Boolean, onClose: () -> Unit, on
     BackHandler(onBack = back)
     Column(Modifier.fillMaxSize().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = back) { Icon(if (st.step == AddStep.RESULT) WgIcons.Close else WgIcons.Back, stringResource(R.string.cd_back)) }
+            // La recherche de l'étape 1 a déjà son bouton retour.
+            val searching = st.step == AddStep.PLANT && !st.loading && st.trouble == null && !st.forbidden && !st.unknown
+            if (searching) Spacer(Modifier.width(16.dp))
+            else IconButton(onClick = back) { Icon(if (st.step == AddStep.RESULT) WgIcons.Close else WgIcons.Back, stringResource(R.string.cd_back)) }
             Column(Modifier.weight(1f)) {
                 Text(stringResource(if (route.editId != null) R.string.communaute_edit_t else R.string.communaute_add_t), style = MaterialTheme.typography.titleLarge)
                 if (st.step != AddStep.RESULT) Muted(stringResource(R.string.communaute_step, st.step.ordinal + 1), small = true)
@@ -293,7 +296,7 @@ private fun ReviewStep(st: AddState, vm: AddViewModel, dark: Boolean) {
     val blurred = place.precision == Precision.BLURRED
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(WgIcons.Open, null, Modifier.size(24.dp), tint = CommunityColor); Spacer(Modifier.width(10.dp))
+            Icon(WgIcons.Open, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(10.dp))
             Text(stringResource(R.string.communaute_review_t), style = MaterialTheme.typography.headlineMedium)
         }
         Muted(stringResource(R.string.communaute_review_d))

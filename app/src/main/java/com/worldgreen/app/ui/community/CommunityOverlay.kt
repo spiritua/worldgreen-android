@@ -157,6 +157,7 @@ class PinOverlay(private val dp: Float, private val locked: Boolean, private val
         place?.let { p ->
             val x = f.x(p.lon); val y = f.y(p.lat); val r = max(f.px(p.radiusM, p.lat), 10 * dp)
             fill.color = CommunityColor.copy(alpha = .16f).toArgb(); cv.drawCircle(x, y, r, fill)
+            line.strokeWidth = 4 * dp; line.color = 0xCCFFFFFF.toInt(); cv.drawCircle(x, y, r, line)
             line.strokeWidth = 2 * dp; line.color = CommunityColor.toArgb(); cv.drawCircle(x, y, r, line)
         }
         if (locked && place?.precision == Precision.BLURRED) return

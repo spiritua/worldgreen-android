@@ -38,7 +38,7 @@ data class Focus(val lat: Double, val lon: Double, val zoom: Double, val n: Int 
 
 /** Zoom qui montre un cercle de [radiusM] mètres dans une petite carte. */
 fun zoomFor(radiusM: Double, lat: Double): Double =
-    (ln(EARTH_CIRCUMFERENCE_M * cos(Math.toRadians(lat)) / (radiusM.coerceAtLeast(60.0) * 2 * 256) * 150) / ln(2.0)).coerceIn(5.0, 17.0)
+    (ln(EARTH_CIRCUMFERENCE_M * cos(Math.toRadians(lat)) / (radiusM.coerceAtLeast(60.0) * 2 * 256) * 100) / ln(2.0)).coerceIn(5.0, 17.0)
 
 /** Petite carte osmdroid : choix de la position ([onMove]) ou simple aperçu de la zone publique ([onMove] null). */
 @Composable
