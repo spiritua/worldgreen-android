@@ -193,8 +193,10 @@ class PlantFilterRepository(
         val out = BitSet(l.index.size)
         val tokens = norm.split(' ').take(6)
         for (col in listOf("name", "syn")) {
-            l.db.rawQuery("SELECT docid FROM species_fts WHERE species_fts MATCH ?", arrayOf(tokens.joinToString(" ") { "$col:$it*" }))
-                .use { c -> while (c.moveToNext()) out.set(c.getInt(0)) }
+            runCatching {
+                l.db.rawQuery("SELECT docid FROM species_fts WHERE species_fts MATCH ?", arrayOf(tokens.joinToString(" ") { "$col:$it*" }))
+                    .use { c -> while (c.moveToNext()) out.set(c.getInt(0)) }
+            }.onFailure { Log.w(TAG, "recherche « $norm »", it) }
         }
         catalogue.hitsForNames(names.search(raw).map { it.scientific }).forEach { out.set(it.id.toInt()) }
         out

@@ -4,7 +4,7 @@ name: Tests unitaires
 on:
   workflow_dispatch:
   push:
-    branches: [main, filtres]
+    branches: [main]
     paths:
       - 'app/src/**/*.kt'
       - 'app/src/main/res/**'
