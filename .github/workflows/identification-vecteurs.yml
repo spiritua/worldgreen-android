@@ -1,0 +1,46 @@
+name: Modèle d'identification (vecteurs vers une branche de travail)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['.github/workflows/identification-vecteurs.yml']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+jobs:
+  old2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q numpy pillow ai-edge-litert flatbuffers && mkdir -p /tmp/wgml
+          python -u scripts/identification/produits.py old2
+      - run: |
+          cp /tmp/wgml/feat_old2.npz /tmp/wgml/meta_old2.json.gz /tmp/ && mkdir /tmp/r && cd /tmp/r && git init -q -b camera-ml-vec-old2
+          cp /tmp/feat_old2.npz /tmp/meta_old2.json.gz . && split -b 45m feat_old2.npz feat_old2.npz. && rm feat_old2.npz
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com && git add -A && git commit -qm vecteurs
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" camera-ml-vec-old2
+  faits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [plants, old, produce]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          fail-on-cache-miss: true
+          path: |
+            /tmp/wgml/feat_${{ matrix.lot }}.npz
+            /tmp/wgml/meta_${{ matrix.lot }}.json.gz
+          key: feat-${{ matrix.lot }}-${{ hashFiles('scripts/identification/features.py', 'scripts/identification/common.py', 'scripts/identification/produce.tsv') }}
+      - run: |
+          mkdir /tmp/r && cd /tmp/r && git init -q -b camera-ml-vec-${{ matrix.lot }} && cp /tmp/wgml/* .
+          for f in feat_*.npz; do split -b 45m $f $f. && rm $f; done
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com && git add -A && git commit -qm vecteurs
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" camera-ml-vec-${{ matrix.lot }}

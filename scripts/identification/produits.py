@@ -102,6 +102,19 @@ if __name__ == "__main__":
                 ph = commons(c, r[0], 120 if r[0] in few else 40); print(r[0], c, len(ph)); L += ph
         for p in L: p["split"] = "test" if F.h(p["by"]) % 4 == 0 else "train"
         save(lot, L, *polite(L, 100))
+    elif lot == "old2":  # rappel des espèces d'Iris : 36 photos par espèce, pour réapprendre la tête entière sans les oublier
+        F.GAP = 1.1; names = Names(); iris = json.load(open(os.path.join(W, "iris_model.json")))["species"].values(); L = []
+        for i, n in enumerate(iris):
+            a = names.accepted(n)
+            if not a: continue
+            try: ph = F.inat_photos(n, names, a, 40, created_d2="2026-09-30")
+            except Exception as e: print(n, repr(e)[:80]); continue
+            for p in ph: p["split"] = "holdout" if F.h(p["by"]) % 8 == 0 else "train"
+            L += ph
+            if i % 200 == 0: print(i, len(L), flush=True)
+        X = list(enumerate(L))
+        with mp.Pool(4) as p: R = p.map(F.work, [(X[k::4], k) for k in range(4)])
+        save(lot, L, [j for ok, _ in R for j in ok], [f for _, fs in R for f in fs])
     else:  # espèces rares
         import rares
         _c = rares.commons; L = rares.listing(Names()); save("rare", L, *polite(L, 130))
