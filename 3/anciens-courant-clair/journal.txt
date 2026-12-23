@@ -1,0 +1,28 @@
+5 s devant True pid  22.79 5.49 1.83 32/2634 4237
+10 s devant False pid  25.29 6.30 2.11 31/2825 4577
+15 s devant False pid  25.98 6.76 2.28 11/2832 4766
+20 s devant False pid  25.34 6.94 2.36 17/2840 4894
+25 s devant False pid  23.47 6.86 2.36 18/2894 5062
+30 s devant False pid  23.04 7.05 2.44 21/2941 5220
+35 s devant False pid  22.23 7.15 2.50 13/2929 5361
+40 s devant False pid  24.62 7.89 2.77 5/2895 5706
+45 s devant False pid  22.88 7.81 2.77 3/2842 5736
+50 s devant False pid  21.13 7.70 2.76 3/2790 5767
+55 s devant False pid  19.52 7.58 2.75 7/2799 5887
+60 s devant False pid  18.12 7.49 2.75 1/2782 5922
+== langue affichée 
+    Pixel Launcher isn't responding | Close app | Wait
+Pixel Launcher isn't responding | Close app | Wait
+INCIDENTS premier : 5
+   12-23 04:11:35.127  3837  3837 I Choreographer: Skipped 139 frames!  The application may be doing too much work on its main thread.
+   12-23 04:11:35.469  3837  3837 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3837 (.worldgreen.app), pid 3837 (.worldgreen.app)
+   12-23 04:11:36.266   522  4225 I am_crash: [522,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+   12-23 04:11:36.452   522  2564 I ActivityManager: Process com.worldgreen.app (pid 3837) has died: fg  TOP 
+   12-23 04:11:36.452   522  2564 I am_proc_died: [0,3837,com.worldgreen.app,0,2]
+INCIDENTS fin : 5
+   12-23 04:11:35.127  3837  3837 I Choreographer: Skipped 139 frames!  The application may be doing too much work on its main thread.
+   12-23 04:11:35.469  3837  3837 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3837 (.worldgreen.app), pid 3837 (.worldgreen.app)
+   12-23 04:11:36.266   522  4225 I am_crash: [522,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+   12-23 04:11:36.452   522  2564 I ActivityManager: Process com.worldgreen.app (pid 3837) has died: fg  TOP 
+   12-23 04:11:36.452   522  2564 I am_proc_died: [0,3837,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 0 · appli vivante : False
