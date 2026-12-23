@@ -1,0 +1,11 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 9 s
+ALERTE malus domestica ['Parties à éviter', 'Pépins : à ne pas croquer (ils libèrent du cyanure).', 'Chair : aliment courant.']
+ALERTE vigna unguiculata []
+ALERTE dioscorea bulbifera ['Attention : aliment à risque', 'Tubercules et bulbilles : toxiques pour le foie et les reins ; coma et décès possibles.']
+ALERTE EN mangue ['Parts to avoid · Avocado: pit: not recommended, even ground (stomach upset, choking, safety not established) ; Mango: fruit skin and sap: can cause a skin reaction (contact dermatitis) ; Pear: seeds: do not chew them (they release', 'Toxicity signal']
+ALERTE EN mangue ouverte ['Parts to avoid', 'Ripe flesh: common food.', 'Flesh: common food.']
+INCIDENTS fin : 0
+ÉTAPES MANQUÉES : 0 · appli vivante : True
