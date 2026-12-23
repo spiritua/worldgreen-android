@@ -12,6 +12,7 @@ Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/ident
 | `tronc.tflite` | tronc d'**Iris 9** (MobileNetV3-Large, float16, 960 valeurs en sortie), sans sa dernière couche |
 | `tetes.bin` | trois têtes linéaires sur 8 bits : Iris d'origine (1 569 sorties) ; toutes les espèces + « pas une plante » ; fruits et légumes + « autre » |
 | `plantes.tsv` | classe → nom accepté WCVP ; « ? » en 3e colonne = espèce « peu sûre », jamais annoncée « probable » |
+| `risques.tsv` | par espèce, part des observations du genre venant d'espèces absentes de l'appli (monde et six continents), d'après les comptages publics d'iNaturalist |
 | `filtre.bin` | filtre « plante / animal ou autre / champignon » : trois sorties linéaires en réels |
 | `aliments.tsv` | produit → espèce et fiche aliment (vide = pas de fiche fidèle) |
 | `modele.properties` | version, nombre d'espèces, présence de photos non commerciales |
@@ -55,7 +56,30 @@ Fruits et légumes, deux cadrages : 54,3 → 56,1 (798 photos de contrôle).
   Les auteurs ne figurent pas dans les métadonnées d'Open Images utilisées : retrouvables par identifiant.
 - LiteRT : Apache 2.0.
 
-## Fiabilité (lot final lu une seule fois, réglages figés avant : commit `4b6d0ec` de `camera-ml`)
+## Réponse à trois niveaux (règle actuelle de l'appli)
+
+1. **Espèce probable** : score ≥ 0,98, espèce non « peu sûre », et au plus 50 % des observations de son genre viennent d'espèces absentes de l'appli (`risques.tsv`, selon le continent).
+2. **Genre probable** (« sans doute un Cola, espèce à confirmer ») : somme des scores du genre ≥ 0,95.
+3. **Pas sûr** : les espèces les plus proches, sans rien affirmer. C'est toujours le cas des fruits et légumes, de Pl@ntNet et du premier résultat.
+
+Seuils choisis sur le lot de calage, figés (`cd0b5de` de `camera-ml`), puis lus **une fois** sur un troisième lot : 25 686 photos d'autres auteurs, 1 942 espèces connues.
+Détail : `niveaux_final.txt`. « Basse » : borne basse de l'intervalle à 95 %.
+
+| Photos | Lieu | Affirmé (espèce + genre) | Juste (basse) |
+|---|---|---|---|
+| Espèces connues (15 523) | non | 28,1 % (6,7 + 21,4) | **99,54 % (99,3)** |
+| | position | 34,7 % (10,3 + 24,4) | **99,54 % (99,3)** |
+| Plantes sauvages au hasard, absentes comprises (8 338) | non | 9,6 % | **91,3 % (89,1)** |
+| | position | 11,9 % | **92,0 % (90,2)** |
+| dont Afrique (486) | non | 9,7 % | 39 sur 47 (69,2) |
+
+72 % des plantes du tirage au hasard sont absentes de l'appli : c'est là que se trouvent presque toutes les erreurs. L'écran prévient qu'une espèce voisine absente peut ressembler.
+22 plantes africaines : 166 photos neuves seulement, dont 150 de karité et de néré ; 11 réponses affirmées justes sur 12, trop peu pour conclure.
+
+**Photos refusées** avec un conseil : trop floues (variance du laplacien < 12 sur l'image réduite à 160 px), trop sombres (luminance < 12), trop claires (> 235). Mesuré sur 2 400 photos
+dégradées exprès (`qualite.py`) : au-delà, le modèle avait raison au plus une fois sur dix ; aucune photo d'origine n'était refusée.
+
+## Fiabilité, étape précédente à un seul seuil (lot final lu une seule fois, réglages figés avant : commit `4b6d0ec` de `camera-ml`)
 
 20 799 photos iNaturalist depuis 2025, d'auteurs absents de tout apprentissage et de tout réglage ; lot de calage séparé (20 733 photos). Détail : `fiabilite.txt`.
 « Tout-venant » : plantes tirées au hasard sur six continents, espèces inconnues du modèle comprises. « Basse » : borne basse de l'intervalle à 95 %.
@@ -102,7 +126,7 @@ Autres mesures (`mesures.json`, `mesures_libre.json`) :
 - fruits et légumes (734 photos) : 55,3 / 78,2 % ; sur les seuls produits déjà connus (512) : 56,1 / 80,1 % contre 54,3 / 78,9 % ;
 - photos sans plante (600) : reconnues comme telles 65,5 fois sur 100 (version 1 : 77 sur un autre lot) ; 5 % reçoivent un score ≥ 0,8.
 
-Seuils : voir « Fiabilité ». 
+Seuils : voir « Réponse à trois niveaux ». 
 
 « Peu sûres » : moins de 25 photos d'apprentissage, ou moins de 5 photos de contrôle, ou moins de 25 % de bonnes premières réponses (`prudence.py`). Les deux derniers critères ont été
 ajoutés après lecture des mesures ; ils ne changent ni les scores ni le classement.
@@ -142,7 +166,7 @@ manioc (racine), taro, navet.
 ## Refaire le modèle
 
 `v2.py` (comptes, listes, vecteurs, licences) → `train2.py libre|essai` (têtes, mesures) → `export2.py` (fichiers de l'appli) → `prudence.py` (espèces peu sûres) → `zones.py` (lieu).
-`fiable.py` (lots de calage et final) → `filtre.py` → `fiable_final.py` (fiabilité). `produce_filter.py` : tri des photos de produits.
+`fiable.py` (lots de calage, final et banc 3) → `filtre.py` → `frequences.py`, `risques.py` → `niveaux_final.py` (trois niveaux). `produce_filter.py` : tri des photos de produits.
 Exécuté dans GitHub Actions sur la branche `camera-ml` ; vecteurs sur `camera-ml-vec-*` et `camera-ml-v2-*`, modèles sur `camera-ml-v2-modele-essai` et `camera-ml-v2-modele-libre`.
 Version 1 (comparaison des modèles publics, `evaluate.py`, `features.py`, `produits.py`, `train.py`, `export.py`) : voir l'historique de ce fichier.
 `plantnet_check.py` : essai ponctuel de la clé (workflow manuel).
