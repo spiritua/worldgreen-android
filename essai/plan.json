@@ -1,42 +1,14 @@
 [
 {
-"quoi": "lang_mixte",
-"conf": "sansfr-1"
-},
-{
-"quoi": "lang_mixte",
-"conf": "sansfr-2"
-},
-{
-"quoi": "lang_mixte",
-"conf": "avec-1"
-},
-{
-"quoi": "carte",
+"quoi": "loupe",
 "conf": "petit-sombre-1.3"
 },
 {
-"quoi": "profil",
-"conf": "courant-clair"
-},
-{
-"quoi": "avion",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "fiches",
-"conf": "courant-clair"
-},
-{
-"quoi": "fiches2",
-"conf": "courant-clair"
-},
-{
-"quoi": "soleil",
+"quoi": "loupe",
 "conf": "petit-clair"
 },
 {
-"quoi": "camera",
+"quoi": "loupe",
 "conf": "courant-clair"
 }
 ]

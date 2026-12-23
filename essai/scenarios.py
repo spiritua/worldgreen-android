@@ -125,6 +125,14 @@ def soleil():
                 else: tapxy(W*x, H*y)
                 time.sleep(2.5); b = bouton(); log('   tap', x, y, '→ bouton', b); b or shot(f'sans-{x}')
                 if b: shot(f'{nom}-{cote}'); break
+def loupe():
+    """La loupe reste visible quand la bannière arrive : premiers lancements et rotations."""
+    installe(); ko = 0
+    for i in range(6):
+        sh(f'pm clear {P}'); lance(); time.sleep(22); v = bool(find('^Rechercher —')); pub = bool(find('AdMob|Annonce')); ko += not v; log(f'LANCEMENT {i+1} loupe={v} pub={pub}'); v or shot(f'sans-loupe-{i}')
+    for i in range(5):
+        tourne(1); time.sleep(6); tourne(0); time.sleep(8); v = bool(find('^Rechercher —')); ko += not v; log(f'ROTATION {i+1} loupe={v}'); v or shot(f'rotation-{i}')
+    shot('fin'); log('LOUPE ABSENTE :', ko)
 def libre(x):   # tap sur une zone sans action (ligne « n espèces »)
     h = find('espèces ·'); tapxy(W*x, centre(h[0])[1] if h else H*.5)
 def retours():
