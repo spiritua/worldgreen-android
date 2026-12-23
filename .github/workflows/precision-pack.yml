@@ -18,7 +18,7 @@ jobs:
           pip install -q numpy pillow scipy scikit-learn; U="https://github.com/${{ github.repository }}"; mkdir -p /tmp/r /tmp/fia /tmp/out /tmp/w
           git clone -q --depth 1 -b precision-vec "$U" /tmp/vec; git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/r/mo; mkdir -p /tmp/r/prof; git clone -q --depth 1 -b camera-ml-prof "$U" /tmp/p; cp /tmp/p/textes.* /tmp/r/prof/
           git clone -q -b camera-ml-fiable "$U" /tmp/f; cd /tmp/f; for c in $(git log --format=%h); do for f in $(git ls-tree --name-only $c | grep '^fv_'); do [ -f /tmp/fia/$f ] || git show $c:$f > /tmp/fia/$f; done; done
-          cp /tmp/vec/tete_reglee.bin /tmp/out/tete.bin
+          cp /tmp/vec/tete_reglee.bin /tmp/out/tete.bin; cp $GITHUB_WORKSPACE/app/src/main/assets/identification/tetes.bin /tmp/r/mo/assets/tetes.bin
       - uses: actions/download-artifact@v4
         with: { pattern: 'noms-a-*', path: /tmp/noms, run-id: '51307700242', github-token: '${{ secrets.GITHUB_TOKEN }}' }
       - name: Assembler ou mesurer
