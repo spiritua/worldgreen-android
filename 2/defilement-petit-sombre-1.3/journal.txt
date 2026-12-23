@@ -1,0 +1,40 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 17 s
+BOUTON (628, 538) LOUPE [(576, 694, 688, 806)]
+== après droite 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Iboga. Toucher pour ouvrir la fiche, balayer pour changer de plante. | Bitter kola (petit cola) | Garcinia kola | Kinkéliba | Combretum micranthum | Iboga | Tabernanthe iboga | Iboga | Rechercher — glissez pour déplacer la loupe | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! | You've loaded a test ad from AdMob. Way to go! | developers.google.com | developers.google.com | developers.google.com | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== après droite 2 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Kinkéliba. Toucher pour ouvrir la fiche, balayer pour changer de plante. | Tabernanthe iboga | Kola (colatier) | Cola acuminata | Kinkéliba | Combretum micranthum | Kinkéliba | Rechercher — glissez pour déplacer la loupe | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! | You've loaded a test ad from AdMob. Way to go! | developers.google.com | developers.google.com | developers.google.com | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== après maintien 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Safoutier (prune, safou). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Prunier d'Afrique (pygeum) | Prunus africana | Safoutier (prune, safou) | Pachylobus edulis | Safoutier (prune, safou) | Rechercher — glissez pour déplacer la loupe | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! | You've loaded a test ad from AdMob. Way to go! | developers.google.com | developers.google.com | developers.google.com | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+après double tap, bouton : None
+après tap à gauche : None
+sur les autres écrans :
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Identifier', 'Basculer le mode sombre', 'Flash désactivé', 'Plante', 'Fruit ou légume', 'Historique', '1×', '2×', '4×', 'Cadrez une feuille, une fleur ou un fruit, net et bien éclairé', 'Choisir dans la galerie', 'Prendre la photo', "Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli.", 'Accueil', 'Identifier', 'Carte', 'Profil']
+ aliments None
+INTROUVABLE : ^(Plantes|Plants)$ 
+   écran : ['Identifier', 'Basculer le mode sombre', 'Flash désactivé', 'Plante', 'Fruit ou légume', 'Historique', '1×', '2×', '4×', 'Cadrez une feuille, une fleur ou un fruit, net et bien éclairé', 'Choisir dans la galerie', 'Prendre la photo', "Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli.", 'Accueil', 'Identifier', 'Carte', 'Profil']
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Identifier', 'Basculer le mode sombre', 'Flash désactivé', 'Plante', 'Fruit ou légume', 'Historique', '1×', '2×', '4×', 'Cadrez une feuille, une fleur ou un fruit, net et bien éclairé', 'Choisir dans la galerie', 'Prendre la photo', "Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli.", 'Accueil', 'Identifier', 'Carte', 'Profil']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Identifier', 'Basculer le mode sombre', 'Flash désactivé', 'Plante', 'Fruit ou légume', 'Historique', '1×', '2×', '4×', 'Cadrez une feuille, une fleur ou un fruit, net et bien éclairé', 'Choisir dans la galerie', 'Prendre la photo', "Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli.", 'Accueil', 'Identifier', 'Carte', 'Profil']
+FICHE INTROUVABLE mangifera indica Mangifera indica
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Identifier', 'Basculer le mode sombre', 'Flash désactivé', 'Plante', 'Fruit ou légume', 'Historique', '1×', '2×', '4×', 'Cadrez une feuille, une fleur ou un fruit, net et bien éclairé', 'Choisir dans la galerie', 'Prendre la photo', "Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli.", 'Accueil', 'Identifier', 'Carte', 'Profil']
+ recherche ouverte None
+ carte None
+ identifier None
+ profil None
+INCIDENTS fin : 8
+   12-23 03:08:36.735  4209  4209 I Choreographer: Skipped 280 frames!  The application may be doing too much work on its main thread.
+   12-23 03:08:38.515  7661  7661 I Choreographer: Skipped 188 frames!  The application may be doing too much work on its main thread.
+   12-23 03:08:39.745  4209  4251 I Choreographer: Skipped 146 frames!  The application may be doing too much work on its main thread.
+   12-23 03:08:40.340  4209  4209 I Choreographer: Skipped 215 frames!  The application may be doing too much work on its main thread.
+   12-23 03:08:40.617  7661  7661 I Choreographer: Skipped 125 frames!  The application may be doing too much work on its main thread.
+   12-23 03:08:45.084  7661  7661 I Choreographer: Skipped 180 frames!  The application may be doing too much work on its main thread.
+   12-23 03:10:17.046  4209  4300 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 03:10:17.729  4209  4209 I Choreographer: Skipped 143 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 5 · appli vivante : True
