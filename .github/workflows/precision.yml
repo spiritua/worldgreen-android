@@ -1,0 +1,48 @@
+name: Mode précision (modèle)
+on:
+  push:
+    branches: [precision]
+    paths: ['scripts/identification/precision/modele.trigger']
+permissions:
+  contents: read
+env:
+  WG_OUT: /tmp/out
+jobs:
+  modele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Outils
+        run: |
+          sudo swapoff -a; sudo rm -f /mnt/swapfile /swapfile; sudo fallocate -l 12G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile > /dev/null && sudo swapon /mnt/swapfile
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q open_clip_torch onnx onnxruntime onnxscript onnx-ir pillow litert-torch
+          pip list 2>/dev/null | grep -Ei 'torch|onnx|litert|clip'
+          mkdir -p /tmp/in /tmp/out && git fetch -q --depth 1 origin camera-ml-prof && git show FETCH_HEAD:liste.json.gz > /tmp/in/liste.json.gz
+      - run: python scripts/identification/precision/exporter.py modeles hf-hub:imageomics/bioclip-2 onnx
+      - run: python scripts/identification/precision/exporter.py modeles hf-hub:imageomics/bioclip-2 tflite 2>&1 | grep -v 'DONE\|START'
+      - run: ls -l /tmp/out && sha256sum /tmp/out/*.tflite /tmp/out/*.onnx
+      - run: python scripts/identification/precision/exporter.py fidelite hf-hub:imageomics/bioclip-2 /tmp/in/liste.json.gz 400
+      - run: python scripts/identification/precision/exporter.py bancs /tmp/out 1,4
+      - run: rm -f /tmp/out/fp32*
+      - uses: actions/upload-artifact@v4
+        with: { name: modeles, path: /tmp/out, retention-days: 5, compression-level: 0 }
+  arm:
+    needs: modele
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: modeles, path: /tmp/out }
+      - run: pip install -q numpy onnxruntime ai-edge-litert && pip list 2>/dev/null | grep -Ei 'onnx|litert'
+      - run: python scripts/identification/precision/exporter.py bancs /tmp/out 1,2,4
+      - name: Version de LiteRT de l'appli (1.4.1)
+        run: |
+          pip install -q ai-edge-litert==1.4.1 || pip download ai-edge-litert==1.4.1 --no-deps || true
+          pip list 2>/dev/null | grep -i litert; rm -f /tmp/out/*.onnx; python scripts/identification/precision/exporter.py bancs /tmp/out 1,2,4
