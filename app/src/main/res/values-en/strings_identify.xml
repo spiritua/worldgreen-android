@@ -24,12 +24,12 @@
     <string name="idn_new_photo">New identification</string>
     <string name="idn_add_photo">Add a photo</string>
     <string name="idn_add_photo_count">Add a photo (%1$d of %2$d)</string>
-    <string name="idn_likely">Likely identification</string>
-    <string name="idn_possible">Possible identification</string>
+    <string name="idn_likely">Likely species: compare</string>
+    <string name="idn_possible">Not sure: possible species</string>
     <string name="idn_possible_text">Several species look alike. A photo of another part helps decide.</string>
     <string name="idn_possible_text_produce">Several fruits or vegetables look alike. Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
     <string name="idn_others">It could also be: %1$s</string>
-    <string name="idn_uncertain">Uncertain identification</string>
+    <string name="idn_uncertain">Not sure: closest species</string>
     <string name="idn_uncertain_text_plant">Add a sharp photo of a flower or fruit, then of both sides of a leaf, with no other plant in the frame.</string>
     <string name="idn_uncertain_text_produce">Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
     <string name="idn_none">No reliable match</string>
@@ -111,4 +111,12 @@
         <item quantity="one">Show %1$d other possible plant</item>
         <item quantity="other">Show %1$d other possible plants</item>
     </plurals>
+    <string name="idn_genus">Probably a %1$s, species to be confirmed</string>
+    <string name="idn_genus_text">The genus is likely, not the species: other species of the genus look alike, and some are missing from the app. The closest one comes first.</string>
+    <string name="idn_flaw_blurred">Photo too blurred</string>
+    <string name="idn_flaw_blurred_text">Hold the phone still, a hand away from the plant, tap the leaf or flower on the screen to focus, then take the photo again.</string>
+    <string name="idn_flaw_dark">Photo too dark</string>
+    <string name="idn_flaw_dark_text">Take the photo again in daylight or with the flash, with the plant in the centre of the frame.</string>
+    <string name="idn_flaw_bright">Photo too bright</string>
+    <string name="idn_flaw_bright_text">Avoid backlight and flash at close range: move to the shade, with the plant in the centre of the frame.</string>
 </resources>

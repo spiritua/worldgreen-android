@@ -8,9 +8,12 @@ import android.graphics.BitmapFactory
 import android.os.SystemClock
 import android.util.Log
 import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.LevelThresholds
 import com.worldgreen.app.domain.PrecisionHead
 import com.worldgreen.app.domain.PrecisionInput
 import com.worldgreen.app.domain.PrecisionRules
+import com.worldgreen.app.domain.WideAnswer
+import com.worldgreen.app.domain.WideNames
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,16 +28,25 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.tensorflow.lite.Interpreter
 import java.io.File
+import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.channels.FileChannel
 import kotlin.math.min
+import kotlin.math.sqrt
 
 /** Pourquoi le grand modèle n'a pas répondu. */
 enum class PrecisionFailure { MEMORY, ENGINE }
 class PrecisionException(val reason: PrecisionFailure, cause: Throwable? = null) : Exception(reason.name, cause)
 
-/** [probabilities] : mêmes classes que le modèle embarqué, sans le lieu ; [kinds] : plante, animal ou autre, champignon. */
-class PrecisionReading(val probabilities: FloatArray, val kinds: FloatArray, val likely: Float, val photoMs: Long)
+/** [probabilities] : mêmes classes que le modèle embarqué, sans le lieu ; [kinds] : plante, animal ou autre, champignon ; [levels] : seuils de ce modèle. */
+class PreciseReading(
+    val probabilities: FloatArray, val kinds: FloatArray, val levels: LevelThresholds, val photoMs: Long,
+    private val vector: FloatArray, private val quick: FloatArray, private val names: WideNames,
+) {
+    /** Élargit la réponse ([known], lieu compris) à tout le catalogue. */
+    fun widen(known: FloatArray, place: Set<String>): WideAnswer = names.answer(vector, known, quick, place)
+}
 
 /** Second avis d'un grand modèle, sur le téléphone. L'écran Identifier n'en connaît que cette interface. */
 interface ClassifieurPrecision {
@@ -42,7 +54,7 @@ interface ClassifieurPrecision {
     val usable: Boolean
 
     /** [quick] : réponse du modèle embarqué pour chaque photo. Lève [PrecisionException] : on garde alors le résultat rapide. */
-    suspend fun read(photos: List<File>, quick: List<FloatArray>): PrecisionReading
+    suspend fun read(photos: List<File>, quick: List<FloatArray>): PreciseReading
 
     /** Libère la mémoire. */
     suspend fun close()
@@ -54,7 +66,7 @@ interface ClassifieurPrecision {
  * [IDLE_MS] sans analyse, quand l'écran se ferme ou quand l'appli passe à l'arrière-plan.
  */
 class PrecisionClassifier(private val context: Context, private val store: PrecisionStore) : ClassifieurPrecision {
-    private class Model(val net: Interpreter, val head: PrecisionHead)
+    private class Model(val net: Interpreter, val head: PrecisionHead, val names: WideNames)
 
     private val lock = Mutex()
     private var model: Model? = null
@@ -72,7 +84,7 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
 
     override val usable: Boolean get() = store.usable
 
-    override suspend fun read(photos: List<File>, quick: List<FloatArray>): PrecisionReading = withContext(Dispatchers.Default) {
+    override suspend fun read(photos: List<File>, quick: List<FloatArray>): PreciseReading = withContext(Dispatchers.Default) {
         require(photos.isNotEmpty() && photos.size == quick.size)
         lock.withLock {
             idle?.cancel()
@@ -91,9 +103,10 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
                     // Durées seules : ni photo, ni résultat.
                     Log.i(TAG, "analyse précise : $fresh photo(s), $photoMs ms par photo, chargement ${t1 - t0} ms")
                 }
-                PrecisionReading(
+                PreciseReading(
                     IdRules.average(z.zip(quick) { v, q -> m.head.probabilities(v, q) }),
-                    IdRules.average(z.map { m.head.kinds(it) }), m.head.likely, photoMs,
+                    IdRules.average(z.map { m.head.kinds(it) }), m.head.levels, photoMs,
+                    unit(IdRules.average(z)), IdRules.average(quick), m.names,
                 )
             } catch (e: CancellationException) { throw e } catch (e: PrecisionException) { throw e } catch (e: OutOfMemoryError) {
                 Log.w(TAG, "mémoire insuffisante"); free(); throw PrecisionException(PrecisionFailure.MEMORY, e)
@@ -109,10 +122,12 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
 
     private fun load(): Model {
         val head = PrecisionHead.parse(store.file(HEAD).readBytes())
+        val names = RandomAccessFile(store.file(NAMES), "r").use { WideNames(it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.length())) }
+        check(names.dim == head.dim) { "noms et tête incohérents" }
         val net = Interpreter(store.file(TOWER), Interpreter.Options().setNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4)))
         return try {
             check(net.getInputTensor(0).shape().contentEquals(intArrayOf(1, 3, PrecisionInput.SIDE, PrecisionInput.SIDE)) && net.getOutputTensor(0).shape().last() == head.dim) { "modèle inattendu" }
-            Model(net, head)
+            Model(net, head, names)
         } catch (e: Throwable) { net.close(); throw e }
     }
 
@@ -132,6 +147,9 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
         return out[0]
     }
 
+    /** Moyenne de plusieurs photos ramenée à une longueur de 1. */
+    private fun unit(v: FloatArray): FloatArray { var s = 0f; for (x in v) s += x * x; val n = sqrt(s); return FloatArray(v.size) { v[it] / n } }
+
     private fun free() {
         val m = model ?: return
         model = null
@@ -145,7 +163,7 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
 
     private companion object {
         const val TAG = "PrecisionClassifier"
-        const val TOWER = "tour.tflite"; const val HEAD = "tete.bin"
+        const val TOWER = "tour.tflite"; const val HEAD = "tete.bin"; const val NAMES = "noms.bin"
         const val IDLE_MS = 45_000L
     }
 }

@@ -24,12 +24,12 @@
     <string name="idn_new_photo">Nouvelle identification</string>
     <string name="idn_add_photo">Ajouter une photo</string>
     <string name="idn_add_photo_count">Ajouter une photo (%1$d sur %2$d)</string>
-    <string name="idn_likely">Identification probable</string>
-    <string name="idn_possible">Identification possible</string>
+    <string name="idn_likely">Espèce probable : à comparer</string>
+    <string name="idn_possible">Pas sûr : espèce possible</string>
     <string name="idn_possible_text">Plusieurs espèces se ressemblent. Une photo d\'une autre partie aide à trancher.</string>
     <string name="idn_possible_text_produce">Plusieurs fruits ou légumes se ressemblent. Reprenez la photo de près, avec un seul fruit ou légume entier, de jour.</string>
     <string name="idn_others">Ce peut être aussi : %1$s</string>
-    <string name="idn_uncertain">Identification incertaine</string>
+    <string name="idn_uncertain">Pas sûr : espèces les plus proches</string>
     <string name="idn_uncertain_text_plant">Ajoutez une photo nette d\'une fleur ou d\'un fruit, puis du dessus et du dessous d\'une feuille, sans autre plante dans le cadre.</string>
     <string name="idn_uncertain_text_produce">Reprenez la photo de près, avec un seul fruit ou légume entier, de jour.</string>
     <string name="idn_none">Aucune correspondance fiable</string>
@@ -111,4 +111,12 @@
         <item quantity="one">Voir %1$d autre plante possible</item>
         <item quantity="other">Voir %1$d autres plantes possibles</item>
     </plurals>
+    <string name="idn_genus">C\'est sans doute un %1$s, espèce à confirmer</string>
+    <string name="idn_genus_text">Le genre est probable, pas l\'espèce : d\'autres espèces du même genre se ressemblent, et certaines manquent dans l\'appli. La plus proche est en tête.</string>
+    <string name="idn_flaw_blurred">Photo trop floue</string>
+    <string name="idn_flaw_blurred_text">Tenez le téléphone immobile, à une main de la plante, touchez la feuille ou la fleur à l\'écran pour faire la mise au point, puis reprenez la photo.</string>
+    <string name="idn_flaw_dark">Photo trop sombre</string>
+    <string name="idn_flaw_dark_text">Reprenez la photo à la lumière du jour ou avec le flash, la plante au centre du cadre.</string>
+    <string name="idn_flaw_bright">Photo trop claire</string>
+    <string name="idn_flaw_bright_text">Évitez le contre-jour et le flash de trop près : placez-vous à l\'ombre, la plante au centre du cadre.</string>
 </resources>

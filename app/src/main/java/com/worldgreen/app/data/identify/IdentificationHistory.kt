@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
+import com.worldgreen.app.domain.AnswerLevel
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
 import kotlinx.coroutines.Dispatchers
@@ -22,8 +23,11 @@ import java.io.File
 
 @Serializable
 data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>, val nothingSeen: Boolean = false,
-    /** Mode précision : seuil « probable » du modèle qui a répondu ; null = modèle embarqué. */
-    val preciseLikely: Float? = null) {
+    /** Ce qui avait été affirmé (null : entrée ancienne, rien n'est affirmé). */
+    val level: AnswerLevel? = null, val genus: String? = null,
+    /** Le mode précision avait répondu. */
+    val precise: Boolean = false,
+) {
     val idMode: IdMode get() = runCatching { IdMode.valueOf(mode) }.getOrDefault(IdMode.PLANT)
     val idMethod: IdMethod get() = runCatching { IdMethod.valueOf(method) }.getOrDefault(IdMethod.ON_DEVICE)
 }

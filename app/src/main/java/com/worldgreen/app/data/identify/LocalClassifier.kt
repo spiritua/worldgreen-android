@@ -5,15 +5,23 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.SystemClock
 import android.util.Log
+import com.worldgreen.app.data.precision.PreciseReading
+import com.worldgreen.app.domain.AnswerLevel
+import com.worldgreen.app.domain.AnswerLevels
 import com.worldgreen.app.domain.ClassTables
+import com.worldgreen.app.domain.GenusRisk
 import com.worldgreen.app.domain.GeoPrior
 import com.worldgreen.app.domain.IdMode
 import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.LevelThresholds
+import com.worldgreen.app.domain.PhotoFlaw
+import com.worldgreen.app.domain.PhotoQuality
 import com.worldgreen.app.domain.PhotoView
 import com.worldgreen.app.domain.PhotoViews
 import com.worldgreen.app.domain.PlantClass
 import com.worldgreen.app.domain.ProduceClass
 import com.worldgreen.app.domain.Resample
+import com.worldgreen.app.domain.WideAnswer
 import com.worldgreen.app.domain.ZoneFit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -48,6 +56,13 @@ class LocalResult(
     val mushroom: Boolean = false,
     /** Réponse complète (toutes les classes, sans le lieu), photo par photo : point de départ du mode précision. */
     val byPhoto: List<FloatArray> = emptyList(),
+    /** Photos réellement lues, dans le même ordre (les photos inexploitables sont écartées). */
+    val read: List<File> = emptyList(),
+    /** Ce que le modèle peut affirmer (plantes seulement) : l'espèce, le genre [genus], ou rien. */
+    val level: AnswerLevel = AnswerLevel.UNSURE,
+    val genus: String? = null,
+    /** Aucune photo n'est exploitable : pas de proposition, un conseil à la place. */
+    val flaw: PhotoFlaw? = null,
 )
 
 /**
@@ -71,7 +86,7 @@ class LocalClassifier(private val context: Context) {
 
     /** Deux têtes « plantes » combinées : celle d'Iris, intacte, et celle réapprise sur toutes les espèces (voir IdRules.blend). */
     private class Model(
-        val net: Interpreter, val irisShare: Float, val irisPower: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head, val filter: Array<FloatArray>,
+        val net: Interpreter, val irisShare: Float, val irisPower: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head, val filter: Array<FloatArray>, val risk: GenusRisk,
         val plants: List<PlantClass>, val produce: List<ProduceClass>,
     ) {
         val byKey = HashMap<String, PlantClass>().apply { plants.forEach { putIfAbsent(it.key, it) } }
@@ -113,7 +128,8 @@ class LocalClassifier(private val context: Context) {
         val r = ByteBuffer.wrap(a.open("$DIR/filtre.bin").use { it.readBytes() }).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
         check(r.capacity() == 3 * (hp.dim + 1)) { "filtre incohérent" }
         val filter = Array(3) { FloatArray(hp.dim + 1).also { w -> r.get(w) } }
-        return Model(net, share, power, hi, hp, hf, filter, plants, produce)
+        val risk = a.open("$DIR/risques.tsv").bufferedReader().useLines { x -> a.open("$DIR/regions.tsv").bufferedReader().useLines { y -> GenusRisk.parse(x, y) } }
+        return Model(net, share, power, hi, hp, hf, filter, risk, plants, produce)
     }
 
     /** Nombre d'espèces et de fruits / légumes que le modèle peut proposer (fiche « À propos »). */
@@ -123,6 +139,8 @@ class LocalClassifier(private val context: Context) {
 
     /** Réponses du tronc déjà calculées pendant cette identification (fichier + cadrage) : ajouter une photo ne recalcule pas les autres. */
     private val seen = LinkedHashMap<String, FloatArray>()
+    /** Défaut relevé sur le centre de chaque photo. */
+    private val flaws = HashMap<String, PhotoFlaw>()
 
     /**
      * Analyse une ou plusieurs photos de la même plante : moyenne des cadrages, puis des photos, puis lieu éventuel. Émet un seul
@@ -137,19 +155,25 @@ class LocalClassifier(private val context: Context) {
             fun bitmap(i: Int) = open[i] ?: decode(photos[i]).also { open[i] = it }
             fun view(i: Int, v: PhotoView): FloatArray {
                 val key = photos[i].path + "|" + v
-                return seen[key] ?: features(m, bitmap(i), v).also { passes++; seen[key] = it }
+                return seen[key] ?: features(m, bitmap(i), v, photos[i].path).also { passes++; seen[key] = it }
             }
             try {
                 val centres = photos.indices.map { i -> currentCoroutineContext().ensureActive(); view(i, PhotoView.CENTRE) }
+                // Photos illisibles : écartées s'il en reste une bonne ; sinon, pas de réponse.
+                val good = photos.indices.filter { photos[it].path !in flaws }
+                if (good.isEmpty()) {
+                    emit(LocalResult(emptyList(), emptyList(), 0f, 0f, flaw = flaws[photos.last().path]))
+                    return@withLock
+                }
                 val views = photos.indices.map { i -> sizeOf(photos[i], open[i]).let { (w, h) -> PhotoViews.of(w, h, mode) } }
-                val left = photos.indices.sumOf { i -> views[i].count { (photos[i].path + "|" + it) !in seen } }
+                val left = good.sumOf { i -> views[i].count { (photos[i].path + "|" + it) !in seen } }
                 val spent = SystemClock.elapsedRealtime() - t0
                 if (left > 0 && passes > 0 && spent + spent / passes * left > PhotoViews.FIRST_RESULT_AFTER_MS)
-                    emit(result(m, centres.map { listOf(it) }, mode, place, prior, partial = true))
-                val all = photos.indices.map { i -> views[i].map { v -> currentCoroutineContext().ensureActive(); view(i, v) } }
+                    emit(result(m, good.map { listOf(centres[it]) }, mode, place, prior, partial = true))
+                val all = good.map { i -> views[i].map { v -> currentCoroutineContext().ensureActive(); view(i, v) } }
                 // Durée seule, pour les mesures : ni photo, ni résultat, ni lieu.
                 Log.i("LocalClassifier", "analyse : $passes passages en ${SystemClock.elapsedRealtime() - t0} ms, dont $spent ms pour le premier résultat")
-                emit(result(m, all, mode, place, prior, partial = false))
+                emit(result(m, all, mode, place, prior, partial = false, read = good.map { photos[it] }))
             } finally {
                 open.forEach { it?.recycle() }
                 while (seen.size > MAX_SEEN) seen.remove(seen.keys.first())
@@ -157,41 +181,50 @@ class LocalClassifier(private val context: Context) {
         }
     }.flowOn(Dispatchers.Default)
 
-    private fun result(m: Model, feats: List<List<FloatArray>>, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean): LocalResult {
+    private fun result(m: Model, feats: List<List<FloatArray>>, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean, read: List<File> = emptyList()): LocalResult {
         val byPhoto = feats.map { vs -> IdRules.average(vs.map { m.plantProbabilities(it) }) }
         val q = IdRules.average(feats.map { vs -> IdRules.average(vs.map { m.produceHead.probabilities(it) }) })
         val seenAs = IdRules.average(feats.map { m.filterProbabilities(IdRules.average(it)) })
-        return assemble(m, IdRules.average(byPhoto), seenAs, q, mode, place, prior, partial, byPhoto.map { m.merged(it) })
+        return assemble(m, IdRules.average(byPhoto), seenAs, q, mode, place, prior, partial, AnswerLevels.EMBEDDED, byPhoto.map { m.merged(it) }, read)
     }
 
     /** Même présentation (lieu, longueur de liste, plantes écartées) pour la réponse du mode précision, sur les mêmes classes. */
-    suspend fun rank(raw: FloatArray, seenAs: FloatArray, place: Set<String>, prior: () -> GeoPrior): LocalResult = withContext(Dispatchers.Default) {
+    suspend fun rank(r: PreciseReading, place: Set<String>, prior: () -> GeoPrior): LocalResult = withContext(Dispatchers.Default) {
         lock.withLock {
             val m = model ?: load().also { model = it }
-            require(raw.size == m.plants.size + 1) { "classes incohérentes" }
-            assemble(m, raw, seenAs, FloatArray(m.produce.size + 1), IdMode.PLANT, place, prior, partial = false, byPhoto = emptyList())
+            require(r.probabilities.size == m.plants.size + 1) { "classes incohérentes" }
+            assemble(m, r.probabilities, r.kinds, FloatArray(m.produce.size + 1), IdMode.PLANT, place, prior, partial = false, r.levels, wide = r::widen)
         }
     }
 
     private fun assemble(
-        m: Model, raw: FloatArray, seenAs: FloatArray, q: FloatArray, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean, byPhoto: List<FloatArray>,
+        m: Model, raw: FloatArray, seenAs: FloatArray, q: FloatArray, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean, levels: LevelThresholds,
+        byPhoto: List<FloatArray> = emptyList(), read: List<File> = emptyList(), wide: ((FloatArray, Set<String>) -> WideAnswer)? = null,
     ): LocalResult {
         // Fruits et légumes : vendus partout, le lieu ne dit rien.
         val geo = if (mode == IdMode.PLANT && place.isNotEmpty()) prior() else null
-        val p = geo?.apply(raw, place) { m.plants.getOrNull(it)?.key } ?: raw
+        val own = geo?.apply(raw, place) { m.plants.getOrNull(it)?.key } ?: raw
+        // Mode précision : une part de la réponse va aux espèces du catalogue que la tête n'a pas apprises, reconnues par leur nom.
+        val mixed = wide?.invoke(own, place)
+        val p = mixed?.known ?: own
+        val others = mixed?.others.orEmpty()
         val byKey = m.byKey
         fun best(x: FloatArray) = IdRules.best(x, IdRules.LONG_LIST) { i -> m.plants.getOrNull(i)?.key }.map { (k, s) -> byKey.getValue(k) to s }
-        val plants = best(p).let { l -> l.take(IdRules.listLength(l.map { it.second })) }
+        val plants = (best(p) + others.map { PlantClass(it.name, it.name, fragile = true) to it.score }).sortedByDescending { it.second }
+            .let { l -> l.take(IdRules.listLength(l.map { it.second })) }
+        val genus = AnswerLevels.topGenus(FloatArray(p.size + others.size) { i -> if (i < p.size) p[i] else others[i - p.size].score }) { i -> if (i < p.size) m.plants.getOrNull(i)?.key else others[i - p.size].name }
+        val top = plants.firstOrNull()
+        val level = if (partial || mode != IdMode.PLANT || top == null || genus == null || seenAs[0] <= 1 - IdRules.NOT_PLANT) AnswerLevel.UNSURE else
+            AnswerLevels.of(top.second, genus.second, m.risk.of(top.first.key, place), top.first.fragile, AnswerLevels.genusOf(top.first.key) == genus.first, levels)
         return LocalResult(
             plants = plants,
             produce = if (mode == IdMode.PRODUCE) IdRules.best(q, IdRules.SHOWN) { i -> m.produce.getOrNull(i) } else emptyList(),
             notPlant = 1 - seenAs[0],
             mushroom = seenAs[2] > seenAs[1],
             notProduce = q[m.produce.size],
-            outside = if (geo == null) emptySet() else plants.map { it.first.key }.filterTo(HashSet()) { geo.fit(it, place) == ZoneFit.OUTSIDE || geo.fit(it, place) == ZoneFit.NEARBY },
+            outside = if (geo == null) emptySet() else plants.map { it.first.key }.filterTo(HashSet()) { geo.fit(it, place) == ZoneFit.OUTSIDE || geo.fit(it, place) == ZoneFit.NEARBY } + others.filter { it.fit == ZoneFit.OUTSIDE || it.fit == ZoneFit.NEARBY }.map { it.name },
             setAside = if (geo == null) emptyList() else best(raw).filter { r -> plants.none { it.first == r.first && it.second >= IdRules.MIN_SHOWN } },
-            partial = partial,
-            byPhoto = byPhoto,
+            partial = partial, level = level, genus = genus?.first, byPhoto = byPhoto, read = read,
         )
     }
 
@@ -207,12 +240,13 @@ class LocalClassifier(private val context: Context) {
             ?: error("photo illisible")
     }
 
-    private fun features(m: Model, bmp: Bitmap, view: PhotoView): FloatArray {
+    private fun features(m: Model, bmp: Bitmap, view: PhotoView, path: String): FloatArray {
         val c = PhotoViews.square(view, bmp.width, bmp.height)
         val px = IntArray(c.size * c.size)
         bmp.getPixels(px, 0, c.size, c.left, c.top, c.size, c.size)
         if (view == PhotoView.MIRROR) PhotoViews.mirror(px, c.size)
         val x = Resample.iris(px, c.size)
+        if (view == PhotoView.CENTRE) PhotoQuality.flaw(x, 320)?.let { flaws[path] = it }
         val input = ByteBuffer.allocateDirect(x.size * 4).order(ByteOrder.nativeOrder())
         input.asFloatBuffer().put(x)
         val out = Array(1) { FloatArray(m.plantHead.dim) }
@@ -223,7 +257,7 @@ class LocalClassifier(private val context: Context) {
     /** Libère la mémoire quand l'écran se ferme ; rechargé au besoin. */
     suspend fun close() = lock.withLock {
         runCatching { model?.net?.close() }.onFailure { Log.w("LocalClassifier", "fermeture", it) }
-        model = null; seen.clear()
+        model = null; seen.clear(); flaws.clear()
     }
 
     private companion object { const val DIR = "identification"; const val MAX_SEEN = 25 }

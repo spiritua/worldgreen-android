@@ -23,7 +23,7 @@ class PrecisionTest {
     @Test fun embeddedManifestIsReadable() {
         val f = listOf(File("src/main/assets/precision/pack.tsv"), File("app/src/main/assets/precision/pack.tsv")).first { it.exists() }
         val m = f.useLines { PackManifest.parse(it) }
-        assertEquals(listOf("tour.tflite", "tete.bin"), m.files.map { it.name })
+        assertEquals(listOf("tour.tflite", "noms.bin", "tete.bin"), m.files.map { it.name })
         assertTrue(m.files.all { it.url.startsWith("https://github.com/spiritua/worldgreen-android/releases/download/") })
     }
 
@@ -52,8 +52,8 @@ class PrecisionTest {
     }
 
     private fun head(share: Float = 0f, t: Float = 1f): PrecisionHead {
-        val b = ByteBuffer.allocate(4 + 8 + 12 + 3 * 8 + 3 * 2 + 9 * 4).order(ByteOrder.LITTLE_ENDIAN)
-        b.put("WGP1".toByteArray()).putInt(3).putInt(2).putFloat(share).putFloat(t).putFloat(.97f)
+        val b = ByteBuffer.allocate(4 + 8 + 20 + 3 * 8 + 3 * 2 + 9 * 4).order(ByteOrder.LITTLE_ENDIAN)
+        b.put("WGP2".toByteArray()).putInt(3).putInt(2).putFloat(share).putFloat(t).putFloat(.97f).putFloat(.9f).putFloat(1f)
         repeat(3) { b.putFloat(.1f) }; b.putFloat(0f).putFloat(0f).putFloat(-1000f)
         b.put(byteArrayOf(10, 0, 0, 10, 0, 0))
         floatArrayOf(5f, 0f, 0f, 0f, 5f, 0f, 0f, 0f, 0f).forEach { b.putFloat(it) }
@@ -68,7 +68,7 @@ class PrecisionTest {
         // Le modèle embarqué pèse selon sa part ; la température adoucit.
         assertTrue(head(share = 1f).probabilities(floatArrayOf(1f, 0f), q)[1] > p[1])
         assertTrue(head(t = 3f).probabilities(floatArrayOf(1f, 0f), q)[0] < p[0])
-        assertEquals(.97f, head().likely); assertTrue(head().kinds(floatArrayOf(1f, 0f)).let { it[0] > .9f })
+        assertEquals(LevelThresholds(.97f, .9f, 1f), head().levels); assertTrue(head().kinds(floatArrayOf(1f, 0f)).let { it[0] > .9f })
     }
 
     @Test fun headRefusesDamagedFiles() {

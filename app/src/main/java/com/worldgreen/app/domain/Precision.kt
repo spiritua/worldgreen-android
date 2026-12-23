@@ -64,8 +64,8 @@ class PrecisionHead private constructor(
     val classes: Int, val dim: Int, private val scale: FloatArray, private val bias: FloatArray, private val weights: ByteArray,
     /** Poids du modèle embarqué dans la réponse, et température qui rend les scores honnêtes. */
     private val share: Float, private val temperature: Float,
-    /** Score à partir duquel « probable » tient sa promesse avec ce modèle. */
-    val likely: Float,
+    /** Seuils « espèce » et « genre » propres à ce modèle, choisis sur son lot de calage. */
+    val levels: LevelThresholds,
     private val filter: Array<FloatArray>,
 ) {
     /** Probabilités par classe ; [quick] : réponse du modèle embarqué pour la même photo. */
@@ -93,15 +93,15 @@ class PrecisionHead private constructor(
         /** Format écrit par scripts/identification/precision/tete.py. */
         fun parse(bytes: ByteArray): PrecisionHead {
             val b = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
-            check(String(ByteArray(4) { b.get() }, Charsets.US_ASCII) == "WGP1") { "format de tête inconnu" }
+            check(String(ByteArray(4) { b.get() }, Charsets.US_ASCII) == "WGP2") { "format de tête inconnu" }
             val n = b.int; val d = b.int
-            val share = b.float; val t = b.float; val likely = b.float
+            val share = b.float; val t = b.float; val levels = LevelThresholds(species = b.float, genus = b.float, risk = b.float)
             check(n in 2..100_000 && d in 1..4096 && t > 0) { "tête invalide" }
             val scale = FloatArray(n) { b.float }; val bias = FloatArray(n) { b.float }
             val w = ByteArray(n * d).also { b.get(it) }
             val filter = Array(3) { FloatArray(d + 1) { b.float } }
             check(!b.hasRemaining()) { "tête trop longue" }
-            return PrecisionHead(n, d, scale, bias, w, share, t, likely, filter)
+            return PrecisionHead(n, d, scale, bias, w, share, t, levels, filter)
         }
     }
 }
