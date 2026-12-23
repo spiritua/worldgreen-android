@@ -205,7 +205,7 @@ class MapViewModel(private val c: AppContainer, private val lang: String) : View
                 is GbifResult.Ok -> {
                     val (wide, close) = r.value
                     val list = nearbySpecies(wide.items + close?.items.orEmpty(), lat, lon, ctx)
-                    _nearby.update { it.copy(load = Load.READY, species = list, examined = wide.examined + (close?.examined ?: 0), total = wide.total) }
+                    _nearby.update { it.copy(load = Load.READY, species = list, examined = (wide.examined + (close?.examined ?: 0)).coerceAtMost(wide.total), total = wide.total) }
                 }
                 GbifResult.Offline -> _nearby.update { it.copy(load = Load.OFFLINE) }
                 GbifResult.Failed -> _nearby.update { it.copy(load = Load.FAILED) }
