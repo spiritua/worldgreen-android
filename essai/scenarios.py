@@ -111,6 +111,29 @@ def fiches2():
     if ouvre('mangue', '(?i)^mangue'): pages('aliment-mangue', 16, .55); back()
     if ouvre('epinard', '(?i)épinard'): pages('aliment-epinard', 14, .55)
 
+def raz():   # retour à un Accueil propre, sans gestes hasardeux
+    sh(f'am force-stop {P}'); lance(); time.sleep(12)
+def reste():
+    """Écrans pas encore vus : 3D, sources, aliments, comparer, classer, molécule, usage, riches en fer, espèce sans photo."""
+    depart()
+    if ouvre('moringa oleifera', 'Moringa oleifera'):
+        tap(K('m3d_open'), must=False); time.sleep(20); shot('3d'); say('3D'); swipe(.3, .4, .7, .4); time.sleep(3); shot('3d-tournee'); back(); time.sleep(2); shot('retour-3d')
+        for _ in range(3): swipe(.8, .47 if H > 2000 else .72, .2, .47 if H > 2000 else .72, 500)
+        tap(K('tab_sources'), must=False, wait=5); shot('sources'); say('sources')
+    raz()
+    if ouvre('quercetin', '(?i)^quercetin$'): time.sleep(10); pages('molecule', 3)
+    raz()
+    if ouvre('toux', 'Usages traditionnels'): time.sleep(4); pages('usage', 2)
+    raz()
+    if ouvre('riche en fer', 'Plantes riches en'): time.sleep(4); pages('riches', 2)
+    raz()
+    if ouvre('zamioculcas zamiifolia', 'Zamioculcas'): time.sleep(5); shot('zamioculcas')
+    raz()
+    if ouvre('dichapetalum gelonioides', 'Dichapetalum gelonioides'): time.sleep(8); shot('peu-connue')
+    raz(); tap(K('home_tab_foods')); time.sleep(3); shot('aliments')
+    tap(K('food_tool_compare')); time.sleep(3); shot('comparer'); say('comparer'); back(); time.sleep(1); tap(K('food_tool_rank')); time.sleep(3); shot('classer'); say('classer'); back()
+    if ouvre('mangue', '(?i)^mangue'): pages('mangue', 12, .5)
+    mem('fiche aliment')
 def bouton(): h = find('^Bouton de défilement'); return centre(h[0]) if h else None
 def soleil():
     """Double tap propre, puis taps isolés à plusieurs endroits."""
