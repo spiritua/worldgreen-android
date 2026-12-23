@@ -68,13 +68,14 @@ affiché sur la fiche, sous la grande photo et dans la section « Crédits photo
 3. En dernier recours seulement, pour une espèce sans aucune photo précalculée, la **fiche** (jamais les
    listes) interroge encore l'API iNaturalist puis Wikipédia (une requête à la fois, ≥ 1,1 s d'écart).
 
-### Aliments du catalogue (`scripts/build_aliments.py --thumbs`)
+### Aliments du catalogue (`scripts/aliments_fr/photos.txt`, `photos_credits.tsv`)
 
-Image principale libre de l'article Wikipédia anglais (`prop=pageimages`, `pilicense=free`, requêtes par
-50 titres) trouvée par le libellé anglais simplifié de l'aliment (colonne `wiki`), puis auteur et licence du
-fichier lus sur Commons (`extmetadata`) ; colonnes `photo_thumb`, `photo_url`, `photo_author`,
-`photo_license`, `photo_page` de la base. La photo illustre l'aliment ou la plante et peut montrer un autre
-état que la fiche (mention affichée).
+Liste blanche : un aliment n'a de photo que si une règle de `photos.txt` relie son nom à une image de Wikimedia
+Commons **regardée une à une** (fichiers, auteurs et licences dans `photos_credits.tsv`) ou à la photo embarquée
+d'une fiche vérifiée. Les images trouvées automatiquement (`build_aliments.py --thumbs`) ne servent plus et l'appli
+ne cherche plus de photo sur Wikipédia. Sans règle : illustration neutre. La photo montre l'aliment ou sa plante,
+parfois dans un autre état que la fiche. Colonnes `photo_thumb`, `photo_url`, `photo_author`, `photo_license`,
+`photo_page` de la base. Une photo n'est jamais un moyen d'identifier une plante ou un champignon à cueillir.
 
 Toutes les requêtes envoient le User-Agent `WorldGreen/1.0 (github.com/spiritua/worldgreen-android)`.
 
@@ -132,7 +133,7 @@ dans `app/src/main/assets/aliments_catalogue/` (`aliments.db.gz` + `aliments.pro
 - **Même aliment dans plusieurs tables** : regroupé à l'affichage (table `food_group`, liste `scripts/aliments_fr/regroupements.txt`,
   choisie à la main, même état seulement). Aucune valeur supprimée ni moyennée : la source se choisit sur la fiche, et les
   classements prennent les valeurs d'une seule table, indiquée sous le nom.
-- **Photos réutilisées** (`scripts/aliments_fr/photos.txt`, colonne `photo_from`) : seulement entre fiches du même aliment, crédits gardés.
+- **Photos** (`scripts/aliments_fr/photos.txt`) : images contrôlées à l'œil, les fiches d'un même aliment partagent la leur, crédits gardés.
 - Les 12 fiches enrichies (rédigées et vérifiées pour l'appli) restent en tête de la vue Aliments.
 
 Aucune donnée de nutrition, de chimie ou de médecine traditionnelle n'est déduite ni inventée pour les
