@@ -11,16 +11,12 @@ import kotlin.math.abs
 class IdentificationTest {
     /* ---------------------------------------------------------------- seuils */
 
-    @Test fun certaintyNeverOverstates() {
-        assertEquals(Certainty.NONE, IdRules.certainty(null, null))
-        assertEquals(Certainty.NONE, IdRules.certainty(.09f, .08f))
-        assertEquals(Certainty.UNCERTAIN, IdRules.certainty(.30f, .28f))
-        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.60f, .20f))
-        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.97f, .01f))
-        assertEquals(Certainty.LIKELY, IdRules.certainty(.985f, .01f))
-        assertEquals(Certainty.LIKELY, IdRules.certainty(.99f, null))
-        // Fruits et légumes, Pl@ntNet, premier résultat : jamais « probable ».
-        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.999f, null, likely = IdRules.NEVER_LIKELY))
+    @Test fun unsureAnswersNeverOverstate() {
+        assertEquals(Certainty.NONE, IdRules.unsure(null))
+        assertEquals(Certainty.NONE, IdRules.unsure(.09f))
+        assertEquals(Certainty.UNCERTAIN, IdRules.unsure(.30f))
+        assertEquals(Certainty.POSSIBLE, IdRules.unsure(.60f))
+        assertEquals(Certainty.POSSIBLE, IdRules.unsure(.999f)) // jamais « probable » sans passer par AnswerLevels
     }
 
     @Test fun listGrowsWithDoubt() {
@@ -51,7 +47,7 @@ class IdentificationTest {
     }
 
     @Test fun fragileSpeciesAreNeverLikely() {
-        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.99f, .01f, fragile = true))
+        assertEquals(AnswerLevel.GENUS, AnswerLevels.of(.99f, .995f, 0f, fragile = true, sameGenus = true, AnswerLevels.EMBEDDED))
         val c = ClassTables.plants(sequenceOf("Garcinia kola\t\t?", "Mangifera indica"))
         assertTrue(c[0].fragile && c[0].accepted == "Garcinia kola" && !c[1].fragile)
     }

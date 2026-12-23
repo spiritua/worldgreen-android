@@ -63,6 +63,7 @@ import com.worldgreen.app.domain.Certainty
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
 import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.PhotoFlaw
 import com.worldgreen.app.domain.PlantNetError
 import com.worldgreen.app.domain.PlantOrgan
 import com.worldgreen.app.domain.ToxLevel
@@ -131,9 +132,9 @@ internal fun ResultsPane(
             Text(pluralStringResource(R.plurals.idn_more, o.candidates.size - visible.size, o.candidates.size - visible.size))
         }
 
-        if (o.mode == IdMode.PLANT && !o.fromHistory && vm.plantNetAvailable) PlantNetPanel(ui, o, vm, canAdd)
+        if (o.mode == IdMode.PLANT && !o.fromHistory && vm.plantNetAvailable && o.flaw == null) PlantNetPanel(ui, o, vm, canAdd)
 
-        if (o.mode == IdMode.PLANT) NoMatch(strong = o.certainty == Certainty.NONE, onNewPlant)
+        if (o.mode == IdMode.PLANT && o.flaw == null) NoMatch(strong = o.certainty == Certainty.NONE, onNewPlant)
 
         if (canAdd && o.certainty == Certainty.LIKELY && !(o.mode == IdMode.PLANT && vm.plantNetAvailable)) {
             TextButton(onClick = vm::addPhoto) { Icon(WgIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.idn_add_photo)) }
@@ -222,7 +223,12 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean,
         Certainty.LIKELY -> R.string.idn_likely to R.string.idn_likely_known
         Certainty.POSSIBLE -> R.string.idn_possible to if (o.mode == IdMode.PLANT) R.string.idn_possible_text else R.string.idn_possible_text_produce
         Certainty.UNCERTAIN -> R.string.idn_uncertain to if (o.mode == IdMode.PLANT) R.string.idn_uncertain_text_plant else R.string.idn_uncertain_text_produce
-        Certainty.NONE -> if (o.mushroom) R.string.idn_mushroom to R.string.idn_mushroom_text else (if (o.nothingSeen) if (o.mode == IdMode.PLANT) R.string.idn_not_plant else R.string.idn_not_produce else R.string.idn_none) to
+        Certainty.GENUS -> R.string.idn_genus to R.string.idn_genus_text
+        Certainty.NONE -> if (o.flaw != null) when (o.flaw) {
+            PhotoFlaw.BLURRED -> R.string.idn_flaw_blurred to R.string.idn_flaw_blurred_text
+            PhotoFlaw.DARK -> R.string.idn_flaw_dark to R.string.idn_flaw_dark_text
+            PhotoFlaw.OVEREXPOSED -> R.string.idn_flaw_bright to R.string.idn_flaw_bright_text
+        } else if (o.mushroom) R.string.idn_mushroom to R.string.idn_mushroom_text else (if (o.nothingSeen) if (o.mode == IdMode.PLANT) R.string.idn_not_plant else R.string.idn_not_produce else R.string.idn_none) to
             if (o.mode == IdMode.PLANT) R.string.idn_uncertain_text_plant else R.string.idn_uncertain_text_produce
     }
     val doubt = o.certainty == Certainty.UNCERTAIN || o.certainty == Certainty.NONE
@@ -231,19 +237,19 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean,
     Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).background(bg, RoundedCornerShape(16.dp)).padding(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (doubt) { Icon(WgIcons.Info, null, Modifier.size(20.dp), tint = fg); Spacer(Modifier.width(8.dp)) }
-            Text(stringResource(title), color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+            Text(if (o.certainty == Certainty.GENUS) stringResource(title, o.genus.orEmpty()) else stringResource(title), color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
         }
         Text(stringResource(text), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
-        if (doubt && o.mode == IdMode.PLANT && !o.nothingSeen && !o.refining) Text(stringResource(R.string.idn_maybe_absent), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        if (doubt && o.mode == IdMode.PLANT && !o.nothingSeen && !o.refining && o.flaw == null) Text(stringResource(R.string.idn_maybe_absent), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
         // Les autres candidats sont plus bas dans la page : ils sont nommés dès ici tant que le premier n'est pas « probable ».
-        if (o.certainty == Certainty.POSSIBLE || o.certainty == Certainty.UNCERTAIN) {
+        if (o.certainty == Certainty.GENUS || o.certainty == Certainty.POSSIBLE || o.certainty == Certainty.UNCERTAIN) {
             val others = o.candidates.drop(1).take(3)
             if (others.isNotEmpty()) {
                 val list = others.map { it.title + " " + stringResource(R.string.idn_percent, percent(it.score)) }.joinToString(" · ")
                 Text(stringResource(R.string.idn_others, list), color = fg, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 6.dp))
             }
         }
-        if (secondPhoto && !o.refining && !o.nothingSeen && o.certainty != Certainty.LIKELY)
+        if (secondPhoto && !o.refining && !o.nothingSeen && o.flaw == null && o.certainty != Certainty.LIKELY)
             Text(stringResource(R.string.idn_second_photo), color = fg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
         if (canAdd && o.certainty != Certainty.LIKELY) {
             FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 10.dp)) {

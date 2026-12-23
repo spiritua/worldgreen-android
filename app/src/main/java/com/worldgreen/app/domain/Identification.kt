@@ -16,8 +16,8 @@ enum class PlantOrgan(val api: String) { AUTO("auto"), LEAF("leaf"), FLOWER("flo
 /** Où l'analyse a eu lieu. */
 enum class IdMethod { ON_DEVICE, PLANTNET }
 
-/** Confiance affichée : jamais « certain », une photo ne suffit pas à le dire. */
-enum class Certainty { LIKELY, POSSIBLE, UNCERTAIN, NONE }
+/** Confiance affichée : espèce probable, genre probable, puis « pas sûre » (trois degrés). Jamais « certain », une photo ne suffit pas à le dire. */
+enum class Certainty { LIKELY, GENUS, POSSIBLE, UNCERTAIN, NONE }
 
 /** Score d'une classe : indice dans la liste des classes et probabilité 0..1. */
 data class ClassScore(val index: Int, val score: Float)
@@ -35,24 +35,13 @@ object IdRules {
     /** Sous ce score, un candidat n'apprend rien : il n'est pas affiché, sauf dans la liste longue. */
     const val MIN_SHOWN = 0.02f
 
-    /**
-     * « Probable » : seuil fixé sur un lot de calage pour avoir raison 99 fois sur 100, puis vérifié une fois sur des photos jamais
-     * vues (scripts/identification/README.md). Cela ne vaut QUE si la plante fait partie des espèces connues du modèle : l'écran le
-     * dit. Une espèce absente du modèle peut malgré tout obtenir un score élevé.
-     */
-    const val LIKELY = 0.98f
-    /** Premier résultat, fruits et légumes, Pl@ntNet : trop peu mesurés pour tenir cette promesse, jamais « probable ». */
-    const val NEVER_LIKELY = 2f
     const val POSSIBLE = 0.50f
-    /** Écart minimal avec le deuxième candidat pour dire « probable ». */
-    const val MARGIN = 0.25f
     /** Sous ce score, aucun candidat n'est crédible. */
     const val NOTHING = 0.10f
 
-    /** [fragile] : l'espèce proposée a été apprise sur peu de photos ; on ne dit alors jamais « probable ». */
-    fun certainty(best: Float?, second: Float?, fragile: Boolean = false, likely: Float = LIKELY): Certainty = when {
+    /** Quand ni l'espèce ni le genre ne sont affirmés (voir [AnswerLevels]) : à quel point la première proposition est crédible. */
+    fun unsure(best: Float?): Certainty = when {
         best == null || best < NOTHING -> Certainty.NONE
-        !fragile && best >= likely && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
         best >= POSSIBLE -> Certainty.POSSIBLE
         else -> Certainty.UNCERTAIN
     }
