@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_title_parts">Parts to avoid</string>
+    <string name="sec_title_food">Warning: food with a known risk</string>
+    <string name="sec_title_general">Toxicity signal</string>
+    <string name="sec_unknown_part">Food plant. A source reports a toxicity signal without saying which part or dose. Details in the health section of the entry.</string>
+    <string name="sec_unknown_short">part not specified</string>
+    <string name="sec_animals">Animals: %1$s</string>
+    <string name="sec_source">Source: %1$s</string>
+    <string name="sec_id_note">“Common food” describes the species, not your photo: the identification may be wrong.</string>
+    <string name="sec_guard_note">Food plant: the source reports these uses without specifying the plant part or dose.</string>
+</resources>

@@ -108,7 +108,7 @@ private fun MedecineContent(f: MedFiche, modifier: Modifier) {
         Section(stringResource(R.string.mt_title), WgIcons.Med) {
             Disclaimer()
             Spacer(Modifier.size(10.dp))
-            Guards(f.guards, fr)
+            Guards(f.guards, fr, com.worldgreen.app.ui.securite.rememberPartRule(f.name) != null)
             Spacer(Modifier.size(10.dp))
             Research(f.research)
         }
@@ -140,7 +140,7 @@ private fun MedecineContent(f: MedFiche, modifier: Modifier) {
 }
 
 @Composable
-private fun Guards(guards: List<MedGuard>, fr: Boolean) {
+private fun Guards(guards: List<MedGuard>, fr: Boolean, food: Boolean) {
     val w = WgTheme.colors
     Column(
         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(12.dp)).padding(10.dp),
@@ -160,6 +160,7 @@ private fun Guards(guards: List<MedGuard>, fr: Boolean) {
             Text(stringResource(guardTitle(kind)), color = fg, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
             if (kind == 1) {
                 Text(stringResource(R.string.mt_guard_tox_note), color = fg.copy(alpha = .8f), style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic)
+                if (food) Text(stringResource(R.string.sec_guard_note), color = fg, style = MaterialTheme.typography.bodySmall)
                 // Signaux Duke : un libellé par ligne, avec pays et source.
                 list.forEach { g ->
                     val label = if (fr) g.textFr ?: g.text else g.text
