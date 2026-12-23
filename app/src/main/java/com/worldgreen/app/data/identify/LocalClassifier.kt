@@ -44,6 +44,8 @@ class LocalResult(
     val setAside: List<Pair<PlantClass, Float>> = emptyList(),
     /** Premier résultat, qui sera affiné. */
     val partial: Boolean = false,
+    /** La photo ressemble plutôt à un champignon : l'appli n'en identifie aucun. */
+    val mushroom: Boolean = false,
 )
 
 /**
@@ -67,10 +69,15 @@ class LocalClassifier(private val context: Context) {
 
     /** Deux têtes « plantes » combinées : celle d'Iris, intacte, et celle réapprise sur toutes les espèces (voir IdRules.blend). */
     private class Model(
-        val net: Interpreter, val irisShare: Float, val irisPower: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head,
+        val net: Interpreter, val irisShare: Float, val irisPower: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head, val filter: Array<FloatArray>,
         val plants: List<PlantClass>, val produce: List<ProduceClass>,
     ) {
         val byKey = HashMap<String, PlantClass>().apply { plants.forEach { putIfAbsent(it.key, it) } }
+        fun filterProbabilities(f: FloatArray) = IdRules.softmax(FloatArray(filter.size) { c ->
+            val w = filter[c]; var s = w[f.size]
+            for (i in f.indices) s += w[i] * f[i]
+            s
+        })
         fun plantProbabilities(f: FloatArray) = IdRules.blend(irisHead.probabilities(f), plantHead.probabilities(f), irisShare, irisPower)
     }
 
@@ -97,7 +104,11 @@ class LocalClassifier(private val context: Context) {
         val produce = a.open("$DIR/aliments.tsv").bufferedReader().useLines { ClassTables.produce(it) }
         // Dernière sortie de chaque tête : « pas une plante » / « autre ».
         check(hi.classes < hp.classes && hp.classes == plants.size + 1 && hf.classes == produce.size + 1) { "classes et têtes incohérentes" }
-        return Model(net, share, power, hi, hp, hf, plants, produce)
+        // Filtre « plante / animal ou autre / champignon » : poids puis biais de chaque sortie, en réels.
+        val r = ByteBuffer.wrap(a.open("$DIR/filtre.bin").use { it.readBytes() }).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
+        check(r.capacity() == 3 * (hp.dim + 1)) { "filtre incohérent" }
+        val filter = Array(3) { FloatArray(hp.dim + 1).also { w -> r.get(w) } }
+        return Model(net, share, power, hi, hp, hf, filter, plants, produce)
     }
 
     /** Nombre d'espèces et de fruits / légumes que le modèle peut proposer (fiche « À propos »). */
@@ -148,12 +159,14 @@ class LocalClassifier(private val context: Context) {
         val geo = if (mode == IdMode.PLANT && place.isNotEmpty()) prior() else null
         val p = geo?.apply(raw, place) { m.plants.getOrNull(it)?.key } ?: raw
         val byKey = m.byKey
-        fun best(x: FloatArray) = IdRules.best(x, IdRules.SHOWN) { i -> m.plants.getOrNull(i)?.key }.map { (k, s) -> byKey.getValue(k) to s }
-        val plants = best(p)
+        val seenAs = IdRules.average(feats.map { m.filterProbabilities(IdRules.average(it)) })
+        fun best(x: FloatArray) = IdRules.best(x, IdRules.LONG_LIST) { i -> m.plants.getOrNull(i)?.key }.map { (k, s) -> byKey.getValue(k) to s }
+        val plants = best(p).let { l -> l.take(IdRules.listLength(l.map { it.second })) }
         return LocalResult(
             plants = plants,
             produce = if (mode == IdMode.PRODUCE) IdRules.best(q, IdRules.SHOWN) { i -> m.produce.getOrNull(i) } else emptyList(),
-            notPlant = p[m.plants.size],
+            notPlant = 1 - seenAs[0],
+            mushroom = seenAs[2] > seenAs[1],
             notProduce = q[m.produce.size],
             outside = if (geo == null) emptySet() else plants.map { it.first.key }.filterTo(HashSet()) { geo.fit(it, place) == ZoneFit.OUTSIDE || geo.fit(it, place) == ZoneFit.NEARBY },
             setAside = if (geo == null) emptyList() else best(raw).filter { r -> plants.none { it.first == r.first && it.second >= IdRules.MIN_SHOWN } },

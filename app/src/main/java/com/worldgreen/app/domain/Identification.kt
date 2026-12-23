@@ -27,17 +27,22 @@ object IdRules {
     const val SHOWN = 5
     /** Pl@ntNet : 5 photos au plus par requête. */
     const val MAX_PHOTOS = 5
-    /** Sous ce score, un candidat n'apprend rien : il n'est pas affiché. */
+    /** Liste longue : on ajoute des espèces tant que les précédentes ne totalisent pas [LIST_MASS], [LONG_LIST] au plus. */
+    const val LONG_LIST = 12
+    const val LIST_MASS = 0.91f
+    /** Au-dessus, la photo est signalée comme ne montrant sans doute pas une plante. */
+    const val NOT_PLANT = 0.5f
+    /** Sous ce score, un candidat n'apprend rien : il n'est pas affiché, sauf dans la liste longue. */
     const val MIN_SHOWN = 0.02f
 
     /**
-     * Seuils choisis sur le lot de réglage (scripts/identification/README.md) : au-dessus de [LIKELY], environ 98 premières
-     * réponses sur 100 étaient justes ; au-dessus de [POSSIBLE], près de 9 sur 10. Une plante absente du modèle peut malgré
-     * tout obtenir un score élevé : jamais de certitude.
+     * « Probable » : seuil fixé sur un lot de calage pour avoir raison 99 fois sur 100, puis vérifié une fois sur des photos jamais
+     * vues (scripts/identification/README.md). Cela ne vaut QUE si la plante fait partie des espèces connues du modèle : l'écran le
+     * dit. Une espèce absente du modèle peut malgré tout obtenir un score élevé.
      */
-    const val LIKELY = 0.80f
-    /** Premier résultat (un seul cadrage), dont les scores sont moins prudents. */
-    const val LIKELY_FIRST = 0.90f
+    const val LIKELY = 0.98f
+    /** Premier résultat, fruits et légumes, Pl@ntNet : trop peu mesurés pour tenir cette promesse, jamais « probable ». */
+    const val NEVER_LIKELY = 2f
     const val POSSIBLE = 0.50f
     /** Écart minimal avec le deuxième candidat pour dire « probable ». */
     const val MARGIN = 0.25f
@@ -50,6 +55,13 @@ object IdRules {
         !fragile && best >= likely && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
         best >= POSSIBLE -> Certainty.POSSIBLE
         else -> Certainty.UNCERTAIN
+    }
+
+    /** Nombre de candidats à garder ([scores] décroissants). */
+    fun listLength(scores: List<Float>): Int {
+        var before = 0f; var n = 0
+        for (s in scores) { if (n >= LONG_LIST || (before > LIST_MASS && (n >= SHOWN || s < MIN_SHOWN))) break; before += s; n++ }
+        return n
     }
 
     fun softmax(logits: FloatArray, temperature: Float = 1f): FloatArray {
