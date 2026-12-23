@@ -1,0 +1,31 @@
+== controle
+Aframomum melegueta          1/2 (1) 1/2 (1) | 1/2 (1) 2/2 (16) |
+Alstonia boonei              3/13 (5) 7/13 (25) | 4/13 (9) 9/13 (39) |
+Cola acuminata               0/3 (0) 1/3 (1) | 0/3 (0) 1/3 (1) |
+Cola nitida                  4/7 (18) 5/7 (29) | 4/7 (18) 4/7 (18) |
+Combretum micranthum         8/17 (23) 11/17 (38) | 9/17 (28) 14/17 (57) |
+Garcinia kola                3/9 (7) 4/9 (14) | 3/9 (7) 4/9 (14) |
+Gnetum africanum             0/1 (0) 0/1 (0) | 0/1 (0) 0/1 (0) |
+Gymnanthemum amygdalinum     17/19 (67) 19/19 (82) | 18/19 (74) 19/19 (82) |
+Irvingia gabonensis          0/9 (0) 0/9 (0) | 0/9 (0) 8/9 (52) |
+Milicia excelsa              4/9 (14) 6/9 (30) | 4/9 (14) 6/9 (30) |
+Pachylobus edulis            0/3 (0) 2/3 (9) | 0/3 (0) 2/3 (9) |
+Prunus africana              8/8 (63) 8/8 (63) | 8/8 (63) 8/8 (63) |
+Ricinodendron heudelotii     5/8 (24) 6/8 (35) | 5/8 (24) 7/8 (47) |
+Xylopia aethiopica           12/16 (48) 16/16 (79) | 13/16 (54) 16/16 (79) |
+TOUTES                       65/124 (43) 86/124 (60) | 69/124 (46) 100/124 (73) |
+== mesure
+Combretum micranthum         7/12 (28) 10/12 (52) | 10/12 (52) 11/12 (62) |
+Gymnanthemum amygdalinum     25/28 (72) 27/28 (82) | 26/28 (76) 27/28 (82) |
+Milicia excelsa              1/2 (1) 2/2 (16) | 1/2 (1) 2/2 (16) |
+Prunus africana              8/22 (17) 17/22 (55) | 8/22 (17) 17/22 (55) |
+Tabernanthe iboga            1/2 (1) 2/2 (16) | 2/2 (16) 2/2 (16) |
+Xylopia aethiopica           3/3 (29) 3/3 (29) | 3/3 (29) 3/3 (29) |
+TOUTES                       45/69 (53) 61/69 (78) | 50/69 (60) 62/69 (80) |
+== iboga
+Tabernanthe iboga            7/9 (40) 7/9 (40) | 7/9 (40) 7/9 (40) |
+TOUTES                       7/9 (40) 7/9 (40) | 7/9 (40) 7/9 (40) |
+avant connues 1re 90.81 5p 98.14 | espèce 4376/4409 (99) | affirmé 77.4% 8755/8810 (99) = 99.38
+avant tout-venant 1re 24.19 5p 25.43 | espèce 970/987 (97) | affirmé 30.5% 2212/2256 (97) = 98.05
+après connues 1re 90.73 5p 98.18 | espèce 4386/4420 (99) | affirmé 77.4% 8755/8809 (99) = 99.39
+après tout-venant 1re 24.19 5p 25.46 | espèce 974/990 (97) | affirmé 30.4% 2207/2252 (97) = 98.00
