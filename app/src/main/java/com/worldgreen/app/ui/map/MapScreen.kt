@@ -234,7 +234,7 @@ fun MapScreen(
                     RoundButton(WgIcons.Gps, stringResource(R.string.carte_near)) { if (hasLocation(context)) aroundMe() else askWhy = true }
                 }
                 Spacer(Modifier.size(8.dp))
-                MapPanel(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp).heightIn(max = if (mapHeight == 0) Dp.Infinity else mapDp * (if (!compact) .58f else if (nearby.active) .64f else .4f))) {
+                MapPanel(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp).heightIn(max = if (mapHeight == 0) Dp.Infinity else mapDp * (if (!compact) .58f else if (nearby.active) .57f else .4f))) {
                     val pb = issue
                     when {
                         pb != null -> Box(Modifier.verticalScroll(rememberScrollState())) { IssueCard(
