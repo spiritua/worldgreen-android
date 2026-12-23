@@ -1,98 +1,30 @@
 [
 {
-"quoi": "demarrage",
+"quoi": "relances",
 "conf": "courant-clair"
 },
 {
-"quoi": "accueil",
-"conf": "courant-clair"
-},
-{
-"quoi": "accueil",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "fiches",
-"conf": "courant-clair"
-},
-{
-"quoi": "fiches",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "fiches2",
-"conf": "courant-clair"
-},
-{
-"quoi": "fiches2",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "defilement",
-"conf": "courant-clair"
-},
-{
-"quoi": "defilement",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "filtres",
-"conf": "courant-clair"
-},
-{
-"quoi": "filtres",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "carte",
-"conf": "courant-clair"
-},
-{
-"quoi": "carte",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "camera",
-"conf": "courant-clair"
-},
-{
-"quoi": "camera",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "profil",
-"conf": "courant-clair"
-},
-{
-"quoi": "profil",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "avion",
-"conf": "courant-clair"
-},
-{
-"quoi": "avion",
+"quoi": "relances",
 "conf": "petit-sombre-1.3"
 },
 {
 "quoi": "anciens",
-"conf": "courant-clair"
+"conf": "essai-1"
 },
 {
-"quoi": "lang_mixte",
-"conf": "courant-clair"
+"quoi": "anciens",
+"conf": "essai-2"
+},
+{
+"quoi": "anciens",
+"conf": "essai-3"
+},
+{
+"quoi": "anciens",
+"conf": "essai-4"
 },
 {
 "quoi": "retours",
-"conf": "courant-clair"
-},
-{
-"quoi": "demarrage",
 "conf": "petit-sombre-1.3"
-},
-{
-"quoi": "accueil",
-"conf": "petit-clair"
 }
 ]

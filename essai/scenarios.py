@@ -38,6 +38,15 @@ def anciens():
     for i in range(12): time.sleep(5); log(5*(i+1), 's devant', devant(), 'pid', pid(), sh('cat /proc/loadavg').strip())
     shot('apres-60s'); log(say('langue affichée')[:200]); incidents('premier')
 
+def relances():
+    """Écran recréé (rotation, langue, thème) pendant les premières secondes : la bannière est détruite pendant l'ouverture de sa WebView."""
+    installe(); lance(); pret(); time.sleep(10); incidents('avant'); adb('logcat', '-c'); ko = 0
+    for i in range(16):
+        sh(f'am force-stop {P}'); sh(f'settings put system accelerometer_rotation 0; settings put system user_rotation 0'); time.sleep(1); sh(f'am start -n {P}/.MainActivity'); d = [.6, 1.2, 1.8, 2.4, 3, 3.6, 4.5, 6][i % 8]; time.sleep(d)
+        if i < 8: sh('settings put system user_rotation 1')
+        else: sh(f'cmd locale set-app-locales {P} --locales ' + ('en' if i % 2 else 'fr'))
+        time.sleep(9); ok = bool(pid()); ko += not ok; log(f'RELANCE {i+1} après {d} s :', 'vivante' if ok else 'FERMÉE')
+    log('RELANCES RATÉES :', ko); sh('settings put system user_rotation 0'); incidents('relances')
 def lang_mixte():
     """Téléphone réglé en français PUIS anglais ; puis téléphone en anglais avec français choisi dans l'appli."""
     depart('fr-FR,en-US'); shot('telephone-fr-en'); log('LOCALES', sh('settings get system system_locales')); say('téléphone fr,en')

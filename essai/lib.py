@@ -92,7 +92,9 @@ def incidents(t=''):
     l = adb('logcat', '-d', '-b', 'all', t=90)
     k = [x for x in l.splitlines() if re.search(r'FATAL EXCEPTION|ANR in com\.worldgreen|am_anr.*worldgreen|am_crash.*worldgreen|am_proc_died.*worldgreen|am_kill.*worldgreen|Fatal signal|Force finishing.*worldgreen|has died.*worldgreen|worldgreen.*has died|Skipped \d{3,} frames|Not showing ANR|Killing .*worldgreen', x)]
     log(f'INCIDENTS {t} :', len(k)); [log('  ', x[:260]) for x in k[:40]]
-    open(f'{OUT}/logcat-{t or "fin"}.txt', 'w').write('\n'.join(x for x in l.splitlines() if re.search(r'worldgreen|AndroidRuntime|ANR|WorldGreen|ActivityManager|am_|Choreographer', x))[-900000:])
+    open(f'{OUT}/logcat-{t or "fin"}.txt', 'w').write('\n'.join(x for x in l.splitlines() if re.search(r'worldgreen|AndroidRuntime|ANR|WorldGreen|ActivityManager|am_|Choreographer| DEBUG |chromium|cr_|FATAL|libc ', x))[-900000:])
+    if any('Fatal signal' in x for x in k):
+        adb('root'); time.sleep(3); open(f'{OUT}/tombstone-{t}.txt', 'w').write(sh('for f in /data/tombstones/tombstone_*; do case $f in *.pb) ;; *) head -c 14000 $f; echo; echo =====; esac; done')[:60000])
     return k
 def regle():
     """Taille d'écran, police, thème et langue selon CONF."""
