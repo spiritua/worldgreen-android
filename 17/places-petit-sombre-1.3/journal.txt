@@ -1,0 +1,38 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 26 s
+PLACE plantes-0 entier (560, 470, 696, 606) libre
+PLACE plantes-1 entier (560, 406, 696, 542) libre
+PLACE plantes-2 rangé (694, 486, 720, 590) libre
+PLACE aliments-0 rangé (694, 486, 720, 590) libre
+PLACE aliments-1 rangé (694, 486, 720, 590) libre
+PLACE fiche-0 rangé (694, 470, 720, 574) CHEVAUCHE [('Photo : (c) adolc004, some rights reserv', (12, 422, 708, 556))]
+PLACE fiche-1 entier (560, 470, 696, 606) libre
+PLACE fiche-2 pas de bouton
+PLACE fiche-3 pas de bouton
+PLACE moringa-0 entier (560, 518, 696, 654) libre
+PLACE moringa-1 entier (560, 534, 696, 670) libre
+PLACE moringa-2 rangé (694, 486, 720, 590) libre
+PLACE moringa-3 entier (560, 470, 696, 606) libre
+PLACE moringa-4 entier (560, 566, 696, 702) libre
+PLACE filtres-0 rangé (694, 614, 720, 718) libre
+PLACE filtres-1 rangé (694, 614, 720, 718) libre
+carte : introuvable zzz ['Carte', 'Basculer le mode sombre', 'Retour', 'zzz', 'Effacer', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Aucune plante ne correspond.', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+PLACE recherche-carte entier (560, 486, 696, 622) libre
+BOUTON (628, 538)
+sorti (628, 538)
+rentré (628, 538)
+INCIDENTS fin : 11
+   12-23 09:27:37.681  3084  3137 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:44.561  6830  6830 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:30:07.335  2893  4260 I ActivityManager: Killing 6830:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8921
+   12-23 09:30:07.335  2893  4260 I am_kill : [0,6830,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8921]
+   12-23 09:31:25.271  2893  4245 I ActivityManager: Killing 8933:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9454
+   12-23 09:31:25.271  2893  4245 I am_kill : [0,8933,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9454]
+   12-23 09:32:04.414  2893  3257 I ActivityManager: Killing 9467:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9696
+   12-23 09:32:04.414  2893  3257 I am_kill : [0,9467,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9696]
+   12-23 09:32:09.913  9709  9709 I Choreographer: Skipped 107 frames!  The application may be doing too much work on its main thread.
+   12-23 09:32:54.216  2893  3257 I ActivityManager: Killing 9709:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10040
+   12-23 09:32:54.216  2893  3257 I am_kill : [0,9709,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10040]
+ÉTAPES MANQUÉES : 0 · appli vivante : True
