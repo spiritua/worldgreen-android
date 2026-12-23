@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
+import com.worldgreen.app.domain.AnswerLevel
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +22,10 @@ import java.io.File
 @Serializable data class SavedCandidate(val name: String, val score: Float, val common: String? = null, val produce: Boolean = false, val fragile: Boolean = false)
 
 @Serializable
-data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>, val nothingSeen: Boolean = false) {
+data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>, val nothingSeen: Boolean = false,
+    /** Ce qui avait été affirmé (null : entrée ancienne, rien n'est affirmé). */
+    val level: AnswerLevel? = null, val genus: String? = null,
+) {
     val idMode: IdMode get() = runCatching { IdMode.valueOf(mode) }.getOrDefault(IdMode.PLANT)
     val idMethod: IdMethod get() = runCatching { IdMethod.valueOf(method) }.getOrDefault(IdMethod.ON_DEVICE)
 }

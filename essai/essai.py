@@ -47,6 +47,9 @@ I = "https://inaturalist-open-data.s3.amazonaws.com/photos/"; O = "https://open-
 IMG = dict(gloriosa=I+"775871646/large.jpg", moringa=I+"763822327/large.jpg", mangue=O+"validation/521d40004c99ac64.jpg", papaye=O+"validation/6a31b50e248ad2ec.jpg", nerium=I+"775478461/large.jpg", champignon=I+"462314170/medium.jpeg")
 os.makedirs('/tmp/img', exist_ok=True)
 for k, u in IMG.items(): open(f'/tmp/img/{k}.jpg', 'wb').write(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'WorldGreen/1.0'}), timeout=60).read())
+from PIL import Image, ImageFilter
+_g = Image.open('/tmp/img/gloriosa.jpg').convert('RGB'); _g.filter(ImageFilter.GaussianBlur(min(_g.size) / 320 * 6)).save('/tmp/img/flou.jpg'); _g.point(lambda v: int(v * .06)).save('/tmp/img/noir.jpg')
+IMG['flou'] = IMG['noir'] = ''
 # Réponse attendue : même modèle, calculé en Python.
 sys.path.insert(0, 'essai')
 import attendu
@@ -89,6 +92,7 @@ shot('camera-lieu'); pick('moringa'); shot('moringa-cameroun'); say('APPLI morin
 lieu(None, K('idn_place_use_position')); time.sleep(4); shot('moringa-position'); say('APPLI moringa, position (Douala simulé)')
 lieu(None, K('idn_place_none')); say('APPLI moringa, sans lieu'); [adb('shell', 'input', 'swipe', '540', '1900', '540', '700', '300') for _ in range(2)]; tap('^(Voir |Show )', must=False, wait=6); shot('liste-longue'); say('liste longue'); [adb('shell', 'input', 'swipe', '540', '700', '540', '1900', '200') for _ in range(5)]
 tap(K('idn_add_photo'), must=False, wait=5); time.sleep(3); pick('gloriosa'); shot('deux-photos'); say('deux photos'); retour()
+for k in ('flou', 'noir'): pick(k); shot(k); say('APPLI ' + k); retour()
 pick('champignon'); shot('champignon'); say('APPLI champignon'); retour()
 tap(K('idn_mode_produce')); pick('mangue'); shot('mangue'); say('APPLI mangue'); retour()
 pick('papaye'); say('APPLI papaye'); adb('shell', 'cmd', 'uimode', 'night', 'yes'); time.sleep(4); shot('papaye-nuit'); retour()
