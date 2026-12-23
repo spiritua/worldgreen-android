@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Mode précision (ui/precision). -->
 <resources>
-    <string name="prc_title">Mode précision</string>
-    <string name="prc_text">Un modèle plus grand vérifie le résultat rapide et se trompe nettement moins. Il se télécharge une fois, puis fonctionne sans réseau. Vos photos restent sur le téléphone.</string>
+    <string name="prc_title">Mode précision (à l\'essai)</string>
+    <string name="prc_text">Un modèle plus grand vérifie le résultat rapide et se trompe moins souvent. Il se télécharge une fois, puis fonctionne sans réseau. Vos photos restent sur le téléphone.</string>
     <string name="prc_mb">%1$d\u00A0Mo</string>
-    <string name="prc_size">Facultatif. Place nécessaire\u00A0: %1$s. Wi-Fi conseillé.</string>
+    <string name="prc_size">Facultatif, à l\'essai. Place nécessaire\u00A0: %1$s. Wi-Fi conseillé.</string>
     <string name="prc_install">Installer (%1$s)</string>
     <string name="prc_resume">Reprendre (%1$s sur %2$s)</string>
     <string name="prc_abandon">Effacer le début du téléchargement</string>

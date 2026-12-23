@@ -113,4 +113,12 @@ def mesurer(cal):
         for n, q in (("connues", c), ("plantes au hasard", v), ("sans plante", s_)): E, Ge = q & D_["E"], q & D_["G"]; print(f"  affirmé, {n:18s} espèce {100 * E.sum() / q.sum():.1f} % juste {part((D_['r1'] & E).sum(), E.sum())} | genre {100 * Ge.sum() / q.sum():.1f} % juste {part((D_['gok'] & Ge).sum(), Ge.sum())}")
 
 
-if __name__ == "__main__": construire(*ARG[1:]) if ARG[0] == "construire" else mesurer(False)
+def seuils():
+    """Calage seulement : justesse des réponses « genre » selon le seuil (« espèce » au seuil figé)."""
+    W_ = lire_noms(f"{P_}/noms.bin"); r = open(f"{P_}/tete2.bin", "rb").read(); se = struct.unpack_from("<fff", r, 20); open("/tmp/t1.bin", "wb").write(b"WGP1" + r[4:20] + struct.pack("<f", 0) + r[32:]); B = lire_bin("/tmp/t1.bin"); M, Q4, Z = lots(True); Z = nz(Z); T = cibles(M); lot = np.array([m["lot"] for m in M]); c, vk, vu = lot == "connu", (lot == "venant") & (T >= 0), (lot == "venant") & (T < 0); G = facteurs(M); np_ = 1 - sm(Z @ B["filtre"][:, :-1].T + B["filtre"][:, -1])[:, 0]; N, S = balayer(W_, Z, M); wv = np.where(vk, .258 / vk.sum(), np.where(vu, .742 / vu.sum(), 0)); ve = vk | vu
+    for geo in (0, 1):
+        P = reponse(B, Z, Q4, G if geo else None); U_, f = partage(W_, P, Q4, N, *S[geo], geo); R_ = reponses(W_, P, U_, porte_fichier(W_, f)); print("===", "position" if geo else "sans lieu")
+        for x in (se[1], .98, .985, .99, .9925, .995, .9965, .998, .999, .9995): D_ = bilan(R_, M, lot, None, (se[0], x), np_, ""); a = D_["G"]; print(f"  genre >= {x:.4f} | au hasard {100 * wv[a].sum():.1f} % des photos, juste (pondéré) {100 * (wv * D_['gok'])[a].sum() / wv[a].sum():.2f} ; brut {part((D_['gok'] & a & ve).sum(), (a & ve).sum())} | connues {100 * (a & c).sum() / c.sum():.1f} %, juste {100 * D_['gok'][a & c].mean():.2f}")
+
+
+if __name__ == "__main__": seuils() if ARG[0] == "seuils" else construire(*ARG[1:]) if ARG[0] == "construire" else mesurer(False)

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Precision mode (ui/precision). -->
 <resources>
-    <string name="prc_title">Precision mode</string>
-    <string name="prc_text">A larger model checks the quick result and makes far fewer mistakes. Download it once, then use it offline. Your photos stay on the phone.</string>
+    <string name="prc_title">Precision mode (trial)</string>
+    <string name="prc_text">A larger model checks the quick result and makes fewer mistakes. Download it once, then use it offline. Your photos stay on the phone.</string>
     <string name="prc_mb">%1$d\u00A0MB</string>
-    <string name="prc_size">Optional. Space needed: %1$s. Wi-Fi recommended.</string>
+    <string name="prc_size">Optional, on trial. Space needed: %1$s. Wi-Fi recommended.</string>
     <string name="prc_install">Install (%1$s)</string>
     <string name="prc_resume">Resume (%1$s of %2$s)</string>
     <string name="prc_abandon">Delete the partial download</string>

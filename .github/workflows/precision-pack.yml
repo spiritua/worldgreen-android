@@ -25,7 +25,7 @@ jobs:
         env: { WG_ID_ASSETS: '${{ github.workspace }}/app/src/main/assets/identification', WG_P: /tmp/out, WG_VEC: /tmp/vec, WG_NOMS: /tmp/noms, WG_FIA: /tmp/fia, WG_R: /tmp/r, WG_GRILLE: /tmp/vec/grille.npy, WG_ML_DIR: /tmp/w, PYTHONPATH: scripts/identification }
         run: |
           read MODE A B RUN RESTE < scripts/identification/precision/pack.trigger
-          if [ $MODE = final ]; then rm -f /tmp/out/*; GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh run download $RUN -n pack -D /tmp/out; fi
+          if [ $MODE != construire ]; then rm -f /tmp/out/*; GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh run download $RUN -n pack -D /tmp/out; fi
           python -u scripts/identification/precision/noms_bin.py $MODE $A $B; sha256sum /tmp/out/noms.bin /tmp/out/tete2.bin; stat -c '%n %s' /tmp/out/noms.bin /tmp/out/tete2.bin
       - uses: actions/upload-artifact@v4
         with: { name: pack, path: /tmp/out, retention-days: 30, compression-level: 0 }
