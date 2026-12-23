@@ -4,7 +4,7 @@ Finition du catalogue des aliments (aliments.db.gz), après build_aliments.py :
 
 1. noms français des aliments USDA (aliments_fr.py) ; le libellé d'origine reste dans name_en ;
 2. regroupement du même aliment dans le même état (aliments_fr/regroupements.txt) : table food_group, sans toucher aux valeurs ;
-3. photos réutilisées seulement entre fiches du même aliment (aliments_fr/photos.txt), crédits recopiés ;
+3. photos : seulement des images contrôlées à l'œil (aliments_fr/photos.txt et photos_credits.tsv) ;
 4. mêmes noms français reportés dans nutrition.db.gz ;
 5. contrôles : tout traduit, pas de mot anglais oublié, pas deux aliments différents sous le même nom, valeurs identiques.
 
@@ -165,55 +165,48 @@ def finish(db, enriched: dict[str, str], strict: bool) -> dict:
     print(f"Regroupements : {len(groups)} aliments pour {len(used)} fiches ({merged} doublons en moins dans les listes)")
 
     # 3. Photos -------------------------------------------------------------------------------------------------------
-    cols = {r[1] for r in db.execute("PRAGMA table_info(food)")}
-    if "photo_from" not in cols:
-        db.execute("ALTER TABLE food ADD COLUMN photo_from TEXT")   # « fiche:id » ou fiche d'où vient la photo réutilisée
-    db.execute(f"UPDATE food SET {', '.join(c + ' = NULL' for c in PHOTO)}, photo_from = NULL WHERE photo_from IS NOT NULL")
-    photo = {r[0]: r[1:] for r in db.execute(
-        f"SELECT src || '-' || code, {', '.join(PHOTO)} FROM food WHERE photo_thumb IS NOT NULL")}
-    by_file = {}
-    for k, p in photo.items():
-        by_file.setdefault(re.sub(r"^\d+px-", "", p[0].split("/")[-1]), k)
-    rules, never = {}, []
-    for line in lines("photos.txt"):
-        if line.startswith("!"):
-            never.append(line[1:])
-        else:
-            a, b = line.split(" = ", 1)
-            rules[a] = b
-    no_photo = [k for k in rows if k not in photo]
-    from_group = from_rule = 0
-    for k in no_photo:
-        name = rows[k]["fr"] or ""
-        if any(name.startswith(n) for n in never):
+    # Liste blanche : une photo n'est montrée que si une règle de photos.txt relie cet aliment à une image regardée à l'œil
+    # (photos_credits.tsv). Les vignettes trouvées automatiquement par build_aliments.py --thumbs sont écartées.
+    if "photo_from" not in {r[1] for r in db.execute("PRAGMA table_info(food)")}:
+        db.execute("ALTER TABLE food ADD COLUMN photo_from TEXT")
+    credits = {}
+    with open(os.path.join(DIR, "photos_credits.tsv"), encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#"):
+                key, *meta = line.rstrip("\n").split("\t")
+                assert len(meta) == 5 and all(meta) and all(meta[x].startswith("https://") for x in (0, 1, 4)), key
+                credits[key] = meta
+    rules = dict(x.split(" = ", 1) for x in lines("photos.txt"))
+    bad = [v for v in rules.values() if v != "-" and v not in credits and not (v.startswith("fiche:") and enriched.get(v[6:]))]
+    problems += [f"photo sans crédit : {v}" for v in bad]
+
+    def rule(name: str) -> str | None:
+        """Début de nom exact, jusqu'à une virgule (« Pomme » ne vaut pas pour « Pomme cajou »), le plus long d'abord ; « * » dans une règle = n'importe quel texte ; « - » = pas de photo, volontairement."""
+        best = max((a for a in rules if re.match(re.escape(a).replace(r"\*", ".*") + r"(?=$|,)", name)), key=len, default=None)
+        return rules[best] if best else None
+
+    db.execute(f"UPDATE food SET {', '.join(c + ' = NULL' for c in PHOTO)}, photo_from = NULL")
+    pick = {k: rule(r["fr"] or "") for k, r in rows.items()}
+    shown = 0
+    for k, r in rows.items():
+        key = pick[k]
+        if key is None and k in used:   # même aliment, même état dans une autre table
+            key = next((pick[i] for i in groups[used[k] - 1] if pick.get(i)), None)
+        if key in (None, "-") or key in bad:
             continue
-        donor = None
-        if k in used:
-            ids = groups[used[k] - 1]
-            card = next((i for i in ids if i in enriched and enriched[i]), None)
-            donor = f"fiche:{card}" if card else next((i for i in ids if i in photo), None)
-            from_group += donor is not None
-        if donor is None:
-            key = max((a for a in rules if name.startswith(a) and "germé" not in name), key=len, default=None)
-            if key:
-                donor = rules[key] if rules[key].startswith("fiche:") else by_file.get(rules[key])
-                if donor is None:
-                    print("  photo : fichier absent de la base,", rules[key])
-                from_rule += donor is not None
-        if donor is None:
-            continue
-        p = photo.get(donor, (None,) * 5)
+        meta = [None] * 5 if key.startswith("fiche:") else credits[key]
         db.execute(f"UPDATE food SET {', '.join(c + ' = ?' for c in PHOTO)}, photo_from = ? WHERE src = ? AND code = ?",
-                   (*p, donor, rows[k]["src"], rows[k]["code"]))
-    gained = from_group + from_rule
-    print(f"Photos : {gained} aliments sur {len(no_photo)} sans photo ({from_group} par regroupement, {from_rule} même aliment)")
+                   (*meta, key if key.startswith("fiche:") else None, r["src"], r["code"]))
+        shown += 1
+    unused = set(credits) - set(rules.values())
+    print(f"Photos : {shown}/{len(rows)} aliments illustrés, {len(credits)} images contrôlées" + (f", inutilisées {sorted(unused)}" if unused else ""))
 
     if values(db, "src || '-' || code") != before:
         raise SystemExit("ERREUR : une valeur nutritionnelle a changé")
     print("Valeurs nutritionnelles : identiques")
     if strict and (missing or left or doubt or problems):
         raise SystemExit("ERREUR : contrôles à corriger (voir ci-dessus)")
-    return dict(translated=len(usda) - len(missing), groups=len(groups), merged=merged, with_photo=len(photo) + gained,
+    return dict(translated=len(usda) - len(missing), groups=len(groups), merged=merged, with_photo=shown,
                 names={k: r["fr"] for k, r in rows.items() if r["src"].startswith("usda") and r["fr"]})
 
 
