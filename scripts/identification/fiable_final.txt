@@ -1,0 +1,30 @@
+photos {'connu': 11761, 'venant': 7205, 'sans': 1833} auteurs 14739
+filtre : animaux écartés 776/933 = 83.17 % (basse 80.61) | champignons 777/900 = 86.33 % (basse 83.91) | plantes écartées à tort 197/18966 = 1.04 % (basse 0.90)
+=== lieu non pris en compte
+espèces connues                  n=11761 | 1re 71.0 5 premières 87.2 | « probable » 15.7 % des photos, juste 1832/1842 = 99.46 % (basse 99.00)
+  dont ajoutées à Iris           n= 2890 | 1re 62.6 5 premières 81.2 | « probable » 4.3 % des photos, juste 121/124 = 97.58 % (basse 93.09)
+  dont propres à l'Afrique       n= 1634 | 1re 70.3 5 premières 85.6 | « probable » 12.6 % des photos, juste 206/206 = 100.00 % (basse 98.23)
+tout-venant                      n= 7205 | 1re 19.7 5 premières 23.3 | « probable » 5.4 % des photos, juste 327/388 = 84.28 % (basse 80.27)
+  tout-venant, espèces connues   n= 1929 | 1re 73.4 5 premières 87.0 | « probable » 17.0 % des photos, juste 327/328 = 99.70 % (basse 98.31)
+  tout-venant, Afrique           n=  570 | 1re 18.9 5 premières 21.6 | « probable » 4.6 % des photos, juste 21/26 = 80.77 % (basse 60.65)
+  tout-venant, Europe            n= 1092 | 1re 40.8 5 premières 48.3 | « probable » 10.0 % des photos, juste 101/109 = 92.66 % (basse 86.05)
+sans plante, dites « probable » : 5 sur 1833 (avant filtre 5 )
+  liste connues, Iris                  contient la bonne 8171/8871 = 92.11 % (basse 91.53), longueur médiane 3, 90e centile 12
+  liste connues, ajoutées              contient la bonne 2484/2890 = 85.95 % (basse 84.63), longueur médiane 8, 90e centile 12
+  liste connues, propres à l'Afrique   contient la bonne 1473/1634 = 90.15 % (basse 88.60), longueur médiane 4, 90e centile 12
+  liste connues, toutes                contient la bonne 10655/11761 = 90.60 % (basse 90.05), longueur médiane 4, 90e centile 12
+  score < 0,5 sur tout-venant : absentes de l'appli 3966/4678 = 84.78 % (basse 83.72) ; inconnues repérées 3966/5276 = 75.17 % (basse 73.98) ; connues alertées à tort 712/1929 = 36.91 % (basse 34.75)
+=== lieu position
+espèces connues                  n=11761 | 1re 74.9 5 premières 90.2 | « probable » 19.6 % des photos, juste 2288/2303 = 99.35 % (basse 98.93)
+  dont ajoutées à Iris           n= 2890 | 1re 68.8 5 premières 85.4 | « probable » 8.5 % des photos, juste 242/247 = 97.98 % (basse 95.34)
+  dont propres à l'Afrique       n= 1634 | 1re 72.8 5 premières 88.3 | « probable » 16.8 % des photos, juste 275/275 = 100.00 % (basse 98.67)
+tout-venant                      n= 7205 | 1re 21.2 5 premières 24.3 | « probable » 6.8 % des photos, juste 412/492 = 83.74 % (basse 80.18)
+  tout-venant, espèces connues   n= 1929 | 1re 79.3 5 premières 90.7 | « probable » 21.4 % des photos, juste 412/413 = 99.76 % (basse 98.66)
+  tout-venant, Afrique           n=  570 | 1re 20.4 5 premières 22.5 | « probable » 7.2 % des photos, juste 32/41 = 78.05 % (basse 62.39)
+  tout-venant, Europe            n= 1092 | 1re 43.1 5 premières 49.8 | « probable » 11.4 % des photos, juste 116/125 = 92.80 % (basse 86.77)
+sans plante, dites « probable » : 5 sur 1833 (avant filtre 5 )
+  liste connues, Iris                  contient la bonne 8291/8871 = 93.46 % (basse 92.93), longueur médiane 2, 90e centile 12
+  liste connues, ajoutées              contient la bonne 2584/2890 = 89.41 % (basse 88.23), longueur médiane 5, 90e centile 12
+  liste connues, propres à l'Afrique   contient la bonne 1496/1634 = 91.55 % (basse 90.10), longueur médiane 3, 90e centile 12
+  liste connues, toutes                contient la bonne 10875/11761 = 92.47 % (basse 91.97), longueur médiane 3, 90e centile 12
+  score < 0,5 sur tout-venant : absentes de l'appli 3577/4095 = 87.35 % (basse 86.29) ; inconnues repérées 3577/5276 = 67.80 % (basse 66.52) ; connues alertées à tort 518/1929 = 26.85 % (basse 24.89)
