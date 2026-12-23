@@ -1,0 +1,38 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+PREMIER {'application': '621', 'fiches': '3637', 'ouverture': '4541', 'catalogue': '5746', 'liste': '6367'}
+OUVERTURE 1 cache chaud {'application': '268', 'catalogue': '416', 'fiches': '697', 'liste': '3789', 'ouverture': '4689'}
+OUVERTURE 2 cache vidé {'application': '193', 'catalogue': '318', 'fiches': '690', 'liste': '4102', 'ouverture': '4987'}
+OUVERTURE 3 cache chaud {'application': '163', 'catalogue': '225', 'fiches': '397', 'liste': '3584'}
+OUVERTURE 4 cache vidé {'application': '310', 'catalogue': '374', 'fiches': '616', 'liste': '3877'}
+OUVERTURE 5 cache chaud {'application': '184', 'catalogue': '312', 'fiches': '597', 'liste': '3935'}
+OUVERTURE 6 cache vidé {'application': '422', 'catalogue': '480', 'fiches': '745', 'liste': '3830'}
+OUVERTURE 7 cache chaud {'application': '98', 'catalogue': '227', 'fiches': '524', 'liste': '3611'}
+OUVERTURE 8 cache vidé {'application': '339', 'catalogue': '364', 'fiches': '653', 'liste': '3671'}
+OUVERTURE 9 cache chaud {'application': '209', 'catalogue': '247', 'fiches': '525', 'liste': '3492'}
+OUVERTURE 10 cache vidé {'application': '117', 'catalogue': '254', 'fiches': '505', 'liste': '3793'}
+OUVERTURE 11 cache chaud {'application': '279', 'catalogue': '359', 'fiches': '610', 'liste': '3676'}
+OUVERTURE 12 cache vidé {'application': '182', 'catalogue': '199', 'fiches': '339', 'liste': '3601', 'ouverture': '4728'}
+MÉDIANE liste chaud 3676 [3492, 3584, 3611, 3676, 3789, 3935]
+MÉDIANE liste froid 3830 [3601, 3671, 3793, 3830, 3877, 4102]
+MÉDIANE fiches chaud 597 [397, 524, 525, 597, 610, 697]
+MÉDIANE fiches froid 653 [339, 505, 616, 653, 690, 745]
+MÉDIANE catalogue chaud 312 [225, 227, 247, 312, 359, 416]
+MÉDIANE catalogue froid 364 [199, 254, 318, 364, 374, 480]
+MÉDIANE ouverture chaud 4689 [4689]
+MÉDIANE ouverture froid 4987 [4728, 4987]
+INCIDENTS fin : 14
+   12-23 10:37:33.704  2760  2773 I am_kill : [0,7348,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8061]
+   12-23 10:37:53.342  2760  4732 I am_kill : [0,8079,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8165]
+   12-23 10:38:12.910  2760  3765 I am_kill : [0,8184,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8272]
+   12-23 10:38:31.754  2760  3301 I am_kill : [0,8305,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8371]
+   12-23 10:38:51.031  2760  4815 I am_kill : [0,8390,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8461]
+   12-23 10:39:10.043  2760  4792 I am_kill : [0,8476,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8551]
+   12-23 10:39:29.221  2760  3812 I am_kill : [0,8569,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8638]
+   12-23 10:39:48.220  2760  4183 I am_kill : [0,8654,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8719]
+   12-23 10:40:07.417  2760  4034 I am_kill : [0,8755,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8823]
+   12-23 10:40:26.188  2760  4034 I am_kill : [0,8839,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8904]
+   12-23 10:40:45.462  2760  3827 I am_kill : [0,8928,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8998]
+   12-23 10:41:04.590  2760  3937 I am_kill : [0,9013,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9079]
+   12-23 10:41:23.591  2760  4034 I ActivityManager: Killing 9097:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9203
+   12-23 10:41:23.591  2760  4034 I am_kill : [0,9097,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9203]
+ÉTAPES MANQUÉES : 0 · appli vivante : True
