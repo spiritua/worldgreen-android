@@ -777,14 +777,12 @@ private fun FoodCard(f: FoodItem, index: Int, modifier: Modifier, onOpen: (Strin
                 if (sci.isNotEmpty()) {
                     Text(sci, style = ScientificStyle.copy(fontSize = 13.sp), color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                if (f.isCatalogue) {
-                    // État clairement indiqué + table source.
-                    Text(
-                        stateLabel(f.state) + " · " + originLabel(f.origin) + moreSources(f),
-                        fontSize = 11.5.sp, color = cs.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
+                // État clairement indiqué + table source.
+                Text(
+                    stateLabel(f.state) + " · " + originLabel(f.origin) + moreSources(f),
+                    fontSize = 11.5.sp, color = cs.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
                 val e = f.aliment.value("energie_kcal")
                 if (e != null) {
                     Row(Modifier.padding(top = 7.dp), verticalAlignment = Alignment.Bottom) {
