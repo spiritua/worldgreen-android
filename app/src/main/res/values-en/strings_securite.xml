@@ -11,4 +11,7 @@
     <string name="sfty_guard_note">Food plant: the source reports these uses without specifying the plant part or dose.</string>
     <string name="sfty_title_plant">Warning: dangerous plant</string>
     <string name="sfty_see_health">Signals reported by sources, detailed in the health section of the entry. If in doubt, do not touch or taste.</string>
+    <string name="sfty_title_allergy">Possible allergy</string>
+    <string name="sfty_title_animals">Caution for animals</string>
+    <string name="sfty_pill_unknown">Reported use, part not specified</string>
 </resources>

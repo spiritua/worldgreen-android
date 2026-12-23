@@ -88,7 +88,7 @@ fun SpeciesAlert(accepted: String, modifier: Modifier = Modifier) {
  */
 @Composable
 fun SafetyCard(rule: PartRule?, modifier: Modifier = Modifier, general: Boolean = true) {
-    if (rule == null || (!rule.known && !general && rule.animals == null)) return
+    if (rule == null || (!rule.known && (!general || rule.common) && rule.animals == null && rule.allergy == null)) return
     val fr = LocalConfiguration.current.locales[0].language != "en"
     val cs = MaterialTheme.colorScheme
     val w = WgTheme.colors
@@ -103,13 +103,18 @@ fun SafetyCard(rule: PartRule?, modifier: Modifier = Modifier, general: Boolean 
             Icon(WgIcons.Warn, null, Modifier.size(20.dp), tint = fg)
             Spacer(Modifier.width(8.dp))
             Text(
-                stringResource(if (rule.strong) R.string.sfty_title_food else if (rule.known) R.string.sfty_title_parts else R.string.sfty_title_general),
+                stringResource(when {
+                    rule.strong -> R.string.sfty_title_food
+                    rule.known -> R.string.sfty_title_parts
+                    rule.common -> if (rule.allergy != null) R.string.sfty_title_allergy else R.string.sfty_title_animals
+                    else -> R.string.sfty_title_general
+                }),
                 color = fg, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() },
             )
         }
         val body = MaterialTheme.typography.bodyMedium
         rule.risk?.let { Text(it.of(fr), color = fg, style = body, fontWeight = FontWeight.SemiBold) }
-        if (!rule.known && general) Text(stringResource(R.string.sfty_unknown_part), color = fg, style = body)
+        if (!rule.known && general && !rule.common) Text(stringResource(R.string.sfty_unknown_part), color = fg, style = body)
         rule.eaten?.let { Text(it.of(fr), color = fg, style = body) }
         rule.allergy?.let { Text(it.of(fr), color = fg, style = body) }
         rule.animals?.let { Text(stringResource(R.string.sfty_animals, it.of(fr)), color = fg, style = body) }

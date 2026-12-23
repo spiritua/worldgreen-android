@@ -1,12 +1,30 @@
 {
  "Abelmoschus esculentus": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Fruit (gombo), cru ou cuit : aliment courant.",
+   "en": "Pods (okra), raw or cooked: common food."
+  },
+  "risque": {
+   "fr": "Poils des fruits : peuvent irriter la peau ; ils partent au lavage.",
+   "en": "Hairs on the pods: can irritate the skin; they wash off."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Abelmoschus esculentus",
+    "url": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/"
+   }
+  ]
  },
  "Afzelia africana": {
   "niveau": "general"
  },
  "Allium cepa": {
   "niveau": "general",
+  "mange": {
+   "fr": "Bulbe et feuilles, crus ou cuits : aliment courant.",
+   "en": "Bulb and leaves, raw or cooked: common food."
+  },
   "animaux": {
    "fr": "Toxique pour les chats et les chiens.",
    "en": "Toxic to cats and dogs."
@@ -15,6 +33,10 @@
    {
     "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+   },
+   {
+    "titre": "NC State Extension : Allium cepa",
+    "url": "https://plants.ces.ncsu.edu/plants/allium-cepa/"
    }
   ]
  },
@@ -40,7 +62,21 @@
   ]
  },
  "Ananas comosus": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Fruit mûr : aliment courant.",
+   "en": "Ripe fruit: common food."
+  },
+  "risque": {
+   "fr": "Feuilles, sève et fruit cru en grande quantité : irritent la bouche, la gorge et la peau ; effet laxatif.",
+   "en": "Leaves, sap and large amounts of raw fruit: irritate the mouth, throat and skin; laxative effect."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Ananas comosus",
+    "url": "https://plants.ces.ncsu.edu/plants/ananas-comosus/"
+   }
+  ]
  },
  "Anethum graveolens": {
   "niveau": "general"
@@ -90,13 +126,41 @@
   ]
  },
  "Arachis hypogaea": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Graines : aliment courant.",
+   "en": "Seeds: common food."
+  },
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : l'arachide fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): peanut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Arachis hypogaea",
+    "url": "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Armoracia rusticana": {
   "niveau": "general"
  },
  "Avena sativa": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Grain cuit : aliment courant.",
+   "en": "Cooked grain: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Avena sativa",
+    "url": "https://plants.ces.ncsu.edu/plants/avena-sativa/"
+   }
+  ]
  },
  "Blighia sapida": {
   "niveau": "fort",
@@ -123,7 +187,17 @@
   "niveau": "general"
  },
  "Brassica oleracea": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Feuilles et fleurs, crues ou cuites : aliment courant.",
+   "en": "Leaves and flowers, raw or cooked: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Brassica oleracea",
+    "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea/"
+   }
+  ]
  },
  "Byrsonima crassifolia": {
   "niveau": "general"
@@ -196,7 +270,17 @@
   "niveau": "general"
  },
  "Citrullus lanatus": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Fruit : aliment courant.",
+   "en": "Fruit: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Citrullus lanatus",
+    "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/"
+   }
+  ]
  },
  "Citrus × aurantium": {
   "niveau": "general"
@@ -238,7 +322,21 @@
   "niveau": "general"
  },
  "Daucus carota": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Racine : aliment courant.",
+   "en": "Root: common food."
+  },
+  "risque": {
+   "fr": "Feuilles et sève : peuvent irriter la peau, surtout au soleil.",
+   "en": "Leaves and sap: can irritate the skin, especially in sunlight."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Daucus carota",
+    "url": "https://plants.ces.ncsu.edu/plants/daucus-carota/"
+   }
+  ]
  },
  "Detarium senegalense": {
   "niveau": "general"
@@ -246,13 +344,17 @@
  "Dioscorea bulbifera": {
   "niveau": "fort",
   "risque": {
-   "fr": "Tubercule cru ou mal préparé : toxique (diosbulbine), paralysie possible.",
-   "en": "Raw or poorly prepared tuber: toxic (diosbulbin), paralysis possible."
+   "fr": "Tubercules et bulbilles : toxiques pour le foie et les reins ; coma et décès possibles.",
+   "en": "Tubers and bulbils: toxic to the liver and kidneys; coma and death possible."
   },
   "sources": [
    {
-    "titre": "Revue sur les ignames (Dioscorea), PMC7555206",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555206"
+    "titre": "Hospital Authority Toxicology Reference Laboratory (Hong Kong) : Dioscorea bulbifera",
+    "url": "https://www3.ha.org.hk/toxicplant/en/dioscorea_bulbifera.html"
+   },
+   {
+    "titre": "Bioactivity, toxicity and detoxification assessment of Dioscorea bulbifera L., revue (AGRIS, FAO)",
+    "url": "https://agris.fao.org/search/en/records/65dec2e27c7033e84bebb174"
    }
   ]
  },
@@ -280,13 +382,17 @@
  "Dioscorea hispida": {
   "niveau": "fort",
   "risque": {
-   "fr": "Tubercule cru ou mal préparé : intoxication au cyanure.",
-   "en": "Raw or poorly prepared tuber: cyanide poisoning."
+   "fr": "Tubercule cru ou mal préparé : toxique (cyanure et dioscorine), paralysie possible.",
+   "en": "Raw or poorly prepared tuber: toxic (cyanide and dioscorine), paralysis possible."
   },
   "sources": [
    {
     "titre": "Traditional detoxification of wild yam (Dioscorea hispida), PMC9761636",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761636"
+   },
+   {
+    "titre": "Revue sur les ignames (Dioscorea), PMC7555206",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555206"
    }
   ]
  },
@@ -324,7 +430,17 @@
   "niveau": "general"
  },
  "Foeniculum vulgare": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Feuilles, fleurs et graines : aliment courant.",
+   "en": "Leaves, flowers and seeds: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Foeniculum vulgare",
+    "url": "https://plants.ces.ncsu.edu/plants/foeniculum-vulgare/"
+   }
+  ]
  },
  "Ginkgo biloba": {
   "niveau": "fort",
@@ -347,7 +463,25 @@
   "niveau": "general"
  },
  "Glycine max": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Graines : aliment courant.",
+   "en": "Seeds: common food."
+  },
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le soja fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): soy is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Glycine max",
+    "url": "https://plants.ces.ncsu.edu/plants/glycine-max/"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Hordeum vulgare": {
   "niveau": "general"
@@ -370,7 +504,21 @@
   ]
  },
  "Lactuca sativa": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Feuilles : aliment courant.",
+   "en": "Leaves: common food."
+  },
+  "risque": {
+   "fr": "Sève (latex blanc) : peut irriter la peau.",
+   "en": "Sap (white latex): can irritate the skin."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Lactuca sativa",
+    "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/"
+   }
+  ]
  },
  "Lagenaria siceraria": {
   "niveau": "fort",
@@ -394,7 +542,17 @@
   ]
  },
  "Lathyrus oleraceus": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Grains, gousses et jeunes pousses : aliment courant.",
+   "en": "Peas, pods and young shoots: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Lathyrus oleraceus",
+    "url": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"
+   }
+  ]
  },
  "Laurus nobilis": {
   "niveau": "general"
@@ -534,10 +692,38 @@
   ]
  },
  "Moringa oleifera": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Feuilles et gousses : aliment courant.",
+   "en": "Leaves and pods: common food."
+  },
+  "risque": {
+   "fr": "Racine et son écorce : à éviter (alcaloïdes qui agissent sur les nerfs). Grossesse et allaitement : moringa à éviter.",
+   "en": "Root and root bark: avoid (alkaloids that act on the nervous system). Pregnancy and breastfeeding: avoid moringa."
+  },
+  "sources": [
+   {
+    "titre": "National Academies (États-Unis) : Lost Crops of Africa II, Moringa",
+    "url": "https://www.nationalacademies.org/read/11763/chapter/16"
+   },
+   {
+    "titre": "Memorial Sloan Kettering : Moringa oleifera",
+    "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/moringa-oleifera"
+   }
+  ]
  },
  "Musa × paradisiaca": {
-  "niveau": "general"
+  "niveau": "general",
+  "mange": {
+   "fr": "Fruit, cru ou cuit : aliment courant.",
+   "en": "Fruit, raw or cooked: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Musa × paradisiaca",
+    "url": "https://plants.ces.ncsu.edu/plants/musa-x-paradisiaca/"
+   }
+  ]
  },
  "Mutarda nigra": {
   "niveau": "general"
@@ -566,7 +752,17 @@
   "niveau": "general"
  },
  "Ocimum basilicum": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Feuilles et fleurs, comme aromate : aliment courant.",
+   "en": "Leaves and flowers, as a herb: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Ocimum basilicum",
+    "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/"
+   }
+  ]
  },
  "Origanum majorana": {
   "niveau": "general"
@@ -631,7 +827,21 @@
   ]
  },
  "Petroselinum crispum": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Feuilles, comme aromate : aliment courant.",
+   "en": "Leaves, as a herb: common food."
+  },
+  "risque": {
+   "fr": "En grande quantité : peau sensible au soleil (brûlures).",
+   "en": "In large amounts: skin becomes sensitive to sunlight (burns)."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Petroselinum crispum",
+    "url": "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/"
+   }
+  ]
  },
  "Phaseolus lunatus": {
   "niveau": "fort",
@@ -702,7 +912,21 @@
   "niveau": "general"
  },
  "Portulaca oleracea": {
-  "niveau": "general"
+  "niveau": "partie",
+  "mange": {
+   "fr": "Tiges et feuilles : aliment courant.",
+   "en": "Stems and leaves: common food."
+  },
+  "risque": {
+   "fr": "En grande quantité : risque pour les reins (oxalates).",
+   "en": "In large amounts: risk for the kidneys (oxalates)."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Portulaca oleracea",
+    "url": "https://plants.ces.ncsu.edu/plants/portulaca-oleracea/"
+   }
+  ]
  },
  "Prunus amygdalus": {
   "niveau": "fort",
@@ -889,13 +1113,37 @@
   "niveau": "general"
  },
  "Salvia rosmarinus": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Feuilles et fleurs, comme aromate : aliment courant.",
+   "en": "Leaves and flowers, as a herb: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Salvia rosmarinus",
+    "url": "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"
+   }
+  ]
  },
  "Secale cereale": {
   "niveau": "general"
  },
  "Sesamum indicum": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Graines : aliment courant.",
+   "en": "Seeds: common food."
+  },
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le sésame fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): sesame is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Sinapis alba": {
   "niveau": "general"
@@ -1022,7 +1270,25 @@
   ]
  },
  "Triticum aestivum": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Grain cuit : aliment courant.",
+   "en": "Cooked grain: common food."
+  },
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le blé fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): wheat is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Triticum aestivum",
+    "url": "https://plants.ces.ncsu.edu/plants/triticum-aestivum/"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Vicia faba": {
   "niveau": "fort",
@@ -1045,15 +1311,33 @@
   "niveau": "general"
  },
  "Vigna unguiculata": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Jeunes gousses et grains : aliment courant.",
+   "en": "Young pods and beans: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Vigna unguiculata",
+    "url": "https://plants.ces.ncsu.edu/plants/vigna-unguiculata/"
+   }
+  ]
  },
  "Vitis vinifera": {
-  "niveau": "general",
+  "niveau": "courant",
+  "mange": {
+   "fr": "Fruit : aliment courant.",
+   "en": "Fruit: common food."
+  },
   "animaux": {
    "fr": "Raisins frais et secs dangereux pour les chiens (reins).",
    "en": "Grapes and raisins are dangerous for dogs (kidneys)."
   },
   "sources": [
+   {
+    "titre": "NC State Extension : Vitis vinifera",
+    "url": "https://plants.ces.ncsu.edu/plants/vitis-vinifera/"
+   },
    {
     "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
@@ -1064,10 +1348,30 @@
   "niveau": "general"
  },
  "Zea mays": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Grains : aliment courant.",
+   "en": "Kernels: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Zea mays",
+    "url": "https://plants.ces.ncsu.edu/plants/zea-mays/"
+   }
+  ]
  },
  "Zingiber officinale": {
-  "niveau": "general"
+  "niveau": "courant",
+  "mange": {
+   "fr": "Rhizome : aliment courant.",
+   "en": "Rhizome: common food."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Zingiber officinale",
+    "url": "https://plants.ces.ncsu.edu/plants/zingiber-officinale/common-name/ginger/"
+   }
+  ]
  },
  "Ziziphus jujuba": {
   "niveau": "general"

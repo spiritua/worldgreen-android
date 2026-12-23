@@ -11,4 +11,7 @@
     <string name="sfty_guard_note">Plante alimentaire : la source rapporte ces usages sans préciser la partie de la plante ni la dose.</string>
     <string name="sfty_title_plant">Attention : plante dangereuse</string>
     <string name="sfty_see_health">Signaux rapportés par des sources, avec leur détail dans la rubrique santé de la fiche. En cas de doute, ne touchez pas et ne goûtez pas.</string>
+    <string name="sfty_title_allergy">Allergie possible</string>
+    <string name="sfty_title_animals">Attention pour les animaux</string>
+    <string name="sfty_pill_unknown">Usage rapporté, partie non précisée</string>
 </resources>

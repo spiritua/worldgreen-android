@@ -28,6 +28,8 @@ data class PartRule(
 ) {
     val strong: Boolean get() = level == "fort"
     val known: Boolean get() = risk != null
+    /** Aliment courant, aucune partie signalée par la source : pas d'alerte en tête, l'usage rapporté reste dans la rubrique santé. */
+    val common: Boolean get() = level == "courant"
 }
 
 object FoodSafety {
@@ -41,6 +43,7 @@ object FoodSafety {
      * Une règle précise la partie, elle n'abaisse jamais un signal grave.
      */
     fun level(rule: PartRule?, reported: ToxLevel): ToxLevel = when {
+        rule?.common == true -> if (reported == ToxLevel.SEVERE) reported else ToxLevel.NONE
         rule == null || !rule.known -> reported
         rule.strong -> maxOf(ToxLevel.FOOD, reported)
         reported == ToxLevel.SEVERE -> reported
