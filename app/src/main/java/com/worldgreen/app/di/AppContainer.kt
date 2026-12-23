@@ -40,6 +40,8 @@ class AppContainer(context: Context) {
     }
     /** Identification par photo : modèle embarqué (hors ligne), fiches reliées, historique local. */
     val classifier: com.worldgreen.app.data.identify.LocalClassifier by lazy { com.worldgreen.app.data.identify.LocalClassifier(app) }
+    /** Lieu pris en compte par l'identification (désactivé par défaut), lu et utilisé sur le téléphone seulement. */
+    val idPlace: com.worldgreen.app.data.identify.IdentifyPlace by lazy { com.worldgreen.app.data.identify.IdentifyPlace(app) }
     val idPhotos: com.worldgreen.app.data.identify.PhotoFiles by lazy { com.worldgreen.app.data.identify.PhotoFiles(app) }
     val idHistory: com.worldgreen.app.data.identify.IdentificationHistory by lazy { com.worldgreen.app.data.identify.IdentificationHistory(app) }
     val idResolver: com.worldgreen.app.data.identify.CandidateResolver by lazy {
