@@ -122,7 +122,10 @@ class LocalNamesRepository(private val context: Context) {
     fun group(list: List<LocalName>, fr: Boolean): List<LangGroup> =
         list.groupBy { it.lang }.map { (l, n) -> LangGroup(l, n.first().langLabel(fr).replaceFirstChar { it.uppercase() }, n.first().african, n) }
 
-    /** Nom principal FR (ou EN) pour les listes ; null si inconnu. Mis en cache. */
+    /** En français, jamais de nom anglais à la place (« ZZ plant ») : l'écran montre alors le nom scientifique. */
+    private fun pick(v: Pair<String?, String?>, fr: Boolean): String? = (if (fr) v.first else v.second ?: v.first)?.replaceFirstChar { it.uppercase() }
+
+    /** Nom principal dans la langue de l'appli, pour les listes ; null si inconnu. Mis en cache. */
     suspend fun vernacular(scientific: String, fr: Boolean): String? {
         val hit = vernCache.get(scientific) ?: withContext(Dispatchers.IO) {
             val d = open() ?: return@withContext null
@@ -130,14 +133,11 @@ class LocalNamesRepository(private val context: Context) {
                 if (c.moveToFirst()) (if (c.isNull(0)) null else c.getString(0)) to (if (c.isNull(1)) null else c.getString(1)) else null to null
             }
         }?.also { vernCache.put(scientific, it) } ?: return null
-        val v = if (fr) hit.first ?: hit.second else hit.second ?: hit.first
-        return v?.replaceFirstChar { it.uppercase() }
+        return pick(hit, fr)
     }
 
     /** Peek synchrone (cache uniquement) pour un premier affichage sans clignotement. */
-    fun cachedVernacular(scientific: String, fr: Boolean): String? = vernCache.get(scientific)?.let {
-        (if (fr) it.first ?: it.second else it.second ?: it.first)?.replaceFirstChar { c -> c.uppercase() }
-    }
+    fun cachedVernacular(scientific: String, fr: Boolean): String? = vernCache.get(scientific)?.let { pick(it, fr) }
 
     /** Recherche par n'importe quel nom local (préfixes des mots, sans accents). */
     suspend fun search(query: String, limit: Int = 60): List<LocalNameHit> = withContext(Dispatchers.IO) {

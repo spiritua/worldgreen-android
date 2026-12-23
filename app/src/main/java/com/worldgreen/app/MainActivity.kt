@@ -1,5 +1,6 @@
 package com.worldgreen.app
 
+import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -25,6 +26,9 @@ import com.worldgreen.app.ui.theme.WorldGreenTheme
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Téléphone : portrait seulement (Identifier et Carte ne tiennent pas en paysage). Tablette et pliable ouvert : libres.
+        requestedOrientation = if (resources.configuration.smallestScreenWidthDp < 600) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         val container = (application as WorldGreenApp).container
         setContent {
             val darkPref by container.settings.dark.collectAsStateWithLifecycle()
