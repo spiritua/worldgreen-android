@@ -75,6 +75,7 @@ class IntroController(enabled: Boolean) {
         if (!active) return
         for (i in 0 until MAX_CARDS) reveal[i] = 1f
         active = false
+        com.worldgreen.app.Demarrage.etape("ouverture")
         frame.intValue++
     }
 }
