@@ -75,9 +75,10 @@ def pages(name, m=12, k=.5):
     """Capture tout l'écran en défilant, jusqu'au bas."""
     prev = None; allt = []
     for i in range(m):
-        time.sleep(1.2); shot(f'{name}-{i}'); t = texts(); allt += [x for x in t if x not in allt]
-        if t == prev: break
-        prev = t; bas(k)
+        time.sleep(1.2); shot(f'{name}-{i}'); ns = nodes(); t = [label(x) for x in ns if label(x)]; allt += [x for x in t if x not in allt]
+        etat = [(label(x), x['bounds']) for x in ns if label(x)]
+        if etat == prev: break
+        prev = etat; bas(k)
     log('== PAGE', name, '\n   ', ' | '.join(allt)[:9000]); return allt
 def ecrit(q): sh("input text '%s'" % q.replace(' ', '%s'))
 def efface(k=40): sh('input keyevent 123'); sh('input keyevent ' + ' '.join(['67']*k))
