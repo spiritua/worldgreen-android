@@ -1,0 +1,8 @@
+BioCLIP 2.5 ViT-H/14 : sorties absentes
+
+BioCAP ViT-B/16 : 6564 photos (banc 3535, réglage 3029)
+noms seuls                         reglage: 53.6/79.8 (n=3029) | écart / BioCLIP 2 noms seuls -33.3 [-35.2 ; -31.4] | écart / BioCLIP 2 + tête -37.1 [-39.0 ; -35.2]  banc: 55.5/81.2 (n=3535) | écart / BioCLIP 2 noms seuls -29.6 [-31.4 ; -27.9] | écart / BioCLIP 2 + tête -34.0 [-35.8 ; -32.3]
+  photos apprises 28778 espèces 2431 médiane 12
+tête seule                         reglage: 69.0/86.6 (n=3029)  banc: 68.6/86.3 (n=3535)
+  poids des noms choisi sur réglage : 1
+tête + noms                        reglage: 70.7/88.9 (n=3029) | écart / BioCLIP 2 + tête -19.9 [-21.4 ; -18.2] | écart / actuel 1 cadrage +8.9 [+7.1 ; +10.7]  banc: 71.1/87.8 (n=3535) | écart / BioCLIP 2 + tête -18.4 [-20.0 ; -16.9] | écart / actuel 1 cadrage +8.8 [+7.2 ; +10.4]
