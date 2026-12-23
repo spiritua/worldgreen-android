@@ -133,6 +133,20 @@
    }
   ]
  },
+ "Apium graveolens": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie : le céleri fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: celery is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
  "Arachis hypogaea": {
   "niveau": "courant",
   "mange": {
@@ -165,11 +179,39 @@
    "fr": "Grain cuit : aliment courant.",
    "en": "Cooked grain: common food."
   },
+  "allergie": {
+   "fr": "Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Contains gluten, one of the 14 allergens that must be declared in the European Union."
+  },
   "sources": [
    {
     "titre": "NC State Extension : Avena sativa",
     "titre_en": "NC State Extension: Avena sativa",
     "url": "https://plants.ces.ncsu.edu/plants/avena-sativa/"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Bertholletia excelsa": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix du Brésil fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): Brazil nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -278,6 +320,39 @@
  "Carthamus tinctorius": {
   "niveau": "general"
  },
+ "Carya illinoinensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de pécan fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pecan is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Castanea sativa": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie au latex : réaction croisée possible.",
+   "en": "Latex allergy: cross-reaction possible."
+  },
+  "sources": [
+   {
+    "titre": "University of Manchester : Latex and food allergens",
+    "titre_en": "University of Manchester: Latex and food allergens",
+    "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
+   }
+  ]
+ },
  "Cenchrus americanus": {
   "niveau": "general"
  },
@@ -333,6 +408,25 @@
     "titre": "Queensland Poisons Information Centre : Taro (Colocasia)",
     "titre_en": "Queensland Poisons Information Centre: Taro (Colocasia)",
     "url": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/taro-colocasia"
+   }
+  ]
+ },
+ "Corylus avellana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -518,7 +612,37 @@
   ]
  },
  "Hordeum vulgare": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Contains gluten, one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Juglans regia": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): walnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Lablab purpureus": {
   "niveau": "fort",
@@ -627,16 +751,137 @@
    "fr": "Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.",
    "en": "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."
   },
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
   "sources": [
    {
     "titre": "BfR (Allemagne) : Lupin seeds, health impairments possible with bitter taste",
     "titre_en": "BfR (Germany): Lupin seeds, health impairments possible with bitter taste",
     "url": "https://www.bfr.bund.de/en/press-release/lupin-seeds-health-impairments-possible-with-bitter-taste/"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Lupinus angustifolius": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Lupinus luteus": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Graines douces ou désamérisées : aliment courant.",
+   "en": "Sweet or debittered seeds: common food."
+  },
+  "risque": {
+   "fr": "Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.",
+   "en": "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."
+  },
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "BfR (Allemagne) : Lupin seeds, health impairments possible with bitter taste",
+    "titre_en": "BfR (Germany): Lupin seeds, health impairments possible with bitter taste",
+    "url": "https://www.bfr.bund.de/en/press-release/lupin-seeds-health-impairments-possible-with-bitter-taste/"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Lupinus mutabilis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
    }
   ]
  },
  "Lycium barbarum": {
   "niveau": "general"
+ },
+ "Macadamia integrifolia": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Macadamia ternifolia": {
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Macadamia tetraphylla": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Malus domestica": {
   "niveau": "partie",
@@ -778,7 +1023,18 @@
   ]
  },
  "Mutarda nigra": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  },
  "Myristica fragrans": {
   "niveau": "partie",
@@ -976,6 +1232,25 @@
  "Piper nigrum": {
   "niveau": "general"
  },
+ "Pistacia vera": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la pistache fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pistachio is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
  "Portulaca oleracea": {
   "niveau": "partie",
   "mange": {
@@ -1004,6 +1279,10 @@
    "fr": "Amande amère : très toxique (cyanure) ; quelques-unes peuvent tuer un enfant.",
    "en": "Bitter almond: very toxic (cyanide); a few can kill a child."
   },
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : l'amande fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): almond is a major food allergen."
+  },
   "sources": [
    {
     "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
@@ -1014,6 +1293,16 @@
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
     "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -1210,7 +1499,18 @@
   ]
  },
  "Secale cereale": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Contains gluten, one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  },
  "Sesamum indicum": {
   "niveau": "courant",
@@ -1231,7 +1531,18 @@
   ]
  },
  "Sinapis alba": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  },
  "Solanum lycopersicum": {
   "niveau": "partie",
@@ -1387,6 +1698,25 @@
    }
   ]
  },
+ "Triticum turgidum": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le blé fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): wheat is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
  "Vicia faba": {
   "niveau": "fort",
   "mange": {
@@ -1480,6 +1810,17 @@
   "niveau": "general"
  },
  "× Brassarda juncea": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  }
 }

@@ -64,6 +64,17 @@ class FoodSafetyTest {
         assertEquals("FDA (United States)", rules.getValue("Sesamum indicum").sources.first().short(false))
     }
 
+    @Test fun `allergenes majeurs mentionnes sans creer d'alerte de toxicite`() {
+        for (sp in listOf("Juglans regia", "Corylus avellana", "Pistacia vera", "Carya illinoinensis", "Bertholletia excelsa", "Macadamia integrifolia",
+            "Castanea sativa", "Apium graveolens", "Lupinus angustifolius")) {
+            assertNotNull(sp, rules.getValue(sp).allergy)
+            assertEquals(sp, ToxLevel.NONE, level(sp))
+        }
+        for (sp in listOf("Prunus amygdalus", "Lupinus albus", "Sinapis alba", "Mutarda nigra", "Secale cereale", "Hordeum vulgare", "Avena sativa"))
+            assertNotNull(sp, rules.getValue(sp).allergy)
+        assertEquals(ToxLevel.REPORTED, level("Sinapis alba", "Vesicant"))
+    }
+
     @Test fun `ignames sauvages, foie pour bulbifera, paralysie pour dumetorum et hispida`() {
         assertTrue(rules.getValue("Dioscorea bulbifera").risk!!.fr.let { it.contains("foie") && !it.contains("paralysie") })
         for (sp in listOf("Dioscorea dumetorum", "Dioscorea hispida")) assertTrue(sp, rules.getValue(sp).risk!!.fr.contains("dioscorine"))
