@@ -338,9 +338,9 @@ fun HerbariumCarousel(
                             ),
                         )
                         Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 10.dp, vertical = 8.dp)) {
-                            Text(card.name, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(card.name, fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
-                                card.scientific, fontSize = 11.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                card.scientific, fontSize = 11.sp, lineHeight = 15.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
                                 fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
                             )
