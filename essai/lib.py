@@ -57,8 +57,8 @@ def attend(what, wait=60):
         time.sleep(1)
     return False
 def swipe(x1, y1, x2, y2, ms=400): sh(f'input swipe {int(W*x1)} {int(H*y1)} {int(W*x2)} {int(H*y2)} {ms}')
-def bas(k=.45, ms=500): swipe(.5, .78, .5, .78 - k, ms); time.sleep(1.2)
-def haut(): [swipe(.5, .3, .5, .85, 120) for _ in range(6)]; time.sleep(1)
+def bas(k=.45, ms=500): swipe(.5, .64, .5, .64 - k, ms); time.sleep(1.2)
+def haut(): [swipe(.94, .36, .94, .7, 110) for _ in range(8)]; time.sleep(1)
 def cherche_bas(what, m=25, k=.4):
     for _ in range(m):
         h = [x for x in find(what) if box(x)[1] < H*.8 and box(x)[3] > H*.1]
