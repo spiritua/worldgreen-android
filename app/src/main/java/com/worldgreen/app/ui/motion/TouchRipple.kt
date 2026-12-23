@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -89,6 +90,8 @@ fun Modifier.touchRipple(): Modifier {
     }
     val ix = motion.ix
     return this
+        // Le shader dessine un peu hors de la couche : sans découpe, le bord du contenu bavait en traits sous les barres système.
+        .clipToBounds()
         .pointerInput(Unit) {
             awaitPointerEventScope {
                 while (true) {
