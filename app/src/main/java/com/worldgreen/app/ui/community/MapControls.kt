@@ -37,8 +37,14 @@ import com.worldgreen.app.ui.map.mapPalette
 val LocalAddObservation = staticCompositionLocalOf<(String?, Pair<Double, Double>?) -> Unit> { { _, _ -> } }
 
 @Composable
-fun AddHereButton(modifier: Modifier, onClick: () -> Unit) {
+fun AddHereButton(modifier: Modifier, compact: Boolean = false, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
+    if (compact) {
+        Surface(onClick = onClick, modifier = modifier, shape = CircleShape, color = cs.primary, contentColor = cs.onPrimary, shadowElevation = 3.dp) {
+            Icon(WgIcons.Add, stringResource(R.string.communaute_add_here), Modifier.padding(12.dp).size(24.dp))
+        }
+        return
+    }
     Surface(onClick = onClick, modifier = modifier, shape = CircleShape, color = cs.primary, contentColor = cs.onPrimary, shadowElevation = 3.dp) {
         Row(Modifier.padding(start = 14.dp, end = 18.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(WgIcons.Add, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))
@@ -63,7 +69,7 @@ fun SourceFilter(layer: SharedLayer, onShared: () -> Unit, onGbif: () -> Unit) {
             layer.truncated -> stringResource(R.string.communaute_truncated)
             else -> null
         }
-        if (line != null) Text(line, fontSize = 12.sp, color = cs.onSurface, modifier = Modifier.background(cs.surface.copy(alpha = .92f), RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 5.dp))
+        if (line != null) Text(line, fontSize = 12.sp, lineHeight = 16.sp, color = cs.onSurface, modifier = Modifier.background(cs.surface.copy(alpha = .92f), RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 5.dp))
     }
 }
 

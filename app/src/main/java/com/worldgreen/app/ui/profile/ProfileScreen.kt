@@ -224,7 +224,7 @@ private fun BadgeCell(b: Badge, got: Boolean, order: Int, modifier: Modifier) {
                 .background(if (got) cs.primaryContainer else cs.surfaceContainerHighest, CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(ui.icon, null, Modifier.size(28.dp), tint = if (got) cs.primary else cs.outline) }
-        Text(stringResource(ui.title), fontSize = 11.5.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
+        Text(stringResource(ui.title), fontSize = 11.5.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
             color = if (got) cs.onSurface else cs.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         Text(stringResource(ui.desc), fontSize = 11.sp, textAlign = TextAlign.Center, color = cs.onSurfaceVariant, lineHeight = 14.sp)
     }
@@ -261,6 +261,8 @@ private fun MotionPicker(current: MotionLevel, onPick: (MotionLevel) -> Unit) {
                 selected = level == current,
                 onClick = { onPick(level) },
                 shape = SegmentedButtonDefaults.itemShape(index = i, count = options.size),
+                // Pas de coche : à trois choix, elle coupait « Signature » sur un petit écran. La couleur et TalkBack disent le choix.
+                icon = {},
             ) { Text(stringResource(label), maxLines = 1) }
         }
     }

@@ -53,6 +53,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -202,8 +204,12 @@ fun MapScreen(
             IconButton(onClick = onBack) { Icon(WgIcons.Back, stringResource(R.string.cd_back)) }
             Text(stringResource(R.string.carte_title), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+        // Petit écran ou grande police : bouton d'ajout réduit et carte du bas plus courte (elle défile), sinon tout se recouvrait.
+        var mapHeight by remember { mutableStateOf(0) }
+        val mapDp = (mapHeight / density).dp
+        val compact = mapHeight > 0 && mapDp < 460.dp
         Box(
-            Modifier.weight(1f).fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)
+            Modifier.weight(1f).fillMaxWidth().onSizeChanged { mapHeight = it.height }.padding(start = 12.dp, end = 12.dp, bottom = 10.dp)
                 .clip(RoundedCornerShape(22.dp)).background(WgTheme.colors.sea),
         ) {
             PlantMapView(
@@ -214,25 +220,30 @@ fun MapScreen(
                 onViewport = { vm.onViewport(it); shared.onViewport(it) }, onSelect = { selected = it }, modifier = Modifier.fillMaxSize(), top = sharedOverlay,
             )
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
-                if (target !is TargetState.Forbidden) com.worldgreen.app.ui.community.AddHereButton(Modifier.align(Alignment.End).padding(end = 10.dp, bottom = 8.dp)) {
+                val canAddHere = target !is TargetState.Forbidden
+                val add: () -> Unit = {
                     val v = vm.lastViewport
                     addHere(ready?.species?.name, if (v != null && v.zoom >= 10) camera.center() else null)
                 }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
-                    Attribution()
+                if (canAddHere && !compact) com.worldgreen.app.ui.community.AddHereButton(Modifier.align(Alignment.End).padding(end = 10.dp, bottom = 8.dp), onClick = add)
+                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.Bottom) {
+                    Box(Modifier.weight(1f)) { Attribution() }
+                    if (canAddHere && compact) {
+                        com.worldgreen.app.ui.community.AddHereButton(Modifier.padding(horizontal = 8.dp), compact = true, onClick = add)
+                    }
                     RoundButton(WgIcons.Gps, stringResource(R.string.carte_near)) { if (hasLocation(context)) aroundMe() else askWhy = true }
                 }
                 Spacer(Modifier.size(8.dp))
-                MapPanel(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp)) {
+                MapPanel(Modifier.padding(start = 10.dp, end = 10.dp, bottom = 10.dp).heightIn(max = if (mapHeight == 0) Dp.Infinity else mapDp * (if (compact) .4f else .58f))) {
                     val pb = issue
                     when {
-                        pb != null -> IssueCard(
+                        pb != null -> Box(Modifier.verticalScroll(rememberScrollState())) { IssueCard(
                             title = stringResource(if (pb == PositionIssue.DENIED) R.string.carte_denied_t else R.string.carte_near),
                             body = stringResource(if (pb == PositionIssue.DENIED) R.string.carte_denied_d else R.string.carte_noposition_d),
                             onCenter = ::aroundCenter,
                             onSettings = if (pb == PositionIssue.DENIED) ({ openAppSettings(context) }) else null,
                             onClose = { issue = null },
-                        )
+                        ) }
                         nearby.active -> NearbyPanel(
                             nearby, search.filter, c.mapIndex, onFilter = vm::setFilter, onRetry = vm::retry, onClose = vm::closeNearby,
                             onPick = { s ->
@@ -240,10 +251,10 @@ fun MapScreen(
                                 selected = listOf(s.nearest)
                             },
                         )
-                        else -> TargetCard(
+                        else -> Box(Modifier.verticalScroll(rememberScrollState())) { TargetCard(
                             target, points, onRetry = vm::retry, onClear = if (request == null) vm::clearTarget else null,
                             onOpen = { r -> r.sheet?.let { onOpenSheet(it.id) } ?: onOpenSpecies(r.species.id) },
-                        )
+                        ) }
                     }
                 }
             }
@@ -307,7 +318,7 @@ fun MapScreen(
 private fun Attribution() {
     val uri = LocalUriHandler.current
     Text(
-        stringResource(R.string.carte_attribution), fontSize = 10.sp, color = Color(0xFF333333),
+        stringResource(R.string.carte_attribution), fontSize = 10.sp, lineHeight = 13.sp, color = Color(0xFF333333),
         modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = .82f))
             .clickable { uri.openUri("https://www.openstreetmap.org/copyright") }.padding(horizontal = 6.dp, vertical = 2.dp),
     )

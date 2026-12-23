@@ -36,7 +36,7 @@
     <string name="idn_none">Aucune correspondance fiable</string>
     <string name="idn_not_plant">Aucune plante reconnue sur cette photo</string>
     <string name="idn_not_produce">Aucun fruit ou légume connu sur cette photo</string>
-    <string name="idn_percent">%1$d %%</string>
+    <string name="idn_percent">%1$d\u00A0%%</string>
     <string name="idn_compare">Comparer les photos</string>
     <string name="idn_your_photo">Votre photo</string>
     <string name="idn_no_catalogue_photo">Pas de photo dans le catalogue</string>
@@ -44,8 +44,8 @@
     <string name="idn_open_plant">Fiche plante</string>
     <string name="idn_tox_title_severe">Attention : plante dangereuse possible</string>
     <string name="idn_tox_title">Signal de toxicité</string>
-    <string name="idn_tox_candidate">%1$s · candidat à %2$d %%</string>
-    <string name="idn_tox_lookalike">%1$s · la photo l\'évoque aussi (%2$d %%)</string>
+    <string name="idn_tox_candidate">%1$s · candidat à %2$d\u00A0%%</string>
+    <string name="idn_tox_lookalike">%1$s · la photo l\'évoque aussi (%2$d\u00A0%%)</string>
     <string name="idn_tox_note">Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas.</string>
     <string name="idn_tox_unknown">La base de toxicité n\'est pas lisible : l\'absence d\'alerte ne veut rien dire.</string>
     <string name="idn_ban_title">%1$s : interdite (%2$s)</string>
@@ -79,8 +79,8 @@
     <string name="idn_history">Historique</string>
     <string name="idn_history_note">Gardé sur ce téléphone seulement, sans position.</string>
     <string name="idn_history_empty">Aucune identification pour le moment.</string>
-    <string name="idn_history_line_local">%1$d %% · sur le téléphone · %2$s</string>
-    <string name="idn_history_line_plantnet">%1$d %% · Pl@ntNet · %2$s</string>
+    <string name="idn_history_line_local">%1$d\u00A0%% · sur le téléphone · %2$s</string>
+    <string name="idn_history_line_plantnet">%1$d\u00A0%% · Pl@ntNet · %2$s</string>
     <string name="idn_history_delete">Supprimer cette identification</string>
     <string name="idn_history_clear">Tout supprimer</string>
     <string name="idn_history_clear_title">Supprimer tout l\'historique ?</string>

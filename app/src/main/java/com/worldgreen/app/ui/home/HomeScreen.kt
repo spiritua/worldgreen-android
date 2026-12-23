@@ -62,6 +62,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -223,7 +224,7 @@ fun HomeScreen(
                 Box(
                     Modifier.fillMaxSize().graphicsLayer {
                         if (motion.rich) applyVortexPage(vortexIntensity(pager.currentPage + pager.currentPageOffsetFraction), blur, ix)
-                    },
+                    }.clipToBounds(), // les cartes de l'Herbier débordaient sur la page Aliments
                 ) {
                     if (page == 0) PlantsPage(state, plantGrid, vm, onOpen, onOpenCatalogue, onOpenFamilies, plantWind, intro, onOpenReverse)
                     else FoodsPage(food, foodGrid, vm, onOpenFood, onCompare = { sheet = SHEET_COMPARE }, onRank = { sheet = SHEET_RANK }, wind = foodWind)
