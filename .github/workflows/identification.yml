@@ -68,7 +68,6 @@ jobs:
       - run: |
           git clone -q --depth 1 -b camera-ml-out "https://github.com/${{ github.repository }}" /tmp/o0 && cp /tmp/o0/test.json /tmp/o0/oi_counts.json /tmp/wgml/
           mkdir -p /tmp/out && cd scripts/identification && python -u -c "import backbone; backbone.cut()" && WG_ML_OUT=/tmp/out python -u train.py
-      - run: cd scripts/identification && python -u planches.py /tmp/out || true
       - name: Publier
         run: |
           cp /tmp/wgml/backbone.tflite /tmp/out/
