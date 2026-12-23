@@ -1,0 +1,37 @@
+name: Identification, étape A (professeur, photos d'apprentissage)
+# Lots reprenables : relancer le déclencheur reprend où chaque lot s'est arrêté.
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['scripts/identification/prof_t.trigger']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+  WG_PROF: /tmp/prof
+  WG_MODELE: /tmp/modele
+jobs:
+  lot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Préparer
+        run: |
+          pip install -q numpy pillow flatbuffers ai-edge-litert && pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
+          mkdir -p /tmp/wgml /tmp/v2 /tmp/prof; U="https://github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/modele
+          for l in plants old old2; do git clone -q --depth 1 -b camera-ml-vec-$l "$U" /tmp/p_$l && cp /tmp/p_$l/meta_*.json.gz /tmp/wgml/ && rm -rf /tmp/p_$l; done
+          for l in inat gbif commons; do git clone -q --depth 1 -b camera-ml-v2-$l "$U" /tmp/q_$l && cp /tmp/q_$l/vmeta_*.json.gz /tmp/v2/ && rm -rf /tmp/q_$l; done
+          git clone -q --depth 1 -b camera-ml-prof-t${{ matrix.i }} "$U" /tmp/q && cp /tmp/q/* /tmp/prof/ || echo "premier passage"
+          python -u scripts/identification/prof.py liste_t
+      - run: python -u scripts/identification/prof.py lire_t ${{ matrix.i }} 12 165
+      - name: Garder
+        run: |
+          mkdir /tmp/r && cd /tmp/r && cp /tmp/prof/t_* . && B=camera-ml-prof-t${{ matrix.i }} && git init -q -b $B && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          if git fetch -q --depth 1 origin $B; then git reset -q --soft FETCH_HEAD; fi
+          git add -A && git commit -qm "Vecteurs du professeur, lot ${{ matrix.i }}" && git push -q origin HEAD:$B

@@ -114,6 +114,35 @@ def lire(i, n):
     np.savez_compressed(f"{D}/lu_{i}.npz", b=np.stack(B), i=np.stack(I), a=np.stack(A)); json.dump(K, gzip.open(f"{D}/lu_{i}.json.gz", "wt")); print("lues", len(K), "sur", len(L))
 
 
+def liste_t(cap=30):
+    """Photos d'apprentissage du modèle « essai » (mêmes identifiants), au plus cap par espèce, licences libres d'abord."""
+    ids = collections.defaultdict(set)
+    for l in gzip.open(f"{M}/attributions.tsv.gz", "rt"): n, s, i, *_ = l.split("\t"); ids[n].add(i)
+    L, k, seen = [], collections.Counter(), set(); P = sum((J(f"{W}/meta_{f}.json.gz") for f in ("plants", "old", "old2")), []) + sum((J(f"/tmp/v2/vmeta_{f}.json.gz") for f in ("inat", "gbif", "commons")), [])
+    from v2 import PRODUCE
+    for m in sorted(P, key=lambda m: (m["lic"] not in FREE, F.h(m["id"]))):
+        if m["name"] in PRODUCE or str(m["id"]) not in ids[m["name"]] or m["id"] in seen or k[m["name"]] >= (100 if m["name"] in PLANTS else cap): continue
+        seen.add(m["id"]); k[m["name"]] += 1; L.append({x: m.get(x) for x in ("name", "url", "src", "id", "lic", "by")})
+    L.sort(key=lambda m: F.h(m["id"])); json.dump(L, gzip.open(f"{D}/liste_t.json.gz", "wt")); print(len(L), len(k), collections.Counter(m["lic"] for m in L))
+
+
+def lire_t(i, n, minutes):
+    """Lot reprenable : vecteurs du professeur pour les photos d'apprentissage."""
+    import torch
+    L = J(f"{D}/liste_t.json.gz")[i::n]; f = f"{D}/t_{i}.npz"; end = time.time() + 60 * minutes
+    X, K, vus = (list(np.load(f)["b"]), J(f.replace(".npz", ".json.gz")), set(json.load(open(f + ".vus")))) if os.path.exists(f) else ([], [], set())
+    m, pre, _ = bioclip(); todo = [x for x in L if str(x["id"]) not in vus]; t0 = time.time()
+    with ThreadPoolExecutor(6) as ex:
+        for s in range(0, len(todo), 32):
+            if time.time() > end: break
+            c = todo[s:s + 32]; q = [(x, y) for x, y in zip(c, ex.map(lambda x: get(x["url"]), c)) if y is not None]; vus |= {str(x["id"]) for x in c}
+            if q:
+                with torch.inference_mode(): X += list(m.encode_image(torch.stack([pre(y) for _, y in q]), normalize=True).numpy().astype(np.float16))
+                K += [x for x, _ in q]
+            if s % 640 == 0: print(s, len(todo), round((time.time() - t0) / (s + 32), 2), "s/photo", flush=True)
+    np.savez(f, b=np.stack(X)); json.dump(K, gzip.open(f.replace(".npz", ".json.gz"), "wt")); json.dump(sorted(vus), open(f + ".vus", "w")); print("lues", len(K), "vues", len(vus), "sur", len(L))
+
+
 def textes():
     import torch
     C = json.load(open(f"{M}/classes.json")); c = db("catalogue", "catalogue"); m, _, tok = bioclip(); rows = []
@@ -156,4 +185,4 @@ def vitesse():
 
 
 if __name__ == "__main__":
-    c = sys.argv[1]; {"liste": liste, "textes": textes, "vitesse": vitesse}[c]() if c != "lire" else lire(int(sys.argv[2]), int(sys.argv[3]))
+    c, a = sys.argv[1], [int(x) for x in sys.argv[2:]]; {"liste": liste, "textes": textes, "vitesse": vitesse, "lire": lire, "liste_t": liste_t, "lire_t": lire_t}[c](*a)
