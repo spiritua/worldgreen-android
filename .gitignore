@@ -12,3 +12,4 @@
 # Clés de signature : jamais committées
 *.jks
 *.keystore
+renfort_out/planche_*.jpg
