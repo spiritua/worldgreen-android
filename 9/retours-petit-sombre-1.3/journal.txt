@@ -1,0 +1,19 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 16 s
+== après double flèche 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | 0 fiche complète · 2 espèces du catalogue | Catalogue mondial | Mangifera indica | Mangifera indica L. | Mangue | Anacardiaceae | Mangifera laurina | Mangifera laurina Blume | Anacardiaceae · trouvée par un synonyme | Recherche : « mangifera indica », 2 résultats. Appui long pour effacer | 2 | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! | You've loaded a test ad from AdMob. Way to go! | developers.google.com | developers.google.com | developers.google.com | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+double flèche : Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | 0 fiche complète · 2 
+== après fiche tirée 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | 1 fiche complète · 1 espèce du catalogue | Fiches complètes | Moringa | Moringa oleifera | Comestible | Recherche : « moringa oleifera », 2 résultats. Appui long pour effacer | 2 | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! | You've loaded a test ad from AdMob. Way to go! | developers.google.com | developers.google.com | developers.google.com | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+fiche tirée : Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | 1 fiche complète · 1 
+== accueil 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | 1 fiche complète · 1 espèce du catalogue | Fiches complètes | Moringa | Moringa oleifera | Comestible | Recherche : « moringa oleifera », 2 résultats. Appui long pour effacer | 2 | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! | You've loaded a test ad from AdMob. Way to go! | developers.google.com | developers.google.com | developers.google.com | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+INCIDENTS fin : 5
+   12-23 04:54:35.221  7255  7255 I Choreographer: Skipped 142 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:36.307  3818  3818 I Choreographer: Skipped 349 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:37.514  7255  7255 I Choreographer: Skipped 136 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:40.727  7255  7255 I Choreographer: Skipped 124 frames!  The application may be doing too much work on its main thread.
+   12-23 04:55:17.380  4399  4399 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
