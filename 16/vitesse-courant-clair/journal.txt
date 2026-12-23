@@ -1,0 +1,48 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+PREMIER {'application': '383', 'catalogue': '13259', 'liste': '19485'}
+OUVERTURE 1 cache chaud {'application': '879', 'catalogue': '925'}
+OUVERTURE 2 cache vidé {'application': '325', 'catalogue': '653', 'liste': '15976'}
+OUVERTURE 3 cache chaud {'application': '347', 'catalogue': '600', 'liste': '13969'}
+OUVERTURE 4 cache vidé {'application': '501', 'catalogue': '611', 'liste': '14208'}
+OUVERTURE 5 cache chaud {'application': '29', 'catalogue': '191', 'liste': '17075'}
+OUVERTURE 6 cache vidé {'application': '570', 'catalogue': '620', 'liste': '14475'}
+OUVERTURE 7 cache chaud {'application': '200', 'catalogue': '249'}
+OUVERTURE 8 cache vidé {'application': '263', 'catalogue': '353', 'liste': '13942'}
+OUVERTURE 9 cache chaud {'application': '112', 'catalogue': '210', 'liste': '15870'}
+OUVERTURE 10 cache vidé {'application': '260', 'catalogue': '392', 'liste': '17036'}
+OUVERTURE 11 cache chaud {'application': '96', 'catalogue': '123'}
+OUVERTURE 12 cache vidé {'application': '506', 'catalogue': '694', 'liste': '16065'}
+MÉDIANE liste chaud 15870 [13969, 15870, 17075]
+MÉDIANE liste froid 15976 [13942, 14208, 14475, 15976, 16065, 17036]
+MÉDIANE catalogue chaud 249 [123, 191, 210, 249, 600, 925]
+MÉDIANE catalogue froid 620 [353, 392, 611, 620, 653, 694]
+INCIDENTS fin : 28
+   12-23 09:01:09.152  2716  6919 I am_crash: [2716,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+   12-23 09:01:09.228  2716  3664 I am_proc_died: [0,6517,com.worldgreen.app,0,2]
+   12-23 09:01:56.813  2716  3707 I am_kill : [0,7658,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 7887]
+   12-23 09:02:19.192  2716  2730 I am_kill : [0,7925,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8114]
+   12-23 09:02:39.771  2716  3191 I am_kill : [0,8145,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8277]
+   12-23 09:03:00.382  2716  3082 I am_kill : [0,8307,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8458]
+   12-23 09:03:21.387  2716  3955 I am_kill : [0,8477,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8573]
+   12-23 09:03:43.681  2716  4505 I am_kill : [0,8596,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8694]
+   12-23 09:04:03.455  2716  4533 I am_kill : [0,8710,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8783]
+   12-23 09:04:23.630  2716  3833 I am_kill : [0,8801,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8884]
+   12-23 09:04:43.060  2716  4543 I am_kill : [0,8925,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9033]
+   12-23 09:05:04.072  2716  3833 I am_kill : [0,9051,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9144]
+   12-23 09:05:24.740  2716  3956 I am_kill : [0,9174,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9316]
+   12-23 09:05:31.042  9335  9335 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:34.028  9335  9335 I Choreographer: Skipped 154 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:38.583  2910  2910 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:42.828  9335  9335 I Choreographer: Skipped 235 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:44.520  9335  9335 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:44.937  2716  2730 I ActivityManager: Killing 9335:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9422
+   12-23 09:05:44.939  2716  2730 I am_kill : [0,9335,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9422]
+   12-23 09:05:47.091  3801  3801 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:47.117  3148  3148 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:51.468  9435  9435 I Choreographer: Skipped 159 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:54.569  9435  9435 I Choreographer: Skipped 149 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:56.615  9435  9435 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:58.807  9435  9435 I Choreographer: Skipped 130 frames!  The application may be doing too much work on its main thread.
+   12-23 09:06:03.174  9435  9435 I Choreographer: Skipped 261 frames!  The application may be doing too much work on its main thread.
+   12-23 09:06:05.327  9435  9435 I Choreographer: Skipped 128 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
