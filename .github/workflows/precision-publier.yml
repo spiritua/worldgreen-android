@@ -1,0 +1,29 @@
+name: Mode précision (publication du pack)
+# Publie une version du pack en « release » : tour image (artefact du run indiqué), tête (branche precision-vec), licence, crédits, empreintes.
+on:
+  push:
+    branches: [precision]
+    paths: ['scripts/identification/precision/publier.trigger']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: modeles, path: /tmp/m, run-id: 51299800541, github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: |
+          set -e; T=app/src/main/assets/precision/pack.tsv; V=$(awk -F'\t' '$1=="version"{print $2}' $T); mkdir /tmp/r
+          cp /tmp/m/int8.tflite /tmp/r/tour.tflite; git fetch -q --depth 1 origin precision-vec; git show FETCH_HEAD:tete.bin > /tmp/r/tete.bin
+          cp scripts/identification/precision/LICENCE_BIOCLIP2.txt scripts/identification/precision/CREDITS.txt /tmp/r/
+          awk -F'\t' 'NF==4{print $3"  "$1}' $T > /tmp/r/SHA256SUMS; (cd /tmp/r && sha256sum -c SHA256SUMS)
+          [ "$(awk -F'\t' 'NF==4{s+=$2}END{print s}' $T)" = "$(cat /tmp/r/tour.tflite /tmp/r/tete.bin | wc -c)" ]
+          gh release create "precision-$V" /tmp/r/* --prerelease --target "$GITHUB_SHA" --title "Mode précision, pack $V (essai)" --notes-file scripts/identification/precision/CREDITS.txt
+          gh release view "precision-$V" --json assets -q '.assets[]|[.name,.size,.url]|@tsv'
+      - name: Relire comme un téléphone (reprise comprise)
+        run: |
+          grep https app/src/main/assets/precision/pack.tsv | while IFS=$'\t' read n s h u; do curl -sfL -r 0-999 -o /tmp/x "$u"; curl -sfL -C 1000 -D /tmp/e "$u" >> /tmp/x; grep -i 'content-range\|^HTTP' /tmp/e | tail -2; echo "$h  /tmp/x" | sha256sum -c; done
