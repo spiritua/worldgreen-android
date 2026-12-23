@@ -1,14 +1,10 @@
 [
 {
 "quoi": "reste",
-"conf": "courant-clair"
-},
-{
-"quoi": "reste",
 "conf": "petit-sombre-1.3"
 },
 {
 "quoi": "reste",
-"conf": "petit-clair"
+"conf": "courant-clair"
 }
 ]
