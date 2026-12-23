@@ -199,9 +199,10 @@ fun HomeScreen(
         IntroController(enabled = !IntroGate.played && motion.rich && vm.initialPage == 0).also { IntroGate.played = true }
     }
     val rowsNow by rememberUpdatedState(state.rows)
-    // Liste réellement dessinée : la deuxième image après son arrivée.
+    // Liste réellement dessinée : la deuxième image après son arrivée. La page voisine (Aliments) n'est préparée qu'ensuite.
+    var drawn by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.rows.isNotEmpty()) {
-        if (state.rows.isNotEmpty()) { repeat(2) { androidx.compose.runtime.withFrameNanos { } }; com.worldgreen.app.Demarrage.etape("liste"); com.worldgreen.app.ads.Ads.homeShown() }
+        if (state.rows.isNotEmpty()) { repeat(2) { androidx.compose.runtime.withFrameNanos { } }; com.worldgreen.app.Demarrage.etape("liste"); com.worldgreen.app.ads.Ads.homeShown(); drawn = true }
     }
     // Signatures 3 et 6 : tourbillon de la bascule, vent des grilles.
     val finger = remember { VortexFinger() }
@@ -223,7 +224,7 @@ fun HomeScreen(
             val ix = motion.ix
             HorizontalPager(
                 state = pager,
-                beyondViewportPageCount = 1,
+                beyondViewportPageCount = if (drawn) 1 else 0,
                 modifier = Modifier.fillMaxSize().horizontalNudgeTarget(pager, NudgeWeight.PAGE),
             ) { page ->
                 Box(
