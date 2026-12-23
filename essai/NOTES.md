@@ -30,3 +30,9 @@ Livré sur main : molécule 3D (run 14 vert). Tout est livré, reste le rapport.
 
 # LOT 2 (démarrage, portrait, toxicité, bouton, APK exact) — travail dans /home/claude/wg-livre, commit « lot 2 (à découper) » recopié ici.
 Run 15 = référence (essai/avant.sha) : vitesse, services, APK exact de la branche apk. Run 16 = lot 2.
+
+## Lot 2 (runs 15 à 21)
+- Liste dessinée, réouverture (médianes) : avant 10,4 / 10,7 s ; après 3,7–3,8 s (cache chaud), 3,8–4,4 s (vidé). Fiches prêtes à 0,5–0,8 s ; le reste est le dessin logiciel de l'émulateur.
+- Causes : liste calculée sur le fil principal, ouverture en feuilles sans plafond réel, gouttes de la loupe parties de (0, 0) = shader plein écran.
+- Services Google tués à 6/12/18/25/45 s : avant 15/60 fermetures (15/48 avant 30 s), après 3/60 (0/48 avant 30 s, 3/12 à 45 s, une fois la publicité lancée).
+- Faux « CHEVAUCHE » : légende de photo, la case de uiautomator est plus large que le texte.
