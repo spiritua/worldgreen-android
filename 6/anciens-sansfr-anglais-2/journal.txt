@@ -1,0 +1,30 @@
+5 s devant True pid 3098 22.02 5.03 1.66 92/2404 3512
+10 s devant True pid 3098 24.91 5.91 1.96 61/2436 3844
+15 s devant True pid 3098 28.12 6.89 2.30 52/2630 4213
+20 s devant True pid 3098 30.03 7.64 2.57 42/2782 4497
+25 s devant True pid 3098 30.75 8.16 2.76 31/2809 4664
+30 s devant True pid 3098 31.65 8.73 2.97 22/2948 4914
+35 s devant True pid 3098 30.32 8.83 3.04 17/2938 5017
+40 s devant True pid 3098 29.57 9.03 3.13 9/2940 5082
+45 s devant True pid 3098 27.60 8.96 3.14 6/2996 5215
+50 s devant True pid 3098 25.87 8.92 3.16 3/3013 5305
+55 s devant True pid 3098 26.12 9.25 3.30 16/3006 5453
+60 s devant True pid 3098 25.47 9.39 3.38 10/2960 5520
+== langue affichée 
+    Plants | Foods | Toggle dark mode | Filters | Filters | All species | Full profiles | Edible | 365,813 species · 10 full profiles | Full profiles | Bitter kola (petit cola) | Garcinia kola | Edible | Medicinal | Rare | Iboga | Tabernanthe iboga | Medicinal | Toxic | Banned (1+ country) | Kinkéliba | Combretum micranthum | Edible | Medicinal | Kola (colatier) | Cola acuminata | Edible | Medicinal | Search — drag to move the magnifier | Test Ad | Home | Identify | Map | Profile | Scroll button: drag right or left to move from one image to the next, hold to keep scrolling, double-tap to hide it
+Plants | Foods | Toggle dark mode | Filters | Filters | All species | Full profiles | Edible | 365,813 species · 10 full profiles | Full profiles | Bitter kola (petit cola) | Garcinia kola | Edible | 
+INCIDENTS premier : 6
+   12-23 04:18:42.205   837   837 I Choreographer: Skipped 218 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:45.846  3098  3098 I Choreographer: Skipped 144 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:47.651   837   878 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:47.800   837   837 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:50.807  3098  3098 I Choreographer: Skipped 296 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:55.037  3098  3098 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+INCIDENTS fin : 6
+   12-23 04:18:42.205   837   837 I Choreographer: Skipped 218 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:45.846  3098  3098 I Choreographer: Skipped 144 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:47.651   837   878 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:47.800   837   837 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:50.807  3098  3098 I Choreographer: Skipped 296 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:55.037  3098  3098 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
