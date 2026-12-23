@@ -181,8 +181,8 @@ def finish(db, enriched: dict[str, str], strict: bool) -> dict:
     problems += [f"photo sans crédit : {v}" for v in bad]
 
     def rule(name: str) -> str | None:
-        """Début de nom le plus long ; « * » dans une règle = n'importe quel texte ; « - » = pas de photo, volontairement."""
-        best = max((a for a in rules if re.match(re.escape(a).replace(r"\*", ".*") + r"(?=$|[ ,(])", name)), key=len, default=None)
+        """Début de nom exact, jusqu'à une virgule (« Pomme » ne vaut pas pour « Pomme cajou »), le plus long d'abord ; « * » dans une règle = n'importe quel texte ; « - » = pas de photo, volontairement."""
+        best = max((a for a in rules if re.match(re.escape(a).replace(r"\*", ".*") + r"(?=$|,)", name)), key=len, default=None)
         return rules[best] if best else None
 
     db.execute(f"UPDATE food SET {', '.join(c + ' = NULL' for c in PHOTO)}, photo_from = NULL")
