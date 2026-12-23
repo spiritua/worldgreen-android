@@ -209,7 +209,7 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, onAdd: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val (title, text) = when (o.certainty) {
         Certainty.LIKELY -> R.string.idn_likely to R.string.idn_likely_text
-        Certainty.POSSIBLE -> R.string.idn_possible to R.string.idn_possible_text
+        Certainty.POSSIBLE -> R.string.idn_possible to if (o.mode == IdMode.PLANT) R.string.idn_possible_text else R.string.idn_possible_text_produce
         Certainty.UNCERTAIN -> R.string.idn_uncertain to if (o.mode == IdMode.PLANT) R.string.idn_uncertain_text_plant else R.string.idn_uncertain_text_produce
         Certainty.NONE -> (if (o.nothingSeen) if (o.mode == IdMode.PLANT) R.string.idn_not_plant else R.string.idn_not_produce else R.string.idn_none) to
             if (o.mode == IdMode.PLANT) R.string.idn_uncertain_text_plant else R.string.idn_uncertain_text_produce
@@ -223,6 +223,14 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, onAdd: () -> Unit) {
             Text(stringResource(title), color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
         }
         Text(stringResource(text), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        // Les autres candidats sont plus bas dans la page : ils sont nommés dès ici tant que le premier n'est pas « probable ».
+        if (o.certainty == Certainty.POSSIBLE || o.certainty == Certainty.UNCERTAIN) {
+            val others = o.candidates.drop(1).take(3)
+            if (others.isNotEmpty()) {
+                val list = others.map { it.title + " " + stringResource(R.string.idn_percent, percent(it.score)) }.joinToString(" · ")
+                Text(stringResource(R.string.idn_others, list), color = fg, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 6.dp))
+            }
+        }
         if (canAdd && o.certainty != Certainty.LIKELY) {
             FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 10.dp)) {
                 Icon(WgIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.idn_add_photo))

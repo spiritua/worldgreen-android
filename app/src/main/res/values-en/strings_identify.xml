@@ -28,6 +28,8 @@
     <string name="idn_likely_text">Compare with the catalogue photo before concluding.</string>
     <string name="idn_possible">Possible identification</string>
     <string name="idn_possible_text">Several species look alike. A photo of another part helps decide.</string>
+    <string name="idn_possible_text_produce">Several fruits or vegetables look alike. Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
+    <string name="idn_others">It could also be: %1$s</string>
     <string name="idn_uncertain">Uncertain identification</string>
     <string name="idn_uncertain_text_plant">Add a sharp photo of a flower or fruit, then of both sides of a leaf, with no other plant in the frame.</string>
     <string name="idn_uncertain_text_produce">Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
