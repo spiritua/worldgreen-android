@@ -110,9 +110,12 @@ class CatalogueRepository(private val context: Context) {
                 db = d
                 val meta = HashMap<String, String>()
                 d.rawQuery("SELECT key, value FROM meta", null).use { c -> while (c.moveToNext()) meta[c.getString(0)] = c.getString(1) }
-                val n = d.rawQuery("SELECT COUNT(*) FROM species", null).use { c -> c.moveToFirst(); c.getInt(0) }
-                val f = d.rawQuery("SELECT COUNT(*) FROM family WHERE id > 0", null).use { c -> c.moveToFirst(); c.getInt(0) }
+                // Totaux écrits à la génération : pas de comptage de 365 000 lignes à chaque ouverture.
+                fun count(sql: String) = d.rawQuery(sql, null).use { c -> c.moveToFirst(); c.getInt(0) }
+                val n = meta["species"]?.toIntOrNull() ?: count("SELECT COUNT(*) FROM species")
+                val f = meta["families"]?.toIntOrNull() ?: count("SELECT COUNT(*) FROM family WHERE id > 0")
                 _state.value = CatalogueState.Ready(n, f, meta["source"].orEmpty(), meta["source_version"].orEmpty())
+                com.worldgreen.app.Demarrage.etape("catalogue")
             } catch (e: Exception) {
                 Log.e(TAG, "catalogue indisponible", e)
                 prefs.edit().remove(KEY_VERSION).apply()
@@ -205,7 +208,14 @@ class CatalogueRepository(private val context: Context) {
         val d = requireDb() ?: return@withContext null
         val clean = name.trim().split(Regex("\\s+")).take(2).joinToString(" ")
         if (clean.isEmpty()) return@withContext null
-        d.rawQuery("SELECT id FROM species WHERE name = ? LIMIT 1", arrayOf(clean)).use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+        // « name » n'a pas d'index : l'index plein texte désigne les candidats, l'égalité est vérifiée ensuite (0,1 ms au lieu d'un parcours complet).
+        runCatching {
+            d.rawQuery(
+                "SELECT s.id FROM species_fts x JOIN species s ON s.id = x.docid WHERE species_fts MATCH ? AND s.name = ? LIMIT 1",
+                arrayOf("\"${normalize(clean)}\"", clean),
+            ).use { c -> if (c.moveToFirst()) c.getLong(0) else null }
+        }.getOrNull()
+            ?: d.rawQuery("SELECT id FROM species WHERE name = ? LIMIT 1", arrayOf(clean)).use { c -> if (c.moveToFirst()) c.getLong(0) else null }
             ?: runCatching {
                 // Nom devenu synonyme dans la WCVP (ex. Dacryodes edulis -> Pachylobus edulis).
                 // FTS4 n'accepte pas « colonne:"expression" » : l'expression porte sur tout l'index, le nom accepté ayant déjà été écarté.
