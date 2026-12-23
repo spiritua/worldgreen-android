@@ -21,7 +21,8 @@ Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/ident
 ## Cadrages et lieu
 
 La réponse est la moyenne de quatre lectures de la photo : centre, deux plans plus serrés (76 % et 50 %), bord (ou miroir si la photo est carrée). Fruits et légumes : deux lectures.
-Si le calcul complet s'annonce plus long que 1,5 s, un premier résultat (centre seul) est montré puis affiné. Plusieurs photos : moyenne des photos.
+Si le calcul complet s'annonce plus long que 1,5 s, un premier résultat (centre seul) est montré puis affiné. Sur l'émulateur de GitHub Actions
+(x86, sans carte graphique) : 1,3 à 2,2 s pour quatre lectures, 0,4 à 1,2 s pour la première ; jamais mesuré sur un vrai téléphone. Plusieurs photos : moyenne des photos.
 
 Le lieu est **facultatif et désactivé par défaut** : pays choisi, ou position approximative si elle est déjà autorisée ailleurs dans l'appli (l'écran ne la demande jamais).
 La position est réduite sur le téléphone à une zone botanique (grille de 0,25°) ; elle n'est ni enregistrée ni envoyée. Le score d'une espèce est multiplié par 0,4 si elle n'est connue
@@ -75,8 +76,8 @@ Autres mesures (`mesures.json`, `mesures_libre.json`) :
 - fruits et légumes (734 photos) : 55,3 / 78,2 % ; sur les seuls produits déjà connus (512) : 56,1 / 80,1 % contre 54,3 / 78,9 % ;
 - photos sans plante (600) : reconnues comme telles 65,5 fois sur 100 (version 1 : 77 sur un autre lot) ; 5 % reçoivent un score ≥ 0,8.
 
-Seuils, choisis sur le lot de réglage avec 4 cadrages : ≥ 0,70 → « probable » (96,8 % de bonnes réponses sur le banc, 41 % des photos ; avec le lieu 96,0 % et 50,5 %) ; ≥ 0,50 → « possible »
-(90,7 % ; 56,5 %). Premier résultat et Pl@ntNet : ≥ 0,80. En dessous de 0,50 « Identification incertaine ».
+Seuils, choisis sur le lot de réglage avec 4 cadrages : ≥ 0,80 → « probable » (97,8 % de bonnes réponses sur le banc, 33 % des photos ; avec le lieu 97,9 % et 42 %) ; ≥ 0,50 → « possible »
+(90,7 % ; 56,5 %). Premier résultat (un cadrage) : ≥ 0,90. En dessous de 0,50 « Identification incertaine ».
 Une plante absente du modèle peut recevoir un score élevé : non mesuré.
 
 « Peu sûres » : moins de 25 photos d'apprentissage, ou moins de 5 photos de contrôle, ou moins de 25 % de bonnes premières réponses (`prudence.py`). Les deux derniers critères ont été

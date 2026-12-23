@@ -31,13 +31,13 @@ object IdRules {
     const val MIN_SHOWN = 0.02f
 
     /**
-     * Seuils choisis sur le lot de réglage (scripts/identification/README.md) : au-dessus de [LIKELY], environ 95 premières
+     * Seuils choisis sur le lot de réglage (scripts/identification/README.md) : au-dessus de [LIKELY], environ 98 premières
      * réponses sur 100 étaient justes ; au-dessus de [POSSIBLE], près de 9 sur 10. Une plante absente du modèle peut malgré
      * tout obtenir un score élevé : jamais de certitude.
      */
-    const val LIKELY = 0.70f
-    /** Un seul cadrage (premier résultat) ou Pl@ntNet : scores moins prudents ou d'une autre échelle. */
-    const val LIKELY_STRICT = 0.80f
+    const val LIKELY = 0.80f
+    /** Premier résultat (un seul cadrage), dont les scores sont moins prudents. */
+    const val LIKELY_FIRST = 0.90f
     const val POSSIBLE = 0.50f
     /** Écart minimal avec le deuxième candidat pour dire « probable ». */
     const val MARGIN = 0.25f
