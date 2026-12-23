@@ -175,7 +175,7 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
         if (ui.mode == IdMode.PLANT && with(dens) { (frame.cy - side / 2).toDp() } >= 94.dp) {
             val choice by vm.place.choice.collectAsStateWithLifecycle()
             Row(
-                Modifier.align(Alignment.TopCenter).padding(top = 58.dp).clip(RoundedCornerShape(18.dp)).background(Color.Black.copy(alpha = .45f))
+                Modifier.align(Alignment.TopCenter).padding(top = 62.dp).clip(RoundedCornerShape(18.dp)).background(Color.Black.copy(alpha = .45f))
                     .clickable(role = Role.Button) { place = true }.padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
