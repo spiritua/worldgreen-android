@@ -1,0 +1,36 @@
+5 s devant True pid 2855 15.43 3.46 1.14 51/2322 3332
+10 s devant True pid 2855 19.40 4.49 1.48 57/2467 3613
+15 s devant True pid 2855 22.09 5.29 1.76 55/2616 3862
+20 s devant True pid 2855 25.44 6.27 2.09 45/2731 4119
+25 s devant True pid 2855 25.89 6.68 2.25 54/2779 4368
+30 s devant True pid 2855 26.94 7.21 2.45 53/2859 4613
+35 s devant True pid 2855 29.35 8.04 2.74 40/2965 4860
+40 s devant True pid 2855 29.88 8.50 2.92 21/2982 4985
+45 s devant True pid 2855 28.77 8.63 2.99 20/2940 5055
+50 s devant True pid 2855 28.47 8.90 3.11 17/2981 5190
+55 s devant True pid 2855 27.51 9.33 3.31 33/2962 5300
+60 s devant True pid 2855 26.19 9.36 3.35 13/2949 5383
+== langue affichée 
+    Plants | Foods | Toggle dark mode | Filters | Filters | All species | Full profiles | Edible | Herbarium | Arc | Tarot | Herbarium: Bitter kola (petit cola). Tap to open the entry, swipe to change plant. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365,813 species · 10 full profiles | Full profiles | Bitter kola (petit cola) | Iboga | Search — drag to move the magnifier | Test Ad | Home | Identify | Map | Profile | Scroll button: drag right or left to move from one image to the next, hold to keep scrolling, double-tap to hide it
+Plants | Foods | Toggle dark mode | Filters | Filters | All species | Full profiles | Edible | Herbarium | Arc | Tarot | Herbarium: Bitter kola (petit cola). Tap to open the entry, swipe to change pla
+INCIDENTS premier : 9
+   12-23 04:19:24.417   833   833 I Choreographer: Skipped 283 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:27.060  2855  2855 I Choreographer: Skipped 146 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:29.499   833   833 I Choreographer: Skipped 303 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:29.576  2855  2855 I Choreographer: Skipped 150 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:33.523  2855  2855 I Choreographer: Skipped 232 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:33.793   833   833 I Choreographer: Skipped 256 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:38.931  2855  2855 I Choreographer: Skipped 194 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:53.950  2855  2855 I Choreographer: Skipped 116 frames!  The application may be doing too much work on its main thread.
+   12-23 04:20:30.737  5434  5454 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+INCIDENTS fin : 9
+   12-23 04:19:24.417   833   833 I Choreographer: Skipped 283 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:27.060  2855  2855 I Choreographer: Skipped 146 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:29.499   833   833 I Choreographer: Skipped 303 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:29.576  2855  2855 I Choreographer: Skipped 150 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:33.523  2855  2855 I Choreographer: Skipped 232 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:33.793   833   833 I Choreographer: Skipped 256 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:38.931  2855  2855 I Choreographer: Skipped 194 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:53.950  2855  2855 I Choreographer: Skipped 116 frames!  The application may be doing too much work on its main thread.
+   12-23 04:20:30.737  5434  5454 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+ÉTAPES MANQUÉES : 0 · appli vivante : True
