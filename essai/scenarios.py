@@ -64,6 +64,15 @@ def tablette():
     tap(K('home_tab_foods')); time.sleep(4); shot('paysage-aliments'); tap(K('home_tab_plants')); time.sleep(2)
     for nom, k in on: onglet(k); time.sleep(4); shot('paysage-' + nom)
     if ouvre('mangifera indica', 'Mangifera indica'): time.sleep(3); shot('paysage-fiche'); bas(); shot('paysage-fiche-bas')
+def toxicite():
+    """Alertes des plantes alimentaires : fiches plante, fiche aliment, identification."""
+    depart(); mots = 'Mort-aux-rats|Raticide|Parties à éviter|aliment à risque|Signal de toxicité|dangereuse possible|partie non précisée|aliment courant'
+    def bilan(nom): log('ALERTE', nom, [x[:230] for x in texts() if re.search(mots, x)])
+    for q, nom in (('manihot esculenta', 'Manihot esculenta'), ('persea americana', 'Persea americana'), ('blighia sapida', 'Blighia sapida'), ('lactuca sativa', 'Lactuca sativa'), ('conium maculatum', 'Conium maculatum')):
+        if ouvre(q, nom): time.sleep(2); shot('fiche-' + q.split()[0]); bilan(q); bas(.3); shot('fiche-' + q.split()[0] + '-2'); bilan(q + ' 2'); back(); time.sleep(3)
+    onglet('tab_identify'); time.sleep(4); tap(K('idn_mode_produce')); galerie('mangue'); time.sleep(12); shot('mangue'); bilan('mangue')
+    tap('^Afficher$|^Voir$|Parties à éviter|Signal de toxicité', must=False, wait=3); time.sleep(2); shot('mangue-ouverte'); bilan('mangue ouverte')
+    tap_bas(K('idn_open_food'), 6, must=False); time.sleep(6); shot('aliment'); bilan('aliment'); bas(.3); shot('aliment-2'); bilan('aliment 2')
 def temps():
     return dict(re.findall(r'WgDemarrage: (\w+) (\d+) ms', adb('logcat', '-d', '-s', 'WgDemarrage')))
 def vitesse():

@@ -1,10 +1,18 @@
 [
 {
-"quoi": "camera",
-"conf": "courant-clair-exact"
+"quoi": "toxicite",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "toxicite",
+"conf": "courant-clair"
+},
+{
+"quoi": "toxicite",
+"conf": "petit-sombre-1.3-avant"
 },
 {
 "quoi": "camera",
-"conf": "petit-clair-exact"
+"conf": "courant-clair"
 }
 ]
