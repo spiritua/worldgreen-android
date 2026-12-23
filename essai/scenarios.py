@@ -73,6 +73,15 @@ def toxicite():
     onglet('tab_identify'); time.sleep(4); tap(K('idn_mode_produce')); galerie('mangue'); time.sleep(12); shot('mangue'); bilan('mangue')
     tap('^Afficher$|^Voir$|Parties à éviter|Signal de toxicité', must=False, wait=3); time.sleep(2); shot('mangue-ouverte'); bilan('mangue ouverte')
     tap_bas(K('idn_open_food'), 6, must=False); time.sleep(6); shot('aliment'); bilan('aliment'); bas(.3); shot('aliment-2'); bilan('aliment 2')
+def controle():
+    """Pomme, niébé, igname bulbifère en français, puis pomme et Identifier en anglais."""
+    depart(); mots = 'Parties à éviter|aliment à risque|Signal|dangereuse|aliment courant|Parts to avoid|known risk|common food|Toxicity|foie|Seeds|Pépins'
+    def bilan(nom): log('ALERTE', nom, [x[:230] for x in texts() if re.search(mots, x)])
+    for q, nom in (('malus domestica', 'Malus domestica'), ('vigna unguiculata', 'Vigna unguiculata'), ('dioscorea bulbifera', 'Dioscorea bulbifera')):
+        if ouvre(q, nom): bas(.3); time.sleep(2); shot('fr-' + q.split()[0]); bilan(q); back(); time.sleep(3)
+    sh(f'cmd locale set-app-locales {P} --locales en'); time.sleep(12); shot('en-accueil')
+    onglet('tab_identify'); time.sleep(4); tap(K('idn_mode_produce')); galerie('mangue'); time.sleep(12); shot('en-mangue'); bilan('EN mangue')
+    tap('^Parts to avoid', must=False, wait=3); time.sleep(2); shot('en-mangue-ouverte'); bilan('EN mangue ouverte')
 def temps():
     return dict(re.findall(r'WgDemarrage: (\w+) (\d+) ms', adb('logcat', '-d', '-s', 'WgDemarrage')))
 def vitesse():
