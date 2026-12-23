@@ -1,23 +1,16 @@
-q	champ_brun	cremini mushrooms Agaricus bisporus brown
 q	portobello	portobello mushroom cap
 q	shimeji	Hypsizygus tessellatus buna shimeji
-q	herisson	Hericium erinaceus lion's mane mushroom
 q	pioppino	Cyclocybe aegerita pioppino mushrooms
 q	girolle	Cantharellus cibarius market basket
 q	cepe	Boletus edulis cep mushrooms market
-q	truffe	Tuber melanosporum black truffle
 q	champ_noir_sec	dried Auricularia wood ear mushroom
 q	shiitake_sec	dried shiitake mushrooms
 q	shiitake	shiitake mushrooms Lentinula edodes food
 q	champ_conserve	canned champignon mushrooms sliced
-q	arrowroot	Maranta arundinacea rhizome
 q	taro	taro corms Colocasia esculenta market
 q	malanga	Xanthosoma sagittifolium corm malanga
 q	manioc	cassava roots Manihot esculenta market
-q	jicama	jicama root Pachyrhizus erosus
-q	topinambour	Jerusalem artichoke tubers Helianthus tuberosus
 q	panais	parsnip roots Pastinaca sativa vegetable
-q	bardane	burdock root gobo Arctium lappa
 q	raifort	horseradish root Armoracia rusticana
 q	salsifis	salsify roots Tragopogon porrifolius
 q	scorsonere	Scorzonera hispanica black salsify roots
@@ -37,14 +30,8 @@ q	igname_haw	Dioscorea japonica nagaimo yam tuber
 q	patate_frites	sweet potato fries
 q	patate_feuille	Ipomoea batatas leaves vegetable
 q	patate_puree	mashed sweet potato
-q	haricot_vert	green beans Phaseolus vulgaris pods fresh
 q	haricot_beurre	wax beans yellow pods Phaseolus vulgaris
-q	haricot_noir	dried black beans Phaseolus vulgaris
-q	haricot_blanc	Great Northern beans dried
 q	cannellini	cannellini beans
-q	navy	navy beans dried
-q	haricot_rose	pink beans dried Phaseolus
-q	petit_rouge	small red beans dried
 q	brun	brown beans dried Phaseolus vulgaris
 q	carioca	feijão carioca beans
 q	flor_mayo	frijol flor de mayo
@@ -52,92 +39,58 @@ q	jaune	yellow beans mayocoba canary
 q	flageolet	flageolet beans green
 q	coco	coco de Paimpol haricots
 q	niebe_grain	black-eyed peas dried Vigna unguiculata
-q	niebe_gousse	yardlong beans vegetable Vigna unguiculata sesquipedalis
 q	mungo_germe	mung bean sprouts
 q	feve	broad beans Vicia faba pods seeds
-q	feve_seche	dried fava beans
 q	pois_chiche	chickpeas dried Cicer arietinum kabuli
 q	lupin	lupini beans Lupinus albus seeds
 q	lablab	Lablab purpureus beans pods market
 q	pois_angole	pigeon peas Cajanus cajan seeds
 q	pois_aile	winged bean pods Psophocarpus tetragonolobus
 q	petits_pois	green peas shelled fresh
-q	pois_casse_vert	green split peas
 q	mange_tout	snow peas mangetout pods
 q	soja	soybeans dried Glycine max seeds
 q	corail	red lentils
-q	lentille_verte	green lentils
-q	lentille_blonde	brown lentils
 q	lentille_germee	lentil sprouts
 q	luzerne_germee	alfalfa sprouts
-q	lima	lima beans Phaseolus lunatus
-q	frits	refried beans
 q	cajou	cashew nuts kernels
 q	chataigne	chestnuts Castanea sativa nuts
 q	marron_grille	roasted chestnuts
-q	macadamia	macadamia nuts shelled
-q	pecan	pecan nuts
 q	bresil	Brazil nuts shelled
 q	noix_noire	black walnut Juglans nigra nuts
 q	ginkgo	ginkgo nuts seeds edible
-q	arachide	peanuts Arachis hypogaea shelled
-q	arachide_grille	roasted peanuts
 q	sesame	sesame seeds white
-q	sesame_dec	hulled sesame seeds
 q	lin	flaxseed Linum usitatissimum seeds
 q	chanvre	hemp seeds hulled
 q	courge_graine	pumpkin seeds pepitas green
-q	pasteque_graine	watermelon seeds roasted
 q	carthame	safflower seeds
 q	faine	beechnuts Fagus sylvatica nuts
 q	caryer	hickory nuts shagbark
 q	noix_cendree	butternut Juglans cinerea nuts
 q	luzerne_graine	alfalfa seeds
-q	puree_tournesol	sunflower seeds hulled
 q	coco_sec	desiccated coconut
-q	marron_creme	crème de marrons
-q	avoine	oat grains kernels
 q	flocons	rolled oats
-q	farine_avoine	oat flour
 q	ble_grain	wheat kernels grain
 q	ble_dur	durum wheat grain
-q	khorasan	khorasan wheat kamut grain
-q	ble_germe	sprouted wheat
-q	germe_ble	wheat germ
 q	son_ble	wheat bran
-q	son_avoine	oat bran
 q	son_riz	rice bran
-q	gluten	seitan
 q	epeautre	spelt grain Triticum spelta
-q	farro	farro emmer grains
 q	frik	freekeh
 q	fonio	fonio grains Digitaria exilis
 q	teff	teff grain Eragrostis tef
 q	quinoa	quinoa seeds
-q	quinoa_cuit	cooked quinoa
 q	sarrasin	buckwheat groats grain
 q	kacha	roasted buckwheat kasha
 q	seigle	rye grain kernels
-q	sorgho	sorghum grain seeds
-q	triticale	triticale grain
-q	riz_complet	brown rice grains
-q	riz_sauvage	wild rice Zizania grains
 q	riz_cru	white rice grains uncooked
-q	basmati	basmati rice
 q	jasmin	jasmine rice
-q	couscous	couscous grains dry
 q	polenta	polenta cooked
 q	mais_grain	corn kernels maize dried
 q	mais_blanc	white corn Zea mays cob
 q	mais_surgele	sweet corn kernels
 q	soba	soba noodles
 q	somen	somen noodles
-q	chowmein	chow mein noodles
 q	verm_haricot	cellophane noodles
-q	nouille_ble	Chinese wheat noodles
 q	farine_amarante	amaranth flour
-q	farine_orge	barley flour
-q	farine_seigle	rye flour
 q	farine_sarrasin	buckwheat flour
 q	farine_mais	corn flour yellow
 q	farine_sorgho	sorghum flour
@@ -145,15 +98,11 @@ q	farine_soja	soy flour
 q	farine_pdt	potato starch flour
 q	farine_manioc	cassava flour gari
 q	farine_chataigne	chestnut flour
-q	farine_coco	coconut flour
 q	farine_amande	almond flour
 q	farine_quinoa	quinoa flour
-q	farine_mil	millet flour
 q	farine_caroube	carob powder
 q	farine_epeautre	spelt flour
 q	farine_ble_complet	whole wheat flour
-q	perles	tapioca pearls
-q	baobab	baobab fruit powder Adansonia digitata
 q	wakame	wakame seaweed Undaria
 q	nori	nori seaweed sheets
 q	laver	Porphyra seaweed
@@ -165,12 +114,9 @@ q	abricot	apricots fruit Prunus armeniaca
 q	acerola	acerola fruit ripe Malpighia emarginata
 q	abricot_pays	Mammea americana fruit
 q	carambole	Averrhoa carambola fruit starfruit
-q	citron_vert	limes Citrus fruit
 q	nectarine	nectarines fruit
-q	canneberge	cranberries fruit Vaccinium macrocarpon
 q	canneberge_sec	dried cranberries
 q	chayote	chayote fruit Sechium edule
-q	dattes	dates fruit Phoenix dactylifera
 q	medjool	medjool dates
 q	deglet	deglet nour dates
 q	figue_barbarie	prickly pear fruit Opuntia ficus-indica
@@ -184,10 +130,8 @@ q	kiwi_or	golden kiwifruit Actinidia chinensis
 q	longane	longan fruit Dimocarpus longan
 q	mangue_verte	green mango unripe fruit
 q	mirabelle	mirabelle plums
-q	logan	loganberry fruit
 q	mure_murier	black mulberry fruit Morus nigra
 q	nance	nance fruit Byrsonima crassifolia
-q	physalis	Physalis peruviana fruit ripe
 q	granny	Granny Smith apples
 q	golden	Golden Delicious apple
 q	fuji	Fuji apple
@@ -202,9 +146,6 @@ q	pomme_liane	Passiflora laurifolia fruit
 q	jambose	Syzygium jambos fruit
 q	pomme_eau	Syzygium malaccense fruit
 q	pommette	crabapple fruit Malus
-q	cythere	Spondias dulcis fruit
-q	ramboutan	rambutan Nephelium lappaceum fruit
-q	mamey	Pouteria sapota mamey sapote
 q	pitanga	Eugenia uniflora fruit
 q	asimine	Asimina triloba pawpaw fruit
 q	virginie	Diospyros virginiana fruit persimmon
@@ -213,28 +154,17 @@ q	papaye	papaya fruit cut
 q	figue	figs fruit Ficus carica
 q	figue_sec	dried figs
 q	abricot_sec	dried apricots
-q	banane_sec	dried banana chips
-q	litchi_sec	dried lychee
-q	corail_pasteque	watermelon slice
 q	muscadine	muscadine grapes
 q	raisin_blanc	white grapes
-q	raisin_noir	black grapes
-q	chasselas	Chasselas grapes
 q	ananas	pineapple fruit cut
 q	olive_verte	green olives
 q	olive_farcie	stuffed olives pimiento
-q	olive_noire	black olives
 q	fruits_sirop	canned fruit cocktail
 q	salade_fruits	fruit salad
-q	fruits_rouges	mixed berries raspberries redcurrants
-q	coulis	raspberry coulis
 q	marasquin	maraschino cherries
 q	exotique_sec	dried tropical fruit mix
 q	jus_citron	lemon juice
-q	jus_corossol	soursop juice
 q	nectar_mangue	mango juice glass
-q	nectar_peche	peach juice nectar
-q	nectar_goyave	guava juice glass
 q	nectar_abricot	apricot juice nectar
 q	jus_mandarine	tangerine juice
 q	jus_passion	passion fruit juice
@@ -248,50 +178,33 @@ q	brocoli	broccoli head Brassica oleracea italica
 q	kailan	Chinese broccoli kai-lan
 q	cardon	cardoon stalks Cynara cardunculus vegetable
 q	cornichon	pickled gherkins cucumbers
-q	relish	pickle relish
 q	corete	Corchorus olitorius leaves vegetable molokhia
 q	calebasse	Lagenaria siceraria bottle gourd vegetable
 q	luffa	Luffa vegetable fruit market
-q	poivree	acorn squash
 q	hubbard	Hubbard squash
 q	jaune_courge	crookneck squash
-q	courgette_jaune	yellow zucchini
-q	patisson	pattypan squash
-q	hokkaido	red kuri squash
-q	musquee	Cucurbita moschata Musquée de Provence
 q	citrouille_fleur	squash blossoms
-q	citrouille_feuille	pumpkin leaves vegetable
 q	bette	Swiss chard
 q	fenouil	fennel bulb Florence
 q	shungiku	Glebionis coronaria shungiku vegetable
 q	liseron	water spinach Ipomoea aquatica vegetable
-q	margose	bitter melon Momordica charantia fruit
 q	nopal	nopales cactus pads
-q	oseille	sorrel leaves Rumex acetosa
-q	persil	parsley Petroselinum crispum
 q	ciboulette	chives Allium schoenoprasum bunch
-q	marjolaine	Origanum majorana marjoram
 q	pissenlit	dandelion greens leaves Taraxacum salad
-q	pourpier	purslane Portulaca oleracea
 q	roquette	arugula rocket leaves salad
 q	sauge	sage leaves Salvia officinalis
-q	sarriette	Satureja hortensis savory
 q	tomatille	tomatillo fruits Physalis philadelphica
 q	epinard	spinach leaves fresh
-q	baselle	Basella alba leaves Malabar spinach
 q	amarante_feuille	amaranth leaves vegetable
 q	taro_feuille	taro leaves food
 q	petasite	Petasites japonicus fuki stalks
 q	moutarde_feuille	mustard greens Brassica juncea
 q	komatsuna	komatsuna
-q	chenopode	Chenopodium album leaves
 q	batavia	Batavia lettuce
 q	chene	oak leaf lettuce
 q	laitue_beurre	butterhead lettuce Boston
-q	laitue_verte	green leaf lettuce
 q	sucrine	little gem lettuce sucrine
 q	mini_courgette	baby zucchini
-q	mini_carotte	baby carrots
 q	moringa_gousse	Moringa oleifera pods drumstick vegetable
 q	sesbania	Sesbania grandiflora flowers vegetable
 q	roselle	roselle calyces Hibiscus sabdariffa
@@ -300,11 +213,7 @@ q	menthe	mint leaves Mentha fresh
 q	petits_pois_carottes	peas and carrots
 q	legumes	mixed vegetables frozen
 q	ratatouille	ratatouille vegetables cut
-q	tomate_verte	green tomatoes
-q	tomate_jaune	yellow tomatoes
-q	tomate_orange	orange tomatoes
 q	tomate_roma	Roma plum tomatoes
-q	tomate_cerise	cherry tomatoes
 q	tomate_sechee	sun-dried tomatoes
 q	tomate_concassee	crushed tomatoes canned
 q	tomate_pelee	canned peeled tomatoes
@@ -312,23 +221,17 @@ q	tomate_poudre	tomato powder
 q	poivron_rouge	red bell pepper
 q	poivron_vert	green bell pepper
 q	poivron_jaune	yellow bell pepper
-q	poivron_orange	orange bell pepper
 q	piment_rouge	red chili peppers
 q	piment_vert	green chili peppers
 q	piment_banane	banana pepper Capsicum
 q	piment_hongrois	Hungarian wax pepper
-q	piment_seche	dried chili peppers
 q	piment_vinaigre	pickled peppers jar
-q	ancho	ancho chili dried
-q	cayenne	cayenne pepper powder
 q	poivre_noir	black peppercorns
 q	poivre_blanc	white peppercorns
 q	girofle	cloves spice Syzygium aromaticum
 q	coriandre_graine	coriander seeds
-q	coriandre	coriander leaves cilantro
 q	cumin	cumin seeds
 q	carvi	caraway seeds
-q	anis	aniseed Pimpinella anisum seeds
 q	fenouil_graine	fennel seeds
 q	fenugrec	fenugreek seeds
 q	aneth_graine	dill seeds
@@ -338,20 +241,13 @@ q	macis	mace spice aril
 q	quatre	quatre épices
 q	jamaique	allspice berries Pimenta dioica
 q	moutarde_condiment	yellow mustard condiment
-q	herbes_prov	herbes de Provence
-q	laurier	Laurus nobilis bay leaves
 q	vanille	vanilla pods beans
 q	sel	table salt
 q	capres	capers pickled
-q	vin_balsam	balsamic vinegar bowl
-q	vin_blanc	white vinegar bottle
 q	vin_cidre	apple cider vinegar
 q	vin_rouge	red wine vinegar
 q	basilic_sec	dried basil
 q	persil_sec	dried parsley
-q	romarin_sec	dried rosemary
-q	origan_sec	dried oregano
-q	pdt	potatoes Solanum tuberosum tubers
 q	pdt_russet	Russet potatoes
 q	pdt_rouge	red potatoes
 q	pdt_jaune	yellow potatoes Yukon Gold
@@ -359,45 +255,27 @@ q	pdt_nouvelle	new potatoes
 q	pdt_four	baked potato
 q	pdt_bouillie	boiled potatoes
 q	pdt_peau	potato skins
-q	rissole	hash browns
 q	pdt_sautee	pan-fried potatoes sautéed
-q	dauphine	pommes dauphine
 q	duchesse	pommes duchesse potatoes
-q	rosti	rösti
 q	tater	tater tots
-q	galette_pdt	potato pancakes latkes
 q	gratin	potato gratin
-q	puree_pdt	mashed potatoes
 q	flocon_pdt	instant mashed potato flakes
-q	wedges	potato wedges
 q	okara	okara soy
 q	koya	koyadofu freeze-dried tofu
 q	fuyu	fermented bean curd fuyu
 q	tofu_ferme	firm tofu block
 q	tofu_frit	fried tofu
-q	kimchi	napa cabbage kimchi
 q	poi	poi Hawaiian food
-q	kanpyo	kanpyo
 q	chili	chili con carne sin carne beans
-q	burger	veggie burger patty
-q	boulette	vegetarian meatballs
 q	gari	pickled ginger gari
 q	chou_pickle	Japanese pickled cabbage tsukemono
 q	chou	green cabbage head
-q	radis_marine	takuan pickled daikon
 q	pruneaux_puree	prune puree lekvar
-q	compote	fruit compote
-q	trail	trail mix nuts raisins
 q	macedoine	macédoine de légumes
 q	soupe_champ	mushroom soup
-q	sauce_champ	mushroom sauce
-q	champ_grecque	marinated mushrooms
 q	souffle	spinach soufflé
 q	fondue_poireau	leeks cooked creamed
 q	citronnelle	lemongrass stalks Cymbopogon citratus
 q	arachide_farine	peanut flour
 q	ble_kamut_pop	puffed wheat cereal
-q	riz_souffle	puffed rice
-q	bambou	bamboo shoots vegetable
 q	vigne	grape leaves Vitis vinifera leaf
-q	epazote	epazote Dysphania ambrosioides

@@ -15,8 +15,13 @@ def get(u,data=None):
         except Exception as e: print(type(e).__name__,u,flush=True); time.sleep(w); w*=2
     print('abandon',u,flush=True)
 def api(**p):
-    p.update(format='json',formatversion='2',maxlag='5'); d=get('https://commons.wikimedia.org/w/api.php',urllib.parse.urlencode(p).encode()); return json.loads(d) if d else {}
-res=[]
+    p.update(format='json',formatversion='2',maxlag='5')
+    for i in range(8):
+        d=get('https://commons.wikimedia.org/w/api.php',urllib.parse.urlencode(p).encode()); j=json.loads(d) if d else {}
+        if d and 'error' not in j: return j
+        print('API',j.get('error',{}).get('code'),flush=True); time.sleep(min(60,5*(i+1)))
+    return {}
+res=[]; T0=time.time()
 def garde(i,url,**k):
     time.sleep(.5); d=get(url)
     if d:
@@ -32,7 +37,8 @@ for line in open('travail/demande.tsv',encoding='utf-8'):
         if not ok or not ii.get('thumburl') or ii.get('width',0)<500: continue
         n+=garde(f'{r[1]}-{n}',ii['thumburl'].split('?')[0],page=ii['descriptionurl'],author=ok[1],license=ok[0],title=p['title'],desc=(m.get('ImageDescription') or {}).get('value','')[:300])
         if n>=N: break
-    time.sleep(1)
+    time.sleep(2); print(r[1],n,flush=True)
+    if time.time()-T0>140*60: print('arrêt : temps'); break
 json.dump(res,open(OUT+'/liste.json','w'),ensure_ascii=False)
 with open(OUT+'/ATTRIBUTIONS.tsv','w',encoding='utf-8') as f:
     f.write('vignette\tfichier\tauteur\tlicence\n')
