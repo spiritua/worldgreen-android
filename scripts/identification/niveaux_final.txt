@@ -1,3 +1,4 @@
+### Version 2, première lecture
 photos 25686 écartées (auteurs déjà vus) 4254 Counter({('connu', True): 15523, ('venant', False): 5992, ('venant', True): 2346, ('sans', False): 1659, ('afr22', True): 166}) espèces connues 1942
 === lieu non pris en compte
 espèces connues          n=15523 | 1re 71.4 5 premières 87.8 genre 77.0 | espèce affirmée 6.7 % : 1034/1039 = 99.52 % (basse 98.9) | genre 21.4 % : 3303/3318 = 99.55 % (basse 99.3) | en tout 28.1 % : 4337/4357 = 99.54 % (basse 99.3)
@@ -12,4 +13,21 @@ espèces connues          n=15523 | 1re 75.4 5 premières 90.6 genre 80.6 | esp�
 tout-venant              n=8338 | 1re 21.9 5 premières 25.5 genre 32.5 | espèce affirmée 3.9 % : 306/325 = 94.15 % (basse 91.0) | genre 8.0 % : 606/666 = 90.99 % (basse 88.6) | en tout 11.9 % : 912/991 = 92.03 % (basse 90.2)
   tout-venant, connues   n=2346 | 1re 77.7 5 premières 90.7 genre 81.2 | espèce affirmée 13.0 % : 306/306 = 100.00 % (basse 98.8) | genre 19.3 % : 451/453 = 99.56 % (basse 98.4) | en tout 32.4 % : 757/759 = 99.74 % (basse 99.1)
   tout-venant, Afrique   n=486 | 1re 20.2 5 premières 24.1 genre 34.4 | espèce affirmée 5.1 % : 22/25 = 88.00 % (basse 68.8) | genre 7.0 % : 28/34 = 82.35 % (basse 65.5) | en tout 12.1 % : 50/59 = 84.75 % (basse 73.0)
+sans plante : affirmées 2 sur 1659 ; écartées par le filtre 1371/1659 = 82.64 % (basse 80.7) ; plantes écartées à tort 206/24027 = 0.86 % (basse 0.7)
+
+### Version 3 (photos africaines), relecture de non-régression, mêmes seuils
+photos 25686 écartées (auteurs déjà vus) 4254 Counter({('connu', True): 15523, ('venant', False): 5992, ('venant', True): 2346, ('sans', False): 1659, ('afr22', True): 166}) espèces connues 1942
+=== lieu non pris en compte
+espèces connues          n=15523 | 1re 71.3 5 premières 87.9 genre 77.1 | espèce affirmée 6.6 % : 1028/1032 = 99.61 % (basse 99.0) | genre 21.6 % : 3335/3349 = 99.58 % (basse 99.3) | en tout 28.2 % : 4363/4381 = 99.59 % (basse 99.4)
+22 plantes africaines    n=166 | 1re 66.9 5 premières 84.9 genre 68.7 | espèce affirmée 3.0 % : 4/5 = 80.00 % (basse 28.4) | genre 5.4 % : 9/9 = 100.00 % (basse 66.4) | en tout 8.4 % : 13/14 = 92.86 % (basse 66.1)
+tout-venant              n=8338 | 1re 20.2 5 premières 24.8 genre 31.2 | espèce affirmée 2.4 % : 183/202 = 90.59 % (basse 85.7) | genre 7.1 % : 546/591 = 92.39 % (basse 89.9) | en tout 9.5 % : 729/793 = 91.93 % (basse 89.8)
+  tout-venant, connues   n=2346 | 1re 71.7 5 premières 88.0 genre 76.6 | espèce affirmée 7.8 % : 183/183 = 100.00 % (basse 98.0) | genre 18.2 % : 427/428 = 99.77 % (basse 98.7) | en tout 26.0 % : 610/611 = 99.84 % (basse 99.1)
+  tout-venant, Afrique   n=486 | 1re 18.9 5 premières 23.0 genre 31.9 | espèce affirmée 4.1 % : 17/20 = 85.00 % (basse 62.1) | genre 5.8 % : 24/28 = 85.71 % (basse 67.3) | en tout 9.9 % : 41/48 = 85.42 % (basse 72.2)
+sans plante : affirmées 1 sur 1659 ; écartées par le filtre 1371/1659 = 82.64 % (basse 80.7) ; plantes écartées à tort 206/24027 = 0.86 % (basse 0.7)
+=== lieu position
+espèces connues          n=15523 | 1re 75.3 5 premières 90.7 genre 80.5 | espèce affirmée 10.3 % : 1588/1596 = 99.50 % (basse 99.0) | genre 24.4 % : 3776/3792 = 99.58 % (basse 99.3) | en tout 34.7 % : 5364/5388 = 99.55 % (basse 99.3)
+22 plantes africaines    n=166 | 1re 70.5 5 premières 86.7 genre 72.9 | espèce affirmée 3.6 % : 6/6 = 100.00 % (basse 54.1) | genre 12.7 % : 20/21 = 95.24 % (basse 76.2) | en tout 16.3 % : 26/27 = 96.30 % (basse 81.0)
+tout-venant              n=8338 | 1re 21.8 5 premières 25.5 genre 32.4 | espèce affirmée 3.9 % : 309/327 = 94.50 % (basse 91.4) | genre 8.0 % : 605/664 = 91.11 % (basse 88.7) | en tout 11.9 % : 914/991 = 92.23 % (basse 90.4)
+  tout-venant, connues   n=2346 | 1re 77.6 5 premières 90.6 genre 80.9 | espèce affirmée 13.2 % : 309/309 = 100.00 % (basse 98.8) | genre 19.5 % : 456/457 = 99.78 % (basse 98.8) | en tout 32.7 % : 765/766 = 99.87 % (basse 99.3)
+  tout-venant, Afrique   n=486 | 1re 20.2 5 premières 24.1 genre 33.3 | espèce affirmée 5.3 % : 23/26 = 88.46 % (basse 69.8) | genre 6.6 % : 27/32 = 84.38 % (basse 67.2) | en tout 11.9 % : 50/58 = 86.21 % (basse 74.6)
 sans plante : affirmées 2 sur 1659 ; écartées par le filtre 1371/1659 = 82.64 % (basse 80.7) ; plantes écartées à tort 206/24027 = 0.86 % (basse 0.7)
