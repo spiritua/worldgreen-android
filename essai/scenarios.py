@@ -249,7 +249,7 @@ def avion():
     tap(K('home_tab_foods')); time.sleep(2); shot('aliments'); onglet('tab_map'); time.sleep(6); shot('carte'); say('carte hors ligne')
     if carte_cherche('moringa', 'Moringa oleifera'): shot('carte-moringa'); say('moringa hors ligne')
     tap(K('carte_near'), must=False); time.sleep(12); shot('autour'); say('autour hors ligne'); tap(K('carte_near_close'), must=False, wait=3)
-    tap(K('communaute_add_here'), must=False); time.sleep(4); shot('ajout'); say('ajout hors ligne'); back(); onglet('tab_identify'); time.sleep(3); shot('identifier'); say('identifier hors ligne'); tap(K('idn_shutter')); time.sleep(8); shot('identifie'); onglet('tab_profile'); shot('profil')
+    tap(K('communaute_add_here'), must=False); time.sleep(4); shot('ajout'); say('ajout hors ligne'); back(); back() if find(K('communaute_add_t')) else None; onglet('tab_identify'); time.sleep(3); shot('identifier'); say('identifier hors ligne'); tap(K('idn_shutter')); time.sleep(8); shot('identifie'); onglet('tab_profile'); shot('profil')
     sh('cmd connectivity airplane-mode disable; svc wifi enable; svc data enable'); time.sleep(20); onglet('tab_map'); time.sleep(8); shot('reseau-revenu'); say('réseau revenu')
 
 joue(globals()[sys.argv[1]])

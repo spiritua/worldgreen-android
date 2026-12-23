@@ -64,18 +64,6 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />
 
-        <!-- Pas de police d'emojis demandée aux services Google Play au démarrage : l'appli n'en a pas besoin, et Android
-             la fermait quand ces services redémarraient pendant la demande (« depends on provider FontsProvider »). -->
-        <provider
-            android:name="androidx.startup.InitializationProvider"
-            android:authorities="${applicationId}.androidx-startup"
-            android:exported="false"
-            tools:node="merge">
-            <meta-data
-                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-                tools:node="remove" />
-        </provider>
-
         <!-- Mémorise la langue choisie dans l'appli sur Android < 13 (AppCompat). -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

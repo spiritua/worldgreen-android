@@ -19,3 +19,7 @@ FontsProvider : encore 2 cas après retrait d'EmojiCompat ; la bannière (WebVie
 
 ## Livré sur main (d899acc) : retour, ride, affichage, accueil. Vus et bons aux runs 2, 3 et 5 : accueil, recherches, filtres (fer/sucres/frais, Afrique centrale), doubles retours.
 ## En attente de vérification : identifier (d796154), petit écran (f04ebef), GPS, langue (comparaison run 6). FontsProvider : ne pas livrer f73ec97 (gain non prouvé).
+
+## Deuxième lot livré sur main (identifier, petit écran, GPS, liste autour de moi). Run 9 = contrôle final du contenu exact de main.
+Langue (dabc19f) ABANDONNÉE : 6 fermetures sur 6 avec, 1 sur 6 sans (WebView 113, français imposé avant le 1er lancement). Choisir Français dans l'appli marche déjà, même après relance (runs 1, 7).
+EmojiCompat (f73ec97) ABANDONNÉ : gain non prouvé (6/21 avant, 3/29 après).

@@ -1,14 +1,54 @@
 [
 {
-"quoi": "loupe",
+"quoi": "demarrage",
+"conf": "courant-clair"
+},
+{
+"quoi": "fiches",
+"conf": "courant-clair"
+},
+{
+"quoi": "fiches",
 "conf": "petit-sombre-1.3"
 },
 {
-"quoi": "loupe",
-"conf": "petit-clair"
+"quoi": "fiches2",
+"conf": "courant-clair"
 },
 {
-"quoi": "loupe",
+"quoi": "fiches2",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "accueil",
+"conf": "courant-clair"
+},
+{
+"quoi": "carte",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "avion",
+"conf": "courant-clair"
+},
+{
+"quoi": "avion",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "camera",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "profil",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "retours",
+"conf": "petit-sombre-1.3"
+},
+{
+"quoi": "defilement",
 "conf": "courant-clair"
 }
 ]
