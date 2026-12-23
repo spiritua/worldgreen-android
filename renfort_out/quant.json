@@ -1,0 +1,81 @@
+{
+ "hub": "hf-hub:imageomics/bioclip-2",
+ "parametres_image_M": 304.0,
+ "ops": {
+  "Constant": 541,
+  "Add": 217,
+  "MatMul": 193,
+  "Unsqueeze": 123,
+  "Concat": 99,
+  "Reshape": 98,
+  "Transpose": 97,
+  "Mul": 97,
+  "Shape": 53,
+  "Gather": 52,
+  "Cast": 51,
+  "LayerNormalization": 50
+ },
+ "ops_int8": {
+  "Constant": 541,
+  "Mul": 387,
+  "Add": 217,
+  "Cast": 196,
+  "MatMulInteger": 145,
+  "Unsqueeze": 123,
+  "Concat": 99,
+  "Reshape": 98,
+  "Transpose": 97,
+  "DynamicQuantizeLinear": 97,
+  "Shape": 53,
+  "Gather": 52
+ },
+ "bench": [
+  {
+   "fichier": "img_fp32.onnx",
+   "fils": 1,
+   "Mo": 1216.2,
+   "chargement_s": 1.79,
+   "s_photo": 1.683,
+   "memoire_max_Mo": 1770
+  },
+  {
+   "fichier": "img_fp32.onnx",
+   "fils": 4,
+   "Mo": 1216.2,
+   "chargement_s": 1.82,
+   "s_photo": 1.131,
+   "memoire_max_Mo": 1770
+  },
+  {
+   "fichier": "img_int8.onnx",
+   "fils": 1,
+   "Mo": 308.2,
+   "chargement_s": 0.59,
+   "s_photo": 0.491,
+   "memoire_max_Mo": 613
+  },
+  {
+   "fichier": "img_int8.onnx",
+   "fils": 4,
+   "Mo": 308.2,
+   "chargement_s": 0.6,
+   "s_photo": 0.243,
+   "memoire_max_Mo": 609
+  }
+ ],
+ "s_photo_lot": {
+  "fp32": 1.038,
+  "fp16": 1.034,
+  "int8_sim": 1.035,
+  "int4_sim": 1.033,
+  "int8_ort": 0.267
+ },
+ "photos": 700,
+ "cosinus_moyen": {
+  "fp32": 1.0,
+  "fp16": 1.0,
+  "int8_sim": 0.99983,
+  "int4_sim": 0.94745,
+  "int8_ort": 0.98692
+ }
+}
