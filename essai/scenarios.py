@@ -56,10 +56,13 @@ def places():
 def autour():
     installe(); position(); lance(); pret(); time.sleep(12); onglet('tab_map'); time.sleep(6); shot('carte'); tap(K('carte_near')); tap(K('carte_continue'), must=False, wait=3); time.sleep(25); shot('autour'); say('autour'); chevauche('autour'); swipe(.5, .8, .5, .7); time.sleep(2); shot('autour-2'); chevauche('autour-2'); carte_cherche('zamioculcas', 'Zamioculcas'); shot('zz')
 def tablette():
-    depart(); pages('plantes', 3); haut(); tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); tap(K('home_tab_plants'))
-    for nom, k in (('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile')): onglet(k); time.sleep(4); shot(nom)
-    onglet('tab_home'); time.sleep(2); a = lib.W, lib.H; tourne(1); lib.W, lib.H = a[1], a[0]
-    for nom, k in (('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile'), ('accueil', 'tab_home')): onglet(k); time.sleep(4); shot('paysage-' + nom)
+    """Sans défilement au doigt avant les onglets : sur l'émulateur lent, un glissement est parfois pris pour un toucher et ouvre une fiche."""
+    depart(); shot('plantes'); a = lib.W, lib.H; on = (('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile'), ('accueil', 'tab_home'))
+    tap(K('home_tab_foods')); time.sleep(4); shot('aliments'); tap(K('home_tab_plants')); time.sleep(2)
+    for nom, k in on: onglet(k); time.sleep(4); shot(nom)
+    tourne(1); lib.W, lib.H = a[1], a[0]; shot('paysage-accueil')
+    tap(K('home_tab_foods')); time.sleep(4); shot('paysage-aliments'); tap(K('home_tab_plants')); time.sleep(2)
+    for nom, k in on: onglet(k); time.sleep(4); shot('paysage-' + nom)
     if ouvre('mangifera indica', 'Mangifera indica'): time.sleep(3); shot('paysage-fiche'); bas(); shot('paysage-fiche-bas')
 def temps():
     return dict(re.findall(r'WgDemarrage: (\w+) (\d+) ms', adb('logcat', '-d', '-s', 'WgDemarrage')))
@@ -70,7 +73,7 @@ def vitesse():
         sh(f'am force-stop {P}'); time.sleep(3)
         if i % 2: sh('sync; echo 3 > /proc/sys/vm/drop_caches')
         adb('logcat', '-c'); lance(); time.sleep(14); t = temps(); r.append(t); log('OUVERTURE', i + 1, 'cache vidé' if i % 2 else 'cache chaud', t); i or shot('ouverture')
-    for k in ('liste', 'catalogue'):
+    for k in ('liste', 'catalogue', 'ouverture'):
         for n, q in (('chaud', r[::2]), ('froid', r[1::2])):
             v = sorted(int(x[k]) for x in q if k in x); log('MÉDIANE', k, n, v[len(v)//2] if v else None, v)
     sh(f'am force-stop {P}'); time.sleep(2); sh(f'am start -W -S --start-profiler /data/local/tmp/p.trace --sampling 1000 -n {P}/.MainActivity', t=60); time.sleep(9); sh(f'am profile stop {P}'); time.sleep(6)
