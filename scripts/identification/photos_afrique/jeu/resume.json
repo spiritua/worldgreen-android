@@ -1,0 +1,605 @@
+{
+ "Garcinia kola": {
+  "deja": 28,
+  "nouvelles": 24,
+  "jeux": {
+   "non commercial": 24
+  },
+  "sources": {
+   "inat": 18,
+   "pmc": 1,
+   "theferns": 1,
+   "floraoftheworld": 4
+  },
+  "controle": 9,
+  "auteurs": 10,
+  "relues": {
+   "oui": 20,
+   "non": 4
+  },
+  "ecartees": {
+   "doublon": 2,
+   "relecture": 4
+  }
+ },
+ "Gnetum africanum": {
+  "deja": 26,
+  "nouvelles": 8,
+  "jeux": {
+   "non commercial": 6,
+   "libre": 2
+  },
+  "sources": {
+   "inat": 4,
+   "commons": 2,
+   "flickr": 2
+  },
+  "controle": 1,
+  "auteurs": 6,
+  "relues": {
+   "oui": 6,
+   "non": 2
+  },
+  "ecartees": {
+   "tri automatique": 4,
+   "relecture": 6
+  }
+ },
+ "Gnetum buchholzianum": {
+  "deja": 0,
+  "nouvelles": 0,
+  "jeux": {},
+  "sources": {},
+  "controle": 0,
+  "auteurs": 0,
+  "relues": {},
+  "ecartees": {}
+ },
+ "Ricinodendron heudelotii": {
+  "deja": 19,
+  "nouvelles": 16,
+  "jeux": {
+   "non commercial": 16
+  },
+  "sources": {
+   "inat": 12,
+   "flickr": 1,
+   "theferns": 3
+  },
+  "controle": 8,
+  "auteurs": 8,
+  "relues": {
+   "oui": 8,
+   "observation": 4,
+   "non": 4
+  },
+  "ecartees": {
+   "relecture": 16,
+   "doublon": 7
+  }
+ },
+ "Irvingia gabonensis": {
+  "deja": 30,
+  "nouvelles": 55,
+  "jeux": {
+   "non commercial": 51,
+   "libre": 4
+  },
+  "sources": {
+   "inat": 28,
+   "commons": 3,
+   "flickr": 3,
+   "theferns": 1,
+   "floraoftheworld": 20
+  },
+  "controle": 9,
+  "auteurs": 16,
+  "relues": {
+   "oui": 16,
+   "observation": 16,
+   "non": 23
+  },
+  "ecartees": {
+   "relecture": 15,
+   "tri automatique": 9,
+   "doublon": 4,
+   "plafond par auteur ou observation": 21
+  }
+ },
+ "Irvingia wombolu": {
+  "deja": 0,
+  "nouvelles": 0,
+  "jeux": {},
+  "sources": {},
+  "controle": 0,
+  "auteurs": 0,
+  "relues": {},
+  "ecartees": {}
+ },
+ "Tabernanthe iboga": {
+  "deja": 37,
+  "nouvelles": 52,
+  "jeux": {
+   "non commercial": 50,
+   "libre": 2
+  },
+  "sources": {
+   "inat": 11,
+   "theferns": 4,
+   "flickr": 17,
+   "floraoftheworld": 20
+  },
+  "controle": 2,
+  "auteurs": 8,
+  "relues": {
+   "non": 50,
+   "oui": 2
+  },
+  "ecartees": {
+   "tri automatique": 7,
+   "doublon": 6,
+   "relecture": 3,
+   "plafond par auteur ou observation": 18
+  }
+ },
+ "Prunus africana": {
+  "deja": 139,
+  "nouvelles": 65,
+  "jeux": {
+   "non commercial": 62,
+   "libre": 3
+  },
+  "sources": {
+   "inat": 61,
+   "theferns": 3,
+   "commons": 1
+  },
+  "controle": 19,
+  "auteurs": 31,
+  "relues": {
+   "non": 64,
+   "oui": 1
+  },
+  "ecartees": {
+   "doublon": 1,
+   "étiquette d'une seule personne": 188,
+   "relecture": 2,
+   "plafond par auteur ou observation": 5,
+   "tri automatique": 2
+  }
+ },
+ "Cola acuminata": {
+  "deja": 52,
+  "nouvelles": 27,
+  "jeux": {
+   "non commercial": 18,
+   "libre": 9
+  },
+  "sources": {
+   "inat": 5,
+   "flickr": 10,
+   "commons": 9,
+   "theferns": 3
+  },
+  "controle": 3,
+  "auteurs": 18,
+  "relues": {
+   "non": 23,
+   "oui": 4
+  },
+  "ecartees": {
+   "étiquette d'une seule personne": 50,
+   "relecture": 2,
+   "doublon": 6,
+   "tri automatique": 4
+  }
+ },
+ "Cola nitida": {
+  "deja": 69,
+  "nouvelles": 63,
+  "jeux": {
+   "non commercial": 16,
+   "libre": 47
+  },
+  "sources": {
+   "inat": 10,
+   "flickr": 6,
+   "commons": 44,
+   "floraoftheworld": 3
+  },
+  "controle": 7,
+  "auteurs": 44,
+  "relues": {
+   "non": 61,
+   "oui": 2
+  },
+  "ecartees": {
+   "plafond par auteur ou observation": 1,
+   "étiquette d'une seule personne": 40,
+   "tri automatique": 6,
+   "doublon": 9,
+   "relecture": 3
+  }
+ },
+ "Aframomum melegueta": {
+  "deja": 20,
+  "nouvelles": 15,
+  "jeux": {
+   "non commercial": 11,
+   "sans licence libre": 4
+  },
+  "sources": {
+   "inat": 5,
+   "tdm": 4,
+   "floraoftheworld": 6
+  },
+  "controle": 2,
+  "auteurs": 5,
+  "relues": {
+   "oui": 4,
+   "non": 10,
+   "observation": 1
+  },
+  "ecartees": {
+   "relecture": 2,
+   "tri automatique": 2,
+   "doublon": 2,
+   "plafond par auteur ou observation": 4
+  }
+ },
+ "Alstonia boonei": {
+  "deja": 34,
+  "nouvelles": 45,
+  "jeux": {
+   "non commercial": 31,
+   "libre": 14
+  },
+  "sources": {
+   "inat": 45
+  },
+  "controle": 13,
+  "auteurs": 11,
+  "relues": {
+   "oui": 9,
+   "observation": 17,
+   "non": 19
+  },
+  "ecartees": {
+   "doublon": 1,
+   "tri automatique": 3,
+   "relecture": 2
+  }
+ },
+ "Milicia excelsa": {
+  "deja": 151,
+  "nouvelles": 50,
+  "jeux": {
+   "non commercial": 40,
+   "libre": 7,
+   "sans licence libre": 3
+  },
+  "sources": {
+   "inat": 36,
+   "theferns": 4,
+   "commons": 5,
+   "tdm": 3,
+   "floraoftheworld": 2
+  },
+  "controle": 11,
+  "auteurs": 25,
+  "relues": {
+   "non": 48,
+   "oui": 2
+  },
+  "ecartees": {
+   "doublon": 5,
+   "plafond par auteur ou observation": 3,
+   "étiquette d'une seule personne": 95,
+   "tri automatique": 6,
+   "relecture": 3,
+   "visage (lot sans licence libre)": 2
+  }
+ },
+ "Combretum micranthum": {
+  "deja": 106,
+  "nouvelles": 139,
+  "jeux": {
+   "non commercial": 139
+  },
+  "sources": {
+   "inat": 139
+  },
+  "controle": 29,
+  "auteurs": 39,
+  "relues": {
+   "non": 137,
+   "oui": 1,
+   "observation": 1
+  },
+  "ecartees": {
+   "doublon": 12,
+   "étiquette d'une seule personne": 11,
+   "relecture": 1,
+   "plafond par auteur ou observation": 12
+  }
+ },
+ "Xylopia aethiopica": {
+  "deja": 53,
+  "nouvelles": 42,
+  "jeux": {
+   "non commercial": 30,
+   "sans licence libre": 3,
+   "libre": 9
+  },
+  "sources": {
+   "inat": 30,
+   "tdm": 3,
+   "theferns": 3,
+   "pmc": 1,
+   "commons": 5
+  },
+  "controle": 19,
+  "auteurs": 20,
+  "relues": {
+   "non": 39,
+   "oui": 1,
+   "observation": 2
+  },
+  "ecartees": {
+   "doublon": 5,
+   "plafond par auteur ou observation": 8,
+   "tri automatique": 5,
+   "étiquette d'une seule personne": 1
+  }
+ },
+ "Pachylobus edulis": {
+  "deja": 64,
+  "nouvelles": 72,
+  "jeux": {
+   "non commercial": 30,
+   "libre": 42
+  },
+  "sources": {
+   "inat": 11,
+   "commons": 42,
+   "theferns": 4,
+   "floraoftheworld": 15
+  },
+  "controle": 3,
+  "auteurs": 18,
+  "relues": {
+   "non": 69,
+   "oui": 2,
+   "observation": 1
+  },
+  "ecartees": {
+   "doublon": 10,
+   "tri automatique": 17,
+   "étiquette d'une seule personne": 5,
+   "plafond par auteur ou observation": 38
+  }
+ },
+ "safou": {
+  "deja": 59,
+  "nouvelles": 18,
+  "jeux": {
+   "libre": 18
+  },
+  "sources": {
+   "commons": 18
+  },
+  "controle": 0,
+  "auteurs": 4,
+  "relues": {
+   "non": 18
+  },
+  "ecartees": {
+   "tri automatique": 5,
+   "relecture": 3,
+   "doublon": 2
+  }
+ },
+ "kola": {
+  "deja": 107,
+  "nouvelles": 14,
+  "jeux": {
+   "libre": 14
+  },
+  "sources": {
+   "commons": 14
+  },
+  "controle": 4,
+  "auteurs": 12,
+  "relues": {
+   "oui": 1,
+   "non": 13
+  },
+  "ecartees": {
+   "relecture": 8,
+   "tri automatique": 4
+  }
+ },
+ "bitter-kola": {
+  "deja": 0,
+  "nouvelles": 15,
+  "jeux": {
+   "libre": 15
+  },
+  "sources": {
+   "commons": 15
+  },
+  "controle": 2,
+  "auteurs": 11,
+  "relues": {
+   "non": 15
+  },
+  "ecartees": {
+   "tri automatique": 4,
+   "relecture": 21
+  }
+ },
+ "njansang": {
+  "deja": 0,
+  "nouvelles": 0,
+  "jeux": {},
+  "sources": {},
+  "controle": 0,
+  "auteurs": 0,
+  "relues": {},
+  "ecartees": {
+   "relecture": 2
+  }
+ },
+ "mangue-sauvage": {
+  "deja": 0,
+  "nouvelles": 9,
+  "jeux": {
+   "libre": 9
+  },
+  "sources": {
+   "commons": 9
+  },
+  "controle": 0,
+  "auteurs": 8,
+  "relues": {
+   "non": 9
+  },
+  "ecartees": {
+   "tri automatique": 7,
+   "relecture": 11,
+   "doublon": 1
+  }
+ },
+ "okok": {
+  "deja": 0,
+  "nouvelles": 7,
+  "jeux": {
+   "libre": 7
+  },
+  "sources": {
+   "commons": 7
+  },
+  "controle": 3,
+  "auteurs": 4,
+  "relues": {
+   "oui": 4,
+   "non": 3
+  },
+  "ecartees": {
+   "tri automatique": 15,
+   "relecture": 7
+  }
+ },
+ "manioc": {
+  "deja": 145,
+  "nouvelles": 12,
+  "jeux": {
+   "libre": 12
+  },
+  "sources": {
+   "commons": 12
+  },
+  "controle": 0,
+  "auteurs": 8,
+  "relues": {
+   "non": 12
+  },
+  "ecartees": {
+   "relecture": 12,
+   "doublon": 2,
+   "tri automatique": 6
+  }
+ },
+ "taro": {
+  "deja": 250,
+  "nouvelles": 0,
+  "jeux": {},
+  "sources": {},
+  "controle": 0,
+  "auteurs": 0,
+  "relues": {},
+  "ecartees": {}
+ },
+ "navet": {
+  "deja": 249,
+  "nouvelles": 6,
+  "jeux": {
+   "libre": 6
+  },
+  "sources": {
+   "commons": 6
+  },
+  "controle": 0,
+  "auteurs": 4,
+  "relues": {
+   "non": 6
+  },
+  "ecartees": {
+   "relecture": 6,
+   "tri automatique": 9,
+   "doublon": 1
+  }
+ },
+ "igname": {
+  "deja": 239,
+  "nouvelles": 0,
+  "jeux": {},
+  "sources": {},
+  "controle": 0,
+  "auteurs": 0,
+  "relues": {},
+  "ecartees": {}
+ },
+ "banane-plantain": {
+  "deja": 115,
+  "nouvelles": 0,
+  "jeux": {},
+  "sources": {},
+  "controle": 0,
+  "auteurs": 0,
+  "relues": {},
+  "ecartees": {}
+ },
+ "ndole": {
+  "deja": 82,
+  "nouvelles": 142,
+  "jeux": {
+   "non commercial": 136,
+   "libre": 6
+  },
+  "sources": {
+   "inat": 141,
+   "theferns": 1
+  },
+  "controle": 28,
+  "auteurs": 72,
+  "relues": {
+   "non": 142
+  },
+  "ecartees": {
+   "doublon": 7,
+   "plafond par auteur ou observation": 10,
+   "tri automatique": 2
+  }
+ },
+ "gombo": {
+  "deja": 312,
+  "nouvelles": 8,
+  "jeux": {
+   "libre": 8
+  },
+  "sources": {
+   "commons": 8
+  },
+  "controle": 1,
+  "auteurs": 6,
+  "relues": {
+   "non": 8
+  },
+  "ecartees": {
+   "relecture": 14,
+   "doublon": 1,
+   "tri automatique": 1
+  }
+ }
+}
