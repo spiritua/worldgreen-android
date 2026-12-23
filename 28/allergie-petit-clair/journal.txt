@@ -1,0 +1,14 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 11 s
+EN 0 ['Possible allergy', 'Latex allergy: cross-reaction possible.']
+EN 1 ['Possible allergy', 'Latex allergy: cross-reaction possible.']
+EN 2 ['Possible allergy']
+EN 3 ['Possible allergy']
+EN 4 ['Possible allergy']
+INCIDENTS fin : 3
+   12-23 15:04:20.920  3792  3792 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 15:04:23.121  7468  7468 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+   12-23 15:04:26.684  7468  7468 I Choreographer: Skipped 125 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
