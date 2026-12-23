@@ -1937,5 +1937,20 @@
    "dateIdentified": null,
    "taxonomicStatus": "ACCEPTED"
   }
+ },
+ "decision": {
+  "date": "2026-12-23",
+  "usage": "non lues",
+  "pour": [
+   "jeu GBIF en CC BY 4.0 ; description : observations validées, auteurs d'accord pour une licence Creative Commons",
+   "documentation my.plantnet.org/doc/references/using-images : partage et adaptation permis avec attribution et même licence",
+   "bs.plantnet.org (images) : ni robots.txt ni tdmrep.json"
+  ],
+  "contre": [
+   "robots.txt de identify.plantnet.org : « train-ai=n » et « ai-train=no »",
+   "conditions my.plantnet.org/terms_of_use : téléchargement et reproduction soumis à accord écrit",
+   "conditions de identify.plantnet.org protégées contre les robots : non lues, non contournées"
+  ],
+  "motif": "refus d'apprentissage affiché par l'éditeur : dans le doute, opposition. Accord à demander à Pl@ntNet."
  }
 }

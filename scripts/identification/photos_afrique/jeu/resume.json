@@ -11,7 +11,10 @@
    "theferns": 1,
    "floraoftheworld": 4
   },
-  "controle": 9,
+  "usage": {
+   "apprendre": 15,
+   "controle": 9
+  },
   "auteurs": 10,
   "relues": {
    "oui": 20,
@@ -34,7 +37,10 @@
    "commons": 2,
    "flickr": 2
   },
-  "controle": 1,
+  "usage": {
+   "apprendre": 7,
+   "controle": 1
+  },
   "auteurs": 6,
   "relues": {
    "oui": 6,
@@ -50,31 +56,34 @@
   "nouvelles": 0,
   "jeux": {},
   "sources": {},
-  "controle": 0,
+  "usage": {},
   "auteurs": 0,
   "relues": {},
   "ecartees": {}
  },
  "Ricinodendron heudelotii": {
   "deja": 19,
-  "nouvelles": 16,
+  "nouvelles": 15,
   "jeux": {
-   "non commercial": 16
+   "non commercial": 15
   },
   "sources": {
-   "inat": 12,
+   "inat": 11,
    "flickr": 1,
    "theferns": 3
   },
-  "controle": 8,
+  "usage": {
+   "apprendre": 7,
+   "controle": 8
+  },
   "auteurs": 8,
   "relues": {
-   "oui": 8,
-   "observation": 4,
-   "non": 4
+   "oui": 10,
+   "non": 4,
+   "observation": 1
   },
   "ecartees": {
-   "relecture": 16,
+   "relecture": 17,
    "doublon": 7
   }
  },
@@ -92,7 +101,10 @@
    "theferns": 1,
    "floraoftheworld": 20
   },
-  "controle": 9,
+  "usage": {
+   "apprendre": 46,
+   "controle": 9
+  },
   "auteurs": 16,
   "relues": {
    "oui": 16,
@@ -111,7 +123,7 @@
   "nouvelles": 0,
   "jeux": {},
   "sources": {},
-  "controle": 0,
+  "usage": {},
   "auteurs": 0,
   "relues": {},
   "ecartees": {}
@@ -129,7 +141,10 @@
    "flickr": 17,
    "floraoftheworld": 20
   },
-  "controle": 2,
+  "usage": {
+   "apprendre": 50,
+   "mesure": 2
+  },
   "auteurs": 8,
   "relues": {
    "non": 50,
@@ -154,7 +169,11 @@
    "theferns": 3,
    "commons": 1
   },
-  "controle": 19,
+  "usage": {
+   "mesure": 22,
+   "apprendre": 35,
+   "controle": 8
+  },
   "auteurs": 31,
   "relues": {
    "non": 64,
@@ -181,7 +200,10 @@
    "commons": 9,
    "theferns": 3
   },
-  "controle": 3,
+  "usage": {
+   "apprendre": 24,
+   "controle": 3
+  },
   "auteurs": 18,
   "relues": {
    "non": 23,
@@ -207,7 +229,10 @@
    "commons": 44,
    "floraoftheworld": 3
   },
-  "controle": 7,
+  "usage": {
+   "apprendre": 56,
+   "controle": 7
+  },
   "auteurs": 44,
   "relues": {
    "non": 61,
@@ -233,7 +258,10 @@
    "tdm": 4,
    "floraoftheworld": 6
   },
-  "controle": 2,
+  "usage": {
+   "apprendre": 13,
+   "controle": 2
+  },
   "auteurs": 5,
   "relues": {
    "oui": 4,
@@ -257,7 +285,10 @@
   "sources": {
    "inat": 45
   },
-  "controle": 13,
+  "usage": {
+   "apprendre": 32,
+   "controle": 13
+  },
   "auteurs": 11,
   "relues": {
    "oui": 9,
@@ -285,7 +316,11 @@
    "tdm": 3,
    "floraoftheworld": 2
   },
-  "controle": 11,
+  "usage": {
+   "apprendre": 39,
+   "controle": 9,
+   "mesure": 2
+  },
   "auteurs": 25,
   "relues": {
    "non": 48,
@@ -309,7 +344,11 @@
   "sources": {
    "inat": 139
   },
-  "controle": 29,
+  "usage": {
+   "apprendre": 110,
+   "mesure": 12,
+   "controle": 17
+  },
   "auteurs": 39,
   "relues": {
    "non": 137,
@@ -338,7 +377,11 @@
    "pmc": 1,
    "commons": 5
   },
-  "controle": 19,
+  "usage": {
+   "apprendre": 23,
+   "mesure": 3,
+   "controle": 16
+  },
   "auteurs": 20,
   "relues": {
    "non": 39,
@@ -365,7 +408,10 @@
    "theferns": 4,
    "floraoftheworld": 15
   },
-  "controle": 3,
+  "usage": {
+   "apprendre": 69,
+   "controle": 3
+  },
   "auteurs": 18,
   "relues": {
    "non": 69,
@@ -388,7 +434,9 @@
   "sources": {
    "commons": 18
   },
-  "controle": 0,
+  "usage": {
+   "apprendre": 18
+  },
   "auteurs": 4,
   "relues": {
    "non": 18
@@ -408,7 +456,10 @@
   "sources": {
    "commons": 14
   },
-  "controle": 4,
+  "usage": {
+   "apprendre": 10,
+   "controle": 4
+  },
   "auteurs": 12,
   "relues": {
    "oui": 1,
@@ -421,21 +472,24 @@
  },
  "bitter-kola": {
   "deja": 0,
-  "nouvelles": 15,
+  "nouvelles": 7,
   "jeux": {
-   "libre": 15
+   "libre": 7
   },
   "sources": {
-   "commons": 15
+   "commons": 7
   },
-  "controle": 2,
-  "auteurs": 11,
+  "usage": {
+   "apprendre": 7
+  },
+  "auteurs": 6,
   "relues": {
-   "non": 15
+   "oui": 2,
+   "non": 5
   },
   "ecartees": {
    "tri automatique": 4,
-   "relecture": 21
+   "relecture": 29
   }
  },
  "njansang": {
@@ -443,7 +497,7 @@
   "nouvelles": 0,
   "jeux": {},
   "sources": {},
-  "controle": 0,
+  "usage": {},
   "auteurs": 0,
   "relues": {},
   "ecartees": {
@@ -459,10 +513,13 @@
   "sources": {
    "commons": 9
   },
-  "controle": 0,
+  "usage": {
+   "apprendre": 9
+  },
   "auteurs": 8,
   "relues": {
-   "non": 9
+   "oui": 6,
+   "non": 3
   },
   "ecartees": {
    "tri automatique": 7,
@@ -472,22 +529,25 @@
  },
  "okok": {
   "deja": 0,
-  "nouvelles": 7,
+  "nouvelles": 6,
   "jeux": {
-   "libre": 7
+   "libre": 6
   },
   "sources": {
-   "commons": 7
+   "commons": 6
   },
-  "controle": 3,
+  "usage": {
+   "apprendre": 3,
+   "controle": 3
+  },
   "auteurs": 4,
   "relues": {
-   "oui": 4,
-   "non": 3
+   "oui": 5,
+   "non": 1
   },
   "ecartees": {
    "tri automatique": 15,
-   "relecture": 7
+   "relecture": 8
   }
  },
  "manioc": {
@@ -499,7 +559,9 @@
   "sources": {
    "commons": 12
   },
-  "controle": 0,
+  "usage": {
+   "apprendre": 12
+  },
   "auteurs": 8,
   "relues": {
    "non": 12
@@ -515,7 +577,7 @@
   "nouvelles": 0,
   "jeux": {},
   "sources": {},
-  "controle": 0,
+  "usage": {},
   "auteurs": 0,
   "relues": {},
   "ecartees": {}
@@ -529,7 +591,9 @@
   "sources": {
    "commons": 6
   },
-  "controle": 0,
+  "usage": {
+   "apprendre": 6
+  },
   "auteurs": 4,
   "relues": {
    "non": 6
@@ -545,7 +609,7 @@
   "nouvelles": 0,
   "jeux": {},
   "sources": {},
-  "controle": 0,
+  "usage": {},
   "auteurs": 0,
   "relues": {},
   "ecartees": {}
@@ -555,7 +619,7 @@
   "nouvelles": 0,
   "jeux": {},
   "sources": {},
-  "controle": 0,
+  "usage": {},
   "auteurs": 0,
   "relues": {},
   "ecartees": {}
@@ -571,7 +635,11 @@
    "inat": 141,
    "theferns": 1
   },
-  "controle": 28,
+  "usage": {
+   "apprendre": 95,
+   "mesure": 28,
+   "controle": 19
+  },
   "auteurs": 72,
   "relues": {
    "non": 142
@@ -591,7 +659,10 @@
   "sources": {
    "commons": 8
   },
-  "controle": 1,
+  "usage": {
+   "apprendre": 7,
+   "controle": 1
+  },
   "auteurs": 6,
   "relues": {
    "non": 8

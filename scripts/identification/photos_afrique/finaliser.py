@@ -42,7 +42,20 @@ for i in sorted((i for i, m in enumerate(M) if m["lot"] == "nouveau"), key=tri):
     par[n, m["by"]] += 1; ob[n, m.get("obs", m["id"])] += 1; ex[n].append(i); K.append(i)
     m["jeu"] = "sans licence libre" if tdm else "libre" if m["lic"] in FREE else "non commercial"; m["usage"] = "controle" if h(m["by"]) % 4 == 0 and not tdm else "apprendre"   # même règle que train2.py
     m["relu"] = "oui" if m["k"] in VU else "observation" if (n, m.get("obs")) in OBSVU and m["src"] == "inat" else "non"
+# Étanchéité : ce qui est (ou dont l'auteur est, pour la même plante) dans les bancs et calages de l'agent caméra ne sert jamais à apprendre ;
+# un auteur déjà appris pour la même plante ne peut pas être « contrôle ».
 REL = lambda m: "Gymnanthemum amygdalinum" if m["name"] == "ndole" else m["name"]
+J = lambda f: json.load(gzip.open(f, "rt")); BI, BO, BA, APP = set(), set(), set(), set()
+for f in glob.glob(P + "/b_camera-ml-*/fl_*.json.gz") + [P + "/b_prof/liste.json.gz", P + "/b_banc/liste_banc.json.gz"]:
+    for x in J(f):
+        BI |= {str(x["id"])} | {str(a["id"]) for a in x.get("autres") or []}; BO.add(str(x.get("obs"))); BA.add((x["name"], x["by"]))
+for l in gzip.open(P + "/b_modele-essai/attributions.tsv.gz", "rt"): n, _, _, _, by = l.rstrip("\n").split("\t"); APP.add((n, by[:60]))
+bouge = C.Counter()
+for i in K:
+    m = M[i]; a = (REL(m), m["by"])
+    if m["src"] == "inat" and (str(m["id"]) in BI or str(m["obs"]) in BO or a in BA): bouge[m["usage"], "mesure"] += 1; m["usage"] = "mesure"
+    elif m["usage"] == "controle" and (a[0], a[1][:60]) in APP: bouge["controle", "apprendre"] += 1; m["usage"] = "apprendre"
+print("étanchéité", dict(bouge))
 cols = ["plante", "jeu", "usage", "source", "id", "url", "page", "auteur", "licence", "licence_brute", "date_photo", "consulte_le", "relu", "rang_bioclip", "etiquette", "preuve_non_opposition"]
 with gzip.open(OUT + "/photos.tsv.gz", "wt", newline="") as f:
     w = csv.writer(f, delimiter="\t"); w.writerow(cols)
@@ -58,6 +71,6 @@ for nom, test in (("afrique", lambda m: m["jeu"] != "sans licence libre" and (m[
 R = {}
 for n in list(SP) + list(PROD):
     k = [M[i] for i in K if M[i]["name"] == n]
-    R[n] = dict(deja=len([1 for m in M if m["lot"] == "deja" and m["name"] == n]), nouvelles=len(k), jeux=dict(C.Counter(m["jeu"] for m in k)), sources=dict(C.Counter(m["src"].split("/")[0] for m in k)), controle=sum(m["usage"] == "controle" for m in k), auteurs=len({m["by"] for m in k}), relues=dict(C.Counter(m["relu"] for m in k)), ecartees={r: v for (a, r), v in motif.items() if a == n})
+    R[n] = dict(deja=len([1 for m in M if m["lot"] == "deja" and m["name"] == n]), nouvelles=len(k), jeux=dict(C.Counter(m["jeu"] for m in k)), sources=dict(C.Counter(m["src"].split("/")[0] for m in k)), usage=dict(C.Counter(m["usage"] for m in k)), auteurs=len({m["by"] for m in k}), relues=dict(C.Counter(m["relu"] for m in k)), ecartees={r: v for (a, r), v in motif.items() if a == n})
     print(f"{n:26}", R[n])
 json.dump(R, open(OUT + "/resume.json", "w"), ensure_ascii=False, indent=1); print("total", len(K), C.Counter(M[i]["jeu"] for i in K), C.Counter(M[i]["usage"] for i in K))
