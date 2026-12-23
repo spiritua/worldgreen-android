@@ -9,6 +9,9 @@ on:
       - 'app/src/**/*.kt'
       - 'app/src/main/res/**'
       - 'app/build.gradle.kts'
+      - 'app/src/main/assets/aliments_catalogue/**'
+      - 'scripts/aliments_f*'
+      - 'scripts/aliments_fr/**'
       - 'gradle/**'
       - 'supabase/migrations/**'
       - 'supabase/tests/mailles.csv'
@@ -27,6 +30,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Noms français et regroupements des aliments
+        run: python3 scripts/aliments_finition.py --strict
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

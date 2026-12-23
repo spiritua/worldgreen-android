@@ -4,12 +4,14 @@ import com.worldgreen.app.domain.FoodCat
 import com.worldgreen.app.domain.FoodState
 import com.worldgreen.app.domain.GiLevel
 import com.worldgreen.app.domain.giLevel
+import com.worldgreen.app.domain.onePerFood
 import kotlinx.serialization.Serializable
 
 /*
  * Filtres et classement des aliments : Kotlin pur, sans Android (testé dans FoodFilterTest).
  *
- * Méthode : 1. on garde les aliments qui passent les filtres ; 2. un aliment sans donnée pour un nutriment demandé est
+ * Méthode : 1. on garde les aliments qui passent les filtres ; un aliment présent dans plusieurs tables ne compte qu'une fois,
+ * avec les valeurs d'une seule table (la préférée parmi celles qui donnent tous les nutriments demandés) ; 2. un aliment sans donnée pour un nutriment demandé est
  * écarté et compté ; 3. pour chaque critère, l'aliment reçoit un rang de 0 à 100 = part des aliments restants qu'il
  * devance (les ex æquo se partagent le rang) ; 4. la note est la moyenne simple de ces rangs.
  */
@@ -72,6 +74,8 @@ class FoodFacts(
     val gi: Double? = null,
     /** Teneurs publiées sur matière sèche (« 0% moisture ») : pas comparables à un aliment tel quel. */
     val dryMatter: Boolean = false,
+    /** Fiches du même aliment dans le même état, de la préférée à la moins préférée (celle-ci comprise). */
+    val variants: List<String> = emptyList(),
 )
 
 class FoodRow(val food: FoodFacts, val score: Double?, val amounts: Map<String, Amount>)
@@ -126,8 +130,10 @@ fun applyFoodFilter(foods: List<FoodFacts>, f: FoodFilter): FoodResult {
     keys.forEach { missing[it] = 0 }
     var notComparable = 0
     val kept = ArrayList<FoodRow>()
-    for (food in foods) {
-        if (!food.passes(f)) continue
+    val once = onePerFood(foods.filter { it.passes(f) }, { it.id }, { it.variants }) { food ->
+        keys.all { it in food.amounts } && (keys.isEmpty() || food.basisFactor(f.basis) != null)
+    }
+    for (food in once) {
         if (keys.isEmpty()) { kept += FoodRow(food, null, emptyMap()); continue }
         val absent = keys.filter { it !in food.amounts }
         if (absent.isNotEmpty()) { absent.forEach { missing[it] = missing.getValue(it) + 1 }; continue }

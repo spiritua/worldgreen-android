@@ -30,7 +30,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.ui.window.Dialog
-import com.worldgreen.app.data.FoodOrigin
 import com.worldgreen.app.data.catalogue.CatalogueRepository
 import com.worldgreen.app.domain.FoodState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -71,6 +70,7 @@ import com.worldgreen.app.domain.NutGroup
 import com.worldgreen.app.domain.RANK_NUTRIENTS
 import com.worldgreen.app.domain.foodNutrient
 import com.worldgreen.app.domain.hasComposition
+import com.worldgreen.app.domain.onePerFood
 import com.worldgreen.app.domain.value
 import com.worldgreen.app.ui.components.EmptyState
 import com.worldgreen.app.ui.components.FoodPhoto
@@ -242,7 +242,8 @@ private fun FoodSearchDialog(foods: List<FoodItem>, selectedId: String, noData: 
     var q by rememberSaveable { mutableStateOf("") }
     val shown = remember(foods, q) {
         val nq = CatalogueRepository.normalize(q)
-        (if (nq.isEmpty()) foods else foods.filter { f -> (f.searchText ?: CatalogueRepository.normalize(f.name)).contains(nq) }).take(300)
+        val found = if (nq.isEmpty()) foods else foods.filter { f -> (f.searchText ?: CatalogueRepository.normalize(f.name)).let { t -> nq.split(' ').all { it in t } } }
+        onePerFood(found, { it.id }, { it.variants }).take(300)
     }
     val cs = MaterialTheme.colorScheme
     Dialog(onDismissRequest = onDismiss) {
@@ -265,7 +266,7 @@ private fun FoodSearchDialog(foods: List<FoodItem>, selectedId: String, noData: 
                             Column(Modifier.weight(1f)) {
                                 Text(f.name + if (f.aliment.hasComposition()) "" else noData, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 if (f.isCatalogue) {
-                                    Text(stateLabel(f.state) + " · " + if (f.origin == FoodOrigin.CIQUAL) "Ciqual" else "USDA", fontSize = 11.5.sp, color = cs.onSurfaceVariant)
+                                    Text(stateLabel(f.state) + " · " + originLabel(f.origin) + moreSources(f), fontSize = 11.5.sp, color = cs.onSurfaceVariant)
                                 }
                             }
                             if (f.id == selectedId) Icon(WgIcons.Check, null, Modifier.size(18.dp), tint = cs.primary)
@@ -284,7 +285,9 @@ fun RankSheet(foods: List<FoodItem>, onDismiss: () -> Unit, onOpen: (String) -> 
     var key by rememberSaveable { mutableStateOf(RANK_NUTRIENTS.first()) }
     var rawOnly by rememberSaveable { mutableStateOf(false) }
     val n = foodNutrient(key) ?: return
-    val pool = remember(foods, rawOnly) { if (rawOnly) foods.filter { it.state == FoodState.CRU } else foods }
+    val all = remember(foods, rawOnly) { if (rawOnly) foods.filter { it.state == FoodState.CRU } else foods }
+    // Un aliment présent dans plusieurs tables est classé une fois, avec les valeurs de la table affichée sous son nom.
+    val pool = remember(all, key) { onePerFood(all, { it.id }, { it.variants }) { it.aliment.value(key) != null } }
     val ranked = remember(pool, key) { pool.mapNotNull { f -> f.aliment.value(key)?.let { f to it } }.sortedByDescending { it.second } }
     // Tout le catalogue est classé ; seuls les premiers sont affichés (liste dans une feuille défilante).
     val list = ranked.take(RANK_TOP)
@@ -338,7 +341,7 @@ fun RankSheet(foods: List<FoodItem>, onDismiss: () -> Unit, onOpen: (String) -> 
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(f.name, fontSize = 14.5.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (f.isCatalogue) Text(stateLabel(f.state) + " · " + if (f.origin == FoodOrigin.CIQUAL) "Ciqual" else "USDA", fontSize = 11.sp, color = cs.onSurfaceVariant, maxLines = 1)
+                    Text(stateLabel(f.state) + " · " + originLabel(f.origin) + moreSources(f), fontSize = 11.sp, color = cs.onSurfaceVariant, maxLines = 1)
                     var go by remember(key) { mutableStateOf(false) }
                     LaunchedEffect(key) { go = true }
                     val frac by animateFloatAsState(

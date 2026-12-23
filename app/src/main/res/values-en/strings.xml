@@ -219,7 +219,15 @@
     <string name="food_empty_title">No food entries yet</string>
     <string name="food_empty_msg">Food entries are being written. They will appear here automatically.</string>
     <string name="food_no_match">No food matches this search.</string>
-    <string name="food_count_note">Values per 100 g, in the state shown on each entry · verified entries first, then the USDA FoodData Central and ANSES-CIQUAL tables</string>
+    <string name="food_count_note">Values per 100 g, in the state shown on each entry · verified entries first, then the USDA FoodData Central and ANSES-CIQUAL tables · a food found in several tables is listed once</string>
+    <string name="food_src_checked">Reviewed entry</string>
+    <plurals name="food_more_sources">
+        <item quantity="one">(+%1$d source)</item>
+        <item quantity="other">(+%1$d sources)</item>
+    </plurals>
+    <string name="food_original_name">Original name (USDA): “%1$s” · name translated by WorldGreen</string>
+    <string name="food_pick_source">Source of the values shown</string>
+    <string name="food_pick_source_note">The same food is in several tables. The values shown come only from the table you pick, with no averaging.</string>
     <string name="food_tool_compare">Compare</string>
     <string name="food_tool_compare_sub">2 foods side by side</string>
     <string name="food_tool_rank">Richest in…</string>
@@ -480,7 +488,7 @@
     <string name="badge_complete">Full profile</string>
     <string name="badge_basic">Basic profile</string>
     <string name="cat_photo_credit">Photo: %1$s</string>
-    <string name="cat_basic_notice">Basic profile — no verified nutrition / chemistry / traditional medicine data for this species yet.</string>
+    <string name="cat_basic_notice">Basic profile: our sources have no local name, nutrition, chemistry or traditional use for this species yet.</string>
     <string name="cat_open_complete">Open the full profile</string>
     <string name="cat_identity">Identity</string>
     <string name="cat_sci_name">Accepted scientific name</string>
