@@ -1,0 +1,41 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+LANCEMENT 1 loupe=True pub=True
+LANCEMENT 2 loupe=True pub=True
+adb bloqué ('shell', 'am start -W -n com.worldgreen.app/.MainActivity')
+LANCEMENT 3 loupe=False pub=False
+LANCEMENT 4 loupe=True pub=True
+LANCEMENT 5 loupe=True pub=True
+LANCEMENT 6 loupe=True pub=True
+ROTATION 1 loupe=True
+ROTATION 2 loupe=True
+ROTATION 3 loupe=True
+ROTATION 4 loupe=True
+ROTATION 5 loupe=True
+LOUPE ABSENTE : 1
+INCIDENTS fin : 24
+   12-23 04:31:30.687  3789  3789 I Choreographer: Skipped 135 frames!  The application may be doing too much work on its main thread.
+   12-23 04:31:35.151  7346  7346 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+   12-23 04:31:37.082  7346  7346 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-23 04:31:58.115  8082  8095 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+   12-23 04:32:00.464  3604  7878 I ActivityManager: Killing 7346:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to clear data
+   12-23 04:32:00.464  3604  7878 I am_kill : [0,7346,com.worldgreen.app,0,stop com.worldgreen.app due to clear data]
+   12-23 04:32:01.836  3604  3624 I ActivityManager: Killing 8211:com.worldgreen.app/u0a192 (adj -10000): remove task
+   12-23 04:32:01.836  3604  3624 I am_kill : [0,8211,com.worldgreen.app,-10000,remove task]
+   12-23 04:32:01.899  3604  5637 I ActivityManager: Killing 8211:com.worldgreen.app/u0a192 (adj -10000): error during bind
+   12-23 04:32:01.899  3604  5637 I am_kill : [0,8211,com.worldgreen.app,-10000,error during bind]
+   12-23 04:32:04.906  8244  8244 I Choreographer: Skipped 131 frames!  The application may be doing too much work on its main thread.
+   12-23 04:32:10.071  8244  8244 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 04:32:31.215  3604  4484 I ActivityManager: Killing 8244:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to clear data
+   12-23 04:32:31.216  3604  4484 I am_kill : [0,8244,com.worldgreen.app,0,stop com.worldgreen.app due to clear data]
+   12-23 04:32:32.311  3604  3624 I ActivityManager: Killing 9199:com.worldgreen.app/u0a192 (adj -10000): remove task
+   12-23 04:32:32.311  3604  3624 I am_kill : [0,9199,com.worldgreen.app,-10000,remove task]
+   12-23 04:34:51.857  9641  9641 I Choreographer: Skipped 126 frames!  The application may be doing too much work on its main thread.
+   12-23 04:34:55.358  9641  9641 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 04:35:17.649  3604  4146 I ActivityManager: Killing 9641:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to clear data
+   12-23 04:35:17.649  3604  4146 I am_kill : [0,9641,com.worldgreen.app,0,stop com.worldgreen.app due to clear data]
+   12-23 04:35:21.479 10016 10016 I Choreographer: Skipped 133 frames!  The application may be doing too much work on its main thread.
+   12-23 04:35:47.515  3604  3618 I ActivityManager: Killing 10016:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to clear data
+   12-23 04:35:47.515  3604  3618 I am_kill : [0,10016,com.worldgreen.app,0,stop com.worldgreen.app due to clear data]
+   12-23 04:35:50.832 10366 10366 I Choreographer: Skipped 124 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
