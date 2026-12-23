@@ -1,0 +1,19 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 12 s
+BOUTON None
+pas de bouton
+parallele gauche masqué : True
+   tap 0.2 None → bouton None
+   tap 0.08 0.06 → bouton None
+   tap 0.05 0.3 → bouton None
+pas de bouton
+INCIDENTS fin : 6
+   12-23 03:52:54.692  6623  6623 I Choreographer: Skipped 135 frames!  The application may be doing too much work on its main thread.
+   12-23 03:52:56.711  6623  6623 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 03:53:16.591  2848  4016 I ActivityManager: Killing 6623:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 03:53:16.592  2848  4016 I am_kill : [0,6623,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 03:53:16.638  2848  4016 I am_proc_died: [0,6623,com.worldgreen.app,0,2]
+   12-23 03:53:30.030  7966  7966 I Choreographer: Skipped 115 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
