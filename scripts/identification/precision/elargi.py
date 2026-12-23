@@ -1,7 +1,7 @@
 """Vocabulaire élargi : mélange de la tête apprise (espèces connues) et des noms (toutes les autres), réglé et mesuré sur le CALAGE, par validation croisée par auteur.
   elargi.py <étage> <sorte>"""
 import os, sys
-et, so = sys.argv[1], sys.argv[2]; sys.argv = [sys.argv[0], "rien"]; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tete.py")).read().split('if __name__ == "__main__"')[0])
+et, so = sys.argv[1], sys.argv[2]; sys.argv = [sys.argv[0], "rien"]; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tete.py")).read().split('\nif __name__ == ')[0])
 import sqlite3
 from sklearn.linear_model import LogisticRegression
 CAT = {i: n for i, n in sqlite3.connect(f"{W}/catalogue.db").execute("SELECT id, name FROM species")}; KNOWN = {i for i, n in CAT.items() if n in col}; NID = {n: i for i, n in CAT.items()}
