@@ -196,7 +196,7 @@ fun HomeScreen(
     val motion = LocalMotion.current
     val context = LocalContext.current
     val intro = remember {
-        IntroController(enabled = !IntroGate.played && motion.rich && vm.initialPage == 0).also { IntroGate.played = true }
+        IntroController(enabled = !IntroGate.played && motion.rich && vm.initialPage == 0 && IntroGate.allowed(context)).also { IntroGate.played = true }
     }
     val rowsNow by rememberUpdatedState(state.rows)
     // Liste réellement dessinée : la deuxième image après son arrivée. La page voisine (Aliments) n'est préparée qu'ensuite.
