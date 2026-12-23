@@ -1,0 +1,30 @@
+5 s devant True pid 3505 13.46 3.04 1.00 44/2598 3785
+10 s devant False pid  15.75 3.68 1.22 24/2695 4080
+15 s devant False pid  16.65 4.07 1.36 6/2742 4309
+20 s devant False pid  16.52 4.25 1.43 31/2715 4497
+25 s devant False pid  17.76 4.71 1.60 9/2907 5149
+30 s devant False pid  16.65 4.70 1.61 3/2924 5347
+35 s devant False pid  15.72 4.71 1.63 9/2969 5514
+40 s devant False pid  15.26 4.79 1.67 16/3032 5665
+45 s devant False pid  14.41 4.96 1.76 7/3025 5719
+50 s devant False pid  13.34 4.90 1.76 2/2949 5747
+55 s devant False pid  12.27 4.82 1.75 1/2904 5791
+60 s devant False pid  11.29 4.74 1.74 1/2803 5803
+== langue affichée 
+    Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+INCIDENTS premier : 6
+   12-23 03:25:08.429   877   877 I Choreographer: Skipped 190 frames!  The application may be doing too much work on its main thread.
+   12-23 03:25:13.318  3505  3505 I Choreographer: Skipped 169 frames!  The application may be doing too much work on its main thread.
+   12-23 03:25:14.400  3505  3505 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3505 (.worldgreen.app), pid 3505 (.worldgreen.app)
+   12-23 03:25:15.586   521  2524 I ActivityManager: Process com.worldgreen.app (pid 3505) has died: fg  TOP 
+   12-23 03:25:15.586   521  2524 I am_proc_died: [0,3505,com.worldgreen.app,0,2]
+   12-23 03:25:15.623   521  3885 I am_crash: [521,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+INCIDENTS fin : 6
+   12-23 03:25:08.429   877   877 I Choreographer: Skipped 190 frames!  The application may be doing too much work on its main thread.
+   12-23 03:25:13.318  3505  3505 I Choreographer: Skipped 169 frames!  The application may be doing too much work on its main thread.
+   12-23 03:25:14.400  3505  3505 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3505 (.worldgreen.app), pid 3505 (.worldgreen.app)
+   12-23 03:25:15.586   521  2524 I ActivityManager: Process com.worldgreen.app (pid 3505) has died: fg  TOP 
+   12-23 03:25:15.586   521  2524 I am_proc_died: [0,3505,com.worldgreen.app,0,2]
+   12-23 03:25:15.623   521  3885 I am_crash: [521,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+ÉTAPES MANQUÉES : 0 · appli vivante : False
