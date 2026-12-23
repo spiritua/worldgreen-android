@@ -8,7 +8,7 @@ import numpy as np
 import common, features as F
 from common import W, Names, inat, pre_iris
 from prof import J, D, M, OKL, obs_info, get, carre, zoom
-SINCE = "2025-01-01"; LIC = "cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa"
+T = os.environ.get("WG_TOUR", ""); SINCE = "2025-01-01"; LIC = "cc0,cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa"
 CONT = {"afrique": 97392, "europe": 97391, "asie": 97395, "amerique-sud": 97389, "amerique-nord": 97394, "oceanie": 97393}
 
 
@@ -46,22 +46,25 @@ def liste(part, n):
                 if c < 12: c += add(o, "connu", sp, 2, sp)
             if i % 200 < n: print(i, len(L), flush=True)
     else:
+        mois = [(f"{y}-{m:02d}-01", f"{y}-{m:02d}-28") for y in (2025, 2026) for m in range(1, 13)][:24]   # « random » rend toujours la même page : une page par mois
+        def page(**kw):
+            try: return inat("observations", photo_license=LIC, photos="true", quality_grade="research", per_page=200, order_by="random", **kw)["results"]
+            except Exception as e: print(kw, repr(e)[:70]); return []
         for g, pl in CONT.items():      # tirage au hasard, comme un promeneur : espèces connues ou non
-            for pg in range(14):
-                try: R = inat("observations", taxon_id=47126, place_id=pl, photo_license=LIC, photos="true", quality_grade="research", per_page=200, created_d1=SINCE, order_by="random", page=1)["results"]
-                except Exception as e: print(g, repr(e)[:70]); continue
-                for o in R:
+            for d1, d2 in mois:
+                for o in page(taxon_id=47126, place_id=pl, created_d1=d1, created_d2=d2):
                     if (o.get("taxon") or {}).get("rank") in ("species", "subspecies", "variety", "hybrid"): add(o, "venant", g, 3)
+            print(g, len(L), flush=True)
         for g, tx in (("animaux", 1), ("champignons", 47170)):
-            for pg in range(6):
-                for o in inat("observations", taxon_id=tx, photo_license=LIC, photos="true", quality_grade="research", per_page=200, created_d1=SINCE, order_by="random")["results"]: add(o, "sans", g, 2)
+            for d1, d2 in mois[::2]:
+                for o in page(taxon_id=tx, created_d1=d1, created_d2=d2): add(o, "sans", g, 2)
     json.dump(L, gzip.open(f"{D}/fl_{part}.json.gz", "wt")); print(len(L), collections.Counter((m["lot"], m["connu"]) for m in L), collections.Counter(m["g"] for m in L if m["lot"] != "connu"))
 
 
 def lire(i, n):
     import glob
     from ai_edge_litert.interpreter import Interpreter
-    seen, L = set(), []
+    seen, L = {m["id"] for f in glob.glob("/tmp/vieux/fv_*.json.gz") for m in J(f)}, []   # déjà lues à un tour précédent
     for f in sorted(glob.glob(f"{D}/fl_*.json.gz")):
         for m in J(f):
             if m["id"] not in seen: seen.add(m["id"]); L.append(m)
@@ -74,7 +77,7 @@ def lire(i, n):
                 if im is None: continue
                 X.append(np.stack([iris(pre_iris(v)) for v in (im, zoom(im, .76), zoom(im, .5), carre(im, 0), im.transpose(0))])); m["taille"] = im.size; K.append(m)
             if s % 480 == 0: print(s, len(L), round(time.time() - t0), "s", flush=True)
-    np.savez_compressed(f"{D}/fv_{i}.npz", f=np.stack(X)); json.dump(K, gzip.open(f"{D}/fv_{i}.json.gz", "wt")); print("lues", len(K), "sur", len(L))
+    np.savez_compressed(f"{D}/fv_{T}{i}.npz", f=np.stack(X)); json.dump(K, gzip.open(f"{D}/fv_{T}{i}.json.gz", "wt")); print("lues", len(K), "sur", len(L))
 
 
 if __name__ == "__main__": {"liste": liste, "lire": lire}[sys.argv[1]](*(int(x) for x in sys.argv[2:]))

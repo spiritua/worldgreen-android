@@ -9,11 +9,12 @@ env:
   WG_ML_DIR: /tmp/wgml
   WG_PROF: /tmp/prof
   WG_MODELE: /tmp/modele
+  WG_TOUR: '2'
 jobs:
   liste:
     runs-on: ubuntu-latest
     timeout-minutes: 100
-    strategy: { fail-fast: false, max-parallel: 1, matrix: { i: [2, 0, 1] } }   # un seul à la fois : 1 requête par seconde au plus vers iNaturalist
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { i: [3] } }   # un seul à la fois : 1 requête par seconde au plus vers iNaturalist
     steps:
       - &src { uses: actions/checkout@v4 }
       - &py { uses: actions/setup-python@v5, with: { python-version: '3.12' } }
@@ -30,7 +31,7 @@ jobs:
           for l in plants old old2; do git clone -q --depth 1 -b camera-ml-vec-$l "$U" /tmp/p_$l && cp /tmp/p_$l/meta_*.json.gz /tmp/wgml/ && rm -rf /tmp/p_$l; done
           for l in inat banc; do git clone -q --depth 1 -b camera-ml-v2-$l "$U" /tmp/q_$l && cp /tmp/q_$l/liste_*.json.gz /tmp/v2/ && rm -rf /tmp/q_$l; done
           git clone -q --depth 1 -b camera-ml-prof "$U" /tmp/pr && cp /tmp/pr/liste.json.gz /tmp/prof/
-          python -u scripts/identification/fiable.py liste ${{ matrix.i }} 3
+          python -u scripts/identification/fiable.py liste ${{ matrix.i }} 4
       - { uses: actions/upload-artifact@v4, with: { name: "fl-${{ matrix.i }}", path: /tmp/prof/fl_* } }
   lire:
     needs: liste
@@ -42,6 +43,7 @@ jobs:
       - *py
       - *prep
       - { uses: actions/download-artifact@v4, with: { pattern: 'fl-*', path: /tmp/prof, merge-multiple: true } }
+      - run: git clone -q --depth 1 -b camera-ml-fiable "https://github.com/${{ github.repository }}" /tmp/vieux || true
       - run: python -u scripts/identification/fiable.py lire ${{ matrix.i }} 8
       - { uses: actions/upload-artifact@v4, with: { name: "fv-${{ matrix.i }}", path: /tmp/prof/fv_* } }
   garder:
