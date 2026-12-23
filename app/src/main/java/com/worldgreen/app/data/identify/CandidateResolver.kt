@@ -39,6 +39,9 @@ data class ResolvedCandidate(
     val saved: SavedCandidate,
     /** Pas une réponse : plante dangereuse que la photo évoque aussi. */
     val lookalike: Boolean = false,
+    /** Hors de la zone où l'espèce est connue, d'après le lieu indiqué ; [cultivated] : souvent cultivée hors de sa zone. */
+    val outside: Boolean = false,
+    val cultivated: Boolean = false,
 ) {
     /** Espèce apprise par le modèle sur peu de photos : réponse à prendre avec plus de prudence. */
     val fragile: Boolean get() = saved.fragile

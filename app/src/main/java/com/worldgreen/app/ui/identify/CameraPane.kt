@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -71,6 +72,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -80,6 +82,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.worldgreen.app.R
 import com.worldgreen.app.data.identify.ViewFrame
 import com.worldgreen.app.domain.IdMode
@@ -126,6 +129,8 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
     var flash by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(flash) { controller.imageCaptureFlashMode = if (flash) ImageCapture.FLASH_MODE_ON else ImageCapture.FLASH_MODE_OFF }
     var shooting by remember { mutableStateOf(false) }
+    var place by rememberSaveable { mutableStateOf(false) }
+    if (place) PlaceSheet(vm) { place = false }
 
     BoxWithConstraints(
         Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(28.dp)).background(CameraBlack),
@@ -164,6 +169,20 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
             ) { flash = !flash }
             ModeSwitch(ui.mode, enabled = ui.photos.isEmpty(), narrow = with(dens) { w.toDp() } < 350.dp, onMode = vm::setMode)
             GlassButton(WgIcons.History, stringResource(R.string.idn_history), onClick = onHistory)
+        }
+
+        // Lieu pris en compte : visible dès l'appareil photo quand il reste de la place au-dessus du cadre (sinon, sur la page de résultat).
+        if (ui.mode == IdMode.PLANT && with(dens) { (frame.cy - side / 2).toDp() } >= 104.dp) {
+            val choice by vm.place.choice.collectAsStateWithLifecycle()
+            Row(
+                Modifier.align(Alignment.TopCenter).padding(top = 60.dp).clip(RoundedCornerShape(18.dp)).background(Color.Black.copy(alpha = .45f))
+                    .clickable(role = Role.Button) { place = true }.padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(WgIcons.Pin, null, Modifier.size(16.dp), tint = Color.White)
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.idn_place_line, placeLabel(choice)), color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
 
         Column(
