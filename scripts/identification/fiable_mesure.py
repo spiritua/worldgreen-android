@@ -69,3 +69,20 @@ def charge():
     X, M = [], []
     for f in sorted(glob.glob(f"{D}/fv_*.json.gz")): m = J(f); X.append(np.load(f.replace(".json.gz", ".npz"))["f"]); M += m
     X = np.concatenate(X); pair = np.array([F.h("cal" + m["by"]) % 2 == 0 for m in M]); return X, M, pair
+
+
+def modele(Xf, y, l2=1e-3, it=400):
+    """Régression logistique (indices centrés-réduits, plus leurs carrés) : probabilité que la première réponse soit juste."""
+    mu, sd = Xf.mean(0), Xf.std(0) + 1e-6; g = lambda f: (lambda z: np.concatenate([z, z * z, np.ones((len(z), 1))], 1))(np.clip((f - mu) / sd, -6, 6)); Z = g(Xf); w = np.zeros(Z.shape[1])
+    for _ in range(40):
+        p = 1 / (1 + np.exp(-Z @ w)); r = l2 * len(Z) * np.ones(len(w)); r[-1] = 0; G = Z.T @ (p - y) + r * w; Hs = (Z * (p * (1 - p))[:, None]).T @ Z + np.diag(r + 1e-9); s = np.linalg.solve(Hs, G); w -= s
+        if np.abs(s).max() < 1e-6: break
+    return dict(mu=mu, sd=sd, w=w), lambda f: 1 / (1 + np.exp(-g(f) @ w))
+
+
+def seuil(score, ok, cible=.99, mini=150):
+    """Plus grande part de photos dont la borne basse à 95 % dépasse la cible."""
+    o = np.argsort(-score, kind="stable"); c = np.cumsum(ok[o]); n = np.arange(1, len(o) + 1); best = (np.inf, 0, 0, 0)
+    for k in range(mini - 1, len(o), 10):
+        if c[k] / n[k] >= cible and basse(int(c[k]), int(n[k])) >= cible: best = (float(score[o[k]]), int(n[k]), int(c[k]), n[k] / len(o))
+    return best
