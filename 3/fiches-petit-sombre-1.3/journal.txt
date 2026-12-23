@@ -1,0 +1,24 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 17 s
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE mangifera indica Mangifera indica
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE moringa oleifera Moringa oleifera
+INCIDENTS fin : 8
+   12-23 03:39:47.644  6632  6632 I Choreographer: Skipped 130 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:48.071  3071  3071 I Choreographer: Skipped 309 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:50.411  3071  3071 I Choreographer: Skipped 139 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:51.296  6632  6632 I Choreographer: Skipped 217 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:56.194  6632  6632 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-23 03:40:20.011  2878  4630 I ActivityManager: Killing 6632:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 03:40:20.011  2878  4630 I am_kill : [0,6632,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 03:40:20.043  2878  5157 I am_proc_died: [0,6632,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 4 · appli vivante : False
