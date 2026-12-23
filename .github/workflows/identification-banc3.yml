@@ -10,30 +10,6 @@ env:
   WG_PROF: /tmp/prof
   WG_MODELE: /tmp/modele
 jobs:
-  cal-prof:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - name: Préparer
-        run: |
-          pip install -q numpy pillow ai-edge-litert flatbuffers
-          mkdir -p /tmp/wgml /tmp/v2 /tmp/prof; U="https://github.com/${{ github.repository }}"
-          git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/modele && cp /tmp/modele/backbone.tflite /tmp/wgml/
-          git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/test.json /tmp/wgml/
-          git clone -q --depth 1 -b camera-ml-fiable "$U" /tmp/vieux
-          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
-      - run: cp /tmp/vieux/fl_*.json.gz /tmp/prof/ && WG_CAL=1 python -u scripts/identification/fiable.py lire_b ${{ matrix.i }} 8 90
-      - name: Garder
-        if: always()
-        run: |
-          mkdir -p /tmp/r && cd /tmp/r && cp /tmp/prof/fb_* . && git init -q -b camera-ml-fiable-b${{ matrix.i }} && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
-          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          if git fetch -q --depth 1 origin camera-ml-fiable-b${{ matrix.i }}; then git reset -q --soft FETCH_HEAD; fi
-          for f in *.npz; do [ -e "$f" ] && [ $(stat -c %s "$f") -gt 45000000 ] && split -b 45m "$f" "$f." && rm "$f"; done; git add -A && git commit -qm "Vecteurs" && git push -q origin HEAD:camera-ml-fiable-b${{ matrix.i }}
   liste:
     runs-on: ubuntu-latest
     timeout-minutes: 100
