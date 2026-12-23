@@ -23,6 +23,8 @@ def nodes():
 def texts(): return [x.get('text') or x.get('content-desc') for x in nodes() if x.get('text') or x.get('content-desc')]
 def fin(code):
     log = adb('logcat', '-d'); crash = [l for l in log.splitlines() if 'FATAL EXCEPTION' in l or 'ANR in com.worldgreen' in l or 'E AndroidRuntime' in l]
+    mort = [l for l in log.splitlines() if 'com.worldgreen' in l and re.search(r'has died|Killing|Fatal signal|am_kill|am_proc_died|lowmemorykiller|Force finishing|Displayed|START u0', l)]
+    print('PROCESSUS :', *mort[:30], sep='\n  ')
     print('PLANTAGES :', len(crash)); print('\n'.join(crash[:60])); print('ÉTAPES MANQUÉES :', manques); sys.exit(1 if crash else code)
 def tap(what, wait=30, nth=0, must=True):
     global manques
@@ -61,6 +63,9 @@ def pick(k):
     tap(K('idn_gallery')); time.sleep(4)
     if k == 'gloriosa': shot('selecteur')
     tap(r'^Photo (taken|prise)|^Photo'); time.sleep(9)
+for i in range(3):
+    if P in adb('shell', 'dumpsys', 'activity', 'activities').split('topResumedActivity')[-1][:300]: break
+    print('RELANCE', i, 'pid', adb('shell', 'pidof', P).strip() or 'aucun', flush=True); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(20)
 tap(K('tab_identify'), wait=60); time.sleep(6); shot('camera'); say('caméra')
 pick('gloriosa'); shot('gloriosa'); say('APPLI gloriosa')
 for i in range(3): adb('shell', 'input', 'swipe', '540', '1900', '540', '700', '300'); time.sleep(1.5); shot(f'gloriosa-{i}')
