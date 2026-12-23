@@ -1,0 +1,33 @@
+name: Mode précision (vecteurs des lots de calage et du banc)
+on:
+  push:
+    branches: [precision]
+    paths: ['scripts/identification/precision/lire.trigger']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: { i: [0, 1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: modeles, path: /tmp/m, run-id: 51299800541, github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: |
+          echo "74e923def36d1d53d9f1514df0b8844d4dcaa04834cd158df3e3edcb0f680758  /tmp/m/int8.tflite" | sha256sum -c
+          pip install -q numpy pillow ai-edge-litert; mkdir -p /tmp/vieux
+          U="https://github.com/${{ github.repository }}"; git clone -q --depth 1 -b precision-vec "$U" /tmp/v 2>/dev/null && cp /tmp/v/*.npz /tmp/vieux/ || true
+      - run: WG_TOUR=/tmp/m/int8.tflite python -u scripts/identification/precision/lire.py ${{ matrix.i }} 5 120
+      - name: Garder les vecteurs (aucune photo)
+        run: |
+          git config --global user.name github-actions; git config --global user.email github-actions@users.noreply.github.com
+          for k in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/b; git clone -q --depth 1 -b precision-vec "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" /tmp/b 2>/dev/null || { mkdir -p /tmp/b; cd /tmp/b; git init -q -b precision-vec; git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"; }
+            cp /tmp/out/v_*.npz /tmp/b/ && cd /tmp/b && git add . && git commit -qm "Précision : vecteurs, lot ${{ matrix.i }}" && git push -q origin precision-vec && exit 0; sleep $((RANDOM % 25 + 5))
+          done; exit 1
