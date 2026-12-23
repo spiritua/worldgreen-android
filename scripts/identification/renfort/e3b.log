@@ -1,0 +1,32 @@
+meilleure + géographie         réglage (91.52, 98.48) choix (0.05, 0.1)
+meilleure + modèle actuel      réglage (90.99, 98.22) choix 0.5
+tout (géo + actuel)            réglage (92.34, 98.38) choix 0.3
+couche cachée seule réglage (86.17, 95.51)
+meilleure + couche cachée      réglage (90.62, 97.82) choix 0
+paires regroupées (réglage, >= 3 confusions) : [('Pinus halepensis', 'Pinus pinea'), ('Alisma gramineum', 'Alisma plantago-aquatica'), ('Capsicum annuum', 'Capsicum frutescens'), ('Amaranthus caudatus', 'Amaranthus cruentus'), ('Ranunculus aquatilis', 'Ranunculus peltatus'), ('Epipactis microphylla', 'Epipactis purpurata'), ('Epilobium angustifolium', 'Epilobium dodonaei')]
+
+BANC (lu une fois, réglages choisis sur réglage)
+A. recette de l'agent (12 lots)        reglage:89.0/97.0 banc:89.0/96.7 banc_afrique:90.9/97.1 banc_courantes:87.4/96.3 banc_tirage:89.3/96.9 v2:76.0/91.8
+B. tête init. par les noms             reglage:90.6/97.8 banc:89.5/97.1 banc_afrique:91.2/97.4 banc_courantes:88.1/97.2 banc_tirage:89.8/97.0 v2:73.4/90.2
+   écart B. / A [banc] : +0.51 [-0.17 ; +1.18]
+   écart B. / A [reglage] : +1.65 [+0.93 ; +2.38]
+E. B + couche cachée                   reglage:90.6/97.8 banc:89.5/97.1 banc_afrique:91.2/97.4 banc_courantes:88.1/97.2 banc_tirage:89.8/97.0 v2:73.4/90.2
+   écart E. / A [banc] : +0.51 [-0.20 ; +1.16]
+   écart E. / A [reglage] : +1.65 [+0.92 ; +2.38]
+F. B + géographie                      reglage:91.5/98.5 banc:90.4/97.5 banc_afrique:91.2/98.2 banc_courantes:89.1/97.1 banc_tirage:90.8/97.4 v2:76.0/91.1
+   écart F. / A [banc] : +1.33 [+0.60 ; +2.07]
+   écart F. / A [reglage] : +2.54 [+1.71 ; +3.42]
+G. B + modèle actuel 4 cadrages        reglage:91.0/98.2 banc:90.0/97.7 banc_afrique:91.7/98.1 banc_courantes:88.0/97.8 banc_tirage:90.5/97.5 v2:76.4/90.7
+   écart G. / A [banc] : +0.93 [+0.26 ; +1.62]
+   écart G. / A [reglage] : +2.01 [+1.29 ; +2.73]
+H. B + géographie + actuel             reglage:92.3/98.4 banc:91.1/97.7 banc_afrique:92.7/98.2 banc_courantes:89.4/97.4 banc_tirage:91.4/97.7 v2:78.2/91.9
+   écart H. / A [banc] : +2.04 [+1.28 ; +2.76]
+   écart H. / A [reglage] : +3.37 [+2.58 ; +4.17]
+   écart F / B [banc] : +0.82 [+0.32 ; +1.34]
+   écart H / F [banc] : +0.71 [+0.34 ; +1.08]
+   écart B / actuel 1 cadrage [banc] : +27.19 [+25.54 ; +28.90]
+   écart F / actuel 1 cadrage [banc] : +28.01 [+26.42 ; +29.66]
+regroupement de paires : banc +0.00 [+0.00 ; +0.00] | réglage (optimiste, paires choisies ici) +0.96
+B banc 1re place 89.5 [88.4 ; 90.6] | 5 premières 97.1 [96.6 ; 97.7] | 3 premières 95.9
+F banc 1re place 90.4 [89.2 ; 91.4] | 5 premières 97.5 [96.9 ; 98.0] | 3 premières 96.4
+F, vraie espèce hors zone, banc : sans géo 86.5 avec géo 83.2 (n=805)
