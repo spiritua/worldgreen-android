@@ -1,0 +1,23 @@
+name: Identification, fréquences des espèces
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['scripts/identification/frequences.py']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+jobs:
+  compter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy pillow ai-edge-litert flatbuffers && mkdir -p /tmp/wgml /tmp/r && python -u scripts/identification/frequences.py /tmp/r/frequences.json.gz
+      - run: |
+          cd /tmp/r && git init -q -b camera-ml-frequences && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          if git fetch -q --depth 1 origin camera-ml-frequences; then git reset -q --soft FETCH_HEAD; fi
+          git add -A && git commit -qm "Fréquences" && git push -q origin HEAD:camera-ml-frequences
