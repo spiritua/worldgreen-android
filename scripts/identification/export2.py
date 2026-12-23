@@ -36,5 +36,6 @@ especes_ajoutees={len(C['new'])}
 especes_peu_sures={len(few)}
 aliments={len(C['produce'])}
 photos_non_commerciales={'oui' if nc else 'non'}
-""" + ("# MODELE D'ESSAI : appris en partie sur des photos CC BY-NC et CC BY-NC-SA. A remplacer par le modele libre, ou a faire valider, avant toute publication commerciale (Play Store).\n" if nc else ""))
+# MODELE D'ESSAI, NON COMMERCIAL : ne pas publier (Play Store, publicite) sans l'accord d'iNaturalist ou un avis juridique. Appris surtout sur des photos iNaturalist""" + (", dont une partie CC BY-NC et CC BY-NC-SA" if nc else " CC0, CC BY et CC BY-SA") + """. Les conditions d'iNaturalist (article 7) interdisent d'entrainer une IA a des fins commerciales avec ses donnees.
+""")
 print("espèces", nsp, "ajoutées", len(C["new"]), "aliments", len(C["produce"]), {f: os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)})

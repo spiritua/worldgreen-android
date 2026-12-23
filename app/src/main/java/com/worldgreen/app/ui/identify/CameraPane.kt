@@ -172,11 +172,11 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
         }
 
         // Lieu pris en compte : visible dès l'appareil photo quand il reste de la place au-dessus du cadre (sinon, sur la page de résultat).
-        if (ui.mode == IdMode.PLANT && with(dens) { (frame.cy - side / 2).toDp() } >= 104.dp) {
+        if (ui.mode == IdMode.PLANT && with(dens) { (frame.cy - side / 2).toDp() } >= 94.dp) {
             val choice by vm.place.choice.collectAsStateWithLifecycle()
             Row(
-                Modifier.align(Alignment.TopCenter).padding(top = 60.dp).clip(RoundedCornerShape(18.dp)).background(Color.Black.copy(alpha = .45f))
-                    .clickable(role = Role.Button) { place = true }.padding(horizontal = 12.dp, vertical = 8.dp),
+                Modifier.align(Alignment.TopCenter).padding(top = 58.dp).clip(RoundedCornerShape(18.dp)).background(Color.Black.copy(alpha = .45f))
+                    .clickable(role = Role.Button) { place = true }.padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(WgIcons.Pin, null, Modifier.size(16.dp), tint = Color.White)

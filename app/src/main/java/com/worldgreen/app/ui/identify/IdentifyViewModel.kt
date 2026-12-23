@@ -166,9 +166,8 @@ class IdentifyViewModel(
 
     private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean, refining: Boolean = false, where: PlaceUse? = null) {
         val s = _ui.value
-        val strict = refining || method == IdMethod.PLANTNET
         val cert = if (nothingSeen) Certainty.NONE else
-            IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true, if (strict) IdRules.LIKELY_STRICT else IdRules.LIKELY)
+            IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true, if (refining) IdRules.LIKELY_FIRST else IdRules.LIKELY)
         val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable(), refining = refining, place = where, run = run)
         val photo = s.photos.first().file
         val res = IdPhase.Results(out, photo)
@@ -216,8 +215,7 @@ class IdentifyViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             val list = resolver.saved(item.candidates, lang)
-            val c = IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true,
-                if (item.idMethod == IdMethod.PLANTNET) IdRules.LIKELY_STRICT else IdRules.LIKELY)
+            val c = IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true)
             val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list, { it.tox }, { it.score }), c, false, !resolver.toxicityAvailable(), fromHistory = true)
             _ui.value = IdentifyUi(mode = item.idMode, phase = IdPhase.Results(out, history.photo(item.id)))
         }
