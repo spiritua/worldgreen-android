@@ -314,7 +314,7 @@ fun NearbyPanel(
                 open -> {
                     FilterRow(filter, onFilter, 16)
                     if (list.isEmpty()) Muted(stringResource(R.string.carte_near_filter_empty), Modifier.padding(16.dp, 8.dp), small = true)
-                    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 230.dp)) {
+                    LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 230.dp)) {
                         items(list, key = { it.name }) { s -> NearbyRow(s, st.fromDevice) { onPick(s) } }
                     }
                     Muted(stringResource(R.string.carte_near_sample, formatInt(st.examined), formatInt(st.total)), Modifier.padding(16.dp, 6.dp, 16.dp, 0.dp), small = true)
