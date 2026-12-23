@@ -411,6 +411,25 @@
    }
   ]
  },
+ "Corylus americana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
  "Corylus avellana": {
   "niveau": "courant",
   "allergie": {
@@ -422,6 +441,291 @@
     "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
     "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
     "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus chinensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus colchica": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus colurna": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus cornuta": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus fargesii": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus ferox": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus heterophylla": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus jacquemontii": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus maxima": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus potaninii": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus sieboldiana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus wangii": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus wulingensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus yunnanensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Corylus × colurnoides": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
    },
    {
     "titre": "FDA (États-Unis) : Food Allergies",
@@ -622,6 +926,63 @@
     "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
     "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
     "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Juglans ailantifolia": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): walnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Juglans californica": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): walnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Juglans nigra": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): walnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -1228,6 +1589,500 @@
  },
  "Pimpinella anisum": {
   "niveau": "general"
+ },
+ "Pinus albicaulis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus armandi": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus ayacahuite": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus cembra": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus cembroides": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus coulteri": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus edulis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus flexilis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus gerardiana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus koraiensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus lambertiana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus massoniana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus monophylla": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus monticola": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus pinea": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus ponderosa": {
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus pumila": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus quadrifolia": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus roxburghii": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus sabiniana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus sibirica": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus strobiformis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus tabuliformis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus torreyana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus wallichiana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Pinus yunnanensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension",
+    "titre_en": "FDA (United States), tree nut list of January 2025: Michigan State University Extension",
+    "url": "https://www.canr.msu.edu/news/fda_food_allergen_guidance"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Piper nigrum": {
   "niveau": "general"
