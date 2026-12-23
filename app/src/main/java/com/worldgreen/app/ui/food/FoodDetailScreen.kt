@@ -349,6 +349,13 @@ private fun ColumnScope.FoodBody(
     // Les fiches du catalogue (USDA / Ciqual) ont des libellés officiels anglais : pas de bandeau « français seulement ».
     if (!f.isCatalogue) FrenchOnlyNote(stringResource(R.string.food_fr_only))
 
+    // Parties à risque de la plante d'où vient l'aliment.
+    val c = appContainer()
+    val species by androidx.compose.runtime.produceState<String?>(null, f.id) {
+        value = a.plante?.nomScientifique?.trim()?.takeIf { it.isNotEmpty() } ?: c.plantNutrition.speciesOfFood(f.id)?.first
+    }
+    com.worldgreen.app.ui.securite.SafetyCard(com.worldgreen.app.ui.securite.rememberPartRule(species), general = false)
+
     // Allergènes
     val al = a.allergenes.map { it.trim() }.filter { it.isNotEmpty() }
     if (al.isNotEmpty()) {

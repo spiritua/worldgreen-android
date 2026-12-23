@@ -477,6 +477,10 @@ private fun PlantResults(
     ui: PlantUi, q: PlantQuery, modifier: Modifier, onChange: (PlantQuery) -> Unit, onMore: () -> Unit, onClear: () -> Unit, onOpen: (Long) -> Unit,
 ) {
     if (ui.missing) { EmptyState(WgIcons.Tree, null, stringResource(R.string.flt_no_catalogue), modifier); return }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val rules by androidx.compose.runtime.produceState(emptyMap<String, com.worldgreen.app.domain.PartRule>()) {
+        value = com.worldgreen.app.data.securite.FoodSafetyRepository.get(context).all()
+    }
     val list = rememberLazyListState()
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(ui.query) { val now = ui.query?.toString(); if (now != null && now != shown) { if (shown != null) list.scrollToItem(0); shown = now } }
@@ -504,7 +508,10 @@ private fun PlantResults(
             items(ui.rows, key = { it.id }) { hit ->
                 Column {
                     CatalogueListRow(hit, complete = false) { onOpen(hit.id) }
-                    if (hit.id in ui.toxic) Pill(
+                    if (hit.id in ui.toxic && rules[hit.name]?.known == true && rules[hit.name]?.strong == false) Pill(
+                        stringResource(R.string.sfty_title_parts), com.worldgreen.app.ui.theme.WgTheme.colors.warnBg, com.worldgreen.app.ui.theme.WgTheme.colors.warnFg,
+                        Modifier.padding(start = 8.dp, top = 4.dp), icon = WgIcons.Warn, small = true,
+                    ) else if (hit.id in ui.toxic) Pill(
                         stringResource(R.string.flt_toxicity), MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer,
                         Modifier.padding(start = 8.dp, top = 4.dp), icon = WgIcons.Warn, small = true,
                     )
