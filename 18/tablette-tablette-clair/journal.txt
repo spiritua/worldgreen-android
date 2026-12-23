@@ -1,0 +1,15 @@
+ÉCRAN 1600 2560 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 16 s
+INCIDENTS fin : 9
+   12-23 09:44:54.783  4489  4489 I Choreographer: Skipped 122 frames!  The application may be doing too much work on its main thread.
+   12-23 09:44:56.694  7151  7151 I Choreographer: Skipped 165 frames!  The application may be doing too much work on its main thread.
+   12-23 09:44:56.891  4489  4489 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 09:44:57.982  3718  3718 I Choreographer: Skipped 282 frames!  The application may be doing too much work on its main thread.
+   12-23 09:44:58.629  4489  4489 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   12-23 09:44:59.961  3956  3956 I Choreographer: Skipped 393 frames!  The application may be doing too much work on its main thread.
+   12-23 09:45:01.062  7151  7151 I Choreographer: Skipped 192 frames!  The application may be doing too much work on its main thread.
+   12-23 09:45:41.795  7151  7151 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 09:48:30.382  4315  4315 I Choreographer: Skipped 199 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
