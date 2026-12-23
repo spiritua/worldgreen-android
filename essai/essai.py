@@ -53,11 +53,16 @@ import attendu
 for k in IMG: print('PYTHON', k, attendu.run(f'/tmp/img/{k}.jpg'), '| CM', attendu.run(f'/tmp/img/{k}.jpg', 'CM')[0], '| FR', attendu.run(f'/tmp/img/{k}.jpg', 'FR')[0], flush=True)
 adb('install', '-g', glob.glob('app/build/outputs/apk/release/*.apk')[0])
 adb('shell', 'cmd', 'locale', 'set-app-locales', P, '--locales', 'fr')
-adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(40)
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1'); adb('logcat', '-c'); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(90)
 for _ in range(4):
     if not tap('^Wait$', wait=6, must=False): break
 adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(10); tap('^Wait$', wait=4, must=False)
+def devant():
+    """Le système tue l'appli quand les services Google de l'émulateur redémarrent (fournisseur de polices) : on la relance, et on le dit."""
+    if P in adb('shell', 'dumpsys', 'activity', 'activities').split('topResumedActivity')[-1][:300]: return
+    print('RELANCE, pid', adb('shell', 'pidof', P).strip() or 'aucun', flush=True); adb('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(15); tap(K('tab_identify'), wait=60); time.sleep(5)
 def pick(k):
+    devant()
     adb('push', f'/tmp/img/{k}.jpg', f'/sdcard/Pictures/{k}.jpg'); adb('shell', 'touch', f'/sdcard/Pictures/{k}.jpg')
     adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', f'file:///sdcard/Pictures/{k}.jpg'); adb('shell', 'content', 'call', '--uri', 'content://media', '--method', 'scan_volume', '--arg', 'external_primary'); time.sleep(4)
     tap(K('idn_gallery')); time.sleep(4)
@@ -73,7 +78,7 @@ def lieu(q=None, choix=None):
     if q: tap(K('idn_place_search')); adb('shell', 'input', 'text', q); time.sleep(2); adb('shell', 'input', 'keyevent', '111'); time.sleep(1)
     shot('lieu-' + (q or 'liste')); say('réglage du lieu'); tap(choix); time.sleep(4)
 adb('emu', 'geo', 'fix', '9.9', '4.05')
-tap(K('tab_identify'), wait=60); time.sleep(6); shot('camera'); say('caméra')
+tap(K('tab_identify'), wait=60); time.sleep(6); devant(); shot('camera'); say('caméra')
 pick('gloriosa'); shot('gloriosa'); say('APPLI gloriosa, sans lieu')
 lieu('Fran', '^France$'); shot('gloriosa-france'); say('APPLI gloriosa, France')
 for i in range(3): adb('shell', 'input', 'swipe', '540', '1900', '540', '700', '300'); time.sleep(1.5); shot(f'gloriosa-{i}')
