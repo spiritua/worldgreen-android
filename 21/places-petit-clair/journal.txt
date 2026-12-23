@@ -1,0 +1,36 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 9 s
+PLACE plantes-0 entier (560, 470, 696, 606) libre
+PLACE plantes-1 entier (560, 470, 696, 606) libre
+PLACE plantes-2 entier (560, 294, 696, 430) libre
+PLACE aliments-0 rangé (694, 486, 720, 590) libre
+PLACE aliments-1 rangé (694, 486, 720, 590) libre
+PLACE fiche-0 entier (560, 310, 696, 446) libre
+PLACE fiche-1 entier (560, 470, 696, 606) libre
+PLACE fiche-2 pas de bouton
+PLACE fiche-3 pas de bouton
+PLACE moringa-0 entier (560, 550, 696, 686) libre
+PLACE moringa-1 entier (560, 502, 696, 638) libre
+PLACE moringa-2 entier (560, 470, 696, 606) libre
+PLACE moringa-3 entier (560, 470, 696, 606) libre
+PLACE moringa-4 entier (560, 470, 696, 606) libre
+PLACE filtres-0 rangé (694, 598, 720, 702) libre
+PLACE filtres-1 rangé (694, 598, 720, 702) libre
+carte : introuvable zzz ['Carte', 'Basculer le mode sombre', 'Retour', 'zzz', 'Effacer', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Aucune plante ne correspond.', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+PLACE recherche-carte entier (560, 470, 696, 606) libre
+BOUTON (628, 538)
+sorti (628, 538)
+rentré (628, 538)
+INCIDENTS fin : 9
+   12-23 10:34:01.477  6827  6827 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+   12-23 10:36:25.300  2900  3737 I ActivityManager: Killing 6827:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8667
+   12-23 10:36:25.301  2900  3737 I am_kill : [0,6827,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8667]
+   12-23 10:37:37.513  2900  3079 I ActivityManager: Killing 8682:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9176
+   12-23 10:37:37.513  2900  3079 I am_kill : [0,8682,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9176]
+   12-23 10:38:10.543  2900  2913 I ActivityManager: Killing 9187:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9379
+   12-23 10:38:10.543  2900  2913 I am_kill : [0,9187,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9379]
+   12-23 10:38:54.898  2900  3404 I ActivityManager: Killing 9392:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9776
+   12-23 10:38:54.898  2900  3404 I am_kill : [0,9392,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9776]
+ÉTAPES MANQUÉES : 0 · appli vivante : True
