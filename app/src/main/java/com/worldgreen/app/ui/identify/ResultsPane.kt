@@ -39,18 +39,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.worldgreen.app.R
@@ -108,12 +114,14 @@ internal fun ResultsPane(
     val pop = rememberSpringPop(o.run)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
-        if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, open)
+        // Petit écran ou grande police : alerte repliée sur deux lignes, conseils sous le premier résultat, pour voir celui-ci sans défiler.
+        val compact = LocalConfiguration.current.let { it.screenHeightDp < 720 || it.fontScale > 1.15f } && o.candidates.isNotEmpty()
+        if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, compact, open)
         o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { report = c } }
 
         if (o.refining) RefiningNote()
-        CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, vm::addPhoto)
-        PlaceRow(o, vm) { place = true }
+        CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, if (compact) HeaderPart.VERDICT else HeaderPart.ALL, vm::addPhoto)
+        if (!compact) PlaceRow(o, vm) { place = true }
 
         o.candidates.forEachIndexed { i, c ->
             CandidateCard(
@@ -122,6 +130,10 @@ internal fun ResultsPane(
                 onPlant = { open(c) }, onFood = { c.food?.let { onOpenFood(it.id) } },
                 modifier = if (i == 0) Modifier.springPop(pop) else Modifier,
             )
+            if (i == 0 && compact) {
+                CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, HeaderPart.ADVICE, vm::addPhoto)
+                PlaceRow(o, vm) { place = true }
+            }
         }
 
         if (o.mode == IdMode.PLANT && !o.fromHistory && vm.plantNetAvailable) PlantNetPanel(ui, o, vm, canAdd)
@@ -149,25 +161,46 @@ internal fun ResultsPane(
 
 /* ------------------------------------------------------------------ dangers */
 
+/**
+ * Toujours en premier et toujours visible. [compact] : repliée sur deux lignes (titre, espèces, signaux) ; un toucher montre
+ * tout le détail, sans rien retirer.
+ */
 @Composable
-private fun ToxicPanel(alerts: List<ResolvedCandidate>, onOpen: (ResolvedCandidate) -> Unit) {
+private fun ToxicPanel(alerts: List<ResolvedCandidate>, compact: Boolean, onOpen: (ResolvedCandidate) -> Unit) {
     val severe = alerts.any { it.tox == ToxLevel.SEVERE }
     val cs = MaterialTheme.colorScheme
     val w = WgTheme.colors
     val bg = if (severe) cs.errorContainer else w.warnBg
     val fg = if (severe) cs.onErrorContainer else w.warnFg
+    var open by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(if (severe) R.string.idn_tox_title_severe else R.string.idn_tox_title)
+    val action = stringResource(if (open) R.string.cat_hide else R.string.cat_show)
     Column(
-        Modifier.fillMaxWidth().padding(bottom = 12.dp).background(bg, RoundedCornerShape(16.dp)).padding(14.dp),
+        Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(16.dp)).background(bg)
+            .then(if (compact) Modifier.clickable(role = Role.Button, onClickLabel = action) { open = !open } else Modifier)
+            .padding(horizontal = 14.dp, vertical = if (compact && !open) 10.dp else 14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(WgIcons.Warn, null, Modifier.size(22.dp), tint = fg)
             Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(if (severe) R.string.idn_tox_title_severe else R.string.idn_tox_title), color = fg,
-                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() },
+            if (compact && !open) {
+                val list = alerts.joinToString(" ; ") { c -> c.title + if (c.toxLabels.isEmpty()) "" else " (" + c.toxLabels.joinToString(", ") + ")" }
+                Text(
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(title) }
+                        append(" · "); append(list)
+                    },
+                    color = fg, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                )
+            } else Text(
+                title, color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f).semantics { heading() },
             )
+            if (compact) Icon(WgIcons.Back, action, Modifier.padding(start = 8.dp).size(20.dp).graphicsLayer { rotationZ = if (open) 90f else -90f }, tint = fg)
         }
+        if (compact && !open) return@Column
         alerts.forEach { c ->
             val link = c.plant != null || c.hit != null
             Column(
@@ -207,8 +240,11 @@ private fun BannedPanel(c: ResolvedCandidate, onReport: () -> Unit) {
 
 /* ------------------------------------------------------------------ confiance */
 
+/** Sur petit écran, le degré de confiance passe avant le premier résultat et les conseils après lui. */
+private enum class HeaderPart { ALL, VERDICT, ADVICE }
+
 @Composable
-private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean, onAdd: () -> Unit) {
+private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean, part: HeaderPart, onAdd: () -> Unit) {
     val w = WgTheme.colors
     val cs = MaterialTheme.colorScheme
     val (title, text) = when (o.certainty) {
@@ -221,23 +257,25 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean,
     val doubt = o.certainty == Certainty.UNCERTAIN || o.certainty == Certainty.NONE
     val bg = if (doubt) w.warnBg else cs.surfaceContainerLow
     val fg = if (doubt) w.warnFg else cs.onSurface
-    Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).background(bg, RoundedCornerShape(16.dp)).padding(14.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    val verdict = part != HeaderPart.ADVICE
+    val advice = part != HeaderPart.VERDICT
+    Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).background(bg, RoundedCornerShape(16.dp)).padding(horizontal = 14.dp, vertical = if (verdict && !advice) 10.dp else 14.dp)) {
+        if (verdict) Row(verticalAlignment = Alignment.CenterVertically) {
             if (doubt) { Icon(WgIcons.Info, null, Modifier.size(20.dp), tint = fg); Spacer(Modifier.width(8.dp)) }
             Text(stringResource(title), color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
         }
-        Text(stringResource(text), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        if (advice) Text(stringResource(text), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = if (verdict) 4.dp else 0.dp))
         // Les autres candidats sont plus bas dans la page : ils sont nommés dès ici tant que le premier n'est pas « probable ».
-        if (o.certainty == Certainty.POSSIBLE || o.certainty == Certainty.UNCERTAIN) {
+        if (verdict && (o.certainty == Certainty.POSSIBLE || o.certainty == Certainty.UNCERTAIN)) {
             val others = o.candidates.drop(1).take(3)
             if (others.isNotEmpty()) {
                 val list = others.map { it.title + " " + stringResource(R.string.idn_percent, percent(it.score)) }.joinToString(" · ")
                 Text(stringResource(R.string.idn_others, list), color = fg, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 6.dp))
             }
         }
-        if (secondPhoto && !o.refining && !o.nothingSeen && o.certainty != Certainty.LIKELY)
+        if (advice && secondPhoto && !o.refining && !o.nothingSeen && o.certainty != Certainty.LIKELY)
             Text(stringResource(R.string.idn_second_photo), color = fg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
-        if (canAdd && o.certainty != Certainty.LIKELY) {
+        if (advice && canAdd && o.certainty != Certainty.LIKELY) {
             FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 10.dp)) {
                 Icon(WgIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.idn_add_photo))
             }
