@@ -1,0 +1,313 @@
+# Même aliment, même état, dans plusieurs tables : une ligne = une entrée affichée (noms français séparés par « | »).
+# « @id = » : fiche vérifiée de l'appli (assets/aliments). Rapprochements choisis à la main ; dans le doute, pas de ligne.
+# Les aliments d'un même nom français sont regroupés d'office. Aucune valeur n'est modifiée ni moyennée.
+@ananas = Ananas, pulpe, cru | Ananas, toutes variétés, cru | Ananas, cru
+@avocat = Avocat, pulpe, cru | Avocat, toutes variétés du commerce, cru
+@arachide = Cacahuète ou Arachide | Cacahuète ou arachide, tous types, crue | Cacahuète ou arachide, crue
+@banane-plantain = Banane plantain jaune (mûre), crue | Banane plantain, mûre, crue
+@feuilles-de-moringa = Feuille de moringa, crue
+@gingembre = Gingembre, racine crue | Gingembre, racine, crue
+@gombo = Gombo, cru
+@haricot-rouge = Haricot rouge, sec | Haricot rouge (rognon), grain mûr, cru
+@igname = Igname, épluchée, crue | Igname, crue
+@mangue = Mangue, pulpe, crue | Mangue, crue
+@manioc = Manioc, racine crue | Manioc, cru
+Blé de Khorasan, cru | Blé de Khorasan, grain, sec, cru | Blé KAMUT (Khorasan), non cuit
+Blé dur entier, cru | Blé dur
+Blé germé, cru | Blé, germé
+Boulgour de blé, cru | Boulgour de blé, sec | Boulgour de blé, sec, cru
+Boulgour de blé, cuit, non salé | Boulgour de blé, cuit
+Épeautre, cru | Épeautre, non cuit
+Amarante, crue | Amarante, grain, non cuit
+Orge entière, crue | Orge, décortiquée
+Orge perlée, crue | Orge, perlée, crue
+Orge perlée, bouilli/cuite à l'eau, non salée | Orge, perlée, cuite
+Quinoa, cru | Quinoa, non cuit
+Quinoa, bouilli/cuit à l'eau, non salé | Quinoa, cuit
+Riz sauvage, cru | Riz sauvage, sec, cru
+Riz sauvage, cuit, non salé | Riz sauvage, cuit
+Riz rouge, cru | Riz rouge, non enrichi, sec, cru
+Riz complet, grain long, cru | Riz complet, grain long, non enrichi, cru
+Riz blanc, grain long, ordinaire, non enrichi, cru | Riz blanc, grain long, non enrichi, cru
+Sarrasin entier, cru | Sarrasin | Sarrasin, complet
+Seigle entier, cru | Seigle, grain
+Sorgho entier, cru | Sorgho, grain | Sorgho, complet, blanc, sec, cru
+Mil entier, cru | Millet, cru | Millet, complet
+Mil, cuit, non salé | Millet, cuit
+Semoule de blé dur, crue | Semoule de blé dur, non enrichie
+Graine de couscous (semoule de blé dur précuite), crue | Couscous (semoule), sec
+Graine de couscous (semoule de blé dur précuite), cuite, non salée | Couscous (semoule), cuit
+Pâtes sèches standard, crues | Pâtes, sèches, non enrichies
+Pâtes sèches standard, cuites, non salées | Pâtes, cuites, non enrichies, sans sel ajouté
+Pâtes sèches, au blé complet, crues | Pâtes, au blé complet, sèches
+Pâtes sèches, au blé complet, cuites, non salées | Pâtes, au blé complet, cuites
+Vermicelle de riz, cuite, non salée | Nouilles de riz, cuites
+Champignon, chanterelle ou girolle, crue | Champignon, chanterelle, crue
+Champignon, morille, crue | Champignon, morille, crue
+Champignon noir, séché
+Champignon de Paris ou champignon de couche, cru | Champignon de Paris blanc, cru
+Champignon de Paris ou champignon de couche, bouilli/cuit à l'eau | Champignon de Paris blanc, bouilli/cuit à l'eau, égoutté, non salé
+Champignon, lentin comestible ou shiitaké, séché | Champignon shiitaké, séché
+Ail, cru
+Ail séché, poudre | Ail, poudre
+Aneth, frais
+Basilic, frais
+Basilic, séché
+Cannelle, poudre | Cannelle, moulue
+Cardamome, poudre | Cardamome
+Carvi, graine
+Clou de girofle | Clou de girofle, moulu
+Coriandre, fraiche | Coriandre, feuille, crue
+Coriandre, graine
+Cumin, graine
+Curcuma, poudre | Curcuma, moulu
+Curry, poudre
+Fenouil, graine
+Fenugrec, graine
+Gingembre, poudre | Gingembre, moulu
+Laurier, feuille
+Marjolaine, séchée
+Noix de muscade | Noix de muscade, moulue
+Origan, séché
+Paprika
+Pavot, graine
+Persil, frais
+Persil, séché
+Poivre blanc, poudre | Poivre blanc
+Poivre de Cayenne ou piment de Cayenne | Piment rouge ou de Cayenne
+Poivre noir, poudre | Poivre noir
+Romarin, frais
+Romarin, séché
+Safran
+Sarriette, séchée | Sarriette, moulue
+Sauge, séchée | Sauge, moulue
+Thym, frais
+Thym, séché
+Vanille, extrait alcoolique | Vanille, extrait
+Abricot, dénoyauté, cru | Abricot, cru | Abricot, avec peau, cru
+Abricot pays, pulpe, cru, prélevé à la Martinique | Abricot pays (mamey), cru
+Ananas au jus d'ananas, appertisé, non égoutté | Ananas, appertisé, au jus, non égoutté
+Ananas au jus d'ananas, égoutté, appertisé | Ananas, appertisé, au jus, égoutté
+Ananas au sirop léger, appertisé, non égoutté | Ananas, appertisé, au sirop léger, non égoutté
+Abricot au sirop léger, appertisé, non égoutté | Abricot, appertisé, au sirop léger, avec peau, non égoutté
+Pêche au sirop léger, appertisée, non égouttée | Pêche, appertisée, au sirop léger, non égouttée
+Poire au sirop léger, appertisée, non égouttée | Poire, appertisée, au sirop léger, non égouttée
+Anone ou chérimole, pulpe, crue | Chérimole, crue
+Banane, pulpe, crue | Banane, crue | Banane, mûre et presque mûre, crue
+Canneberge ou cranberry, crue
+Canneberge ou cranberry, séchée, sucrée
+Carambole, pulpe, crue | Carambole, crue
+Cassis, cru
+Cerise acérola, pulpe, crue, prélevée à la Martinique | Acérola (cerise des Antilles), crue
+Cerise, dénoyautée, crue | Cerise douce, crue
+Griotte, crue | Griotte rouge, crue
+Chayote ou christophine ou chouchou, crue
+Citron, pulpe, cru | Citron, sans peau, cru
+Citron vert ou Lime, pulpe, cru | Citron vert ou lime, cru
+Citron, zeste, cru
+Coing, cru
+Feijoa, pulpe, crue | Feijoa, cru
+Figue, crue
+Figue, sèche | Figue, séchée, non cuite
+Figue de Barbarie, pulpe et graines, crue | Figue de Barbarie, crue
+Fraise, crue
+Framboise, crue
+Framboise, surgelée, crue | Framboise, surgelée, rouge, non sucrée
+Fruit de la passion ou maracudja, pulpe et pépins, cru | Fruit de la passion violet (grenadille), cru
+Goyave, pulpe, crue | Goyave, crue
+Grenade, pulpe et pépins, crue | Grenade, crue
+Groseille à maquereau, crue
+Groseille, crue | Groseille rouge ou blanche, crue
+Jacques, pulpe, cru, prélevé à la Martinique | Fruit du jacquier, cru
+Kaki, pulpe, cru | Kaki du Japon, cru
+Kiwi, pulpe et graines, cru | Kiwi, vert, cru | Kiwi, vert, pelé, cru
+Kumquat, sans pépin, cru | Kumquat, cru
+Litchi, pulpe, cru | Litchi, cru
+Longan, pulpe, cru | Longane, cru
+Mûre (de ronce), crue
+Mûre (de ronce), surgelée, crue | Mûre (de ronce), surgelée, non sucrée
+Mûre noire (du mûrier), crue | Mûre (du mûrier), crue
+Myrtille, crue
+Myrtille, surgelée, crue | Myrtille, surgelée, non sucrée
+Nectarine ou brugnon, pulpe et peau, crue | Nectarine ou brugnon, crue
+Orange, pulpe, crue | Orange, toutes variétés du commerce, crue
+Pamplemousse chinois, pulpe, cru | Pamplemousse chinois, cru
+Papaye, pulpe, crue | Papaye, crue
+Pastèque, pulpe, crue | Pastèque, crue | Pastèque, sans pépins, chair seule, crue
+Pêche jaune, crue
+Poire, pulpe et peau, crue | Poire, crue
+Pomelo (dit Pamplemousse), pulpe, cru | Pomelo (dit Pamplemousse), rose, rouge et blanc, toutes régions, cru | Pomelo (dit Pamplemousse), cru
+Pomme cannelle,  pulpe, crue, prélevée à la Martinique | Pomme cannelle, crue
+Pomme Golden, pulpe et peau, crue | Pomme Golden, avec peau, crue
+Pomme Granny Smith, pulpe et peau, crue | Pomme Granny Smith, avec peau, crue
+Pomme, pulpe et peau, crue | Pomme, avec peau, crue
+Pomme, pulpe, crue | Pomme, sans peau, crue
+Pomme, pulpe, bouillie/cuite à l'eau | Pomme, sans peau, bouillie/cuite à l'eau
+Prune, crue
+Pruneau, sec | Pruneau, non cuit
+Rhubarbe, tige, crue | Rhubarbe, crue
+Sureau, baie, crue
+Tamarin, fruit mûr, pulpe, cru | Tamarin, cru
+Artichaut, cru
+Asperge, bouillie/cuite à l'eau | Asperge, bouillie/cuite à l'eau, égouttée
+Asperge, appertisée, égouttée
+Asperge, verte, crue | Asperge verte, crue | Asperge, crue
+Aubergine, crue
+Bambou, pousse, crue | Pousse de bambou, crue
+Bambou, pousses, appertisées, égouttées | Pousse de bambou, appertisée, égouttée
+Bette ou blette, crue
+Bette ou blette, côte et feuille, bouillie/cuite à l'eau | Bette ou blette, bouillie/cuite à l'eau, égouttée, non salée
+Betterave rouge, crue
+Brocoli, cru
+Brocoli, bouilli/cuit à l'eau, fondant | Brocoli, bouilli/cuit à l'eau, égoutté, non salé
+Cardon, cru
+Carotte, crue | Carotte, à maturité, crue
+Carotte, déshydratée
+Carotte, appertisée, égouttée | Carotte, appertisée, conserve classique, égouttée
+Carotte, surgelée, crue | Carotte, surgelée, non préparée
+Carotte, bouillie/cuite à l'eau, fondante | Carotte, bouillie/cuite à l'eau, égouttée, non salée
+Céleri branche, cru
+Céleri-rave, cru
+Céleri rave, bouilli/cuit à l'eau | Céleri-rave, bouilli/cuit à l'eau, égoutté, non salé
+Chayote ou christophine ou chouchou, bouillie/cuite à l'eau | Chayote ou christophine ou chouchou, bouillie/cuite à l'eau, égouttée, non salée
+Chicorée rouge, crue | Chicorée rouge (radicchio), crue
+Chou de Bruxelles, cru
+Chou de Bruxelles, bouilli/cuit à l'eau | Chou de Bruxelles, bouilli/cuit à l'eau, égoutté, non salé
+Chou de Bruxelles, surgelé, cru | Chou de Bruxelles, surgelé, non préparé
+Chou-fleur, cru
+Chou-fleur, surgelé, cru | Chou-fleur, surgelé, non préparé
+Chou-rave, cru
+Chou-rave, bouilli/cuit à l'eau | Chou-rave, bouilli/cuit à l'eau, égoutté, non salé
+Chou frisé, cru
+Chou rouge, cru
+Chou rouge, bouilli/cuit à l'eau | Chou rouge, bouilli/cuit à l'eau, égoutté, non salé
+Chou vert, cru
+Citrouille, pulpe, crue | Citrouille, crue
+Coeur de palmier, appertisé, égoutté | Cœur de palmier, appertisé
+Concombre, pulpe et peau, cru | Concombre, avec peau, cru
+Concombre, pulpe, cru | Concombre, pelé, cru
+Courge doubeurre (butternut), pulpe, crue | Courge doubeurre (butternut), crue
+Courge spaghetti, pulpe, crue | Courge spaghetti, crue | Courge spaghetti, pelée, épépinée, crue
+Courgette, pulpe et peau, crue | Courgette, avec peau, crue
+Courgette, pulpe et peau, surgelée, crue | Courgette, avec peau, surgelée, non préparée
+Cresson alénois, cru
+Cresson de fontaine, cru
+Échalote, crue | Échalote, bulbe, pelée, racine enlevée, crue
+Endive, crue
+Épinard, cru
+Épinard, bouilli/cuit à l'eau | Épinard, bouilli/cuit à l'eau, égoutté, non salé
+Épinard, appertisé, égoutté | Épinard, appertisé, conserve classique, égoutté
+Épinard, surgelé, cru | Épinard, surgelé, haché ou en feuilles, non préparé
+Fenouil, cru | Fenouil, bulbe, cru
+Fruit à pain, cru
+Haricot de Lima, cru | Haricot de Lima, grain immature, cru
+Haricot mungo germé ou pousse de "soja", cru | Haricot mungo, grain mûr, germé, cru
+Haricot mungo germé ou pousse de "soja", appertisé, égoutté | Haricot mungo, grain mûr, germé, appertisé, égoutté
+Haricot vert, cru
+Haricot vert, appertisé, égoutté | Haricot vert, appertisé, conserve classique, égoutté
+Haricot vert, bouilli/cuit à l'eau | Haricot vert, bouilli/cuit à l'eau, égoutté, non salé
+Haricot vert, surgelé, cru | Haricot vert, surgelé, toutes coupes, non préparé
+Laitue iceberg, crue
+Laitue romaine, crue | Laitue romaine verte, crue
+Mâche, crue
+Maïs doux, surgelé, cru | Maïs doux jaune, surgelé, grains détachés de l'épi, non préparé
+Maïs doux, en épis, surgelé, cru | Maïs doux jaune, surgelé, en épi, non préparé
+Navet, pelé, cru | Navet, cru
+Navet, bouilli/cuit à l'eau | Navet, bouilli/cuit à l'eau, égoutté, non salé
+Navet, surgelé, cru | Navet, surgelé, non préparé
+Oignon, cru
+Oignon jaune, cru
+Oignon rouge, cru
+Oignon, surgelé, cru | Oignon, surgelé, haché, non préparé
+Oignon, séché | Oignon, déshydraté, en flocons
+Panais, cru
+Petits pois, crus
+Petits pois, bouillis/cuits à l'eau | Petits pois, bouillis/cuits à l'eau, égouttés, non salés
+Petits pois, surgelés, crus | Petits pois, surgelés, non préparés
+Petits pois et carottes, surgelés, crus | Petits pois et carottes, surgelés, non préparés
+Pissenlit, cru | Pissenlit, feuille, crue
+Poireau, cru | Poireau (bulbe et bas des feuilles), cru
+Poireau, bouilli/cuit à l'eau | Poireau (bulbe et bas des feuilles), bouilli/cuit à l'eau, égoutté, non salé
+Pois mange-tout ou pois gourmand, cru
+Pois mange-tout ou pois gourmand, bouilli/cuit à l'eau | Pois mange-tout ou pois gourmand, bouilli/cuit à l'eau, égoutté, non salé
+Poivron jaune, cru
+Poivron rouge, cru
+Poivron vert, cru
+Radis rouge, cru | Radis, cru
+Roquette, crue
+Rutabaga, cru | Rutabaga, pelé, cru
+Salsifis, bouilli/cuit à l'eau | Salsifis, bouilli/cuit à l'eau, égoutté, non salé
+Salade ou chicorée frisée, crue | Chicorée frisée (Cichorium endivia), crue
+Tomate, crue | Tomate rouge mûre, moyenne de l'année, crue
+Tomate, concentré, appertisé | Tomate, concentré, appertisé, sans sel ajouté
+Tomate, séchée | Tomate, séchée au soleil
+Tomate verte, crue
+Fève, sèche | Fève, grain mûr, crue
+Fève à écosser, fraîche | Fève, grain immature, crue
+Haricot blanc, sec | Haricot blanc, grain mûr, cru
+Haricot blanc, bouilli/cuit à l'eau | Haricot blanc, grain mûr, bouilli/cuit à l'eau, non salé
+Haricot mungo, sec | Haricot mungo, grain mûr, cru
+Haricot mungo, bouilli/cuit à l'eau | Haricot mungo, grain mûr, bouilli/cuit à l'eau, non salé
+Haricot rouge, bouilli/cuit à l'eau | Haricot rouge (rognon), grain mûr, bouilli/cuit à l'eau, non salé
+Haricot rouge, appertisé, égoutté | Haricot rouge (rognon), grain mûr, appertisé, égoutté
+Lentille, sèche | Lentille, crue
+Lentille, bouillie/cuite à l'eau | Lentille, grain mûr, bouillie/cuite à l'eau, non salée
+Lentille corail, sèche | Lentille rose ou corail, crue
+Lentille, germée | Lentille, germée, crue
+Lupin, graine crue | Lupin, grain mûr, cru
+Pois cassé, sec | Pois cassé vert, grain mûr, cru
+Pois cassé, bouilli/cuit à l'eau | Pois cassé, grain mûr, bouilli/cuit à l'eau, non salé
+Pois chiche, sec | Pois chiche, grain mûr, cru
+Pois chiche, bouilli/cuit à l'eau | Pois chiche, grain mûr, bouilli/cuit à l'eau, non salé
+Pois chiche, appertisé, égoutté | Pois chiche, grain mûr, appertisé, égoutté
+Niébé à œil noir, sec | Niébé commun (à œil noir, crowder, du Sud), grain mûr, cru
+Amande (avec peau) | Amande | Amande, entière, crue
+Amande, mondée, émondée ou blanchie | Amande, mondée (sans peau)
+Arachide, bouillie/cuite à l'eau, salée | Cacahuète ou arachide, tous types, bouillie/cuite à l'eau, salée
+Cacahuète, grillée à sec, salée | Cacahuète ou arachide, tous types, grillée à sec, salée
+Châtaigne, crue | Châtaigne d'Europe, pelée, crue
+Châtaigne, grillée | Châtaigne d'Europe, grillée
+Chia, graine, séchée | Graine de chia, séchée | Graine de chia, sèche, crue
+Lin, graine | Graine de lin
+Luzerne, graine germée | Graine de luzerne (alfalfa), germée, crue
+Noisette | Noisette, crue
+Noix de cajou, grillée à sec, non salée | Noix de cajou, grillée à sec, sans sel ajouté
+Noix de macadamia | Noix de macadamia, crue
+Noix de pécan | Noix de pécan, cerneaux, crue
+Noix du Brésil | Noix du Brésil, séchée, non mondée (avec peau) | Noix du Brésil, crue
+Noix, séchée, cerneaux | Noix | Noix, cerneaux, crue
+Pignon de pin | Pignon de pin, séché | Pignon de pin, cru
+Pistache, crue
+Farine de châtaigne
+Sésame, graine | Graine de sésame entière, séchée
+Sésame, graine décortiquée | Graine de sésame décortiquée, séchée
+Soja, graine entière | Soja, grain mûr, cru
+Tahin ou Purée de sésame | Tahin (purée de sésame), type de graines non précisé
+Tournesol, graine | Graine de tournesol décortiquée, séchée | Graine de tournesol décortiquée, crue
+Cucurbitacées, graine | Graine de courge et de citrouille, décortiquée, séchée
+Graine de tournesol décortiquée, grillée à sec, avec sel ajouté
+Pomme de terre, sans peau, rôtie/cuite au four | Pomme de terre, rôtie/cuite au four, chair seule, non salée
+Patate douce, crue | Patate douce, non préparée, crue
+Taro, tubercule, cru | Taro, cru
+Tapioca ou Perles du Japon, cru | Tapioca, perles, sec
+Topinambour, cru
+Compote de pomme, appertisée, non sucrée, avec vitamine C ajoutée | Compote de pomme, non sucrée, avec vitamine C ajoutée
+Banane plantain verte, crue | Banane plantain, pas encore mûre, crue
+Poire Anjou verte, crue | Poire Anjou verte, avec peau, crue
+Sel de table, iodé
+Oignon vert ou ciboule (bulbe et tiges), cru | Oignon vert (ciboule), bulbe et feuilles, racine enlevée, cru
+Edamame, surgelé, préparé
+Tomatille, crue | Tomatille, sans l'enveloppe, crue
+Tomate concassée, appertisée
+Rondelles d'oignon, panées, préfrites, surgelées, préparées, réchauffées au four
+Jus de pomelo, blanc, en conserve ou en bouteille, non sucré
+Mini-carotte, crue
+Chou chinois pé-tsaï, cru | Chou chinois nappa, feuille, sans la tige, cru
+Courge poivrée (gland), crue
+Farine de blé, blanche, tout usage, enrichie, blanchie | Farine de blé, tout usage, enrichie, blanchie
+Farine de blé, blanche, tout usage, enrichie, non blanchie | Farine de blé, tout usage, enrichie, non blanchie
+Raisin sec doré, sans pépins
+Cornichon à l'aneth (casher compris)
+Moutarde, préparée, jaune
+Houmous, du commerce
+Purée de haricots frits, appertisée, végétarienne
