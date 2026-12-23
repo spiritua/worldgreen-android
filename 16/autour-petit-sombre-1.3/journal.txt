@@ -1,0 +1,19 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+== autour 
+    Carte | Basculer le mode sombre | © OpenStreetMap contributors · GBIF.org | Ajouter une plante ici | Autour de moi | Autour de moi · 51 | Afficher ou réduire la liste | Fermer | Tout | Plantes | Fruits | Légumes | Papayer | Carica papaya | Dans votre secteur | 91 observations examinées sur 91 publiées dans le secteur depuis 20 ans. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+PLACE autour rangé (694, 486, 720, 590) libre
+PLACE autour-2 rangé (694, 486, 720, 590) libre
+INCIDENTS fin : 10
+   12-23 08:58:32.752  2852  2852 I Choreographer: Skipped 290 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:36.584  2852  2852 I Choreographer: Skipped 229 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:36.607  6287  6287 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:39.951  2852  2852 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:40.077  6287  6287 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:42.561  2852  2852 I Choreographer: Skipped 152 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:43.567  6287  6287 I Choreographer: Skipped 131 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:45.635  2852  2852 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:48.458  6287  6287 I Choreographer: Skipped 179 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:00.550  6287  6287 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
