@@ -1,0 +1,1 @@
+NE PAS PUBLIER. Modele d'essai : appris surtout sur des photos iNaturalist, dont une partie CC BY-NC et CC BY-NC-SA. Les conditions d'iNaturalist (article 7) interdisent d'entrainer une IA a des fins commerciales avec ses donnees. A remplacer avant le Play Store par un modele appris sans photo iNaturalist.
