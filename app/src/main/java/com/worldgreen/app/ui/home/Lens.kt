@@ -18,7 +18,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -80,6 +79,7 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -96,6 +96,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -202,15 +203,19 @@ fun FloatingLens(
     var originInRoot by remember { mutableStateOf(Offset.Zero) }
     DisposableEffect(nudge) { onDispose { nudge?.clear(NUDGE_KEY) } }
 
-    BoxWithConstraints(
-        modifier.onGloballyPositioned { c ->
+    // Taille réelle, relue à chaque mise en page. BoxWithConstraints gardait la hauteur d'avant quand la bannière publicitaire
+    // arrivait (écran sous SharedTransitionLayout) : la loupe restait cachée derrière elle.
+    var area by remember { mutableStateOf(IntSize.Zero) }
+    Box(
+        modifier.onSizeChanged { area = it }.onGloballyPositioned { c ->
             originInRoot = c.positionInRoot()
             overlayBottomInWindow = c.boundsInWindow().bottom
             windowHeight = c.findRootCoordinates().size.height.toFloat()
         },
     ) {
-        val wPx = constraints.maxWidth.toFloat()
-        val hPx = constraints.maxHeight.toFloat()
+        if (area == IntSize.Zero) return@Box
+        val wPx = area.width.toFloat()
+        val hPx = area.height.toFloat()
         val fab = with(density) { 56.dp.toPx() }
         val edge = with(density) { 16.dp.toPx() }
         val minX = with(density) { 8.dp.toPx() }
