@@ -18,7 +18,7 @@ import kotlinx.serialization.json.Json
 import java.io.File
 
 /** Candidat mémorisé : [name] = nom scientifique (plante) ou clé du produit (fruit, légume). */
-@Serializable data class SavedCandidate(val name: String, val score: Float, val common: String? = null, val produce: Boolean = false)
+@Serializable data class SavedCandidate(val name: String, val score: Float, val common: String? = null, val produce: Boolean = false, val fragile: Boolean = false)
 
 @Serializable
 data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>) {

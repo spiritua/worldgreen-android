@@ -208,7 +208,8 @@ class CatalogueRepository(private val context: Context) {
         d.rawQuery("SELECT id FROM species WHERE name = ? LIMIT 1", arrayOf(clean)).use { c -> if (c.moveToFirst()) c.getLong(0) else null }
             ?: runCatching {
                 // Nom devenu synonyme dans la WCVP (ex. Dacryodes edulis -> Pachylobus edulis).
-                d.rawQuery("SELECT docid FROM species_fts WHERE species_fts MATCH ? LIMIT 1", arrayOf("syn:\"${normalize(clean)}\""))
+                // FTS4 n'accepte pas « colonne:"expression" » : l'expression porte sur tout l'index, le nom accepté ayant déjà été écarté.
+                d.rawQuery("SELECT docid FROM species_fts WHERE species_fts MATCH ? LIMIT 1", arrayOf("\"${normalize(clean)}\""))
                     .use { c -> if (c.moveToFirst()) c.getLong(0) else null }
             }.getOrNull()
     }
