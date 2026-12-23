@@ -231,7 +231,7 @@
         <item quantity="many">(+%1$d sources)</item>
         <item quantity="other">(+%1$d sources)</item>
     </plurals>
-    <string name="food_original_name">Nom d\'origine (USDA) : « %1$s » · nom traduit par WorldGreen</string>
+    <string name="food_original_name">Nom d\'origine (USDA) : «\u00a0%1$s\u00a0» · nom traduit par WorldGreen</string>
     <string name="food_pick_source">Source des valeurs affichées</string>
     <string name="food_pick_source_note">Le même aliment figure dans plusieurs tables. Les valeurs affichées viennent de la seule table choisie, sans moyenne.</string>
     <string name="food_tool_compare">Comparer</string>
