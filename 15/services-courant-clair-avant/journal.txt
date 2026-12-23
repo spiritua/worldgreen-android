@@ -1,0 +1,127 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+SERVICES 6 s FERMÉE lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s FERMÉE lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s FERMÉE lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s FERMÉE lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s FERMÉE lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s FERMÉE lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+BILAN {6: '6/6', 12: '0/6', 18: '0/6', 25: '0/6', 45: '0/6'}
+INCIDENTS services : 94
+   12-23 08:58:30.432  7547  7547 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:32.718  7547  7547 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:30.177  3629  4608 I ActivityManager: Killing 7547:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8656
+   12-23 08:59:30.177  3629  4608 I am_kill : [0,7547,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8656]
+   12-23 08:59:37.500  8673  8673 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:41.827  3629  3643 I ActivityManager: Killing 8673:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 08:59:41.827  3629  3643 I am_kill : [0,8673,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 08:59:41.895  3629  5451 I am_proc_died: [0,8673,com.worldgreen.app,0,2]
+   12-23 08:59:57.539  9078  9078 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:16.755  3629  4241 I ActivityManager: Killing 9078:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9494
+   12-23 09:00:16.756  3629  4241 I am_kill : [0,9078,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9494]
+   12-23 09:00:21.539  9507  9507 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:23.254  9507  9507 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:48.493  3629  4065 I ActivityManager: Killing 9507:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9892
+   12-23 09:00:48.493  3629  4065 I am_kill : [0,9507,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9892]
+   12-23 09:00:53.454  9914  9914 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:57.890  9914  9914 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   12-23 09:01:27.532  3629  4623 I ActivityManager: Killing 9914:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10249
+   12-23 09:01:27.532  3629  4623 I am_kill : [0,9914,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10249]
+   12-23 09:02:25.792  3629  3913 I ActivityManager: Killing 10263:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10626
+   12-23 09:02:25.792  3629  3913 I am_kill : [0,10263,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10626]
+   12-23 09:02:30.339 10639 10639 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:36.722  3629  6196 I ActivityManager: Killing 10639:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 09:02:36.722  3629  6196 I am_kill : [0,10639,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 09:02:36.780  3629  4608 I am_proc_died: [0,10639,com.worldgreen.app,0,2]
+   12-23 09:02:50.171 10957 10957 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:52.466 10957 10957 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:10.977  3629  5483 I ActivityManager: Killing 10957:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11296
+   12-23 09:03:10.977  3629  5483 I am_kill : [0,10957,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11296]
+   12-23 09:03:15.409 11313 11313 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:17.369 11313 11313 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:42.390  3629  4608 I ActivityManager: Killing 11313:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11644
+   12-23 09:03:42.390  3629  4608 I am_kill : [0,11313,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11644]
+   12-23 09:04:20.661  3629  5635 I ActivityManager: Killing 11663:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11987
+   12-23 09:04:20.661  3629  5635 I am_kill : [0,11663,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11987]
+   12-23 09:04:25.515 12002 12002 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:19.218  3629  4624 I ActivityManager: Killing 12002:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12330
+   12-23 09:05:19.218  3629  4624 I am_kill : [0,12002,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12330]
+   12-23 09:05:23.694 12343 12343 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:25.568 12343 12343 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+12-23 08:59:41.827  3629  3643 I ActivityManager: Killing 8673:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 08:59:41.827  3629  3643 I am_kill : [0,8673,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:02:36.722  3629  6196 I ActivityManager: Killing 10639:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:02:36.722  3629  6196 I am_kill : [0,10639,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:05:30.275  3629  6196 I ActivityManager: Killing 12343:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:05:30.276  3629  6196 I am_kill : [0,12343,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:08:24.032  3629  4624 I ActivityManager: Killing 14060:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:08:24.042  3629  4624 I am_kill : [0,14060,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:11:17.617  3629  3802 I ActivityManager: Killing 15898:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:11:17.618  3629  3802 I am_kill : [0,15898,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:14:11.598  3629  6478 I ActivityManager: Killing 17695:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:14:11.598  3629  6478 I am_kill : [0,17695,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+INCIDENTS fin : 94
+   12-23 08:58:30.432  7547  7547 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:32.718  7547  7547 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:30.177  3629  4608 I ActivityManager: Killing 7547:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8656
+   12-23 08:59:30.177  3629  4608 I am_kill : [0,7547,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8656]
+   12-23 08:59:37.500  8673  8673 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:41.827  3629  3643 I ActivityManager: Killing 8673:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 08:59:41.827  3629  3643 I am_kill : [0,8673,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 08:59:41.895  3629  5451 I am_proc_died: [0,8673,com.worldgreen.app,0,2]
+   12-23 08:59:57.539  9078  9078 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:16.755  3629  4241 I ActivityManager: Killing 9078:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9494
+   12-23 09:00:16.756  3629  4241 I am_kill : [0,9078,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9494]
+   12-23 09:00:21.539  9507  9507 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:23.254  9507  9507 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:48.493  3629  4065 I ActivityManager: Killing 9507:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9892
+   12-23 09:00:48.493  3629  4065 I am_kill : [0,9507,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9892]
+   12-23 09:00:53.454  9914  9914 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:57.890  9914  9914 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   12-23 09:01:27.532  3629  4623 I ActivityManager: Killing 9914:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10249
+   12-23 09:01:27.532  3629  4623 I am_kill : [0,9914,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10249]
+   12-23 09:02:25.792  3629  3913 I ActivityManager: Killing 10263:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10626
+   12-23 09:02:25.792  3629  3913 I am_kill : [0,10263,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10626]
+   12-23 09:02:30.339 10639 10639 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:36.722  3629  6196 I ActivityManager: Killing 10639:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 09:02:36.722  3629  6196 I am_kill : [0,10639,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 09:02:36.780  3629  4608 I am_proc_died: [0,10639,com.worldgreen.app,0,2]
+   12-23 09:02:50.171 10957 10957 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:52.466 10957 10957 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:10.977  3629  5483 I ActivityManager: Killing 10957:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11296
+   12-23 09:03:10.977  3629  5483 I am_kill : [0,10957,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11296]
+   12-23 09:03:15.409 11313 11313 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:17.369 11313 11313 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:42.390  3629  4608 I ActivityManager: Killing 11313:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11644
+   12-23 09:03:42.390  3629  4608 I am_kill : [0,11313,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11644]
+   12-23 09:04:20.661  3629  5635 I ActivityManager: Killing 11663:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11987
+   12-23 09:04:20.661  3629  5635 I am_kill : [0,11663,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11987]
+   12-23 09:04:25.515 12002 12002 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:19.218  3629  4624 I ActivityManager: Killing 12002:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12330
+   12-23 09:05:19.218  3629  4624 I am_kill : [0,12002,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12330]
+   12-23 09:05:23.694 12343 12343 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:25.568 12343 12343 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
