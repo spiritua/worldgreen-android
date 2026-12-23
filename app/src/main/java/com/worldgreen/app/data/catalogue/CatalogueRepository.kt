@@ -113,6 +113,7 @@ class CatalogueRepository(private val context: Context) {
                 val n = d.rawQuery("SELECT COUNT(*) FROM species", null).use { c -> c.moveToFirst(); c.getInt(0) }
                 val f = d.rawQuery("SELECT COUNT(*) FROM family WHERE id > 0", null).use { c -> c.moveToFirst(); c.getInt(0) }
                 _state.value = CatalogueState.Ready(n, f, meta["source"].orEmpty(), meta["source_version"].orEmpty())
+                com.worldgreen.app.Demarrage.etape("catalogue")
             } catch (e: Exception) {
                 Log.e(TAG, "catalogue indisponible", e)
                 prefs.edit().remove(KEY_VERSION).apply()
