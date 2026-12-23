@@ -18,9 +18,18 @@ photo = {a for a, in con.execute("SELECT DISTINCT species_id FROM photo WHERE sr
 ordre = np.lexsort((ids, -nz_, ~ph, ~connu))      # connues, puis avec photo de terrain, puis les plus répandues
 V = {}
 for s in ("a", "c"):
-    if s not in sortes and "m" not in sortes: continue
+    if not any(x[0] in (s, "m") for x in sortes): continue
     F_ = sorted(glob.glob(f"{os.environ['WG_NOMS']}/**/noms_{s}_*.npz", recursive=True)); d = [np.load(f) for f in F_]; k = np.concatenate([x["id"] for x in d]); o = np.argsort(k); assert (k[o] == ids).all(); V[s] = (np.concatenate([x["q"] for x in d]).astype(np.float32) * np.concatenate([x["s"] for x in d])[:, None])[o]; print(s, V[s].shape, flush=True)
-if "m" in sortes: V["m"] = V["a"] + V["c"]; V["m"] /= np.linalg.norm(V["m"], axis=1, keepdims=True)
+if any(x[0] == "m" for x in sortes): V["m"] = V["a"] + V["c"]; V["m"] /= np.linalg.norm(V["m"], axis=1, keepdims=True)
+# Variantes compressées : « a:p256 » = 256 axes principaux sur 8 bits ; « a:b4 » = 768 valeurs sur 4 bits ; « a:p384b4 » = les deux.
+def compresse(X, code):
+    import re
+    X = X - 0; mo = X[ph].mean(0); d = re.search(r"p(\d+)", code); b = 4 if "b4" in code else 8; q = 2 ** (b - 1) - 1; Y = X
+    if d: C_ = np.cov((X[ph][::5] - mo).T); w, U = np.linalg.eigh(C_); U = U[:, ::-1][:, :int(d[1])]; Y = (X - mo) @ U
+    m_ = np.abs(Y).max(1, keepdims=True) if b == 8 else np.quantile(np.abs(Y), .99, 1, keepdims=True); Y = np.clip(np.round(Y / m_ * q), -q, q) * m_ / q
+    return ((Y @ U.T + mo) if d else Y).astype(np.float32)
+for s in sortes:
+    if ":" in s: V[s] = compresse(V[s.split(":")[0]], s.split(":")[1]); print(s, "cosinus moyen", float((V[s] * V[s.split(":")[0]]).sum(1)[ph].mean()), flush=True)
 vec = {}
 for f in glob.glob(f"{os.environ['WG_VEC']}/v_*.npz"): z = np.load(f); vec.update(zip(z["id"].tolist(), z["b"]))
 M = [m for f in sorted(glob.glob(f"{os.environ['WG_FIA']}/fv_*.json.gz")) for m in J(f) if (F.h("cal" + m["by"]) % 2 == 0) == (lotv == "cal") and m["id"] in vec]; Q = np.stack([vec[m["id"]] for m in M]).astype(np.float32); print("photos", len(M), flush=True)
@@ -35,4 +44,4 @@ for e in etages:
                 if z: d = z3[:, z].any(1); v = z2[:, sorted(set(r2i[z].tolist()))].any(1) & ~d; groupes = ((d, 0, KD), (v, KD, KV), (~d & ~v, KD + KV, KA))
                 else: groupes = ((torch.ones(len(ix), dtype=bool), 0, KD),)
                 for g, o, k in groupes: t = torch.where(g, p, -9.).topk(k); I_[a + j, o:o + k] = ids[ix[t.indices.numpy()]]; S_[a + j, o:o + k] = t.values.numpy()
-        np.savez_compressed(f"{O}/voc_{lotv}_{e}_{s}.npz", id=np.array([m["id"] for m in M]), sp=I_, s=S_); print(e, s, len(ix), "noms", round(time.time() - t0), "s", flush=True)
+        np.savez_compressed(f"{O}/voc_{lotv}_{e}_{s.replace(":", "")}.npz", id=np.array([m["id"] for m in M]), sp=I_, s=S_); print(e, s, len(ix), "noms", round(time.time() - t0), "s", flush=True)
