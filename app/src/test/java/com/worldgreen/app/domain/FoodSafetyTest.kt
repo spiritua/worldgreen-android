@@ -56,6 +56,14 @@ class FoodSafetyTest {
         assertEquals(ToxLevel.SEVERE, level("Citrus × aurantium", "Fatality", "Narcotic"))
     }
 
+    @Test fun `allergie connue pour les aliments concernes, sources traduites en anglais`() {
+        for (sp in listOf("Arachis hypogaea", "Glycine max", "Triticum aestivum", "Sesamum indicum", "Anacardium occidentale", "Mangifera indica"))
+            assertNotNull(sp, rules.getValue(sp).allergy)
+        val french = Regex("États-Unis|Allemagne|Singapour|OMS|Santé Canada|Agence canadienne|[Rr]evue| : ")
+        for ((sp, r) in rules) for (s in r.sources) assertFalse("$sp ${s.title(false)}", french.containsMatchIn(s.title(false)))
+        assertEquals("FDA (United States)", rules.getValue("Sesamum indicum").sources.first().short(false))
+    }
+
     @Test fun `ignames sauvages, foie pour bulbifera, paralysie pour dumetorum et hispida`() {
         assertTrue(rules.getValue("Dioscorea bulbifera").risk!!.fr.let { it.contains("foie") && !it.contains("paralysie") })
         for (sp in listOf("Dioscorea dumetorum", "Dioscorea hispida")) assertTrue(sp, rules.getValue(sp).risk!!.fr.contains("dioscorine"))

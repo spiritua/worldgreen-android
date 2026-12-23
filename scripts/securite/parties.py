@@ -167,6 +167,14 @@ R = {
 # Plantes liées à un aliment, mais dont l'alerte d'origine ne change pas du tout.
 INCHANGEES = {'Cannabis sativa', 'Papaver somniferum'}
 
+# Noms de sources en anglais : seuls le pays et l'organisme changent, le titre de la page reste dans sa langue.
+EN = [("États-Unis", "United States"), ("Allemagne", "Germany"), ("Singapour", "Singapore"), ("FAO/OMS", "FAO/WHO"), ("OMS :", "WHO :"),
+      ("Agence canadienne d'inspection des aliments", "Canadian Food Inspection Agency"), ("Santé Canada", "Health Canada"),
+      ("Revue sur les ignames", "Review of yams"), (", revue (", ", review ("), (" : ", ": ")]
+def titre_en(t):
+    for a, b in EN: t = t.replace(a, b)
+    return t
+
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else '/tmp/db'
     root = os.path.join(os.path.dirname(__file__), '..', '..', 'app/src/main/assets')
@@ -183,7 +191,7 @@ def main():
         e = {'niveau': niv}
         for k, v in (('mange', mange), ('risque', risque), ('allergie', al), ('animaux', an)):
             if v: e[k] = {'fr': v[0], 'en': v[1]}
-        e['sources'] = [{'titre': S[s][0], 'url': S[s][1]} for s in src]
+        e['sources'] = [{'titre': S[s][0], 'titre_en': titre_en(S[s][0]), 'url': S[s][1]} for s in src]
         assert 'sans danger' not in json.dumps(e, ensure_ascii=False) and ' is safe' not in json.dumps([mange, risque])
         out[sp] = e
     touched = {s for s in signal if s in food}
