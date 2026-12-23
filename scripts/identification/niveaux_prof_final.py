@@ -1,0 +1,12 @@
+"""Trois niveaux avec le professeur (BioCLIP 2, tête de prof_final.py), réglages figés sur le calage : espèce si score >= 0,995 et si son nom devance d'au moins 0,02 (cosinus) le
+meilleur nom d'espèce absente du modèle (44 042 espèces courantes) ; genre si somme >= 0,995 et si le meilleur nom absent est du même genre ou derrière. À lire une fois."""
+import json, sys, numpy as np
+from niveaux import basse, Espace
+R, MO, PL, FQ = sys.argv[1:5]; E = Espace(MO, FQ); few = {l.split("\t")[0] for l in open(PL) if l.rstrip("\n").endswith("\t?")}; FEW = np.array([n in few for n in E.names])
+M = json.load(open(f"{R}/pro_b3.json")); M0 = {m["id"]: i for i, m in enumerate(json.load(open(f"{R}/fia_b3.json")))}; pl = np.load(f"{R}/fia_b3_filtre.npy")[[M0[m["id"]] for m in M], 0] > .5
+lot = np.array([m["lot"] for m in M]); kn = np.array([bool(m["connu"]) for m in M]); g = np.array([m["g"] for m in M]); f = lambda k, n: f"{k}/{n} = {100 * k / max(n, 1):.2f} % (basse {100 * basse(int(k), int(n)):.1f})"; print("photos", len(M))
+for geo in (0, 1):
+    z, a = np.load(f"{R}/pro_b3_{geo}.npz"), np.load(f"{R}/abs_b3_{geo}.npz"); p, gm, gn, sp, ok, okg, zt = (z[k] for k in ("p", "gm", "gn", "sp", "ok", "okg", "zt")); d = zt - a["b"]; S = (p >= .995) & (d >= .02) & ~FEW[sp] & pl; G = ~S & (gm >= .995) & (E.gid[sp] == gn) & pl & ((a["g"] == gn) | (d >= 0)); print("=== lieu", ["non pris en compte", "position"][geo])
+    for n, q in (("espèces connues", lot == "connu"), ("22 plantes africaines", lot == "afr22"), ("tout-venant", lot == "venant"), ("  tout-venant, connues", (lot == "venant") & kn), ("  tout-venant, Afrique", (lot == "venant") & (g == "afrique"))):
+        x, y = S & q, G & q; print(f"{n:24s} n={q.sum()} | 1re {100 * ok[q].mean():.1f} genre {100 * okg[q].mean():.1f} | espèce {100 * x.sum() / q.sum():.1f} % : {f(ok[x].sum(), x.sum())} | genre {100 * y.sum() / q.sum():.1f} % : {f(okg[y].sum(), y.sum())} | en tout {100 * (x.sum() + y.sum()) / q.sum():.1f} % : {f(ok[x].sum() + okg[y].sum(), x.sum() + y.sum())}")
+    v, s = lot == "venant", lot == "sans"; ab = d <= -.04; print("sans plante affirmées", int(((S | G) & s).sum()), "/", s.sum(), "| nom absent devant de 0,04 : tout-venant", f((ab & v).sum(), v.sum()), "dont vraiment absentes", f((ab & v & ~kn).sum(), (ab & v).sum()), "nom exact", f(a["okn"][ab & v].sum(), (ab & v).sum()), "; connues à tort", f((ab & (lot == "connu")).sum(), (lot == "connu").sum()))
