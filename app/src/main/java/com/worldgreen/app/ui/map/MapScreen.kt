@@ -387,14 +387,16 @@ private fun hasLocation(c: Context) =
     ContextCompat.checkSelfPermission(c, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
         ContextCompat.checkSelfPermission(c, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-/** Position actuelle (précision équilibrée : l'approximative suffit), sinon la dernière connue ; null si aucune. */
+/** Position actuelle (l'approximative suffit), sinon la dernière connue ; null si aucune. */
 @SuppressLint("MissingPermission")
 private fun locate(context: Context, fresh: Boolean, onResult: (Pair<Double, Double>?) -> Unit) {
     val client = LocationServices.getFusedLocationProviderClient(context)
     fun Location?.pair() = this?.let { it.latitude to it.longitude }
     fun last() { client.lastLocation.addOnSuccessListener { onResult(it.pair()) }.addOnFailureListener { onResult(null) } }
     if (!fresh) { last(); return }
-    client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, CancellationTokenSource().token)
+    // Précision équilibrée = Wi-Fi et antennes : sans réseau autour, elle ne trouvait rien. Avec la position précise autorisée, le GPS sert aussi.
+    val fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    client.getCurrentLocation(if (fine) Priority.PRIORITY_HIGH_ACCURACY else Priority.PRIORITY_BALANCED_POWER_ACCURACY, CancellationTokenSource().token)
         .addOnSuccessListener { l -> if (l != null) onResult(l.pair()) else last() }
         .addOnFailureListener { last() }
 }
