@@ -14,7 +14,11 @@ def get(u, gap=1.0, tries=3, raw=False, accept=None):
         time.sleep(gap)
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **({"Accept": accept} if accept else {})}), timeout=60) as r: d = r.read()
-            return d if raw else json.loads(d)
+            if raw: return d
+            d = json.loads(d)
+            if isinstance(d, dict) and "error" in d and "commons" in u:   # maxlag : les serveurs demandent d'attendre
+                err["commons " + str(d["error"].get("code"))] += 1; time.sleep(8 * (k + 1)); continue
+            return d
         except urllib.error.HTTPError as e:
             err[f"{e.code} {u.split('/')[2]}"] += 1
             if e.code in (401, 403, 404, 410): return None   # refus : on n'insiste pas
@@ -46,7 +50,7 @@ PROP = dict(action="query", format="json", prop="imageinfo", maxlag=5, iiprop="u
 def commons(q, key, n=300):
     cont, k0 = {}, len(L)
     while len(L) - k0 < n:
-        d = get("https://commons.wikimedia.org/w/api.php?" + Q(dict(PROP, generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=50, **cont)), .6)
+        d = get("https://commons.wikimedia.org/w/api.php?" + Q(dict(PROP, generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=50, **cont)), .8, 7)
         if not d: break
         commons_pages(d, key, q); cont = d.get("continue") or {}
         if not cont: break
