@@ -1,0 +1,14 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 24 s
+ALLERGIE ['Allergie possible', "Allergie parfois grave (anaphylaxie) : l'arachide fait partie des grands allergènes alimentaires.", 'Source : FDA (États-Unis) : Food Allergies']
+ALLERGIE ['Allergie alimentaire à la mangue connue ; réaction croisée possible avec la noix de cajou et le sumac vénéneux.', 'Allergie au latex : réaction croisée possible.']
+EN []
+INCIDENTS fin : 6
+   12-23 14:49:25.534  6799  6799 I Choreographer: Skipped 202 frames!  The application may be doing too much work on its main thread.
+   12-23 14:49:31.530  6799  6799 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 14:49:33.802  6799  6799 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 14:50:27.675  4236  4236 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 14:50:30.634  4236  4236 I Choreographer: Skipped 171 frames!  The application may be doing too much work on its main thread.
+   12-23 14:52:36.051  9094  9094 I Choreographer: Skipped 150 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
