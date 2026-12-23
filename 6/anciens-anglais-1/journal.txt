@@ -1,0 +1,42 @@
+5 s devant True pid 3050 17.47 3.93 1.29 48/2426 3514
+10 s devant True pid 3050 22.24 5.15 1.70 46/2598 3854
+15 s devant True pid 3050 23.82 5.76 1.92 35/2697 4177
+20 s devant True pid 3050 26.48 6.61 2.21 43/2780 4413
+25 s devant True pid 3050 27.88 7.23 2.44 11/2937 4738
+30 s devant True pid 3050 28.77 7.76 2.63 24/3004 4940
+35 s devant True pid 3050 27.59 7.86 2.69 11/2978 5058
+40 s devant True pid 3050 25.86 7.83 2.71 1/2980 5111
+45 s devant True pid 3050 23.87 7.72 2.70 36/3033 5256
+50 s devant True pid 3050 24.04 8.02 2.83 4/3088 5482
+55 s devant False pid  23.69 8.47 3.03 31/2760 5698
+60 s devant False pid  21.95 8.36 3.02 2/2827 5915
+== langue affichée 
+    Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+INCIDENTS premier : 12
+   12-23 04:18:43.907   828   828 I Choreographer: Skipped 330 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:45.565  1669  1669 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:45.785   828   828 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:46.728  3050  3050 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:49.156   828   901 I Choreographer: Skipped 142 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:49.681   828   828 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:50.969  3050  3050 I Choreographer: Skipped 248 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:55.292  3050  3050 I Choreographer: Skipped 133 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:58.232  3050  3050 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:41.226   521   946 I ActivityManager: Killing 3050:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 04:19:41.226   521   946 I am_kill : [0,3050,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 04:19:41.260   521  2226 I am_proc_died: [0,3050,com.worldgreen.app,0,2]
+INCIDENTS fin : 12
+   12-23 04:18:43.907   828   828 I Choreographer: Skipped 330 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:45.565  1669  1669 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:45.785   828   828 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:46.728  3050  3050 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:49.156   828   901 I Choreographer: Skipped 142 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:49.681   828   828 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:50.969  3050  3050 I Choreographer: Skipped 248 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:55.292  3050  3050 I Choreographer: Skipped 133 frames!  The application may be doing too much work on its main thread.
+   12-23 04:18:58.232  3050  3050 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:41.226   521   946 I ActivityManager: Killing 3050:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 04:19:41.226   521   946 I am_kill : [0,3050,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 04:19:41.260   521  2226 I am_proc_died: [0,3050,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 0 · appli vivante : False
