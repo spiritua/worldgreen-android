@@ -1,0 +1,41 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement hors ligne : 12 s
+== hors ligne 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365 813 espèces · 10 fiches complètes | Fiches complètes | Rechercher — glissez pour déplacer la loupe | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== PAGE fiche 
+    Mangifera indica | Photo : (c) adolc004, some rights reserved (CC BY-NC) · iNaturalist | Retour | Mangue | Mangifera indica | L. | Anacardiaceae | Fiche de base | Fiche de base — pas encore de données de nutrition / chimie / médecine traditionnelle vérifiées pour cette espèce. | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer | Identité | Nom scientifique accepté | Auteur | Famille | Genre | Mangifera | Année de première publication | 1753 | Forme de vie (WCVP, en anglais) | tree | Climat (WCVP, en anglais) | seasonally dry tropical | Hors ligne : la fiche de base reste complète ; résumé et photo s'afficheront une fois en ligne. | Réessayer | Noms locaux | 145 noms dans 95 langues · 8 langues africaines | Français | mangue | manguier | Anglais | Mango · États-Unis | mangoso | mango tree | common mango | Indian mango | Common Indian Mango | Wolof | Afrique | Màngo | Akan | Afrique | Amango | Afrique | Moré | Mangre | Swahili | Mwembe | Malgache | Manga (maniry) | Afrikaans
+== PAGE molecule 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | 0 fiche complète · 1 espèce du catalogue | Catalogue mondial | Molécules | Quercetin | C15H10O7 · dans 1655 plantes | Toxique | Quercimeritrin | C21H20O12 · dans 125 plantes | Quercetin 3-alloside | C21H20O12 · dans 106 plantes | Recherche : « quercetin », 1 résultat. Appui long pour effacer | 1 | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer | Querciturone | C21H18O13 · dans 97 plantes | quercetin 3-O-sophoroside | C27H30O17 · dans 46 plantes | Afficher 25 de plus | Astragalus scalaris | Astragalus scalaris S.Watson | Fabaceae · trouvée par un synonyme
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== carte hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Une\ plante,\ un\ fruit,\ un\ légume…|A\ plant,\ a\ fruit,\ a\ vegetable…)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+carte : introuvable moringa ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== autour hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== ajout hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Identifier|Identify)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== identifier hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Prendre\ la\ photo|Take\ photo)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== réseau revenu 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INCIDENTS fin : 4
+   12-23 03:25:14.543  3453  3453 I Choreographer: Skipped 241 frames!  The application may be doing too much work on its main thread.
+   12-23 03:25:22.177  7042  7042 I Choreographer: Skipped 144 frames!  The application may be doing too much work on its main thread.
+   12-23 03:25:26.586  7042  7042 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 03:28:12.139  7042  7042 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 7 · appli vivante : True
