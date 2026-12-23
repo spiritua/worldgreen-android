@@ -89,13 +89,18 @@ class PrecisionHead private constructor(
 
     companion object {
         private const val FLOOR = 1e-4f
+        /**
+         * Relevé après la première mesure : avec le seuil du pack (0,97), le genre n'était juste que 98,4 fois sur 100 sur des plantes
+         * prises au hasard. À partir de cette valeur, il l'est plus de 99 fois sur 100 sur le lot de calage.
+         */
+        private const val MIN_GENUS = .9925f
 
         /** Format écrit par scripts/identification/precision/tete.py. */
         fun parse(bytes: ByteArray): PrecisionHead {
             val b = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
             check(String(ByteArray(4) { b.get() }, Charsets.US_ASCII) == "WGP2") { "format de tête inconnu" }
             val n = b.int; val d = b.int
-            val share = b.float; val t = b.float; val levels = LevelThresholds(species = b.float, genus = b.float, risk = b.float)
+            val share = b.float; val t = b.float; val levels = LevelThresholds(species = b.float, genus = maxOf(b.float, MIN_GENUS), risk = b.float)
             check(n in 2..100_000 && d in 1..4096 && t > 0) { "tête invalide" }
             val scale = FloatArray(n) { b.float }; val bias = FloatArray(n) { b.float }
             val w = ByteArray(n * d).also { b.get(it) }

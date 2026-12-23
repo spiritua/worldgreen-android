@@ -68,7 +68,7 @@ class PrecisionTest {
         // Le modèle embarqué pèse selon sa part ; la température adoucit.
         assertTrue(head(share = 1f).probabilities(floatArrayOf(1f, 0f), q)[1] > p[1])
         assertTrue(head(t = 3f).probabilities(floatArrayOf(1f, 0f), q)[0] < p[0])
-        assertEquals(LevelThresholds(.97f, .9f, 1f), head().levels); assertTrue(head().kinds(floatArrayOf(1f, 0f)).let { it[0] > .9f })
+        assertEquals(LevelThresholds(.97f, .9925f, 1f), head().levels); assertTrue(head().kinds(floatArrayOf(1f, 0f)).let { it[0] > .9f })
     }
 
     @Test fun headRefusesDamagedFiles() {

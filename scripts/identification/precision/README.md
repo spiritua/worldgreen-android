@@ -33,6 +33,8 @@ Bonne réponse en 1re place / parmi les 5 premières, en % ; intervalle à 95 % 
 | dont Afrique (570) | position | 20,4 / 22,3 | 65,1 [61,0 ; 69,1] / 88,4 |
 
 Réponses affirmées (position) : espèces connues, espèce 31,5 % des photos (juste 99,78 %), genre 50,9 % (99,35 %) ; plantes au hasard, espèce 11,5 % (99,40 %), genre 38,2 % (98,36 %).
+Avec ce seuil du pack (0,9701), le genre affirmé sur des plantes au hasard reste sous 99 %. L'appli applique donc 0,9925 (`Precision.kt`), choisi sur le calage : 99,4 à 99,6 % de genres justes
+sur les plantes au hasard (21 à 25 % des photos), 99,9 % sur les connues (40 à 41 %). Ce nouveau seuil n'a pas été vérifié sur un lot jamais vu.
 Photos sans plante : animaux écartés 96,9 %, champignons 96,8 % ; plantes écartées à tort 0,35 %.
 Les 22 plantes africaines ajoutées ne figurent pas dans ce lot (leurs photos ont servi ailleurs).
 
@@ -41,6 +43,11 @@ Les 22 plantes africaines ajoutées ne figurent pas dans ce lot (leurs photos on
 Non : TreeOfLife-200M vient de l'instantané GBIF du 1er mai 2024 (DOI 10.15468/dl.bfv433) et d'EOL (août 2024) ; toutes nos photos de test ont été mises en ligne depuis le 1er janvier 2025.
 Effet de mémoire recherché quand même (`controle_dates.py`) : noms seuls, 2 010 espèces communes, 88,0 % sur des photos d'avant mai 2024 contre 88,4 % sur des récentes, écart -0,3 [-1,1 ; +0,4].
 Les zones viennent de la WCVP (listes de Kew), pas des observations GBIF ou iNaturalist. Sur le calage, les espèces hors tête passent de 63,5 % à 53,4 % (204 photos, [46 ; 60]) pour les photos d'octobre à décembre 2026 : à surveiller.
+
+## Écart entre Python et l'appli (émulateur x86, 200 photos du calage, sans lieu)
+
+Même première réponse : 197 sur 200 pour la tête, 192 sur 200 avec tous les noms ; écart moyen de score 0,015 et 0,017. Le modèle embarqué seul a le même écart (192 sur 200) : la lecture des JPEG diffère.
+2,6 s par photo sur l'émulateur (version de débogage), 8,1 s pour la première ; recherche parmi les noms 0,07 s.
 
 ## Choix (mesurés sur le calage)
 
