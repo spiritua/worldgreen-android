@@ -247,7 +247,6 @@ Fève à écosser, fraîche | Fève, grain immature, crue
 Haricot blanc, sec | Haricot blanc, grain mûr, cru
 Haricot blanc, bouilli/cuit à l'eau | Haricot blanc, grain mûr, bouilli/cuit à l'eau, non salé
 Haricot mungo, sec | Haricot mungo, grain mûr, cru
-Haricot mungo, bouilli/cuit à l'eau | Haricot mungo, grain mûr, bouilli/cuit à l'eau, non salé
 Haricot rouge, bouilli/cuit à l'eau | Haricot rouge (rognon), grain mûr, bouilli/cuit à l'eau, non salé
 Haricot rouge, appertisé, égoutté | Haricot rouge (rognon), grain mûr, appertisé, égoutté
 Lentille, sèche | Lentille, crue
@@ -311,3 +310,30 @@ Cornichon à l'aneth (casher compris)
 Moutarde, préparée, jaune
 Houmous, du commerce
 Purée de haricots frits, appertisée, végétarienne
+# Ciqual « cuit » sans précision : valeurs reprises de la fiche USDA « bouilli, non salé » (au moins 87 % de teneurs identiques).
+Avoine, crue | Avoine
+Banane, pulpe, sèche | Banane déshydratée ou poudre de banane
+Brocoli, surgelé, cuit | Brocoli, surgelé, en branches, bouilli/cuit à l'eau, égoutté, non salé
+Cardon, cuit | Cardon, bouilli/cuit à l'eau, égoutté, non salé
+Carotte, surgelée, cuite | Carotte, surgelée, bouillie/cuite à l'eau, égouttée, non salée
+Champignon, lentin comestible ou shiitaké, cuit | Champignon shiitaké, cuit, non salé
+Chou de Bruxelles, surgelé, cuit | Chou de Bruxelles, surgelé, bouilli/cuit à l'eau, égoutté, non salé
+Chou-fleur, surgelé, cuit | Chou-fleur, surgelé, bouilli/cuit à l'eau, égoutté, non salé
+Courge spaghetti, pulpe, cuite | Courge spaghetti, bouillie/cuite à l'eau et égouttée, ou cuite au four, non salée
+Dourian, pulpe, cru | Durian, cru ou surgelé
+Épinard, surgelé, cuit | Épinard, surgelé, haché ou en feuilles, bouilli/cuit à l'eau, égoutté, non salé
+Gombo, fruit, cuit | Gombo, bouilli/cuit à l'eau, égoutté, non salé
+Igname, épluchée, bouillie/cuite à l'eau | Igname, bouillie/cuite à l'eau et égouttée, ou cuite au four, non salée
+Menthe, séchée | Menthe verte, séchée
+Panais, cuit | Panais, bouilli/cuit à l'eau, égoutté, non salé
+Petits pois et carottes, surgelés, cuits | Petits pois et carottes, surgelés, bouillis/cuits à l'eau, égouttés, non salés
+Petits pois, surgelés, cuits | Petits pois, surgelés, bouillis/cuits à l'eau, égouttés, non salés
+Poivron vert, cuit | Poivron vert, bouilli/cuit à l'eau, égoutté, non salé
+Pomelo (dit Pamplemousse) jaune, pulpe, cru | Pomelo (dit Pamplemousse), blanc, toutes régions, cru
+Pomelo (dit Pamplemousse) rose, pulpe, cru | Pomelo (dit Pamplemousse), rose et rouge, toutes régions, cru
+Raisin, cru | Raisin rouge ou vert (type européen, comme Thompson sans pépins), cru
+Rutabaga, cuit | Rutabaga, bouilli/cuit à l'eau, égoutté, non salé
+Sésame, grillé, graine décortiquée | Graine de sésame décortiquée, toastée, sans sel ajouté
+Taro, tubercule, cuit | Taro, cuit, non salé
+Tétragone cornue, cuite | Tétragone cornue, bouillie/cuite à l'eau, égouttée, non salée
+Tomate, pulpe et peau, bouillie/cuite à l'eau | Tomate rouge mûre, cuite
