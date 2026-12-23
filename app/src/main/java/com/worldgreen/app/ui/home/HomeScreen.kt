@@ -89,7 +89,6 @@ import com.worldgreen.app.data.FoodItem
 import com.worldgreen.app.domain.FOOD_FILTER_CATS
 import com.worldgreen.app.domain.FoodCat
 import com.worldgreen.app.domain.FoodState
-import com.worldgreen.app.data.FoodOrigin
 import com.worldgreen.app.ui.food.stateLabel
 import com.worldgreen.app.domain.MatchVia
 import com.worldgreen.app.domain.PlantFilter
@@ -117,7 +116,9 @@ import com.worldgreen.app.ui.food.CompareSheet
 import com.worldgreen.app.ui.food.RankSheet
 import com.worldgreen.app.ui.food.catLabel
 import com.worldgreen.app.ui.food.formatFood
+import com.worldgreen.app.ui.food.moreSources
 import com.worldgreen.app.ui.food.nutShort
+import com.worldgreen.app.ui.food.originLabel
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.motion.HerbariumCard
 import com.worldgreen.app.ui.motion.HerbariumCarousel
@@ -779,7 +780,7 @@ private fun FoodCard(f: FoodItem, index: Int, modifier: Modifier, onOpen: (Strin
                 if (f.isCatalogue) {
                     // État clairement indiqué + table source.
                     Text(
-                        stateLabel(f.state) + " · " + if (f.origin == FoodOrigin.CIQUAL) "Ciqual" else "USDA",
+                        stateLabel(f.state) + " · " + originLabel(f.origin) + moreSources(f),
                         fontSize = 11.5.sp, color = cs.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp),
                     )

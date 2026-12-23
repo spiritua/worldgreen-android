@@ -56,6 +56,12 @@ data class FoodItem(
     val photo: com.worldgreen.app.data.images.WebPhoto? = null,
     /** Texte normalisé (noms FR + EN, sans accents) pour la recherche ; null = règles des fiches enrichies. */
     val searchText: String? = null,
+    /** Fiches du même aliment dans le même état, de la préférée à la moins préférée (celle-ci comprise) ; vide = seule. */
+    val variants: List<String> = emptyList(),
+    /** Libellé d'origine de la table quand [name] est une traduction de WorldGreen. */
+    val originalName: String? = null,
+    /** Fiche vérifiée dont la photo embarquée montre le même aliment (assets/photos_aliments). */
+    val photoAsset: String? = null,
 ) {
     val isCatalogue: Boolean get() = origin != FoodOrigin.ENRICHED
     val id: String get() = aliment.id

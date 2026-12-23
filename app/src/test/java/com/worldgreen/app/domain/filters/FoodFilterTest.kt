@@ -10,6 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val PROT = "proteines_g"
+private const val IRON = "fer_mg"
 private const val SUGAR = "sucres_g"
 private const val KCAL = "energie_kcal"
 private const val WATER = "eau_g"
@@ -18,7 +19,8 @@ class FoodFilterTest {
     private fun food(
         id: String, vararg v: Pair<String, Amount>, cat: FoodCat = FoodCat.LEGUME, state: FoodState = FoodState.CRU,
         portion: Double? = null, gi: Double? = null, allergens: Set<String> = emptySet(), dry: Boolean = false,
-    ) = FoodFacts(id, id, cat, state, FoodSource.CIQUAL, mapOf(*v), id, portion, allergens, gi, dry)
+        source: FoodSource = FoodSource.CIQUAL, variants: List<String> = emptyList(),
+    ) = FoodFacts(id, id, cat, state, source, mapOf(*v), id, portion, allergens, gi, dry, variants)
 
     private fun x(v: Double) = Amount.Exact(v)
     private fun ids(r: FoodResult) = r.rows.map { it.food.id }
@@ -143,6 +145,43 @@ class FoodFilterTest {
         val foods = listOf(food("a", gi = 51.0, allergens = setOf("arachide")), food("b"))
         assertEquals(listOf("a"), ids(applyFoodFilter(foods, FoodFilter(gi = setOf(GiLevel.LOW)))))
         assertEquals(listOf("a"), ids(applyFoodFilter(foods, FoodFilter(allergens = setOf("arachide")))))
+    }
+
+    /** Brocoli cru dans deux tables : Ciqual (préférée, sans fer) et USDA. */
+    private fun brocoli() = listOf("ciqual", "usda").let { v ->
+        listOf(
+            food("usda", PROT to x(2.8), IRON to x(0.7), source = FoodSource.USDA_SR, variants = v),
+            food("ciqual", PROT to x(4.0), variants = v),
+            food("chou", PROT to x(3.0), IRON to x(0.5)),
+        )
+    }
+
+    @Test fun aFoodInSeveralTablesIsListedAndRankedOnce() {
+        assertEquals(listOf("ciqual", "chou"), ids(applyFoodFilter(brocoli(), FoodFilter())))
+        val r = applyFoodFilter(brocoli(), FoodFilter(criteria = listOf(Criterion(PROT, most))))
+        assertEquals(listOf("ciqual", "chou"), ids(r))
+        assertEquals(listOf(100.0, 0.0), r.rows.map { it.score })
+    }
+
+    @Test fun rankingUsesOneSourceThatHasTheData() {
+        val f = FoodFilter(criteria = listOf(Criterion(IRON, most), Criterion(PROT, most)))
+        val r = applyFoodFilter(brocoli(), f)
+        // Fer absent de Ciqual : toutes les valeurs viennent de l'USDA, sans mélange avec les protéines de Ciqual.
+        val usda = r.rows.first { it.food.id == "usda" }
+        assertEquals(FoodSource.USDA_SR, usda.food.source)
+        assertEquals(x(2.8), usda.amounts[PROT])
+        assertFalse("ciqual" in ids(r))
+        assertEquals(0, r.missing[IRON])
+    }
+
+    @Test fun sourceFilterPicksThatSource() {
+        assertEquals(listOf("usda"), ids(applyFoodFilter(brocoli(), FoodFilter(sources = setOf(FoodSource.USDA_SR)))))
+        assertEquals(listOf("ciqual", "chou"), ids(applyFoodFilter(brocoli(), FoodFilter(sources = setOf(FoodSource.CIQUAL)))))
+    }
+
+    @Test fun missingDataIsCountedOncePerFood() {
+        val r = applyFoodFilter(brocoli(), FoodFilter(criteria = listOf(Criterion(SUGAR, least))))
+        assertEquals(2, r.missing[SUGAR])
     }
 
     @Test fun partsAreRemovableOneByOne() {
