@@ -50,8 +50,6 @@ data class FoodItem(
     val credit: PhotoCredit?,
     val origin: FoodOrigin = FoodOrigin.ENRICHED,
     val state: FoodState = FoodState.ofText(aliment.etat),
-    /** Titre Wikipédia (anglais) pour la vignette en ligne des fiches du catalogue. */
-    val photoQuery: String? = null,
     /** Photo précalculée (catalogue des aliments) : chargée directement, sans appel d'API. */
     val photo: com.worldgreen.app.data.images.WebPhoto? = null,
     /** Texte normalisé (noms FR + EN, sans accents) pour la recherche ; null = règles des fiches enrichies. */
