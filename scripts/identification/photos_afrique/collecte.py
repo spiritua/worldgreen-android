@@ -68,13 +68,14 @@ def commons(q, key, n=300):
 
 
 def s_commons():
-    for sp, (syn, com) in SP.items():
-        for n in [sp] + syn: commons(f'"{n}"', sp); commons(f'deepcat:"{n}"', sp)
-        d = get("https://www.wikidata.org/w/api.php?" + Q(dict(action="query", format="json", list="search", srsearch=f'haswbstatement:P225="{sp}"', srlimit=3)))
-        for h in ((d or {}).get("query") or {}).get("search", []): commons(f"haswbstatement:P180={h['title']}", sp)
-        for t in com: commons(f'"{t}"', sp, 100)
-    for p, (sp, terms) in PROD.items():
-        for t in terms: commons(f'"{t}"', p, 200)
+    """Reprend la liste déjà faite ; produits d'abord (les espèces ont été lues au premier passage)."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "listes", "cand_commons.json.gz"); L.extend(json.load(gzip.open(f, "rt")))
+    fait = {x["q"] for x in L}
+    for p in ("taro", "igname", "banane-plantain", "manioc", "okok", "njansang", "bitter-kola", "mangue-sauvage", "safou", "kola", "ndole", "navet", "gombo"):
+        for t in PROD[p][1]:
+            if f'"{t}"' in fait: continue
+            if time.time() - T0 > 5400: print("arrêt au temps", p, t); return
+            commons(f'"{t}"', p, 120); print(p, t, len(L), dict(err), round(time.time() - T0), flush=True)
 
 
 def qid(sp):
