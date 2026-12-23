@@ -21,7 +21,7 @@ import java.io.File
 @Serializable data class SavedCandidate(val name: String, val score: Float, val common: String? = null, val produce: Boolean = false, val fragile: Boolean = false)
 
 @Serializable
-data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>) {
+data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>, val nothingSeen: Boolean = false) {
     val idMode: IdMode get() = runCatching { IdMode.valueOf(mode) }.getOrDefault(IdMode.PLANT)
     val idMethod: IdMethod get() = runCatching { IdMethod.valueOf(method) }.getOrDefault(IdMethod.ON_DEVICE)
 }
