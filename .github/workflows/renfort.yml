@@ -1,0 +1,56 @@
+name: Renfort (essais de modèles, rien pour l'appli)
+on:
+  push:
+    branches: [renfort]
+    paths: ['scripts/identification/renfort.trigger']
+permissions:
+  contents: write
+env:
+  WG_IN: /tmp/in
+  WG_OUT: /tmp/out
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        tache: [quant, petit0, petit1, grand]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Préparer
+        run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy pillow open_clip_torch timm onnx onnxruntime
+          mkdir -p /tmp/in /tmp/out; U="https://github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-prof "$U" /tmp/p && cp /tmp/p/liste.json.gz /tmp/p/textes.json /tmp/in/ && rm -rf /tmp/p
+          for i in 0 1 2 3 4 5 6 7 8 9 10 11; do git clone -q --depth 1 -b camera-ml-prof-t$i "$U" /tmp/t && cp /tmp/t/t_*.json.gz /tmp/in/ && rm -rf /tmp/t; done
+          nproc; free -g | head -2
+      - name: Essai
+        run: |
+          S=scripts/identification/renfort_modeles.py
+          case "${{ matrix.tache }}" in
+            quant)
+              python -u $S planches scripts/identification/renfort_erreurs.json || true
+              WG_MIN=75 python -u $S quant hf-hub:imageomics/bioclip-2 700 ;;
+            petit0)
+              python -u $S textes hf-hub:imageomics/biocap biocap
+              python -u $S lire hf-hub:imageomics/biocap biocap banc 0 1 40
+              python -u $S lire hf-hub:imageomics/biocap biocap reglage 0 1 40
+              WG_CAP=12 python -u $S lire hf-hub:imageomics/biocap biocap appris 0 2 75 ;;
+            petit1)
+              WG_CAP=12 python -u $S lire hf-hub:imageomics/biocap biocap appris 1 2 150 ;;
+            grand)
+              python -u $S lire hf-hub:imageomics/bioclip-2.5-vith14 b25 banc 0 2 70
+              python -u $S lire hf-hub:imageomics/bioclip-2.5-vith14 b25 reglage 0 2 40
+              python -u $S textes hf-hub:imageomics/bioclip-2.5-vith14 b25 ;;
+          esac
+      - name: Garder
+        if: always()
+        run: |
+          ls -la /tmp/out; git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          mkdir -p renfort_out && cp /tmp/out/* renfort_out/ 2>/dev/null || true
+          git add renfort_out && git commit -qm "Renfort : sorties ${{ matrix.tache }}" || exit 0
+          for k in 1 2 3 4 5 6; do git pull -q --rebase origin renfort && git push -q origin HEAD:renfort && break; sleep $((RANDOM % 20 + 5)); done
