@@ -16,8 +16,19 @@ class IdentificationTest {
         assertEquals(Certainty.NONE, IdRules.certainty(.09f, .08f))
         assertEquals(Certainty.UNCERTAIN, IdRules.certainty(.30f, .28f))
         assertEquals(Certainty.POSSIBLE, IdRules.certainty(.60f, .20f))
-        assertEquals(Certainty.LIKELY, IdRules.certainty(.93f, .03f))
-        assertEquals(Certainty.LIKELY, IdRules.certainty(.92f, null))
+        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.97f, .01f))
+        assertEquals(Certainty.LIKELY, IdRules.certainty(.985f, .01f))
+        assertEquals(Certainty.LIKELY, IdRules.certainty(.99f, null))
+        // Fruits et légumes, Pl@ntNet, premier résultat : jamais « probable ».
+        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.999f, null, likely = IdRules.NEVER_LIKELY))
+    }
+
+    @Test fun listGrowsWithDoubt() {
+        assertEquals(1, IdRules.listLength(listOf(.99f, .005f, .001f)))
+        assertEquals(3, IdRules.listLength(listOf(.60f, .32f, .03f, .001f)))
+        assertEquals(IdRules.LONG_LIST, IdRules.listLength(List(40) { .02f }))
+        // Au-delà de la masse voulue, seuls les cinq premiers candidats lisibles restent.
+        assertEquals(4, IdRules.listLength(listOf(.92f, .03f, .025f, .02f, .004f)))
     }
 
     @Test fun softmaxIsAProbabilityAndTemperatureSoftens() {
@@ -40,7 +51,7 @@ class IdentificationTest {
     }
 
     @Test fun fragileSpeciesAreNeverLikely() {
-        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.97f, .01f, fragile = true))
+        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.99f, .01f, fragile = true))
         val c = ClassTables.plants(sequenceOf("Garcinia kola\t\t?", "Mangifera indica"))
         assertTrue(c[0].fragile && c[0].accepted == "Garcinia kola" && !c[1].fragile)
     }

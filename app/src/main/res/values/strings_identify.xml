@@ -25,7 +25,6 @@
     <string name="idn_add_photo">Ajouter une photo</string>
     <string name="idn_add_photo_count">Ajouter une photo (%1$d sur %2$d)</string>
     <string name="idn_likely">Identification probable</string>
-    <string name="idn_likely_text">Comparez avec la photo du catalogue avant de conclure.</string>
     <string name="idn_possible">Identification possible</string>
     <string name="idn_possible_text">Plusieurs espèces se ressemblent. Une photo d\'une autre partie aide à trancher.</string>
     <string name="idn_possible_text_produce">Plusieurs fruits ou légumes se ressemblent. Reprenez la photo de près, avec un seul fruit ou légume entier, de jour.</string>
@@ -104,4 +103,12 @@
     <string name="idn_place_no_country">Aucun pays de ce nom</string>
     <string name="idn_outside">Hors de sa zone connue</string>
     <string name="idn_outside_cultivated">Hors de sa zone connue, mais souvent cultivée ailleurs</string>
+    <string name="idn_likely_known">Vaut si la plante fait partie des espèces que l\'appli connaît : une espèce voisine absente de l\'appli peut lui ressembler. Comparez avec la photo du catalogue avant de conclure.</string>
+    <string name="idn_maybe_absent">Cette plante est peut-être absente de l\'appli, qui ne connaît qu\'une petite partie des plantes sauvages.</string>
+    <string name="idn_mushroom">On dirait un champignon</string>
+    <string name="idn_mushroom_text">L\'appli n\'identifie aucun champignon : ne tenez pas compte des plantes proposées et ne le mangez pas.</string>
+    <plurals name="idn_more">
+        <item quantity="one">Voir %1$d autre plante possible</item>
+        <item quantity="other">Voir %1$d autres plantes possibles</item>
+    </plurals>
 </resources>
