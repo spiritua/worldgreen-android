@@ -1,0 +1,113 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+PREMIER LANCEMENT
+ Starting: Intent { cmp=com.worldgreen.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.worldgreen.app/.MainActivity
+TotalTime: 3472
+WaitTime: 3497
+Complete
+
+  18 s : prêt
+MESURE catalogue prêt (s) : 18
+MÉMOIRE accueil, 1er lancement : TOTAL PSS 162961 Ko · Java 20276 · natif 71247 · graphique 0 · code 22052
+fichiers 0 s
+ -rw-rw---- 1 u0_a192 u0_a192   4096 2026-12-23 04:14 worldgreen.db
+-rw------- 1 u0_a192 u0_a192  32768 2026-12-23 04:14 worldgreen.db-shm
+-rw------- 1 u0_a192 u0_a192 243112 2026-12-23 04:14 worldgreen.db-wal
+-rw------- 1 u0_a192 u0_a192 2068480 2026-12-23 04:14 aliments.db
+-rw------- 1 u0_a192 u0_a192 108810240 2026-12-23 04:14 catalogue.db
+-rw------- 1 u0_a192 u0_a192 29118464 2026-12-23 04:14 chimie.db
+-rw------- 1 u0_a192 u0_a192        0 2026-12-23 04:14 chimie.db.tmp-journal
+-rw------- 1 u0_a192 u0_a192 43364352 2026-12-23 04:14 noms.db
+/dev/block/dm-40 7.7G 1.0G  6.6G  14% /mnt/pass_through/0/emulated
+
+fichiers 110 s
+ -rw-rw---- 1 u0_a192 u0_a192   4096 2026-12-23 04:14 worldgreen.db
+-rw------- 1 u0_a192 u0_a192  32768 2026-12-23 04:14 worldgreen.db-shm
+-rw------- 1 u0_a192 u0_a192 243112 2026-12-23 04:14 worldgreen.db-wal
+-rw------- 1 u0_a192 u0_a192 2068480 2026-12-23 04:14 aliments.db
+-rw------- 1 u0_a192 u0_a192 108810240 2026-12-23 04:14 catalogue.db
+-rw------- 1 u0_a192 u0_a192 29118464 2026-12-23 04:14 chimie.db
+-rw------- 1 u0_a192 u0_a192        0 2026-12-23 04:14 chimie.db.tmp-journal
+-rw------- 1 u0_a192 u0_a192 43364352 2026-12-23 04:14 noms.db
+/dev/block/dm-40 7.7G 1.1G  6.5G  16% /mnt/pass_through/0/emulated
+
+MÉMOIRE accueil, 2 min : TOTAL PSS 162608 Ko · Java 22072 · natif 69772 · graphique 0 · code 17960
+INCIDENTS premier : 6
+   12-23 04:14:04.345  3707  3707 I Choreographer: Skipped 197 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:07.260  3707  3707 I Choreographer: Skipped 174 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:08.088  7147  7147 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:09.748  3707  3707 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:11.521  7147  7147 I Choreographer: Skipped 205 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:16.680  7147  7147 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+DEUXIÈME LANCEMENT ['TotalTime: 1611']
+MESURE 2e lancement, liste affichée (s) : 62.2
+MÉMOIRE 2e lancement : TOTAL PSS 154726 Ko · Java 28184 · natif 62606 · graphique 0 · code 25724
+DÉMARRAGE 1 froid ['TotalTime: 1409'] devant=True pid=9724
+DÉMARRAGE 2 froid ['TotalTime: 1696'] devant=True pid=9935
+DÉMARRAGE 3 neuf ['TotalTime: 1859'] devant=True pid=10336
+DÉMARRAGE 4 froid ['TotalTime: 1649'] devant=True pid=10623
+DÉMARRAGE 5 froid ['TotalTime: 1802'] devant=True pid=10943
+DÉMARRAGE 6 neuf ['TotalTime: 1748'] devant=True pid=11200
+DÉMARRAGE 7 froid ['TotalTime: 1591'] devant=True pid=11582
+DÉMARRAGE 8 froid ['TotalTime: 1454'] devant=True pid=11803
+DÉMARRAGE 9 neuf ['TotalTime: 1765'] devant=True pid=12171
+DÉMARRAGE 10 froid ['TotalTime: 1646'] devant=True pid=12483
+DÉMARRAGE 11 froid ['TotalTime: 1602'] devant=True pid=12812
+DÉMARRAGE 12 neuf ['TotalTime: 1840'] devant=True pid=13071
+DÉMARRAGES RATÉS : 0
+INCIDENTS froids : 25
+   12-23 04:16:23.801  3517  4896 I am_kill : [0,7147,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9096]
+   12-23 04:17:28.529  3517  4643 I ActivityManager: Killing 9116:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9710
+   12-23 04:17:28.529  3517  4643 I am_kill : [0,9116,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9710]
+   12-23 04:17:43.128  3517  3530 I ActivityManager: Killing 9724:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9918
+   12-23 04:17:43.129  3517  3530 I am_kill : [0,9724,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9918]
+   12-23 04:18:03.821  3517  5407 I ActivityManager: Killing 9935:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10265
+   12-23 04:18:03.822  3517  5407 I am_kill : [0,9935,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10265]
+   12-23 04:18:21.004  3517  4798 I ActivityManager: Killing 10336:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10608
+   12-23 04:18:21.004  3517  4798 I am_kill : [0,10336,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10608]
+   12-23 04:18:43.613  3517  3530 I ActivityManager: Killing 10623:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10924
+   12-23 04:18:43.613  3517  3530 I am_kill : [0,10623,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10924]
+   12-23 04:18:58.819  3517  5120 I ActivityManager: Killing 10943:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11145
+   12-23 04:18:58.819  3517  5120 I am_kill : [0,10943,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11145]
+   12-23 04:19:21.075  3517  5174 I ActivityManager: Killing 11200:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11564
+   12-23 04:19:21.076  3517  5174 I am_kill : [0,11200,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11564]
+   12-23 04:19:36.149  3517  3696 I ActivityManager: Killing 11582:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11790
+   12-23 04:19:36.149  3517  3696 I am_kill : [0,11582,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11790]
+   12-23 04:20:02.401  3517  5407 I ActivityManager: Killing 11803:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12102
+   12-23 04:20:02.402  3517  5407 I am_kill : [0,11803,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12102]
+   12-23 04:20:18.574  3517  4915 I ActivityManager: Killing 12171:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12461
+   12-23 04:20:18.574  3517  4915 I am_kill : [0,12171,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12461]
+   12-23 04:20:43.381  3517  3802 I ActivityManager: Killing 12483:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12787
+   12-23 04:20:43.381  3517  3802 I am_kill : [0,12483,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12787]
+   12-23 04:20:58.659  3517  3582 I ActivityManager: Killing 12812:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 13005
+   12-23 04:20:58.659  3517  3582 I am_kill : [0,12812,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 13005]
+adb bloqué ('shell', 'am start -W -n com.worldgreen.app/.MainActivity')
+préparation interrompue à 3 s
+catalogue prêt
+reprise : True
+/data/anr:
+anr_2026-12-23-04-13-02-862
+
+/data/tombstones:
+
+INCIDENTS fin : 16
+   12-23 04:16:23.801  3517  4896 I am_kill : [0,7147,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9096]
+   12-23 04:17:28.529  3517  4643 I am_kill : [0,9116,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9710]
+   12-23 04:17:43.129  3517  3530 I am_kill : [0,9724,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9918]
+   12-23 04:18:03.822  3517  5407 I am_kill : [0,9935,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10265]
+   12-23 04:18:21.004  3517  4798 I am_kill : [0,10336,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10608]
+   12-23 04:18:43.613  3517  3530 I am_kill : [0,10623,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10924]
+   12-23 04:18:58.819  3517  5120 I am_kill : [0,10943,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11145]
+   12-23 04:19:21.076  3517  5174 I am_kill : [0,11200,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11564]
+   12-23 04:19:36.149  3517  3696 I am_kill : [0,11582,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11790]
+   12-23 04:20:02.402  3517  5407 I am_kill : [0,11803,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12102]
+   12-23 04:20:18.574  3517  4915 I am_kill : [0,12171,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12461]
+   12-23 04:20:43.381  3517  3802 I am_kill : [0,12483,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12787]
+   12-23 04:20:58.659  3517  3582 I am_kill : [0,12812,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 13005]
+   12-23 04:21:22.415  3517  4813 I ActivityManager: Killing 13071:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to clear data
+   12-23 04:21:22.417  3517  4813 I am_kill : [0,13071,com.worldgreen.app,0,stop com.worldgreen.app due to clear data]
+   12-23 04:21:23.478  3517  3537 I ActivityManager: Killing 0:com.worldgreen.app/u0a192 (adj -10000): remove task
+ÉTAPES MANQUÉES : 0 · appli vivante : True
