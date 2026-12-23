@@ -1,8 +1,6 @@
 package com.worldgreen.app.ui.home
 
 import com.worldgreen.app.ui.scrollnudge.LocalScrollNudge
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.DisposableEffect
 import android.os.Build
 import android.widget.Toast
@@ -198,9 +196,8 @@ fun FloatingLens(
     val density = LocalDensity.current
     val imeBottom = WindowInsets.ime.getBottom(density).toFloat()
 
-    // Bouton de défilement horizontal : il évite la loupe et se cache quand la recherche est ouverte.
+    // Bouton de défilement horizontal : il se cache quand la recherche est ouverte.
     val nudge = LocalScrollNudge.current
-    var originInRoot by remember { mutableStateOf(Offset.Zero) }
     DisposableEffect(nudge) { onDispose { nudge?.clear(NUDGE_KEY) } }
 
     // Taille réelle, relue à chaque mise en page. BoxWithConstraints gardait la hauteur d'avant quand la bannière publicitaire
@@ -208,7 +205,6 @@ fun FloatingLens(
     var area by remember { mutableStateOf(IntSize.Zero) }
     Box(
         modifier.onSizeChanged { area = it }.onGloballyPositioned { c ->
-            originInRoot = c.positionInRoot()
             overlayBottomInWindow = c.boundsInWindow().bottom
             windowHeight = c.findRootCoordinates().size.height.toFloat()
         },
@@ -230,10 +226,7 @@ fun FloatingLens(
         LaunchedEffect(wPx, hPx) { if (!dragging) pos.snapTo(Offset(xFor(left), yTarget())) }
         if (nudge != null) {
             LaunchedEffect(nudge) {
-                snapshotFlow { Triple(pos.value, originInRoot, open) }.collect { (p, o, op) ->
-                    nudge.setAvoid(NUDGE_KEY, Rect(o + p, Size(fab, fab)))
-                    nudge.setSuppressed(NUDGE_KEY, op)
-                }
+                snapshotFlow { open }.collect { nudge.setSuppressed(NUDGE_KEY, it) }
             }
         }
 
@@ -259,16 +252,16 @@ fun FloatingLens(
             if (gooWanted && Build.VERSION.SDK_INT >= 33) runCatching { GooShader() }.getOrNull() else null
         }
         val goo = gooFx != null
-        val chainX = remember { arrayOf(Spr(), Spr(), Spr(), Spr()) }
-        val chainY = remember { arrayOf(Spr(), Spr(), Spr(), Spr()) }
+        // Gouttelettes posées sous la loupe dès la première image : parties de (0, 0), elles laissaient une tache en haut à gauche
+        // et faisaient calculer le shader sur presque tout l'écran à l'ouverture.
+        val chainX = remember { Array(4) { Spr().apply { set(pos.value.x + fab / 2f) } } }
+        val chainY = remember { Array(4) { Spr().apply { set(pos.value.y + fab / 2f) } } }
         val gooTick = remember { mutableIntStateOf(0) }
         val gooClock = remember { FloatArray(1) }
         val gooBarY = remember { FloatArray(1) }
         val r0 = remember { floatArrayOf(20f, 16f, 12f, 8f) }
         if (goo) {
             LaunchedEffect(Unit) {
-                val c0 = pos.value
-                for (k in 0 until 4) { chainX[k].set(c0.x + fab / 2f); chainY[k].set(c0.y + fab / 2f) }
                 while (true) {
                     snapshotFlow { pos.value }.drop(1).first()
                     var last = -1L

@@ -196,9 +196,14 @@ fun HomeScreen(
     val motion = LocalMotion.current
     val context = LocalContext.current
     val intro = remember {
-        IntroController(enabled = !IntroGate.played && motion.rich && vm.initialPage == 0).also { IntroGate.played = true }
+        IntroController(enabled = !IntroGate.played && motion.rich && vm.initialPage == 0 && IntroGate.allowed(context)).also { IntroGate.played = true }
     }
     val rowsNow by rememberUpdatedState(state.rows)
+    // Liste réellement dessinée : la deuxième image après son arrivée. La page voisine (Aliments) n'est préparée qu'ensuite.
+    var drawn by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.rows.isNotEmpty()) {
+        if (state.rows.isNotEmpty()) { repeat(2) { androidx.compose.runtime.withFrameNanos { } }; com.worldgreen.app.Demarrage.etape("liste"); com.worldgreen.app.ads.Ads.homeShown(); drawn = true }
+    }
     // Signatures 3 et 6 : tourbillon de la bascule, vent des grilles.
     val finger = remember { VortexFinger() }
     val blur = remember { VortexBlur() }
@@ -219,7 +224,7 @@ fun HomeScreen(
             val ix = motion.ix
             HorizontalPager(
                 state = pager,
-                beyondViewportPageCount = 1,
+                beyondViewportPageCount = if (drawn) 1 else 0,
                 modifier = Modifier.fillMaxSize().horizontalNudgeTarget(pager, NudgeWeight.PAGE),
             ) { page ->
                 Box(
@@ -331,6 +336,10 @@ private fun chipColors() = FilterChipDefaults.filterChipColors(
     selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
 )
 
+/** Deux colonnes sur téléphone ; plus sur tablette, pour que les cartes gardent une taille normale. */
+@Composable
+private fun gridColumns(): Int = (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp / 250).coerceIn(2, 5)
+
 /* ----------------------------- Vue Plantes ----------------------------- */
 
 @Composable
@@ -406,7 +415,7 @@ private fun PlantsPage(
                         TextButton(onClick = vm::reset) { Text(stringResource(R.string.home_reset)) }
                     }
                 else -> LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Fixed(gridColumns()),
                     state = grid,
                     // Marge basse : la loupe ne masque jamais la dernière carte.
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
@@ -635,7 +644,7 @@ private fun FoodsPage(
                     ahead = 12,
                 )
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Fixed(gridColumns()),
                     state = grid,
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),

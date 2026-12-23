@@ -66,10 +66,10 @@ enum class PhotoFlaw { BLURRED, DARK, OVEREXPOSED }
 
 object PhotoQuality {
     /**
-     * Seuils mesurés sur 2 400 photos dégradées exprès (scripts/identification/README.md) : au-delà, le modèle n'avait presque plus jamais raison.
+     * Seuils mesurés sur 2 400 photos dégradées exprès puis recompressées (scripts/identification/README.md) : au-delà, le modèle avait raison au plus une fois sur dix.
      * Aucune des photos d'origine ne les franchissait.
      */
-    const val MIN_SHARPNESS = 3f
+    const val MIN_SHARPNESS = 12f
     const val MIN_LIGHT = 12f
     const val MAX_LIGHT = 235f
 
@@ -79,10 +79,13 @@ object PhotoQuality {
         val light = g.average()
         if (light < MIN_LIGHT) return PhotoFlaw.DARK
         if (light > MAX_LIGHT) return PhotoFlaw.OVEREXPOSED
+        // Netteté sur l'image réduite de moitié : les blocs du JPEG n'y passent plus pour des détails.
+        val m = n / 2
+        val h = FloatArray(m * m) { i -> val o = i / m * 2 * n + i % m * 2; (g[o] + g[o + 1] + g[o + n] + g[o + n + 1]) / 4 }
         var s = 0.0; var s2 = 0.0; var c = 0
-        for (y in 1 until n - 1) for (k in 1 until n - 1) {
-            val i = y * n + k
-            val l = (4 * g[i] - g[i - 1] - g[i + 1] - g[i - n] - g[i + n]).toDouble()
+        for (y in 1 until m - 1) for (k in 1 until m - 1) {
+            val i = y * m + k
+            val l = (4 * h[i] - h[i - 1] - h[i + 1] - h[i - m] - h[i + m]).toDouble()
             s += l; s2 += l * l; c++
         }
         val mean = s / c
