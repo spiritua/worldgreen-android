@@ -116,7 +116,7 @@ def raz():   # retour à un Accueil propre, sans gestes hasardeux
 def reste():
     """Écrans pas encore vus : 3D, sources, aliments, comparer, classer, molécule, usage, riches en fer, espèce sans photo."""
     depart()
-    if ouvre('moringa oleifera', 'Moringa oleifera'):
+    if '3d' in CONF and ouvre('moringa oleifera', 'Moringa oleifera'):   # la vue 3D arrête l'émulateur : à essayer sur un vrai téléphone
         tap(K('m3d_open'), must=False); time.sleep(20); shot('3d'); say('3D'); swipe(.3, .4, .7, .4); time.sleep(3); shot('3d-tournee'); back(); time.sleep(2); shot('retour-3d')
         for _ in range(3): swipe(.8, .47 if H > 2000 else .72, .2, .47 if H > 2000 else .72, 500)
         tap(K('tab_sources'), must=False, wait=5); shot('sources'); say('sources')
