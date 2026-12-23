@@ -3,14 +3,24 @@ package com.worldgreen.app.data.identify
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.SystemClock
 import android.util.Log
 import com.worldgreen.app.domain.ClassTables
+import com.worldgreen.app.domain.GeoPrior
 import com.worldgreen.app.domain.IdMode
 import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.PhotoView
+import com.worldgreen.app.domain.PhotoViews
 import com.worldgreen.app.domain.PlantClass
 import com.worldgreen.app.domain.ProduceClass
 import com.worldgreen.app.domain.Resample
+import com.worldgreen.app.domain.ZoneFit
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -28,6 +38,12 @@ class LocalResult(
     /** Probabilité que la photo ne montre pas une plante / pas un fruit ou légume connu. */
     val notPlant: Float,
     val notProduce: Float,
+    /** Espèces proposées hors de leur zone connue (vide si le lieu n'est pas pris en compte). */
+    val outside: Set<String> = emptySet(),
+    /** Espèces que la photo évoque mais que le lieu a fait sortir de la liste : leur toxicité reste signalée. */
+    val setAside: List<Pair<PlantClass, Float>> = emptyList(),
+    /** Premier résultat, qui sera affiné. */
+    val partial: Boolean = false,
 )
 
 /**
@@ -54,6 +70,7 @@ class LocalClassifier(private val context: Context) {
         val net: Interpreter, val irisShare: Float, val irisPower: Float, val irisHead: Head, val plantHead: Head, val produceHead: Head,
         val plants: List<PlantClass>, val produce: List<ProduceClass>,
     ) {
+        val byKey = HashMap<String, PlantClass>().apply { plants.forEach { putIfAbsent(it.key, it) } }
         fun plantProbabilities(f: FloatArray) = IdRules.blend(irisHead.probabilities(f), plantHead.probabilities(f), irisShare, irisPower)
     }
 
@@ -88,35 +105,80 @@ class LocalClassifier(private val context: Context) {
         Properties().apply { runCatching { context.assets.open("$DIR/modele.properties").use { load(it.reader()) } } }
     }
 
-    /** Analyse une ou plusieurs photos de la même plante (moyenne des réponses). */
-    suspend fun classify(photos: List<File>, mode: IdMode): LocalResult = lock.withLock {
-        withContext(Dispatchers.Default) {
+    /** Réponses du tronc déjà calculées pendant cette identification (fichier + cadrage) : ajouter une photo ne recalcule pas les autres. */
+    private val seen = LinkedHashMap<String, FloatArray>()
+
+    /**
+     * Analyse une ou plusieurs photos de la même plante : moyenne des cadrages, puis des photos, puis lieu éventuel. Émet un seul
+     * résultat, ou deux si le calcul complet s'annonce long : le premier ([LocalResult.partial]) ne lit que le centre des photos.
+     */
+    fun classify(photos: List<File>, mode: IdMode, place: Set<String>, prior: () -> GeoPrior): Flow<LocalResult> = flow {
+        lock.withLock {
             val m = model ?: load().also { model = it }
-            val feats = photos.map { features(m, it) }
-            val p = IdRules.average(feats.map { m.plantProbabilities(it) })
-            val q = IdRules.average(feats.map { m.produceHead.probabilities(it) })
-            LocalResult(
-                plants = IdRules.best(p, IdRules.SHOWN) { i -> m.plants.getOrNull(i)?.key }
-                    .map { (k, s) -> m.plants.first { it.key == k } to s },
-                produce = if (mode == IdMode.PRODUCE) IdRules.best(q, IdRules.SHOWN) { i -> m.produce.getOrNull(i) } else emptyList(),
-                notPlant = p[m.plants.size],
-                notProduce = q[m.produce.size],
-            )
+            val t0 = SystemClock.elapsedRealtime()
+            var passes = 0
+            val open = arrayOfNulls<Bitmap>(photos.size)
+            fun bitmap(i: Int) = open[i] ?: decode(photos[i]).also { open[i] = it }
+            fun view(i: Int, v: PhotoView): FloatArray {
+                val key = photos[i].path + "|" + v
+                return seen[key] ?: features(m, bitmap(i), v).also { passes++; seen[key] = it }
+            }
+            try {
+                val centres = photos.indices.map { i -> currentCoroutineContext().ensureActive(); view(i, PhotoView.CENTRE) }
+                val views = photos.indices.map { i -> sizeOf(photos[i], open[i]).let { (w, h) -> PhotoViews.of(w, h, mode) } }
+                val left = photos.indices.sumOf { i -> views[i].count { (photos[i].path + "|" + it) !in seen } }
+                val spent = SystemClock.elapsedRealtime() - t0
+                if (left > 0 && passes > 0 && spent + spent / passes * left > PhotoViews.FIRST_RESULT_AFTER_MS)
+                    emit(result(m, centres.map { listOf(it) }, mode, place, prior, partial = true))
+                val all = photos.indices.map { i -> views[i].map { v -> currentCoroutineContext().ensureActive(); view(i, v) } }
+                // Durée seule, pour les mesures : ni photo, ni résultat, ni lieu.
+                Log.i("LocalClassifier", "analyse : $passes passages en ${SystemClock.elapsedRealtime() - t0} ms, dont $spent ms pour le premier résultat")
+                emit(result(m, all, mode, place, prior, partial = false))
+            } finally {
+                open.forEach { it?.recycle() }
+                while (seen.size > MAX_SEEN) seen.remove(seen.keys.first())
+            }
         }
+    }.flowOn(Dispatchers.Default)
+
+    private fun result(m: Model, feats: List<List<FloatArray>>, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean): LocalResult {
+        val raw = IdRules.average(feats.map { vs -> IdRules.average(vs.map { m.plantProbabilities(it) }) })
+        val q = IdRules.average(feats.map { vs -> IdRules.average(vs.map { m.produceHead.probabilities(it) }) })
+        // Fruits et légumes : vendus partout, le lieu ne dit rien.
+        val geo = if (mode == IdMode.PLANT && place.isNotEmpty()) prior() else null
+        val p = geo?.apply(raw, place) { m.plants.getOrNull(it)?.key } ?: raw
+        val byKey = m.byKey
+        fun best(x: FloatArray) = IdRules.best(x, IdRules.SHOWN) { i -> m.plants.getOrNull(i)?.key }.map { (k, s) -> byKey.getValue(k) to s }
+        val plants = best(p)
+        return LocalResult(
+            plants = plants,
+            produce = if (mode == IdMode.PRODUCE) IdRules.best(q, IdRules.SHOWN) { i -> m.produce.getOrNull(i) } else emptyList(),
+            notPlant = p[m.plants.size],
+            notProduce = q[m.produce.size],
+            outside = if (geo == null) emptySet() else plants.map { it.first.key }.filterTo(HashSet()) { geo.fit(it, place) == ZoneFit.OUTSIDE || geo.fit(it, place) == ZoneFit.NEARBY },
+            setAside = if (geo == null) emptyList() else best(raw).filter { r -> plants.none { it.first == r.first && it.second >= IdRules.MIN_SHOWN } },
+            partial = partial,
+        )
     }
 
-    private fun features(m: Model, photo: File): FloatArray {
-        val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(photo.path, o)
+    private fun sizeOf(photo: File, b: Bitmap?): Pair<Int, Int> = b?.let { it.width to it.height } ?: BitmapFactory.Options().run {
+        inJustDecodeBounds = true; BitmapFactory.decodeFile(photo.path, this); outWidth to outHeight
+    }
+
+    private fun decode(photo: File): Bitmap {
+        val (w, h) = sizeOf(photo, null)
         var sample = 1
-        while (min(o.outWidth, o.outHeight) / (sample * 2) >= 896) sample *= 2
-        val bmp = BitmapFactory.decodeFile(photo.path, BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 })
+        while (min(w, h) / (sample * 2) >= 896) sample *= 2
+        return BitmapFactory.decodeFile(photo.path, BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 })
             ?: error("photo illisible")
-        val n = min(bmp.width, bmp.height)
-        val px = IntArray(n * n)
-        bmp.getPixels(px, 0, n, (bmp.width - n) / 2, (bmp.height - n) / 2, n, n)
-        bmp.recycle()
-        val x = Resample.iris(px, n)
+    }
+
+    private fun features(m: Model, bmp: Bitmap, view: PhotoView): FloatArray {
+        val c = PhotoViews.square(view, bmp.width, bmp.height)
+        val px = IntArray(c.size * c.size)
+        bmp.getPixels(px, 0, c.size, c.left, c.top, c.size, c.size)
+        if (view == PhotoView.MIRROR) PhotoViews.mirror(px, c.size)
+        val x = Resample.iris(px, c.size)
         val input = ByteBuffer.allocateDirect(x.size * 4).order(ByteOrder.nativeOrder())
         input.asFloatBuffer().put(x)
         val out = Array(1) { FloatArray(m.plantHead.dim) }
@@ -127,8 +189,8 @@ class LocalClassifier(private val context: Context) {
     /** Libère la mémoire quand l'écran se ferme ; rechargé au besoin. */
     suspend fun close() = lock.withLock {
         runCatching { model?.net?.close() }.onFailure { Log.w("LocalClassifier", "fermeture", it) }
-        model = null
+        model = null; seen.clear()
     }
 
-    private companion object { const val DIR = "identification" }
+    private companion object { const val DIR = "identification"; const val MAX_SEEN = 25 }
 }

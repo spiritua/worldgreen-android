@@ -86,4 +86,22 @@
     <string name="idn_history_clear_title">Supprimer tout l\'historique ?</string>
     <string name="idn_history_clear_text">Les photos et résultats enregistrés seront effacés de ce téléphone. Cette action est définitive.</string>
     <string name="idn_fragile">Peu sûre : reconnaissance faible ou peu vérifiée pour cette espèce</string>
+    <string name="idn_refining">Premier résultat, l\'analyse s\'affine…</string>
+    <string name="idn_second_photo">Une deuxième photo de la même plante, par exemple la fleur ou la feuille de près, aide souvent à trancher.</string>
+    <string name="idn_place_line">Lieu : %1$s</string>
+    <string name="idn_place_off">non pris en compte</string>
+    <string name="idn_place_position">position approximative</string>
+    <string name="idn_place_edit">Modifier</string>
+    <string name="idn_place_unknown">Position introuvable : le résultat n\'en tient pas compte.</string>
+    <string name="idn_place_offer">Facultatif : indiquer le pays aide à départager des plantes proches.</string>
+    <string name="idn_place_title">Lieu de la plante</string>
+    <string name="idn_place_text">Une plante déjà connue dans la région indiquée passe devant une plante qui n\'y est pas connue. Aucune n\'est exclue : une plante cultivée peut pousser loin de sa zone.</string>
+    <string name="idn_place_privacy">Utilisé sur ce téléphone seulement. La position n\'est ni enregistrée ni envoyée.</string>
+    <string name="idn_place_none">Ne pas tenir compte du lieu</string>
+    <string name="idn_place_use_position">Ma position approximative</string>
+    <string name="idn_place_position_denied">Possible seulement si la position est déjà autorisée, par exemple depuis la Carte.</string>
+    <string name="idn_place_search">Chercher un pays</string>
+    <string name="idn_place_no_country">Aucun pays de ce nom</string>
+    <string name="idn_outside">Hors de sa zone connue</string>
+    <string name="idn_outside_cultivated">Hors de sa zone connue, mais souvent cultivée ailleurs</string>
 </resources>

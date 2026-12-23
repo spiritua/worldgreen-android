@@ -24,6 +24,7 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        Demarrage.etape("application")
         container = AppContainer(this)
         // Catalogue mondial : décompression en tâche de fond (une seule fois par version), progression sur l'Accueil.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {

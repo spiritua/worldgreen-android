@@ -198,6 +198,10 @@ fun HomeScreen(
         IntroController(enabled = !IntroGate.played && motion.rich && vm.initialPage == 0).also { IntroGate.played = true }
     }
     val rowsNow by rememberUpdatedState(state.rows)
+    // Liste réellement dessinée : la deuxième image après son arrivée.
+    LaunchedEffect(state.rows.isNotEmpty()) {
+        if (state.rows.isNotEmpty()) { repeat(2) { androidx.compose.runtime.withFrameNanos { } }; com.worldgreen.app.Demarrage.etape("liste") }
+    }
     // Signatures 3 et 6 : tourbillon de la bascule, vent des grilles.
     val finger = remember { VortexFinger() }
     val blur = remember { VortexBlur() }

@@ -6,8 +6,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.worldgreen.app.data.identify.CandidateResolver
 import com.worldgreen.app.data.identify.IdentificationHistory
+import com.worldgreen.app.data.identify.IdentifyPlace
 import com.worldgreen.app.data.identify.LocalClassifier
+import com.worldgreen.app.data.identify.LocalResult
 import com.worldgreen.app.data.identify.PhotoFiles
+import com.worldgreen.app.data.identify.PlaceChoice
+import com.worldgreen.app.data.identify.PlaceUse
 import com.worldgreen.app.data.identify.ResolvedCandidate
 import com.worldgreen.app.data.identify.SavedIdentification
 import com.worldgreen.app.data.identify.ViewFrame
@@ -48,6 +52,12 @@ data class IdOutcome(
     val toxicityUnknown: Boolean,
     /** Entrée relue depuis l'historique. */
     val fromHistory: Boolean = false,
+    /** Premier résultat : l'analyse des autres cadrages continue. */
+    val refining: Boolean = false,
+    /** Lieu utilisé (null : sans objet, par exemple en ligne ou pour un fruit). */
+    val place: PlaceUse? = null,
+    /** Numéro de l'analyse : le résultat affiné remplace le premier sans rejouer l'animation. */
+    val run: Long = 0,
 )
 
 enum class IdFailure { CAPTURE, READ, ENGINE }
@@ -74,6 +84,7 @@ class IdentifyViewModel(
     private val classifier: LocalClassifier,
     private val resolver: CandidateResolver,
     private val plantNet: PlantNetClient,
+    val place: IdentifyPlace,
     val history: IdentificationHistory,
     private val lang: String,
 ) : ViewModel() {
@@ -84,6 +95,9 @@ class IdentifyViewModel(
     val plantNetAvailable: Boolean get() = plantNet.available
 
     private var session = 0L
+    private var run = 0L
+    /** Résultat déjà affiché, encore en cours d'affinage : une nouvelle action peut l'interrompre. */
+    private val refining get() = _ui.value.previous?.outcome?.refining == true
     private var job: Job? = null
 
     init { viewModelScope.launch { history.load() } }
@@ -99,7 +113,8 @@ class IdentifyViewModel(
     fun picked(uri: Uri) = add { files.fromUri(uri) }
 
     private fun add(prepare: () -> File) {
-        if (job?.isActive == true || _ui.value.photos.size >= IdRules.MAX_PHOTOS) return
+        if (_ui.value.photos.size >= IdRules.MAX_PHOTOS) return
+        if (job?.isActive == true) { if (refining) job?.cancel() else return }
         job = viewModelScope.launch {
             val f = try { withContext(Dispatchers.IO) { prepare() } } catch (e: CancellationException) { throw e } catch (e: Throwable) {
                 Log.w(TAG, "photo illisible", e)
@@ -115,32 +130,50 @@ class IdentifyViewModel(
     /** Analyse sur le téléphone. L'animation dure exactement le temps du calcul. */
     private suspend fun analyse() {
         val s = _ui.value
+        run++
         try {
-            val r = classifier.classify(s.photos.map { it.file }, s.mode)
-            val list = if (s.mode == IdMode.PLANT) resolver.plants(r.plants.filter { it.second >= IdRules.MIN_SHOWN }.map { it.first.key to it.second }, lang, fragile = r.plants.filter { it.first.fragile }.map { it.first.key }.toSet())
-                else resolver.produce(r.produce.filter { it.second >= IdRules.MIN_SHOWN }, lang)
-            // Mode fruit ou légume : une plante dangereuse que la photo évoque aussi est signalée.
-            val lookalikes = if (s.mode == IdMode.PRODUCE) {
-                val known = list.mapNotNull { it.scientific }.toSet()
-                resolver.plants(r.plants.filter { it.second >= LOOKALIKE && it.first.key !in known }.map { it.first.key to it.second }, lang)
-                    .map { it.copy(lookalike = true) }
-            } else emptyList()
-            val nothing = if (s.mode == IdMode.PLANT) r.notPlant else r.notProduce
-            show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing >= .5f && nothing > (list.firstOrNull()?.score ?: 0f))
+            val where = if (s.mode == IdMode.PLANT) place.current() else null
+            classifier.classify(s.photos.map { it.file }, s.mode, where?.zones.orEmpty()) { place.prior }.collect { present(s, it, where) }
         } catch (e: CancellationException) { throw e } catch (e: Throwable) {
             Log.e(TAG, "analyse impossible", e)
             _ui.update { it.copy(phase = IdPhase.Failed(IdFailure.ENGINE)) }
         }
     }
 
-    private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean) {
+    private suspend fun present(s: IdentifyUi, r: LocalResult, where: PlaceUse?) {
+        val list = if (s.mode == IdMode.PLANT) resolver.plants(r.plants.filter { it.second >= IdRules.MIN_SHOWN }.map { it.first.key to it.second }, lang, fragile = r.plants.filter { it.first.fragile }.map { it.first.key }.toSet())
+            .map { c -> if (c.saved.name in r.outside) c.copy(outside = true, cultivated = place.prior.cultivated(c.saved.name)) else c }
+            else resolver.produce(r.produce.filter { it.second >= IdRules.MIN_SHOWN }, lang)
+        // Mode fruit ou légume : une plante dangereuse que la photo évoque aussi est signalée.
+        val lookalikes = if (s.mode == IdMode.PRODUCE) {
+            val known = list.mapNotNull { it.scientific }.toSet()
+            resolver.plants(r.plants.filter { it.second >= LOOKALIKE && it.first.key !in known }.map { it.first.key to it.second }, lang)
+                .map { it.copy(lookalike = true) }
+        } else resolver.plants(r.setAside.filter { it.second >= SET_ASIDE }.map { it.first.key to it.second }, lang).map { it.copy(lookalike = true) }
+        val nothing = if (s.mode == IdMode.PLANT) r.notPlant else r.notProduce
+        show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing >= .5f && nothing > (list.firstOrNull()?.score ?: 0f), refining = r.partial, where = where)
+    }
+
+    /** Lieu changé : le résultat du téléphone affiché est recalculé (les photos, elles, ne sont pas relues). */
+    fun choosePlace(c: PlaceChoice) {
+        place.choose(c)
+        val o = (_ui.value.phase as? IdPhase.Results)?.outcome ?: _ui.value.previous?.outcome ?: return
+        if (o.fromHistory || o.method != IdMethod.ON_DEVICE || o.mode != IdMode.PLANT || _ui.value.photos.isEmpty()) return
+        if (job?.isActive == true && !refining) return
+        job?.cancel()
+        job = viewModelScope.launch { analyse() }
+    }
+
+    private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean, refining: Boolean = false, where: PlaceUse? = null) {
         val s = _ui.value
-        val cert = if (nothingSeen) Certainty.NONE else IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true)
-        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable())
+        val cert = if (nothingSeen) Certainty.NONE else
+            IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true, if (refining) IdRules.LIKELY_FIRST else IdRules.LIKELY)
+        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable(), refining = refining, place = where, run = run)
         val photo = s.photos.first().file
         val res = IdPhase.Results(out, photo)
-        _ui.update { it.copy(phase = res, previous = res) }
-        if (list.isNotEmpty()) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }), photo)
+        // L'utilisateur a pu repasser à l'appareil photo pendant l'affinage : il n'en est pas chassé.
+        _ui.update { it.copy(phase = if (it.phase == IdPhase.Camera) it.phase else res, previous = res) }
+        if (list.isNotEmpty() && !refining) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }), photo)
     }
 
     fun setOrgan(index: Int, organ: PlantOrgan) =
@@ -152,6 +185,7 @@ class IdentifyViewModel(
         if (job?.isActive == true || s.photos.isEmpty() || !plantNet.available || s.phase !is IdPhase.Results) return
         val before = s.phase
         job = viewModelScope.launch {
+            run++
             _ui.update { it.copy(phase = IdPhase.Analyzing(s.photos.first().file, online = true), plantNetError = null) }
             when (val r = plantNet.identify(s.photos.map { it.file to it.organ }, lang)) {
                 is PlantNetReply.Failed -> _ui.update { it.copy(phase = before, plantNetError = r.error) }
@@ -198,5 +232,7 @@ class IdentifyViewModel(
         const val TAG = "Identify"
         /** Plante évoquée par la photo en mode fruit ou légume : à partir de ce score, on regarde sa toxicité. */
         const val LOOKALIKE = .15f
+        /** Plante écartée de la liste par le lieu : au-dessus de ce score d'origine, sa toxicité est tout de même signalée. */
+        const val SET_ASIDE = .05f
     }
 }

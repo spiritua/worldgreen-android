@@ -103,14 +103,17 @@ internal fun ResultsPane(
         when { c.plant != null -> onOpen(c.plant.id); c.hit != null -> onOpenCatalogue(c.hit.id) }
     }
     var report by remember { mutableStateOf<ResolvedCandidate?>(null) }
-    var expanded by remember(o) { mutableIntStateOf(0) }
-    val pop = rememberSpringPop(o)
+    var expanded by remember(o.run) { mutableIntStateOf(0) }
+    var place by remember { mutableStateOf(false) }
+    val pop = rememberSpringPop(o.run)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
         if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, open)
         o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { report = c } }
 
-        CertaintyHeader(o, canAdd, vm::addPhoto)
+        if (o.refining) RefiningNote()
+        CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, vm::addPhoto)
+        PlaceRow(o, vm) { place = true }
 
         o.candidates.forEachIndexed { i, c ->
             CandidateCard(
@@ -134,6 +137,7 @@ internal fun ResultsPane(
         }
         MethodNote(o)
     }
+    if (place) PlaceSheet(vm) { place = false }
     val r = report
     if (r != null) {
         // Espèce sans fiche complète : le parcours de signalement ne reçoit que son nom.
@@ -204,7 +208,7 @@ private fun BannedPanel(c: ResolvedCandidate, onReport: () -> Unit) {
 /* ------------------------------------------------------------------ confiance */
 
 @Composable
-private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, onAdd: () -> Unit) {
+private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean, onAdd: () -> Unit) {
     val w = WgTheme.colors
     val cs = MaterialTheme.colorScheme
     val (title, text) = when (o.certainty) {
@@ -231,6 +235,8 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, onAdd: () -> Unit) {
                 Text(stringResource(R.string.idn_others, list), color = fg, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 6.dp))
             }
         }
+        if (secondPhoto && !o.refining && !o.nothingSeen && o.certainty != Certainty.LIKELY)
+            Text(stringResource(R.string.idn_second_photo), color = fg, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
         if (canAdd && o.certainty != Certainty.LIKELY) {
             FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 10.dp)) {
                 Icon(WgIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.idn_add_photo))
@@ -263,6 +269,8 @@ private fun CandidateCard(
                     c.scientific?.takeIf { it != c.title }?.let { Text(it, style = ScientificStyle.copy(fontSize = 14.sp), color = cs.onSurfaceVariant) }
                     if (c.fragile) Text(stringResource(R.string.idn_fragile), color = WgTheme.colors.warnFg, style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(vertical = 2.dp).background(WgTheme.colors.warnBg, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp))
+                    if (c.outside) Text(stringResource(if (c.cultivated) R.string.idn_outside_cultivated else R.string.idn_outside), color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(vertical = 2.dp).background(cs.surfaceContainerHighest, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp))
                     c.hit?.family?.takeIf { it.isNotBlank() }?.let { Muted(it, small = true) }
                 }
                 if (c.tox != ToxLevel.NONE) Icon(WgIcons.Warn, stringResource(R.string.idn_tox_title), Modifier.size(20.dp), tint = if (c.tox == ToxLevel.SEVERE) cs.error else WgTheme.colors.warnFg)
@@ -322,7 +330,7 @@ private fun percent(s: Float): Int = (s * 100).roundToInt().coerceIn(0, 99) // j
 private fun ScoreBar(score: Float, animate: Boolean) {
     val target = score.coerceIn(0f, 1f)
     val calm = LocalMotion.current.calm
-    val anim = remember(score) { Animatable(if (animate && !calm) 0f else target) }
+    val anim = remember { Animatable(if (animate && !calm) 0f else target) }
     LaunchedEffect(score) { anim.animateTo(target, tween(760, easing = Motion.EmphasizedDecelerate)) }
     val cs = MaterialTheme.colorScheme
     val color = when { score >= IdRules.LIKELY -> cs.primary; score >= IdRules.POSSIBLE -> cs.tertiary; else -> cs.outline }
@@ -363,7 +371,7 @@ private fun PlantNetPanel(ui: IdentifyUi, o: IdOutcome, vm: IdentifyViewModel, c
                 Text(stringResource(errorLabel(it)), color = cs.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 10.dp))
             }
             FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = vm::sendToPlantNet) {
+                Button(onClick = vm::sendToPlantNet, enabled = !o.refining) {
                     Text(if (ui.photos.size == 1) stringResource(R.string.idn_pn_send_one) else stringResource(R.string.idn_pn_send_many, ui.photos.size))
                 }
                 if (canAdd) TextButton(onClick = vm::addPhoto) { Text(stringResource(R.string.idn_add_photo_count, ui.photos.size, IdRules.MAX_PHOTOS)) }
