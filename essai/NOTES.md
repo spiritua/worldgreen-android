@@ -12,3 +12,7 @@ Run 1 (d6f77a2) = avant corrections. Run 2 (012d955) = 1er lot. Run 3 = 1er + 2e
 
 ## À proposer (pas corrigé)
 Paysage inutilisable (Identifier, Carte) ; bouton de défilement qui recouvre du texte ; alertes de toxicité avant le résultat sur petit écran ; « Fiche de base, pas encore de données » alors que des données existent ; noms anglais dans des écrans français.
+
+## Alerte (run 4) : NE PAS LIVRER dabc19f (langue) avant comparaison
+Téléphone en anglais + français imposé à l'appli : fermeture native dans WebView 113 au 1er lancement, 5 fois sur 5 avec la correction, 0 sur 1 avant. Run 6 = comparaison avec / sans (`sansfr`).
+FontsProvider : encore 2 cas après retrait d'EmojiCompat ; la bannière (WebView) y a sans doute recours aussi. Déclencheur : redémarrage des services Google Play.

@@ -31,6 +31,7 @@ def nodes():
         try: return [x.attrib for x in ET.fromstring(t[t.index('<'):]).iter('node')]
         except Exception: time.sleep(1)
     return []
+APK = (glob.glob(f"apk/{'sansfr' if 'sansfr' in CONF else 'avec'}-release.apk") or ['absent'])[0]
 def label(x): return x.get('text') or x.get('content-desc') or ''
 def texts(): return [label(x) for x in nodes() if label(x)]
 def say(t): r = ' | '.join(texts()); log('==', t, '\n   ', r[:3500]); return r
@@ -111,7 +112,7 @@ def langue(l='fr-FR'):
         while time.time() < end and 'Service package: found' not in sh('service check package'): time.sleep(3)
         time.sleep(25); sh('input keyevent 82')
 def installe(langues='fr-FR'):
-    langue(langues); adb('logcat', '-G', '16M'); adb('install', '-r', '-g', glob.glob('**/*release*.apk', recursive=True)[0], t=240)
+    langue(langues); adb('logcat', '-G', '16M'); adb('install', '-r', '-g', APK, t=240)
     sh('settings put global hide_error_dialogs 0'); regle(); adb('logcat', '-c')
 def pret(wait=75):
     ok = attend(r'espèces ·|species ·', wait); log('catalogue prêt' if ok else 'CATALOGUE PAS PRÊT'); return ok

@@ -1,26 +1,42 @@
 [
 {
-"quoi": "soleil",
-"conf": "courant-clair"
+"quoi": "anciens",
+"conf": "sansfr-1"
 },
 {
-"quoi": "carte",
-"conf": "courant-clair"
+"quoi": "anciens",
+"conf": "sansfr-2"
 },
 {
-"quoi": "carte",
-"conf": "petit-sombre-1.3"
+"quoi": "anciens",
+"conf": "sansfr-3"
 },
 {
-"quoi": "filtres",
-"conf": "courant-clair"
+"quoi": "anciens",
+"conf": "sansfr-4"
 },
 {
-"quoi": "filtres",
-"conf": "petit-sombre-1.3"
+"quoi": "anciens",
+"conf": "sansfr-5"
 },
 {
-"quoi": "soleil",
-"conf": "petit-clair"
+"quoi": "anciens",
+"conf": "anglais-1"
+},
+{
+"quoi": "anciens",
+"conf": "anglais-2"
+},
+{
+"quoi": "anciens",
+"conf": "anglais-3"
+},
+{
+"quoi": "anciens",
+"conf": "sansfr-anglais-1"
+},
+{
+"quoi": "anciens",
+"conf": "sansfr-anglais-2"
 }
 ]

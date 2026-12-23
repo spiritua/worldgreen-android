@@ -23,9 +23,16 @@ jobs:
           sed -i 's/abiFilters += listOf("arm64-v8a", "armeabi-v7a")/abiFilters += listOf("x86_64")/' app/build.gradle.kts
           yes | $(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1) --licenses > /dev/null || true
           chmod +x gradlew
-          for i in 1 2 3; do ./gradlew assembleRelease testDebugUnitTest && exit 0; sleep 45; done; exit 1
+          for i in 1 2 3; do ./gradlew assembleRelease testDebugUnitTest && break; sleep 45; [ $i = 3 ] && exit 1; done
+          mkdir -p sortie; cp app/build/outputs/apk/release/*.apk sortie/avec-release.apk
+          if grep -q sansfr essai/plan.json; then
+            python3 - <<'PY'
+          s=open('app/build.gradle.kts').read(); i=s.index('/**\n * Copie les textes français'); j=s.index('ksp {\n    arg'); open('app/build.gradle.kts','w').write(s[:i]+s[j:])
+          PY
+            ./gradlew assembleRelease; cp app/build/outputs/apk/release/*.apk sortie/sansfr-release.apk
+          fi
       - uses: actions/upload-artifact@v4
-        with: { name: apk-essai, path: app/build/outputs/apk/release/*.apk, retention-days: 3 }
+        with: { name: apk-essai, path: sortie/*.apk, retention-days: 3 }
   essai:
     needs: build
     runs-on: ubuntu-latest

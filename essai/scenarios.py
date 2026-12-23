@@ -33,7 +33,7 @@ def demarrage():
 
 def anciens():
     """Conditions exactes du run où l'appli avait disparu : dialogues d'erreur cachés, premier lancement juste après le démarrage de l'émulateur."""
-    adb('logcat', '-G', '16M'); adb('install', '-g', glob.glob('**/*release*.apk', recursive=True)[0], t=240); sh(f'cmd locale set-app-locales {P} --locales fr')
+    adb('logcat', '-G', '16M'); adb('install', '-g', lib.APK, t=240); 'anglais' in CONF or sh(f'cmd locale set-app-locales {P} --locales fr')
     sh('settings put global hide_error_dialogs 1'); adb('logcat', '-c'); sh(f'am start -n {P}/.MainActivity')
     for i in range(12): time.sleep(5); log(5*(i+1), 's devant', devant(), 'pid', pid(), sh('cat /proc/loadavg').strip())
     shot('apres-60s'); log(say('langue affichée')[:200]); incidents('premier')
