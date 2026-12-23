@@ -4,22 +4,6 @@
 "conf": "courant-clair"
 },
 {
-"quoi": "vitesse",
-"conf": "courant-clair-avant"
-},
-{
-"quoi": "places",
-"conf": "courant-clair"
-},
-{
-"quoi": "places",
-"conf": "petit-sombre-1.3"
-},
-{
-"quoi": "places",
-"conf": "petit-clair"
-},
-{
 "quoi": "tablette",
 "conf": "tablette-clair"
 }

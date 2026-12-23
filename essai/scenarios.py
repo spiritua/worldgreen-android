@@ -60,7 +60,7 @@ def tablette():
     depart(); shot('plantes'); a = lib.W, lib.H; on = (('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile'), ('accueil', 'tab_home'))
     tap(K('home_tab_foods')); time.sleep(4); shot('aliments'); tap(K('home_tab_plants')); time.sleep(2)
     for nom, k in on: onglet(k); time.sleep(4); shot(nom)
-    tourne(1); lib.W, lib.H = a[1], a[0]; shot('paysage-accueil')
+    time.sleep(15); shot('accueil-15s'); tourne(1); lib.W, lib.H = a[1], a[0]; time.sleep(15); shot('paysage-accueil')
     tap(K('home_tab_foods')); time.sleep(4); shot('paysage-aliments'); tap(K('home_tab_plants')); time.sleep(2)
     for nom, k in on: onglet(k); time.sleep(4); shot('paysage-' + nom)
     if ouvre('mangifera indica', 'Mangifera indica'): time.sleep(3); shot('paysage-fiche'); bas(); shot('paysage-fiche-bas')
