@@ -1,0 +1,23 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 13 s
+LOCALES null
+
+== téléphone fr,en 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Fiches complètes | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365 813 espèces · 10 fiches complètes | Fiches complètes | Bitter kola (petit cola) | Iboga | Rechercher — glissez pour déplacer la loupe | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== carte fr,en 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Choisissez une plante | La carte montre d’où elle vient, où elle a été introduite et où elle a été observée. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+ÉCRAN 1080 2400 Physical density: 420 langue en-US
+== français choisi dans l’appli 
+    Profil | Basculer le mode sombre | Ajoutez une fiche aux favoris (icône signet) pour la retrouver vite. | Badges | Première pousse | Voir une 1re plante | Herboriste | Voir 5 plantes | Explorateur | Ouvrir la carte | Prudent | Lire une fiche sécurité | Gardien | 1 fiche en favori | Botaniste | Signaler une plante | Réglages | Mode sombre | Langue | English | Français | Intensité des animations | Douce | Extrême | Signature | Appli gratuite · toutes les fiches sont consultables sans réseau. Le contenu des fiches est rédigé en français. | WorldGreen — 10 fiches chargées | Accueil | Identifier | Carte | Profil
+== accueil, français choisi 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Fiches complètes | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365 813 espèces · 10 fiches complètes | Fiches complètes | Bitter kola (petit cola) | Iboga | Rechercher — glissez pour déplacer la loupe | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | You've loaded a test ad from AdMob. Way to go! developers.google.com/ admob | You've loaded a test ad from AdMob. | 
+ | Way to go! developers.google.com/ | 
+ | admob | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== RELANCE avec français choisi 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Fiches complètes | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365 813 espèces · 10 fiches complètes | Fiches complètes | Bitter kola (petit cola) | Iboga | Rechercher — glissez pour déplacer la loupe | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+INCIDENTS fin : 3
+   12-23 04:35:43.731  9236  9236 I Choreographer: Skipped 165 frames!  The application may be doing too much work on its main thread.
+   12-23 04:37:13.243  9043  9057 I ActivityManager: Killing 12481:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 13091
+   12-23 04:37:13.243  9043  9057 I am_kill : [0,12481,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 13091]
+ÉTAPES MANQUÉES : 0 · appli vivante : True
