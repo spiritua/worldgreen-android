@@ -1,0 +1,1 @@
+NE PAS PUBLIER. Photos CC0, CC BY et CC BY-SA seulement, mais surtout venues d'iNaturalist, dont les conditions (article 7) interdisent d'entrainer une IA a des fins commerciales. A remplacer avant le Play Store par un modele appris sans photo iNaturalist.
