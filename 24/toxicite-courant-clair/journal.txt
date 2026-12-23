@@ -1,0 +1,48 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 17 s
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE manihot esculenta Manihot esculenta
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'YouTube', 'Paramètres', 'Photos', 'Gmail', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE persea americana Persea americana
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE blighia sapida Blighia sapida
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE lactuca sativa Lactuca sativa
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE conium maculatum Conium maculatum
+INTROUVABLE : ^(Identifier|Identify)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Fruit\ ou\ légume|Fruit\ or\ veg)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Choisir\ dans\ la\ galerie|Pick\ from\ gallery)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+ALERTE mangue []
+ALERTE mangue ouverte []
+ALERTE aliment []
+ALERTE aliment 2 []
+INCIDENTS fin : 10
+   12-23 13:32:22.063  7216  7216 I Choreographer: Skipped 150 frames!  The application may be doing too much work on its main thread.
+   12-23 13:33:10.965  4421  4421 I Choreographer: Skipped 196 frames!  The application may be doing too much work on its main thread.
+   12-23 13:33:13.688  3448  8638 I am_anr  : [0,7216,com.worldgreen.app,552123972,Input dispatching timed out (2f67525 com.worldgreen.app/com.worldgreen.app.MainActivity (server) is not responding. Waited 5007ms for KeyEvent(deviceId=-1, eventTime=151295000000, 
+   12-23 13:33:14.186  7216  7216 I Choreographer: Skipped 272 frames!  The application may be doing too much work on its main thread.
+   12-23 13:33:19.181  3448  8638 E ActivityManager: ANR in com.worldgreen.app (com.worldgreen.app/.MainActivity)
+   12-23 13:33:21.708  3448  3466 I Choreographer: Skipped 122 frames!  The application may be doing too much work on its main thread.
+   12-23 13:33:22.934  3448  3466 W ActivityTaskManager:   Force finishing activity com.worldgreen.app/.MainActivity
+   12-23 13:33:23.024  3448  3466 I ActivityManager: Killing 7216:com.worldgreen.app/u0a192 (adj 0): user request after error
+   12-23 13:33:23.028  3448  3466 I am_kill : [0,7216,com.worldgreen.app,0,user request after error]
+   12-23 13:33:23.244  3448  4166 I am_proc_died: [0,7216,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 12 · appli vivante : False
