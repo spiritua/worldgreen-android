@@ -100,24 +100,22 @@ def s_wikis():
 
 
 def s_openverse():
-    """Accès anonyme : 20 résultats par page, 200 requêtes par jour ; on reste à 170."""
-    left = [170]; X = []
-    for sp, (syn, com) in SP.items(): X += [(sp, n) for n in [sp] + syn + com]
-    for p, (_, terms) in PROD.items(): X += [(p, t) for t in terms]
-    seen = set()
+    """Flickr sous licence CC, par l'API publique d'Openverse. Limite anonyme : 20 par minute, 200 par jour ; on reste à 45 requêtes, espacées de 7 s.
+    Un 429 avec une attente de plus de 15 minutes arrête tout (jamais de contournement)."""
+    X = [("Garcinia kola", "bitter kola")] + [(sp, sp) for sp in list(SP)[1:]] + [("Pachylobus edulis", "Dacryodes edulis"), ("Prunus africana", "Pygeum africanum"), ("Milicia excelsa", "Chlorophora excelsa"), ("ndole", "Vernonia amygdalina")]
+    X += [("okok", "okok"), ("okok", "okazi"), ("njansang", "njansang"), ("njansang", "akpi"), ("mangue-sauvage", "ogbono"), ("kola", "kola nuts"), ("kola", "noix de kola"), ("safou", "safou"), ("safou", "african pear"), ("ndole", "bitterleaf"), ("manioc", "cassava roots"), ("manioc", "cassava tubers"), ("manioc", "manioc"), ("taro", "taro root"), ("taro", "cocoyam"), ("taro", "macabo"), ("igname", "yam tubers"), ("igname", "igname"), ("banane-plantain", "plantains"), ("Prunus africana", "red stinkwood"), ("Aframomum melegueta", "grains of paradise"), ("Combretum micranthum", "kinkeliba"), ("Tabernanthe iboga", "iboga"), ("navet", "turnips"), ("gombo", "okra pods")]
     for key, t in X:
-        if t.lower() in seen: continue
-        seen.add(t.lower())
-        for pg in range(1, 5):
-            if time.time() - T0 > 3600: print("arrêt au temps", key, t, dict(err)); return
-            if left[0] <= 0: print("quota atteint avant", key, t); return
-            left[0] -= 1
-            d = get("https://api.openverse.org/v1/images/?" + Q(dict(q=f'"{t}"', license="by,by-sa,cc0,pdm,by-nc,by-nc-sa", excluded_source="wikimedia,inaturalist", page_size=20, page=pg)), 3.5, 1)
-            print(key, t, pg, (d or {}).get("result_count"), dict(err), round(time.time() - T0), flush=True)
-            if not d: break
-            for r in d.get("results", []):
-                add(name=key, url=r.get("url"), page=r.get("foreign_landing_url"), src="openverse/" + str(r.get("source")), id=r["id"], lic=lic_of(r["license"]), lic_brut=r.get("license_url"), by=(r.get("creator") or "?")[:80], date="", q=t, desc=(r.get("title") or "")[:200], cats=" ".join(x["name"] for x in (r.get("tags") or []))[:300], total=d.get("result_count"))
-            if pg >= (d.get("page_count") or 1) or (key in ("navet", "gombo", "banane-plantain") and pg >= 2): break
+        time.sleep(7)
+        try:
+            with urllib.request.urlopen(urllib.request.Request("https://api.openverse.org/v1/images/?" + Q(dict(q=f'"{t}"', license="by,by-sa,cc0,pdm,by-nc,by-nc-sa", source="flickr", page_size=20)), headers={"User-Agent": UA}), timeout=60) as r: d = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            w = int(e.headers.get("Retry-After") or 0); print(key, t, e.code, "attente demandée", w, flush=True)
+            if e.code == 429 and w > 900 or time.time() - T0 > 3000: print("arrêt"); return
+            time.sleep(max(w + 5, 60)); continue
+        except Exception as e: print(key, t, repr(e)[:80], flush=True); continue
+        print(key, t, d.get("result_count"), flush=True)
+        for r in d.get("results", []):
+            add(name=key, url=r.get("url"), page=r.get("foreign_landing_url"), src="flickr", id=r["id"], lic=lic_of(r["license"]), lic_brut=r.get("license_url"), by=(r.get("creator") or "?")[:80], date="", q=t, desc=(r.get("title") or "")[:200], cats=" ".join(x["name"] for x in (r.get("tags") or []))[:300], total=d.get("result_count"))
 
 
 def s_gbif():
