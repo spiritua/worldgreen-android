@@ -63,22 +63,16 @@ class NudgeTarget internal constructor(weight: Float) {
 @Stable
 class ScrollNudgeHost {
     internal val targets = mutableStateListOf<NudgeTarget>()
-    internal val avoid = mutableStateMapOf<String, Rect>()
     internal val suppressed = mutableStateMapOf<String, Boolean>()
     var rootSize by mutableStateOf(IntSize.Zero)
         internal set
-
-    /** Zone à éviter (ex. la loupe flottante), en coordonnées racine ; null pour la retirer. */
-    fun setAvoid(key: String, rect: Rect?) {
-        if (rect == null) avoid.remove(key) else if (avoid[key] != rect) avoid[key] = rect
-    }
 
     /** Masque le bouton tant qu'un élément le demande (ex. barre de recherche ouverte). */
     fun setSuppressed(key: String, on: Boolean) {
         if (on) suppressed[key] = true else suppressed.remove(key)
     }
 
-    fun clear(key: String) { avoid.remove(key); suppressed.remove(key) }
+    fun clear(key: String) { suppressed.remove(key) }
 
     val isSuppressed: Boolean get() = suppressed.isNotEmpty()
 
