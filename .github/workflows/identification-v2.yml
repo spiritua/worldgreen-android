@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [banc]
+        lot: [produits, oiflickr]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,5 +44,5 @@ jobs:
           git add -A && (git commit -qm "Lot ${{ matrix.lot }}" && git push -q origin HEAD:camera-ml-v2-${{ matrix.lot }} || echo "rien de nouveau")
       - name: Vecteurs
         if: matrix.lot != 'compte'
-        run: python -u scripts/identification/v2.py vecteurs ${{ matrix.lot }} 130
+        run: python -u scripts/identification/v2.py vecteurs ${{ matrix.lot }} 55
       - *garder
