@@ -1,0 +1,71 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 16 s
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== PAGE profil 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens | Agenda | Appareil photo | Contacts | Drive | Fichiers | Google | Horloge | Maps | Paramètres | TMoble | Paramètres | Rech. applis, Web, etc. | YT Music
+== mes observations 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | YT Music | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INTROUVABLE en défilant : ^English$
+== anglais 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | YT Music | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+== accueil anglais 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | YT Music | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+== aliments anglais 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | YT Music | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INTROUVABLE : ^(Plantes|Plants)$ 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+== carte anglais 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | YT Music | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INTROUVABLE : ^(Identifier|Identify)$ 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+INTROUVABLE en défilant : ^Français$
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+== RECHERCHE moringa (0) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Accueil|Home)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:14', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== paysage accueil 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Gérer | 04:14 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+INTROUVABLE : ^(Identifier|Identify)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:14', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== paysage identifier 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Gérer | 04:14 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:15', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal\xa0: bon', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== paysage carte 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Gérer | 04:15 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal : bon | Batterie en charge : 100 %. | 100 %
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:15', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== paysage profil 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Gérer | 04:16 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+INTROUVABLE : ^(Accueil|Home)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:16', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:16', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Gérer', '04:17', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal\xa0: bon', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+FICHE INTROUVABLE mangifera indica Mangifera indica
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+retour depuis Profil → ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone']
+retour depuis Accueil : appli devant = False
+INCIDENTS fin : 8
+   12-23 04:06:47.658  7142  7142 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-23 04:06:48.788  4256  4256 I Choreographer: Skipped 308 frames!  The application may be doing too much work on its main thread.
+   12-23 04:06:49.516  7142  7142 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 04:06:50.729  4256  4256 I Choreographer: Skipped 115 frames!  The application may be doing too much work on its main thread.
+   12-23 04:06:52.563  7142  7142 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-23 04:07:19.716  3556  5369 I ActivityManager: Killing 7142:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 04:07:19.716  3556  5369 I am_kill : [0,7142,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 04:07:19.753  3556  3996 I am_proc_died: [0,7142,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 17 · appli vivante : True
