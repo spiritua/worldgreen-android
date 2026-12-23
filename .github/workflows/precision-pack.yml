@@ -1,0 +1,31 @@
+name: Mode précision (assemblage et mesure du pack)
+on:
+  push:
+    branches: [precision]
+    paths: ['scripts/identification/precision/pack.trigger']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q numpy pillow scipy scikit-learn; U="https://github.com/${{ github.repository }}"; mkdir -p /tmp/r /tmp/fia /tmp/out /tmp/w
+          git clone -q --depth 1 -b precision-vec "$U" /tmp/vec; git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/r/mo; mkdir -p /tmp/r/prof; git clone -q --depth 1 -b camera-ml-prof "$U" /tmp/p; cp /tmp/p/textes.* /tmp/r/prof/
+          git clone -q -b camera-ml-fiable "$U" /tmp/f; cd /tmp/f; for c in $(git log --format=%h); do for f in $(git ls-tree --name-only $c | grep '^fv_'); do [ -f /tmp/fia/$f ] || git show $c:$f > /tmp/fia/$f; done; done
+          cp /tmp/vec/tete_reglee.bin /tmp/out/tete.bin
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'noms-a-*', path: /tmp/noms, run-id: '51307700242', github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Assembler ou mesurer
+        env: { WG_ID_ASSETS: '${{ github.workspace }}/app/src/main/assets/identification', WG_P: /tmp/out, WG_VEC: /tmp/vec, WG_NOMS: /tmp/noms, WG_FIA: /tmp/fia, WG_R: /tmp/r, WG_GRILLE: /tmp/vec/grille.npy, WG_ML_DIR: /tmp/w, PYTHONPATH: scripts/identification }
+        run: |
+          read MODE A B RUN < scripts/identification/precision/pack.trigger
+          if [ $MODE = final ]; then GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh run download $RUN -n pack -D /tmp/out --clobber || exit 1; fi
+          python -u scripts/identification/precision/noms_bin.py $MODE $A $B; sha256sum /tmp/out/noms.bin /tmp/out/tete2.bin; stat -c '%n %s' /tmp/out/noms.bin /tmp/out/tete2.bin
+      - uses: actions/upload-artifact@v4
+        with: { name: pack, path: /tmp/out, retention-days: 30, compression-level: 0 }

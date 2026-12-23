@@ -1,4 +1,5 @@
 # Pack du mode précision : nom, octets, SHA-256, adresse (scripts/identification/precision/README.md)
 version	1
 tour.tflite	308346432	74e923def36d1d53d9f1514df0b8844d4dcaa04834cd158df3e3edcb0f680758	https://github.com/spiritua/worldgreen-android/releases/download/precision-1/tour.tflite
+noms.bin	1	0000000000000000000000000000000000000000000000000000000000000000	https://github.com/spiritua/worldgreen-android/releases/download/precision-1/noms.bin
 tete.bin	1	0000000000000000000000000000000000000000000000000000000000000000	https://github.com/spiritua/worldgreen-android/releases/download/precision-1/tete.bin
