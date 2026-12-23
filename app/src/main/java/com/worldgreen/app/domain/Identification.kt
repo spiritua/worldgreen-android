@@ -46,6 +46,15 @@ object IdRules {
         else -> Certainty.UNCERTAIN
     }
 
+    /**
+     * Ancienne règle à un seul seuil, gardée pour le mode précision en cours d'intégration (branche precision). Le modèle embarqué
+     * passe par [AnswerLevels] ; un autre modèle y passera avec ses propres seuils.
+     */
+    const val LIKELY = 0.98f
+    const val NEVER_LIKELY = 2f
+    fun certainty(best: Float?, second: Float?, fragile: Boolean = false, likely: Float = LIKELY): Certainty =
+        if (best != null && !fragile && best >= likely && best - (second ?: 0f) >= .25f) Certainty.LIKELY else unsure(best)
+
     /** Nombre de candidats à garder ([scores] décroissants). */
     fun listLength(scores: List<Float>): Int {
         var before = 0f; var n = 0
