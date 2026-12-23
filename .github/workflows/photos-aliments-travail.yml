@@ -1,0 +1,20 @@
+name: Vignettes de contrôle des aliments
+on:
+  push:
+    branches: [photos-aliments-travail]
+    paths: ['travail/demande.tsv']
+permissions:
+  contents: write
+jobs:
+  vignettes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 travail/photos.py /tmp/res
+      - run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git config --global user.name github-actions; git config --global user.email github-actions@users.noreply.github.com
+          git clone -q --depth 1 -b photos-aliments-vues "$U" /tmp/o || { git init -q -b photos-aliments-vues /tmp/o; git -C /tmp/o remote add origin "$U"; }
+          mkdir -p /tmp/o/${{ github.run_number }}; cp -r /tmp/res/. /tmp/o/${{ github.run_number }}/
+          cd /tmp/o; git add -A; git commit -qm "Vignettes ${{ github.run_number }} (Wikimedia Commons, attributions jointes)"; git push -q origin photos-aliments-vues
