@@ -89,7 +89,10 @@ X = np.concatenate([S(Fp[a]), S(Fo[b_]), S(Fr[c]), S(X4[d].reshape(-1, 960))]); 
 print(KIND, "| espèces Iris", len({x for x in acc if x}), "v1", len(v1), "v2", len(rare), "peu sûres", len(few), "| photos", len(a), len(b_), len(c), len(d), flush=True)
 P = [np.zeros((960, K), np.float32), np.full(K, -3, np.float32)]; P[0][:, :NO] = (W0 * sd).T; P[1][:NO] = b0 + W0 @ mu
 P[1][:NO] -= float(np.median((S(Fo[b_[:4000]]) @ P[0][:, :NO] + P[1][:NO]).max(1)))
-cn = np.bincount(y, minlength=K).astype(np.float32); wj, bj = adam(X, y, (1 / np.maximum(cn, 1) ** CW)[y], P, EPOCHS, LR, NOISE); del X
+cn = np.bincount(y, minlength=K).astype(np.float32); done = os.path.join(OUT, "tete_plantes.npz")   # déjà apprise avec ces réglages : reprise
+if os.path.exists(done): z = np.load(done, allow_pickle=True); assert list(z["new"]) == new and int(z["n"]) == len(X); wj, bj = z["w"], z["b"]
+else: wj, bj = adam(X, y, (1 / np.maximum(cn, 1) ** CW)[y], P, EPOCHS, LR, NOISE); np.savez(done, w=wj, b=bj, new=np.array(new), n=len(X))
+del X
 
 # ------------------------------------------------ fruits et légumes
 from produce_filter import BAD, FEW
