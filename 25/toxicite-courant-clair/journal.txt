@@ -1,0 +1,24 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 17 s
+ALERTE manihot esculenta ['Attention : aliment à risque', 'Racine bien préparée et cuite : aliment courant.']
+ALERTE manihot esculenta 2 ['Attention : aliment à risque', 'Racine bien préparée et cuite : aliment courant.']
+ALERTE persea americana ['Parties à éviter', 'Chair mûre : aliment courant.']
+ALERTE persea americana 2 ['Parties à éviter', 'Chair mûre : aliment courant.']
+ALERTE blighia sapida ['Attention : aliment à risque', "Arille mûr d'un fruit ouvert tout seul sur l'arbre : aliment courant."]
+ALERTE blighia sapida 2 ['Attention : aliment à risque', "Arille mûr d'un fruit ouvert tout seul sur l'arbre : aliment courant."]
+ALERTE lactuca sativa ['Signal de toxicité']
+ALERTE lactuca sativa 2 ['Signal de toxicité']
+ALERTE conium maculatum []
+ALERTE conium maculatum 2 []
+ALERTE mangue ['Parties à éviter', 'Chair mûre : aliment courant.', 'Chair : aliment courant.', 'Chair : aliment courant.', 'Chair mûre : aliment courant.']
+ALERTE mangue ouverte ['Parties à éviter', 'Chair mûre : aliment courant.', 'Chair : aliment courant.', 'Chair : aliment courant.', 'Chair mûre : aliment courant.']
+ALERTE aliment ['Parties à éviter', 'Chair mûre : aliment courant.']
+ALERTE aliment 2 ['Parties à éviter', 'Chair mûre : aliment courant.']
+INCIDENTS fin : 5
+   12-23 13:53:21.889  6420  6420 I Choreographer: Skipped 166 frames!  The application may be doing too much work on its main thread.
+   12-23 13:53:26.439  6420  6420 I Choreographer: Skipped 142 frames!  The application may be doing too much work on its main thread.
+   12-23 13:53:28.628  6420  6420 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 13:54:10.489  3529  3529 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+   12-23 13:59:28.098  9695  9695 I Choreographer: Skipped 239 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
