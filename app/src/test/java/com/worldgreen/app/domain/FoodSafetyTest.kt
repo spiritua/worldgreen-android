@@ -42,9 +42,23 @@ class FoodSafetyTest {
     }
 
     @Test fun `plante alimentaire sans partie connue garde l'alerte generale`() {
-        assertFalse(rules.getValue("Lactuca sativa").known)
-        assertEquals(ToxLevel.REPORTED, level("Lactuca sativa", "Narcotic", "Poison"))
+        assertFalse(rules.getValue("Cocos nucifera").known)
+        assertEquals(ToxLevel.REPORTED, level("Cocos nucifera", "Intoxicant"))
         assertEquals(ToxLevel.SEVERE, level("Crocus sativus", "Fatality"))
+    }
+
+    @Test fun `aliment courant sans alerte en tete, sauf signal grave`() {
+        assertEquals(ToxLevel.NONE, level("Vigna unguiculata", "Cyanogenetic"))
+        assertEquals(ToxLevel.NONE, level("Zingiber officinale", "Poison"))
+        assertNotNull(rules.getValue("Vigna unguiculata").eaten)
+        assertNotNull(rules.getValue("Arachis hypogaea").allergy)
+        assertEquals(ToxLevel.SEVERE, level("Musa × paradisiaca", "Intoxicant", "Poison (arrow)"))
+        assertEquals(ToxLevel.SEVERE, level("Citrus × aurantium", "Fatality", "Narcotic"))
+    }
+
+    @Test fun `ignames sauvages, foie pour bulbifera, paralysie pour dumetorum et hispida`() {
+        assertTrue(rules.getValue("Dioscorea bulbifera").risk!!.fr.let { it.contains("foie") && !it.contains("paralysie") })
+        for (sp in listOf("Dioscorea dumetorum", "Dioscorea hispida")) assertTrue(sp, rules.getValue(sp).risk!!.fr.contains("dioscorine"))
     }
 
     @Test fun `un signal grave n'est jamais abaisse`() {
@@ -60,7 +74,7 @@ class FoodSafetyTest {
         for ((sp, r) in rules) {
             val texts = listOfNotNull(r.eaten, r.risk, r.allergy, r.animals)
             if (texts.isNotEmpty()) assertTrue(sp, r.sources.isNotEmpty() && r.sources.all { it.url.startsWith("https://") })
-            assertTrue(sp, r.level in setOf("fort", "partie", "general") && r.known == (r.level != "general"))
+            assertTrue(sp, r.level in setOf("fort", "partie", "courant", "general") && r.known == (r.level in setOf("fort", "partie")))
             for (t in texts) {
                 assertTrue(sp, t.fr.isNotBlank() && t.en.isNotBlank())
                 assertFalse(sp, t.fr.contains("sans danger", true) || t.en.contains("is safe", true))

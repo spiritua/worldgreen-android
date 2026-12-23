@@ -511,6 +511,9 @@ private fun PlantResults(
                     if (hit.id in ui.toxic && rules[hit.name]?.known == true && rules[hit.name]?.strong == false) Pill(
                         stringResource(R.string.sfty_title_parts), com.worldgreen.app.ui.theme.WgTheme.colors.warnBg, com.worldgreen.app.ui.theme.WgTheme.colors.warnFg,
                         Modifier.padding(start = 8.dp, top = 4.dp), icon = WgIcons.Warn, small = true,
+                    ) else if (hit.id in ui.toxic && rules[hit.name]?.common == true) Pill(
+                        stringResource(R.string.sfty_pill_unknown), MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurfaceVariant,
+                        Modifier.padding(start = 8.dp, top = 4.dp), small = true,
                     ) else if (hit.id in ui.toxic) Pill(
                         stringResource(R.string.flt_toxicity), MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer,
                         Modifier.padding(start = 8.dp, top = 4.dp), icon = WgIcons.Warn, small = true,
