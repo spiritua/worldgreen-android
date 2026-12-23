@@ -16,3 +16,6 @@ Paysage inutilisable (Identifier, Carte) ; bouton de défilement qui recouvre du
 ## Alerte (run 4) : NE PAS LIVRER dabc19f (langue) avant comparaison
 Téléphone en anglais + français imposé à l'appli : fermeture native dans WebView 113 au 1er lancement, 5 fois sur 5 avec la correction, 0 sur 1 avant. Run 6 = comparaison avec / sans (`sansfr`).
 FontsProvider : encore 2 cas après retrait d'EmojiCompat ; la bannière (WebView) y a sans doute recours aussi. Déclencheur : redémarrage des services Google Play.
+
+## Livré sur main (d899acc) : retour, ride, affichage, accueil. Vus et bons aux runs 2, 3 et 5 : accueil, recherches, filtres (fer/sucres/frais, Afrique centrale), doubles retours.
+## En attente de vérification : identifier (d796154), petit écran (f04ebef), GPS, langue (comparaison run 6). FontsProvider : ne pas livrer f73ec97 (gain non prouvé).
