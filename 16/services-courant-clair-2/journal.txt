@@ -1,0 +1,121 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+SERVICES 6 s vivante lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s FERMÉE lien
+SERVICES 6 s vivante lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s vivante lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s vivante lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s vivante lien
+SERVICES 6 s vivante lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s FERMÉE lien
+SERVICES 6 s vivante lien
+SERVICES 12 s vivante lien
+SERVICES 18 s vivante lien
+SERVICES 25 s vivante lien
+SERVICES 45 s FERMÉE lien
+BILAN {6: '0/6', 12: '0/6', 18: '0/6', 25: '0/6', 45: '3/6'}
+INCIDENTS services : 605
+   12-23 08:58:31.855  7381  7381 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:34.744  7381  7381 I Choreographer: Skipped 151 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:36.392  3781  3781 I Choreographer: Skipped 224 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:40.754  7381  7381 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:43.125  7381  7381 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:46.176  7381  7381 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:48.422  7381  7381 I Choreographer: Skipped 133 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:50.606  7381  7381 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:52.726  7381  7381 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:55.170  7381  7381 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:57.194  7381  7381 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:59.466  7381  7381 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:01.338  7381  7381 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:03.595  7381  7381 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:03.615  3781  3781 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:05.910  7381  7381 I Choreographer: Skipped 136 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:08.573  7381  7381 I Choreographer: Skipped 158 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:10.606  7381  7381 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:13.071  7381  7381 I Choreographer: Skipped 146 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:14.823  3781  3781 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:14.855  7381  7381 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:17.082  7381  7381 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:19.397  7381  7381 I Choreographer: Skipped 137 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:21.724  7381  7381 I Choreographer: Skipped 137 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:31.810  3593  5040 I ActivityManager: Killing 7381:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8223
+   12-23 08:59:31.810  3593  5040 I am_kill : [0,7381,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8223]
+   12-23 08:59:38.892  3781  3781 I Choreographer: Skipped 130 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:38.911  8373  8373 I Choreographer: Skipped 122 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:38.915  3781  3847 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:40.581  3781  3781 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:42.353  8373  8373 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:44.887  8373  8373 I Choreographer: Skipped 150 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:46.868  8373  8373 I Choreographer: Skipped 116 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:49.921  8373  8373 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:49.969  3781  3781 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:51.889  8373  8373 I Choreographer: Skipped 115 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:54.132  3593  5902 I ActivityManager: Killing 8373:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8812
+   12-23 08:59:54.132  3593  5902 I am_kill : [0,8373,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8812]
+   12-23 08:59:59.615  8839  8839 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:02.147  3781  3781 I Choreographer: Skipped 147 frames!  The application may be doing too much work on its main thread.
+12-23 09:02:36.748  3593  3654 I ActivityManager: Killing 10167:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:02:36.748  3593  3654 I am_kill : [0,10167,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:14:35.743  3593  4092 I ActivityManager: Killing 15728:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:14:35.743  3593  4092 I am_kill : [0,15728,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-23 09:17:43.266  3593  3656 I ActivityManager: Killing 17086:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-23 09:17:43.266  3593  3656 I am_kill : [0,17086,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+INCIDENTS fin : 605
+   12-23 08:58:31.855  7381  7381 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:34.744  7381  7381 I Choreographer: Skipped 151 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:36.392  3781  3781 I Choreographer: Skipped 224 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:40.754  7381  7381 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:43.125  7381  7381 I Choreographer: Skipped 141 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:46.176  7381  7381 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:48.422  7381  7381 I Choreographer: Skipped 133 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:50.606  7381  7381 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:52.726  7381  7381 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:55.170  7381  7381 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:57.194  7381  7381 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:59.466  7381  7381 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:01.338  7381  7381 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:03.595  7381  7381 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:03.615  3781  3781 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:05.910  7381  7381 I Choreographer: Skipped 136 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:08.573  7381  7381 I Choreographer: Skipped 158 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:10.606  7381  7381 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:13.071  7381  7381 I Choreographer: Skipped 146 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:14.823  3781  3781 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:14.855  7381  7381 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:17.082  7381  7381 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:19.397  7381  7381 I Choreographer: Skipped 137 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:21.724  7381  7381 I Choreographer: Skipped 137 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:31.810  3593  5040 I ActivityManager: Killing 7381:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8223
+   12-23 08:59:31.810  3593  5040 I am_kill : [0,7381,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8223]
+   12-23 08:59:38.892  3781  3781 I Choreographer: Skipped 130 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:38.911  8373  8373 I Choreographer: Skipped 122 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:38.915  3781  3847 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:40.581  3781  3781 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:42.353  8373  8373 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:44.887  8373  8373 I Choreographer: Skipped 150 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:46.868  8373  8373 I Choreographer: Skipped 116 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:49.921  8373  8373 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:49.969  3781  3781 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:51.889  8373  8373 I Choreographer: Skipped 115 frames!  The application may be doing too much work on its main thread.
+   12-23 08:59:54.132  3593  5902 I ActivityManager: Killing 8373:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8812
+   12-23 08:59:54.132  3593  5902 I am_kill : [0,8373,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8812]
+   12-23 08:59:59.615  8839  8839 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:02.147  3781  3781 I Choreographer: Skipped 147 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : False
