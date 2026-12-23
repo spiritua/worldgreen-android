@@ -1,0 +1,45 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 37 s
+PLACE plantes-0 pas de bouton
+PLACE plantes-1 pas de bouton
+PLACE plantes-2 pas de bouton
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Réduire', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Développer', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Développer', 'Gérer', '09:29', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+PLACE aliments-0 pas de bouton
+PLACE aliments-1 pas de bouton
+INTROUVABLE : ^(Plantes|Plants)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '09:30', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal\xa0: bon', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '09:30', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '09:30', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+FICHE INTROUVABLE mangifera indica Mangifera indica
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Agenda', 'Appareil photo', 'Chrome', 'Contacts', 'Drive', 'Fichiers', 'Gmail', 'Google', 'Horloge', 'Maps', 'Messages', 'Paramètres', 'Photos', 'Téléphone', 'TMoble', 'WorldGreen', 'YouTube', 'YT Music', 'YouTube', 'Paramètres', 'Photos', 'Gmail', 'Rechercher', 'Appli\xa0Google', 'Rech. applis, Web, etc.', 'Recherche vocale', 'Google\xa0Lens', 'Accueil']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE moringa oleifera Moringa oleifera
+INTROUVABLE : ^Filtres 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+PLACE filtres-0 pas de bouton
+PLACE filtres-1 pas de bouton
+carte : introuvable zzz ['Carte', 'Basculer le mode sombre', 'Retour', 'zzz', 'Effacer', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Autres aliments', 'Aucune plante ne correspond.', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+PLACE recherche-carte entier (870, 919, 1049, 1098) libre
+BOUTON (959, 861)
+sorti (959, 1113)
+rentré (959, 1113)
+INCIDENTS fin : 12
+   12-23 09:27:42.836  7338  7338 I Choreographer: Skipped 147 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:44.730  7338  7338 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:49.466  7338  7338 I Choreographer: Skipped 148 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:51.154  7338  7338 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:38.411  3735  5826 I ActivityManager: Killing 7338:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 09:28:38.411  3735  5826 I am_kill : [0,7338,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 09:28:38.524  3735  4929 I am_proc_died: [0,7338,com.worldgreen.app,0,2]
+   12-23 09:33:34.559 10914 10914 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:33:37.375 10914 10914 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:34:31.096  3735  6248 I ActivityManager: Killing 10914:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11278
+   12-23 09:34:31.096  3735  6248 I am_kill : [0,10914,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11278]
+   12-23 09:34:39.258 11288 11288 I Choreographer: Skipped 132 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 7 · appli vivante : True
