@@ -1,0 +1,26 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 15 s
+ALERTE manihot esculenta []
+ALERTE manihot esculenta 2 []
+ALERTE persea americana []
+ALERTE persea americana 2 []
+ALERTE blighia sapida []
+ALERTE blighia sapida 2 []
+ALERTE lactuca sativa []
+ALERTE lactuca sativa 2 []
+ALERTE conium maculatum []
+ALERTE conium maculatum 2 []
+ALERTE mangue ['Signal de toxicité · Avocat (Poison, Mort-aux-rats, Poison de pêche, Abortif) ; Mangue (Poison (veterinary), Poison) ; Poire (Poison) ; Papaye (Abortif)', 'Signal de toxicité']
+ALERTE mangue ouverte ['Signal de toxicité', 'Poison · Mort-aux-rats · Poison de pêche · Abortif']
+ALERTE aliment []
+ALERTE aliment 2 []
+INCIDENTS fin : 6
+   12-23 13:32:29.720  3716  3716 I Choreographer: Skipped 171 frames!  The application may be doing too much work on its main thread.
+   12-23 13:32:31.991  7143  7143 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-23 13:32:35.947  7143  7143 I Choreographer: Skipped 107 frames!  The application may be doing too much work on its main thread.
+   12-23 13:32:39.931  7337  7337 E AndroidRuntime: FATAL EXCEPTION: main
+   12-23 13:33:18.084  7143  7143 I Choreographer: Skipped 116 frames!  The application may be doing too much work on its main thread.
+   12-23 13:37:58.645 10473 10473 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
