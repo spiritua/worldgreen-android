@@ -1,0 +1,53 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 19 s
+== filtres plantes 
+    Retour | Filtres | Aliments | Plantes | Nom courant, scientifique ou local | Afrique centrale | Reliées à un aliment | 365 813 plantes | Tri : Nom, de A à Z | Nom, de A à Z | Une plante sans signal de toxicité dans nos sources n'est pas pour autant sans danger. | Aa achalensis | Aa achalensis Schltr. | Orchidaceae | Aa argyrolepis | Aa argyrolepis Rchb.f. | Orchidaceae | Aa aurantiaca | Aa aurantiaca D.Trujillo | Orchidaceae | Modifier les filtres | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== filtres aliments 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Modifier les filtres | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== panneau aliments 
+    Fermer la feuille | Poignée de déplacement | Classer par nutriment | Avec plusieurs critères, chaque aliment reçoit pour chacun une note de 0 à 100 : la part des aliments de la liste qu'il devance. Le classement suit la moyenne de ces notes. | Ajouter un nutriment | Forme de l'aliment | Toutes les formes | Sans séchés, poudres ni épices | Aliments frais seulement | Les aliments séchés, les poudres et les épices arrivent souvent en tête : ils contiennent très peu d'eau. | Tout effacer | Voir 2 841 aliments
+== choix nutriment 
+    Ajouter un nutriment | Fermer | Fer, sucres, vitamine C… | Énergie et macronutriments | Énergie | Teneur publiée pour 2 424 aliments | Le plus | Le moins | Min / max | Eau | Teneur publiée pour 2 806 aliments | Le plus | Le moins | Min / max
+== fer 
+    Ajouter un nutriment | Fermer | fer | Minéraux | Fer | Teneur publiée pour 2 716 aliments | Le plus | Le moins | Min / max
+== fer choisi 
+    Fermer la feuille | Poignée de déplacement | Classer par nutriment | Avec plusieurs critères, chaque aliment reçoit pour chacun une note de 0 à 100 : la part des aliments de la liste qu'il devance. Le classement suit la moyenne de ces notes. | Ajouter un nutriment | Forme de l'aliment | Toutes les formes | Sans séchés, poudres ni épices | Aliments frais seulement | Les aliments séchés, les poudres et les épices arrivent souvent en tête : ils contiennent très peu d'eau. | Tout effacer | Voir 2 841 aliments
+== sucres 
+    Ajouter un nutriment | Fermer | sucre | Énergie et macronutriments | dont sucres | Teneur publiée pour 1 978 aliments | Le plus | Le moins | Min / max
+== fer et sucres 
+    Fermer la feuille | Poignée de déplacement | Classer par nutriment | Avec plusieurs critères, chaque aliment reçoit pour chacun une note de 0 à 100 : la part des aliments de la liste qu'il devance. Le classement suit la moyenne de ces notes. | dont sucres | Teneur publiée pour 1 978 aliments | Retirer dont sucres | Le plus | Le moins | Minimum | Maximum | Ajouter un nutriment | Tout effacer | Voir 1 978 aliments
+== frais 
+    Fermer la feuille | Poignée de déplacement | Teneur publiée pour 1 978 aliments | Le plus | Le moins | Minimum | Maximum | Ajouter un nutriment | Forme de l'aliment | Toutes les formes | Sans séchés, poudres ni épices | Aliments frais seulement | Aliments crus contenant au moins 50 % d'eau, hors épices et herbes. | Tout effacer | Voir 468 aliments
+== PAGE panneau-suite 
+    Fermer la feuille | Poignée de déplacement | Teneur publiée pour 1 978 aliments | Le plus | Le moins | Minimum | Maximum | Ajouter un nutriment | Forme de l'aliment | Toutes les formes | Sans séchés, poudres ni épices | Aliments frais seulement | Aliments crus contenant au moins 50 % d'eau, hors épices et herbes. | Tout effacer | Voir 468 aliments | Comparer | Pour 100 g | Pour 100 kcal | Par portion | Aucune portion n'est publiée pour ces aliments. | Catégorie | Fruit | Légume | Tubercule | Céréale | Légumineuse | Noix et graines | Épice | Champignon | Aliment | État | Cru | Cuit | Séché | En conserve | Surgelé | Jus | Farine, transformé | Autre préparation | Source des données | Fiches vérifiées | USDA SR Legacy | USDA Foundation | Ciqual | Index glycémique | Bas (55 ou moins) | Moyen (56 à 69) | Élevé (70 ou plus) | Connu pour 4 fiches seulement. | Allergène signalé | Arachide | Montre les fiches qui mentionnent cet allergène. Très peu de fiches portent cette information : son absence ne veut pas dire que l'aliment n'en contient pas.
+== RÉSULTAT fer+ sucres- frais 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | Retirer Le moins : Sucres | Le moins : Sucres | Retirer Aliments frais seulement | Aliments frais seulement | 468 aliments | Tri : Classement | Classement | Aliments frais seulement | Pour 100 g | 178 aliments sans donnée, non classés : dont sucres | Épinard, jeunes pousses pour salades, cru | Légume · Cru · Ciqual | 1 | dont sucres | traces | Modifier les filtres · 2 | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== IG élevé 
+    Fermer la feuille | Poignée de déplacement | USDA Foundation | Ciqual | Index glycémique | Bas (55 ou moins) | Moyen (56 à 69) | Élevé (70 ou plus) | Connu pour 4 fiches seulement. | Allergène signalé | Arachide | Montre les fiches qui mentionnent cet allergène. Très peu de fiches portent cette information : son absence ne veut pas dire que l'aliment n'en contient pas. | Tout effacer | Voir 0 aliment
+== état vide 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | Retirer Le moins : Sucres | Le moins : Sucres | Retirer Aliments frais seulement | Aliments frais seulement | 0 aliment | Tri : Classement | Classement | Aliments frais seulement | Pour 100 g | Aucun résultat | Retirez un filtre pour retrouver des résultats : | Retirer « Élevé (70 ou plus) » (468) | Modifier les filtres · 3 | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== tout effacé 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Modifier les filtres | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== panneau plantes 
+    Fermer la feuille | Poignée de déplacement | Région | Ajouter une région | Régions botaniques WGSRPD. Avec plusieurs régions, la plante pousse dans au moins l'une d'elles. | Famille | Ajouter une famille | Contient une molécule | Ajouter une molécule | Présence signalée dans Dr Duke ou LOTUS. Avec plusieurs molécules, la plante les contient toutes. | Tout effacer | Voir 365 813 plantes
+== zone 
+    Ajouter une région | Fermer | afrique centrale | Afrique centrale | Burundi, Cabinda, Cameroun, Congo, Gabon, Guinée équatoriale, RD Congo (Zaïre), Rwanda, République centrafricaine, Îles du golfe de Guinée
+== zone choisie 
+    Ajouter une région | Fermer | afrique centrale | Afrique centrale | Burundi, Cabinda, Cameroun, Congo, Gabon, Guinée équatoriale, RD Congo (Zaïre), Rwanda, République centrafricaine, Îles du golfe de Guinée
+== PAGE panneau-plantes 
+    Ajouter une région | Fermer | afrique centrale | Afrique centrale | Burundi, Cabinda, Cameroun, Congo, Gabon, Guinée équatoriale, RD Congo (Zaïre), Rwanda, République centrafricaine, Îles du golfe de Guinée | afrique ce WEntrale | Rien ne correspond à cette saisie. | afrique ce WE dentrale | afrique ce WE de dentrale | afrique ce WE de de dentrale | afrique ce WE de de de dentrale | afrique ce WE de de de de dentrale | afrique ce WE de de de de de dentrale
+== RÉSULTAT Afrique centrale 
+    Ajouter une région | Fermer | afrique ce WE de de de de de de dentrale | Rien ne correspond à cette saisie.
+MÉMOIRE filtres : TOTAL PSS 196511 Ko · Java 51516 · natif 77214 · graphique 0 · code 13236
+== retour accueil 
+    Ajouter une région | Fermer | afrique ce WE de de de de de de de dentrale | Rien ne correspond à cette saisie.
+INCIDENTS fin : 6
+   12-23 03:39:25.533  6845  6845 I Choreographer: Skipped 156 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:28.796  3470  3470 I Choreographer: Skipped 624 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:32.813  3470  3470 I Choreographer: Skipped 240 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:34.474  6845  6845 I Choreographer: Skipped 130 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:34.585  3470  3470 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 03:39:37.702  3470  3470 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
