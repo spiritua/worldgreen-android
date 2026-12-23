@@ -79,6 +79,126 @@
     "page 403"
    ],
    "images": 0
+  },
+  "https://www.cifor-icraf.org/knowledge/photo/35890823785/": {
+   "espece": "Gnetum africanum",
+   "date": "2026-12-23",
+   "refus": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "images": 0
+  },
+  "https://www.cifor-icraf.org/knowledge/photo/35051595784/": {
+   "espece": "okok",
+   "date": "2026-12-23",
+   "refus": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "images": 0
+  },
+  "https://www.cifor-icraf.org/knowledge/photo/35503205310/": {
+   "espece": "Gnetum africanum",
+   "date": "2026-12-23",
+   "refus": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "images": 0
+  },
+  "https://annualreport2012.cifor.org/articles/boosting-livelihoods-and-conservation-through-okok-domestication-in-cameroon/index.html": {
+   "espece": "Gnetum africanum",
+   "date": "2026-12-23",
+   "refus": [],
+   "images": 2
+  },
+  "https://www.cifor-icraf.org/knowledge/photo/53694472817/": {
+   "espece": "Irvingia gabonensis",
+   "date": "2026-12-23",
+   "refus": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "images": 0
+  },
+  "https://www.cifor-icraf.org/knowledge/photo/53695576243/": {
+   "espece": "Irvingia gabonensis",
+   "date": "2026-12-23",
+   "refus": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "images": 0
+  },
+  "https://www.cifor-icraf.org/knowledge/photo/53631744847/": {
+   "espece": "Ricinodendron heudelotii",
+   "date": "2026-12-23",
+   "refus": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "images": 0
+  },
+  "https://blogs.reading.ac.uk/tropical-biodiversity/2014/02/aframomum-melegueta-grains-of-paradise-is-not-alligator-pepper/": {
+   "espece": "Aframomum melegueta",
+   "date": "2026-12-23",
+   "refus": [],
+   "images": 13
   }
  },
  "hotes": {
@@ -109,6 +229,36 @@
   "https://www.ocl-journal.org": {
    "robots_code": 200,
    "robots": "User-agent: googlebot\nDisallow: /administrator/\nDisallow: /cli/\nDisallow: /cache/\nDisallow: /includes/\nDisallow: /logs/\nDisallow: /tmp/\n\nUser-agent: *\nDisallow: /administrator/\nDisallow: /agenda/\nDisallow: /cache/\nDisallow: /cli/\nDisallow: /components/\nDisallow: /eventi/\n# Disallow: /images/\nDisallow: /includes/\nDisallow: /installation/\nDisallow: /language/\nDisallow: /libraries/\nDisallow: /logs/\nDisallow: /media/\nDisallow: /modules/\nDisallow: /plugins/\nDisallow: /templates/\nDisallow: /tmp/\n",
+   "ferme": [],
+   "tdmrep": 404
+  },
+  "https://www.cifor-icraf.org": {
+   "robots_code": 200,
+   "robots": "# ==========================================\n# Major Search Engines\n# ==========================================\n\n# Google\nUser-agent: Googlebot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\nUser-agent: Googlebot-Image\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\nUser-agent: Googlebot-News\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\nUser-agent: Googlebot-Video\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n# Bing\nUser-agent: Bingbot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\nCrawl-delay: 5\n\n# DuckDuckGo\nUser-agent: DuckDuckBot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n# Semrush\nUser-agent: SiteAuditBot\nAllow: /\n\n# ==========================================\n# AI Crawlers\n# ==========================================\n\n# OpenAI\nUser-agent: GPTBot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n# Claude (Anthropic)\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\nUser-agent: anthropic-ai\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n# Perplexity AI\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n\n# ==========================================\n# Archive Crawler\n# ==========================================\n\nUser-agent: ia_archiver\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n\n# ==========================================\n# SEO Tools\n# ==========================================\n\nUser-agent: SemrushBot\nAllow: /\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*.php$\n\n\n# ==========================================\n# Social Media Crawlers\n# ==========================================\n\nUser-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\n\n# ==========================================\n# Block All Other Crawlers\n# ==========================================\n\nUser-agent: *\nDisallow: /\n\n\n# ==========================================\n# Sitemap\n# ==========================================\n\nSitemap: https://www.cifor-icraf.org/post-sitemap.xml\n",
+   "ferme": [
+    "WorldGreen",
+    "CCBot",
+    "Google-Extended",
+    "Bytespider",
+    "Applebot-Extended",
+    "img2dataset",
+    "ImagesiftBot",
+    "Amazonbot",
+    "meta-externalagent",
+    "cohere-ai",
+    "Diffbot"
+   ],
+   "tdmrep": 404
+  },
+  "https://annualreport2012.cifor.org": {
+   "robots_code": 404,
+   "robots": "",
+   "ferme": [],
+   "tdmrep": 404
+  },
+  "https://blogs.reading.ac.uk": {
+   "robots_code": 200,
+   "robots": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://blogs.reading.ac.uk/wp-sitemap.xml\n\nCrawl-delay: 30\n\nUser-agent: Yandex\nDisallow: /\n\nUser-agent: moget\nDisallow: /\n\nUser-agent: ichiro\nDisallow: /\n\nUser-agent: NaverBot\nDisallow: /\n\nUser-agent: Yeti\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: Baiduspider-video\nDisallow: /\n\nUser-agent: Baiduspider-image\nDisallow: /\n\nUser-agent: Baiduspider+\nDisallow: /\n\nUser-agent: Baiduspider+(+http://www.baidu.com/search/spider.htm)\nDisallow: /\n\nUser-agent: Baiduspider/2.0;+http://www.baidu.com/search/spider.html\nDisallow: /\n\nUser-agent: Baiduspider/2.0\nDisallow: /\n\nUser-agent: +Baiduspider\nDisallow: /\n\nUser-agent: +Baiduspider/2.0\nDisallow: /\n\nUser-agent: +Baiduspider/2.0;++http://www.baidu.com/search/spider.html\nDisallow: /\n\nUser-agent: Mozilla/5.0(compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)\nDisallow: /\n\nUser-agent: sogou spider\nDisallow: /\n\nUser-agent: sogou web spider\nDisallow: /\n\nUser-agent: YoudaoBot\nDisallow: /\n\nUser-agent: Sosospider\nDisallow: /\n\nUser-agent: Sosospider/2.0\nDisallow: /\n\nUser-agent: Sosospider+\nDisallow: /\n\nUser-agent: YisouSpider\nDisallow: /\n\nUser-agent: Googlebot-Image\nDisallow: /wp-content/mu-plugins/",
    "ferme": [],
    "tdmrep": 404
   }
