@@ -253,6 +253,8 @@ private fun CandidateCard(
                     if (best) Muted(stringResource(R.string.id_best), small = true)
                     Text("$rank. ${c.title}", style = MaterialTheme.typography.titleMedium)
                     c.scientific?.takeIf { it != c.title }?.let { Text(it, style = ScientificStyle.copy(fontSize = 14.sp), color = cs.onSurfaceVariant) }
+                    if (c.fragile) Text(stringResource(R.string.idn_fragile), color = WgTheme.colors.warnFg, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(vertical = 2.dp).background(WgTheme.colors.warnBg, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp))
                     c.hit?.family?.takeIf { it.isNotBlank() }?.let { Muted(it, small = true) }
                 }
                 if (c.tox != ToxLevel.NONE) Icon(WgIcons.Warn, stringResource(R.string.idn_tox_title), Modifier.size(20.dp), tint = if (c.tox == ToxLevel.SEVERE) cs.error else WgTheme.colors.warnFg)

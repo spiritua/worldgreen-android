@@ -72,7 +72,7 @@
     <string name="idn_method_local">Analysé sur le téléphone, rien n\'a été envoyé</string>
     <string name="idn_method_plantnet">Analysé en ligne par Pl@ntNet</string>
     <string name="idn_credit_plantnet">Le service d\'identification utilisé repose sur l\'API de reconnaissance Pl@ntNet</string>
-    <string name="idn_credit_local_plant">Modèle : Iris 9 (Bruno Paiva, CC BY 4.0), complété par WorldGreen avec des photos libres d\'iNaturalist et de GBIF.</string>
+    <string name="idn_credit_local_plant">Modèle d\'essai : Iris 9 (Bruno Paiva, CC BY 4.0), complété par WorldGreen avec des photos Creative Commons d\'iNaturalist, de GBIF et de Wikimedia Commons, dont certaines réservées à un usage non commercial.</string>
     <string name="idn_credit_local_produce">Modèle : Iris 9 (Bruno Paiva, CC BY 4.0) et classes apprises par WorldGreen sur des photos libres d\'Open Images et de Wikimedia Commons.</string>
     <string name="idn_history">Historique</string>
     <string name="idn_history_note">Gardé sur ce téléphone seulement, sans position.</string>
@@ -83,4 +83,5 @@
     <string name="idn_history_clear">Tout supprimer</string>
     <string name="idn_history_clear_title">Supprimer tout l\'historique ?</string>
     <string name="idn_history_clear_text">Les photos et résultats enregistrés seront effacés de ce téléphone. Cette action est définitive.</string>
+    <string name="idn_fragile">Peu sûre : reconnaissance faible ou peu vérifiée pour cette espèce</string>
 </resources>

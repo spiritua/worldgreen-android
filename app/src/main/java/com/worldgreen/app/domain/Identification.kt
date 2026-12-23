@@ -1,9 +1,9 @@
 package com.worldgreen.app.domain
 
 import kotlin.math.exp
-import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /* Règles pures de l'identification par photo (aucune dépendance Android : testées en JVM). */
 
@@ -31,20 +31,21 @@ object IdRules {
     const val MIN_SHOWN = 0.02f
 
     /**
-     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], près de
-     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 7 sur 10. Une plante absente du modèle
+     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], plus de
+     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 8 sur 10. Une plante absente du modèle
      * peut malgré tout obtenir un score élevé : jamais de certitude.
      */
-    const val LIKELY = 0.90f
+    const val LIKELY = 0.80f
     const val POSSIBLE = 0.50f
     /** Écart minimal avec le deuxième candidat pour dire « probable ». */
     const val MARGIN = 0.25f
     /** Sous ce score, aucun candidat n'est crédible. */
     const val NOTHING = 0.10f
 
-    fun certainty(best: Float?, second: Float?): Certainty = when {
+    /** [fragile] : l'espèce proposée a été apprise sur peu de photos ; on ne dit alors jamais « probable ». */
+    fun certainty(best: Float?, second: Float?, fragile: Boolean = false): Certainty = when {
         best == null || best < NOTHING -> Certainty.NONE
-        best >= LIKELY && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
+        !fragile && best >= LIKELY && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
         best >= POSSIBLE -> Certainty.POSSIBLE
         else -> Certainty.UNCERTAIN
     }
@@ -60,15 +61,17 @@ object IdRules {
         return out
     }
 
-    /** Transforme les [n] premiers scores en log-probabilités (somme des probabilités = 1), sans toucher aux suivants. */
-    fun normalizeFirst(z: FloatArray, n: Int) {
-        if (n <= 0) return
-        var m = Float.NEGATIVE_INFINITY
-        for (i in 0 until n) m = max(m, z[i])
-        var sum = 0.0
-        for (i in 0 until n) sum += exp((z[i] - m).toDouble())
-        val lse = m + ln(sum).toFloat()
-        for (i in 0 until n) z[i] -= lse
+    /**
+     * Combine la réponse d'Iris ([first], mêmes premiers indices) et celle de la tête réapprise ([all]). Iris compte pour
+     * [share] × (part que [all] donne aux espèces d'Iris) ^ [power] : il ne pèse presque rien quand la photo semble
+     * montrer une espèce qu'il ne connaît pas.
+     */
+    fun blend(first: FloatArray, all: FloatArray, share: Float, power: Float): FloatArray {
+        require(first.size <= all.size && share in 0f..1f)
+        var mass = 0f
+        for (i in first.indices) mass += all[i]
+        val a = share * mass.coerceIn(0f, 1f).pow(power)
+        return FloatArray(all.size) { i -> (if (i < first.size) a * first[i] else 0f) + (1 - a) * all[i] }
     }
 
     /** Moyenne des probabilités de plusieurs photos d'une même plante. */
@@ -116,8 +119,8 @@ object ToxRules {
 
 /* ------------------------------------------------------------------ classes du modèle */
 
-/** Classe « plante » : [label] = nom du modèle, [accepted] = nom accepté WCVP (null si aucun rattachement sûr). */
-data class PlantClass(val label: String, val accepted: String?) {
+/** Classe « plante » : [label] = nom du modèle, [accepted] = nom accepté WCVP (null si aucun rattachement sûr), [fragile] = apprise sur peu de photos. */
+data class PlantClass(val label: String, val accepted: String?, val fragile: Boolean = false) {
     val key: String get() = accepted ?: label
 }
 
@@ -125,10 +128,10 @@ data class PlantClass(val label: String, val accepted: String?) {
 data class ProduceClass(val key: String, val fr: String, val en: String, val accepted: String?, val foodId: String?)
 
 object ClassTables {
-    /** Lignes « nom du modèle ⇥ nom accepté » ; le nom accepté vide veut dire « identique », « - » « non rattaché ». */
+    /** Lignes « nom du modèle ⇥ nom accepté » ; le nom accepté vide veut dire « identique », « - » « non rattaché » ; 3e colonne « ? » = peu de photos. */
     fun plants(lines: Sequence<String>): List<PlantClass> = lines.filter { it.isNotBlank() }.map { l ->
         val p = l.split('\t')
-        PlantClass(p[0], when (val a = p.getOrNull(1).orEmpty()) { "" -> p[0]; "-" -> null; else -> a })
+        PlantClass(p[0], when (val a = p.getOrNull(1).orEmpty()) { "" -> p[0]; "-" -> null; else -> a }, p.getOrNull(2) == "?")
     }.toList()
 
     /** Lignes « clé ⇥ fr ⇥ en ⇥ espèce ⇥ aliment ». */

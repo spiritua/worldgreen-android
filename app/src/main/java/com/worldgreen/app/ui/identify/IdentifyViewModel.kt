@@ -117,7 +117,7 @@ class IdentifyViewModel(
         val s = _ui.value
         try {
             val r = classifier.classify(s.photos.map { it.file }, s.mode)
-            val list = if (s.mode == IdMode.PLANT) resolver.plants(r.plants.filter { it.second >= IdRules.MIN_SHOWN }.map { it.first.key to it.second }, lang)
+            val list = if (s.mode == IdMode.PLANT) resolver.plants(r.plants.filter { it.second >= IdRules.MIN_SHOWN }.map { it.first.key to it.second }, lang, fragile = r.plants.filter { it.first.fragile }.map { it.first.key }.toSet())
                 else resolver.produce(r.produce.filter { it.second >= IdRules.MIN_SHOWN }, lang)
             // Mode fruit ou légume : une plante dangereuse que la photo évoque aussi est signalée.
             val lookalikes = if (s.mode == IdMode.PRODUCE) {
@@ -135,7 +135,7 @@ class IdentifyViewModel(
 
     private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean) {
         val s = _ui.value
-        val cert = if (nothingSeen) Certainty.NONE else IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score)
+        val cert = if (nothingSeen) Certainty.NONE else IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true)
         val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable())
         val photo = s.photos.first().file
         val res = IdPhase.Results(out, photo)
@@ -181,7 +181,7 @@ class IdentifyViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             val list = resolver.saved(item.candidates, lang)
-            val c = IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score)
+            val c = IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true)
             val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list, { it.tox }, { it.score }), c, false, !resolver.toxicityAvailable(), fromHistory = true)
             _ui.value = IdentifyUi(mode = item.idMode, phase = IdPhase.Results(out, history.photo(item.id)))
         }

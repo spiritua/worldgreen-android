@@ -1,0 +1,4 @@
+"""Titres de fichiers Commons qui ne montrent pas le produit lui-même (arbre, plat, marché, statue...)."""
+import re
+BAD = re.compile(r"bark|tree|leaf|leaves|feuil|plant(?!ain)|flower|fleur|wood|timber|powder|pulvis|soup|stew|dish|curry|bread|cake|toast|farm|field|champ|festival|f[eê]te|statue|sculpture|museum|sellers?|vend|market|woman|man |girl|boy|people|caterpillar|chenille|seedling|garden|jardin|road|station|train|gare|monument|street|house|map|logo|cook|cuisin|fried|frit|plate|foutou|fufu|pounded|pil[eé]|chips|flour|farine|juice|jus|jam|orchard|plantation|palm|specimen|herbar|drawing|illustration|\b1[89]\d\d\b|grove|chopped|peel|harvest|r[eé]colt|foliage|blossom|bud|stem|disease|virus|mosaic|pest|insect|beetle|weevil", re.I)
+FEW = set("safou kola igname manioc taro gombo datte banane-plantain corossol goyave cacao aubergine-africaine mangoustan tamarin fruit-a-pain anacarde".split())

@@ -7,9 +7,11 @@ arachide	Arachide	Peanut	Arachis hypogaea	arachide
 artichaut	Artichaut	Artichoke	Cynara cardunculus	ciqual-20052
 asperge	Asperge	Asparagus	Asparagus officinalis	ciqual-20073
 aubergine	Aubergine	Eggplant	Solanum melongena	ciqual-20053
+aubergine-africaine	Aubergine africaine (djakattou)	African eggplant	Solanum aethiopicum	
 avocat	Avocat	Avocado	Persea americana	avocat
 banane	Banane	Banana	Musa acuminata	ciqual-13005
 banane-plantain	Banane plantain	Plantain	Musa × paradisiaca	banane-plantain
+betterave	Betterave	Beetroot	Beta vulgaris	ciqual-20091
 brocoli	Brocoli	Broccoli	Brassica oleracea	ciqual-20057
 cacao	Cabosse de cacao	Cocoa pod	Theobroma cacao	
 carotte	Carotte	Carrot	Daucus carota	ciqual-20009
@@ -41,9 +43,11 @@ gombo	Gombo	Okra	Abelmoschus esculentus	gombo
 goyave	Goyave	Guava	Psidium guajava	ciqual-13083
 grenade	Grenade	Pomegranate	Punica granatum	ciqual-13018
 haricot-vert	Haricot vert	Green bean	Phaseolus vulgaris	ciqual-20061
+haricot-sec	Haricots secs	Dried beans	Phaseolus vulgaris	
 igname	Igname	Yam	Dioscorea alata	igname
 jacque	Jacque	Jackfruit	Artocarpus heterophyllus	usda-sr-174687
 carambole	Carambole	Starfruit	Averrhoa carambola	ciqual-13054
+kaki	Kaki	Persimmon	Diospyros kaki	ciqual-13066
 kiwi	Kiwi	Kiwifruit	Actinidia chinensis	ciqual-13021
 laitue	Laitue	Lettuce	Lactuca sativa	ciqual-20031
 litchi	Litchi	Lychee	Litchi chinensis	ciqual-13023
@@ -64,7 +68,9 @@ pasteque	Pastèque	Watermelon	Citrullus lanatus	ciqual-13036
 patate-douce	Patate douce	Sweet potato	Ipomoea batatas	ciqual-4101
 peche	Pêche / nectarine	Peach	Prunus persica	ciqual-13043
 piment	Piment	Chili pepper	Capsicum frutescens	ciqual-20151
+pistache	Pistache	Pistachio	Pistacia vera	
 poire	Poire	Pear	Pyrus communis	ciqual-13037
+poireau	Poireau	Leek	Allium ampeloprasum	ciqual-20039
 pois	Petit pois	Pea	Lathyrus oleraceus	ciqual-20072
 poivron	Poivron	Bell pepper	Capsicum annuum	ciqual-20041
 pomme	Pomme	Apple	Malus domestica	ciqual-13039
@@ -72,5 +78,6 @@ pomme-de-terre	Pomme de terre	Potato	Solanum tuberosum	ciqual-4008
 prune	Prune	Plum	Prunus domestica	ciqual-13100
 radis	Radis	Radish	Raphanus raphanistrum	ciqual-20045
 raisin	Raisin	Grape	Vitis vinifera	ciqual-13112
+rambutan	Ramboutan	Rambutan	Nephelium lappaceum	ciqual-13077
 tamarin	Tamarin (gousse)	Tamarind pod	Tamarindus indica	ciqual-13080
 tomate	Tomate	Tomato	Solanum lycopersicum	ciqual-20047

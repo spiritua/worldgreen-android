@@ -29,11 +29,20 @@ class IdentificationTest {
         assertTrue(soft[0] < sharp[0] && soft[0] > .5f)
     }
 
-    @Test fun frozenScoresAreNormalizedAlone() {
-        val z = floatArrayOf(-45f, -47f, -1f)
-        IdRules.normalizeFirst(z, 2)
-        assertEquals(1.0, Math.exp(z[0].toDouble()) + Math.exp(z[1].toDouble()), 1e-5)
-        assertEquals(-1f, z[2], 0f)
+    @Test fun twoHeadsAreBlended() {
+        val iris = floatArrayOf(.9f, .1f)
+        // Tête réapprise sûre d'une espèce inconnue d'Iris : Iris ne pèse rien.
+        assertArrayEquals(floatArrayOf(0f, 0f, 1f), IdRules.blend(iris, floatArrayOf(0f, 0f, 1f), .6f, .3f), 1e-5f)
+        // Espèce connue d'Iris : il pèse sa part entière.
+        val p = IdRules.blend(iris, floatArrayOf(.5f, .5f, 0f), .6f, .3f)
+        assertArrayEquals(floatArrayOf(.74f, .26f, 0f), p, 1e-5f)
+        assertEquals(1f, IdRules.blend(iris, floatArrayOf(.2f, .3f, .5f), .6f, .3f).sum(), 1e-5f)
+    }
+
+    @Test fun fragileSpeciesAreNeverLikely() {
+        assertEquals(Certainty.POSSIBLE, IdRules.certainty(.97f, .01f, fragile = true))
+        val c = ClassTables.plants(sequenceOf("Garcinia kola\t\t?", "Mangifera indica"))
+        assertTrue(c[0].fragile && c[0].accepted == "Garcinia kola" && !c[1].fragile)
     }
 
     @Test fun severalPhotosAreAveraged() {
@@ -67,12 +76,14 @@ class IdentificationTest {
         val plants = File(dir, "plantes.tsv").useLines { ClassTables.plants(it) }
         val produce = File(dir, "aliments.tsv").useLines { ClassTables.produce(it) }
         val b = java.nio.ByteBuffer.wrap(File(dir, "tetes.bin").readBytes()).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-        val n1 = b.getInt(0); val d1 = b.getInt(4)
-        assertEquals(plants.size + 1, n1)
-        assertEquals(1569, b.getInt(8)) // sorties d'origine d'Iris
-        val next = 16 + n1 * 8 + n1 * d1
-        assertEquals(produce.size + 1, b.getInt(next))
-        assertEquals(b.capacity(), next + 16 + b.getInt(next) * 8 + b.getInt(next) * b.getInt(next + 4))
+        assertEquals("WG2", String(ByteArray(3) { b.get(it) }))
+        assertTrue(b.getFloat(4) in 0f..1f)
+        var pos = 12
+        val sizes = List(3) { val n = b.getInt(pos); val d = b.getInt(pos + 4); assertEquals(960, d); pos += 8 + n * 8 + n * d; n }
+        assertEquals(b.capacity(), pos)
+        assertEquals(1569, sizes[0]) // sorties d'origine d'Iris
+        assertEquals(plants.size + 1, sizes[1])
+        assertEquals(produce.size + 1, sizes[2])
         assertEquals(produce.size, produce.map { it.key }.toSet().size)
         assertTrue(plants.count { it.accepted != null } > 1500)
         assertTrue(plants.any { it.accepted == "Mangifera indica" } && produce.any { it.key == "mangue" })
