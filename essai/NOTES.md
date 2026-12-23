@@ -27,3 +27,6 @@ EmojiCompat (f73ec97) ABANDONNÉ : gain non prouvé (6/21 avant, 3/29 après).
 ## Troisième lot livré : 0eab3e1 (Signature), edb9e0a (fiche aliment, grande police). Essais terminés (run 12), rapport à rendre.
 Run 13 : structure de la molécule vide (WebView sans MATCH_PARENT) : correction 8615aef076e9f88722115fec4d86492f09196983 à livrer si la structure se voit.
 Livré sur main : molécule 3D (run 14 vert). Tout est livré, reste le rapport.
+
+# LOT 2 (démarrage, portrait, toxicité, bouton, APK exact) — travail dans /home/claude/wg-livre, commit « lot 2 (à découper) » recopié ici.
+Run 15 = référence (essai/avant.sha) : vitesse, services, APK exact de la branche apk. Run 16 = lot 2.

@@ -269,7 +269,7 @@ fun CatalogueDetailScreen(
                 // Dans la langue de l'appli d'abord : Wikidata, puis la base des noms locaux (« Mangue » et non « Mangoso »).
                 val offlineVern = rememberVernacular(sp.name)
                 val (own, other) = data?.let { if (fr) it.vernacularFr to it.vernacularEn else it.vernacularEn to it.vernacularFr } ?: (emptyList<String>() to emptyList())
-                (own.firstOrNull() ?: offlineVern ?: other.firstOrNull())?.let {
+                (own.firstOrNull() ?: offlineVern ?: if (fr) null else other.firstOrNull())?.let {
                     Text(it.replaceFirstChar { c -> c.uppercase() }, style = MaterialTheme.typography.headlineSmall, color = cs.onSurface)
                 }
                 ScatterText(sp.name, style = ScientificStyle.copy(fontSize = 22.sp), color = cs.onSurface, delayMs = 160L, spreadDp = 34f)

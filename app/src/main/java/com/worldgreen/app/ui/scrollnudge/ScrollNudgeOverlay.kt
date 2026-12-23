@@ -1,6 +1,7 @@
 package com.worldgreen.app.ui.scrollnudge
 
 import android.os.SystemClock
+import android.view.ViewTreeObserver
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -14,9 +15,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -52,6 +55,7 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -62,12 +66,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.worldgreen.app.R
+import com.worldgreen.app.domain.NudgePlace
+import com.worldgreen.app.domain.NudgeSpot
 import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.motion.clamp01
 import com.worldgreen.app.ui.motion.mix
 import com.worldgreen.app.ui.motion.sstep
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -82,6 +90,8 @@ import kotlin.math.tanh
 
 /*
  * Bouton de défilement horizontal : un joystick rond au bord de l'écran (gauche ou droite, ~42 % de la hauteur).
+ * Il ne recouvre ni élément cliquable ni texte : il se décale un peu, ou se range dans la marge du bord (domain/NudgePlace).
+ * Rangé, un toucher le fait sortir quelques secondes.
  * Glisser → un élément ; maintenir → défilement continu. Double tap → disparaît comme une goutte d'eau.
  * Congédié : un tap libre sur une moitié de l'écran le fait se lever comme le soleil, de ce côté seulement.
  */
@@ -90,6 +100,12 @@ private const val HOLD_DELAY_MS = 350L
 private const val REPEAT_MS = 280L
 private const val DROP_MS = 980
 private const val SUN_MS = 1150
+/** Sorti de la marge par un toucher, il y retourne après ce délai sans contact. */
+private const val OUT_MS = 3500L
+private const val SCAN_MS = 180L
+
+/** Partie visible du bouton rangé : tient dans la marge des écrans (16 dp). */
+private val TUCKED = 13.dp
 
 private enum class Phase { IDLE, DROP, SUN }
 
@@ -107,6 +123,12 @@ private class NudgeUi {
     val drop = Animatable(0f)
     val sun = Animatable(0f)
     var lastTapUp = 0L
+    /** Place libre trouvée ; null : aucune, le bouton n'est pas montré. */
+    var spot by mutableStateOf<NudgeSpot?>(null)
+    /** Sorti de la marge à la demande. */
+    var out by mutableStateOf(false)
+    /** 0 = entier, 1 = rangé dans la marge. */
+    val tuck = Animatable(1f)
 }
 
 /**
@@ -123,6 +145,40 @@ fun ScrollNudgeScope(content: @Composable () -> Unit) {
     val scope = rememberCoroutineScope()
     val minVis = with(LocalDensity.current) { 48.dp.toPx() }
     val active by remember(host) { derivedStateOf { if (host.isSuppressed) null else host.pick(minVis) } }
+
+    // Place du bouton : relue après chaque dessin de l'écran (au plus toutes les 180 ms), rien au repos.
+    val view = LocalView.current
+    val density = LocalDensity.current
+    val sideNow by rememberUpdatedState(side)
+    val dirty = remember { Channel<Unit>(Channel.CONFLATED) }
+    DisposableEffect(view) {
+        val l = ViewTreeObserver.OnPreDrawListener { dirty.trySend(Unit); true }
+        view.viewTreeObserver.addOnPreDrawListener(l)
+        onDispose { view.viewTreeObserver.removeOnPreDrawListener(l) }
+    }
+    LaunchedEffect(view, density, side) {
+        var free = 0
+        dirty.trySend(Unit)
+        for (signal in dirty) {
+            // Sous le doigt ou sorti à la demande, il ne bouge pas.
+            if (!ui.pressed && !ui.out && ui.phase == Phase.IDLE && !dismissed) {
+                val t = active
+                val size = host.rootSize
+                val w = size.width.toFloat()
+                val band = with(density) { 84.dp.toPx() }
+                val blocks = if (t == null) null else runCatching {
+                    if (sideNow < 0) scanBlocks(view, 0f, band, t) else scanBlocks(view, w - band, w, t)
+                }.getOrNull()
+                if (blocks != null) with(density) {
+                    val found = NudgePlace.find(w, size.height.toFloat(), sideNow, 34.dp.toPx(), 46.dp.toPx(), TUCKED.toPx(), 26.dp.toPx(), 8.dp.toPx(), blocks)
+                    // Il se range tout de suite, mais ne ressort que si la place reste libre à la lecture suivante.
+                    val back = found?.full == true && ui.spot?.full != true
+                    if (back && free == 0) { free = 1; dirty.trySend(Unit) } else { free = 0; if (ui.spot != found) ui.spot = found }
+                }
+            }
+            delay(SCAN_MS)
+        }
+    }
 
     CompositionLocalProvider(LocalScrollNudge provides host) {
         Box(
@@ -230,11 +286,16 @@ private fun ScrollNudgeOverlay(
     val margin = with(density) { 18.dp.toPx() }
     val travel = with(density) { 28.dp.toPx() }
     val threshold = with(density) { 24.dp.toPx() }
-    val gap = with(density) { 12.dp.toPx() }
     val pad = with(density) { 6.dp.toPx() }
     val shakeV = with(density) { 520.dp.toPx() }
 
-    val showWanted = active != null && !dismissed
+    val spot = ui.spot
+    val showWanted = active != null && !dismissed && spot != null
+    val tucked = spot?.full == false && !ui.out
+    LaunchedEffect(tucked) { if (calm) ui.tuck.snapTo(if (tucked) 1f else 0f) else ui.tuck.animateTo(if (tucked) 1f else 0f, tween(200, easing = FastOutSlowInEasing)) }
+    // Retour dans la marge après quelques secondes sans contact.
+    LaunchedEffect(ui.out, ui.pressed) { if (ui.out && !ui.pressed) { delay(OUT_MS); ui.out = false } }
+    LaunchedEffect(active) { if (active == null) ui.out = false }
     LaunchedEffect(showWanted, ui.phase) {
         if (ui.phase != Phase.IDLE) return@LaunchedEffect
         ui.presence.animateTo(
@@ -296,17 +357,14 @@ private fun ScrollNudgeOverlay(
     if (size.width <= 0 || size.height <= 0) return
     val w = size.width.toFloat()
     val h = size.height.toFloat()
-    val cx = if (side < 0) margin + r else w - margin - r
-
-    // Hauteur : ~42 % de l'écran, en évitant la loupe flottante si elle est du même côté.
-    var yWanted = h * .42f
-    for (rect in host.avoid.values) {
-        if (rect.right < cx - r - gap || rect.left > cx + r + gap) continue
-        if (yWanted + r + gap < rect.top || yWanted - r - gap > rect.bottom) continue
-        val above = rect.top - r - gap
-        yWanted = if (above > h * .12f) above else rect.bottom + r + gap
-    }
-    val cy by animateFloatAsState(yWanted, spring(stiffness = 260f, dampingRatio = .8f), label = "nudgeY")
+    val full = if (side < 0) margin + r else w - margin - r
+    // Rangé : le même rond, glissé hors de l'écran ; seule une languette reste dans la marge.
+    val hidden = with(density) { if (side < 0) TUCKED.toPx() - r else w - TUCKED.toPx() + r }
+    val cx = mix(full, hidden, ui.tuck.value)
+    var lastY by remember { mutableFloatStateOf(0f) }
+    if (spot != null) lastY = spot.y
+    val yWanted = if (lastY > 0f) lastY else h * NudgePlace.PREFERRED
+    val cy by animateFloatAsState(yWanted, spring(stiffness = 700f, dampingRatio = 1f), label = "nudgeY")
     val pressT by animateFloatAsState(if (ui.pressed) 1f else 0f, spring(stiffness = 600f), label = "nudgePress")
 
     val canBack = active?.controller?.canBack ?: false
@@ -328,7 +386,13 @@ private fun ScrollNudgeOverlay(
                 Phase.SUN -> drawSunRise(ui.sun.value, side, w, cx, cy, r, presence, canBack, canFwd, body, onBody, rim, sunColor, travel, dp1)
                 Phase.IDLE -> if (presence > .001f) {
                     val knob = (if (ui.pressed) ui.drag else ui.knob.value) + ui.shake.value
-                    drawButton(cx, cy, r, 1f, knob, pressT, presence, canBack, canFwd, ui.push, body, onBody, rim, travel, dp1)
+                    val tuck = ui.tuck.value
+                    drawButton(cx, cy, r, 1f, knob * (1f - tuck), pressT * (1f - tuck), presence, canBack, canFwd, ui.push, body, onBody, rim, travel, dp1, chevronAlpha = 1f - tuck)
+                    if (tuck > .01f) {
+                        // Petit chevron vers l'intérieur : « tirez-moi ».
+                        val x = if (side < 0) 6f * dp1 else w - 6f * dp1
+                        drawChevron(x, cy, -side, 4.5f * dp1, onBody.copy(alpha = tuck * presence), 2f * dp1)
+                    }
                 }
             }
         },
@@ -340,6 +404,33 @@ private fun ScrollNudgeOverlay(
         val next = stringResource(R.string.nudge_next)
         val prev = stringResource(R.string.nudge_prev)
         val hide = stringResource(R.string.nudge_hide)
+        if (tucked) {
+            val halfH = 26.dp
+            Box(
+                Modifier
+                    .offset { IntOffset(if (side < 0) 0 else (w - TUCKED.toPx()).roundToInt(), (cy - halfH.toPx()).roundToInt()) }
+                    .size(TUCKED, halfH * 2)
+                    .systemGestureExclusion()
+                    .semantics {
+                        contentDescription = cd
+                        role = Role.Button
+                        customActions = listOf(
+                            CustomAccessibilityAction(next) { scope.launch { stepRef(1) }; true },
+                            CustomAccessibilityAction(prev) { scope.launch { stepRef(-1) }; true },
+                            CustomAccessibilityAction(hide) { dismissRef(); true },
+                        )
+                    }
+                    .pointerInput(ui) {
+                        awaitEachGesture {
+                            awaitFirstDown().consume()
+                            ui.lastTapUp = 0L
+                            ui.out = true
+                            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        }
+                    },
+            )
+            return
+        }
         val boxPx = 2 * (r + pad)
         Box(
             Modifier

@@ -336,9 +336,9 @@ private fun NearbyRow(s: NearbySpecies, fromDevice: Boolean, onClick: () -> Unit
         Column(Modifier.weight(1f)) {
             rememberVernacular(s.name)?.let { Text(it, fontSize = 14.5.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             Text(s.name, style = ScientificStyle.copy(fontSize = 13.sp), color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // Sous le nom : à droite, « Dans votre secteur » prenait la place du nom.
+            Text(distanceLabel(s.nearest.precision, s.distanceM, fromDevice), fontSize = 12.5.sp, lineHeight = 16.sp, color = cs.onSurfaceVariant)
         }
-        Spacer(Modifier.width(8.dp))
-        Text(distanceLabel(s.nearest.precision, s.distanceM, fromDevice), fontSize = 12.5.sp, color = cs.onSurfaceVariant)
     }
 }
 

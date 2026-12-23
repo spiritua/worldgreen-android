@@ -1,8 +1,6 @@
 package com.worldgreen.app.ui.home
 
 import com.worldgreen.app.ui.scrollnudge.LocalScrollNudge
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.runtime.DisposableEffect
 import android.os.Build
 import android.widget.Toast
@@ -198,9 +196,8 @@ fun FloatingLens(
     val density = LocalDensity.current
     val imeBottom = WindowInsets.ime.getBottom(density).toFloat()
 
-    // Bouton de défilement horizontal : il évite la loupe et se cache quand la recherche est ouverte.
+    // Bouton de défilement horizontal : il se cache quand la recherche est ouverte.
     val nudge = LocalScrollNudge.current
-    var originInRoot by remember { mutableStateOf(Offset.Zero) }
     DisposableEffect(nudge) { onDispose { nudge?.clear(NUDGE_KEY) } }
 
     // Taille réelle, relue à chaque mise en page. BoxWithConstraints gardait la hauteur d'avant quand la bannière publicitaire
@@ -208,7 +205,6 @@ fun FloatingLens(
     var area by remember { mutableStateOf(IntSize.Zero) }
     Box(
         modifier.onSizeChanged { area = it }.onGloballyPositioned { c ->
-            originInRoot = c.positionInRoot()
             overlayBottomInWindow = c.boundsInWindow().bottom
             windowHeight = c.findRootCoordinates().size.height.toFloat()
         },
@@ -230,10 +226,7 @@ fun FloatingLens(
         LaunchedEffect(wPx, hPx) { if (!dragging) pos.snapTo(Offset(xFor(left), yTarget())) }
         if (nudge != null) {
             LaunchedEffect(nudge) {
-                snapshotFlow { Triple(pos.value, originInRoot, open) }.collect { (p, o, op) ->
-                    nudge.setAvoid(NUDGE_KEY, Rect(o + p, Size(fab, fab)))
-                    nudge.setSuppressed(NUDGE_KEY, op)
-                }
+                snapshotFlow { open }.collect { nudge.setSuppressed(NUDGE_KEY, it) }
             }
         }
 

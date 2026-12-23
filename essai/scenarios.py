@@ -31,6 +31,36 @@ def demarrage():
     log(sh('ls -t /data/anr /data/tombstones 2>/dev/null | head')); a = sh('ls -t /data/anr | head -1').strip()
     if a: open(f'{OUT}/anr.txt', 'w').write(sh(f'cat /data/anr/{a}')[:60000])
 
+def chevauche(nom):
+    """Le bouton de défilement ne doit toucher aucun élément cliquable."""
+    ns = nodes(); b = [x for x in ns if (x.get('content-desc') or '').startswith('Bouton de défilement')]
+    if not b: log('PLACE', nom, 'pas de bouton'); return
+    B = box(b[0]); mal = []
+    for x in ns:
+        if x is b[0] or x.get('clickable') != 'true' or x.get('package') != P: continue
+        q = box(x)
+        if min(q[2], B[2]) - max(q[0], B[0]) > 1 and min(q[3], B[3]) - max(q[1], B[1]) > 1 and not 'Herbier :' in label(x): mal.append((label(x)[:40], q))
+    log('PLACE', nom, 'rangé' if B[2] - B[0] < W * .08 else 'entier', B, 'CHEVAUCHE ' + str(mal) if mal else 'libre')
+def places():
+    depart()
+    def tour(nom, n=3):
+        for i in range(n): time.sleep(1.5); chevauche(f'{nom}-{i}'); shot(f'{nom}-{i}'); bas(.33)
+    tour('plantes'); haut(); tap(K('home_tab_foods')); tour('aliments', 2); haut(); tap(K('home_tab_plants')); time.sleep(2)
+    if ouvre('mangifera indica', 'Mangifera indica'):
+        tour('fiche', 4); raz()
+    if ouvre('moringa oleifera', 'Moringa oleifera'): tour('moringa', 5); raz()
+    tap('^Filtres'); time.sleep(5); tour('filtres', 2); raz()
+    onglet('tab_map'); time.sleep(5); carte_cherche('zzz', 'zzz'); chevauche('recherche-carte'); shot('recherche-carte'); back(); time.sleep(1); back(); raz()
+    b = bouton(); log('BOUTON', b); bas(.33); time.sleep(2); b = bouton()
+    if b: tapxy(*b); time.sleep(1); shot('sorti'); log('sorti', bouton()); time.sleep(5); log('rentré', bouton())
+def autour():
+    installe(); position(); lance(); pret(); time.sleep(12); onglet('tab_map'); time.sleep(6); shot('carte'); tap(K('carte_near')); tap(K('carte_continue'), must=False, wait=3); time.sleep(25); shot('autour'); say('autour'); chevauche('autour'); swipe(.5, .8, .5, .7); time.sleep(2); shot('autour-2'); chevauche('autour-2'); carte_cherche('zamioculcas', 'Zamioculcas'); shot('zz')
+def tablette():
+    depart(); pages('plantes', 3); haut(); tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); tap(K('home_tab_plants'))
+    for nom, k in (('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile')): onglet(k); time.sleep(4); shot(nom)
+    onglet('tab_home'); time.sleep(2); a = lib.W, lib.H; tourne(1); lib.W, lib.H = a[1], a[0]
+    for nom, k in (('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile'), ('accueil', 'tab_home')): onglet(k); time.sleep(4); shot('paysage-' + nom)
+    if ouvre('mangifera indica', 'Mangifera indica'): time.sleep(3); shot('paysage-fiche'); bas(); shot('paysage-fiche-bas')
 def temps():
     return dict(re.findall(r'WgDemarrage: (\w+) (\d+) ms', adb('logcat', '-d', '-s', 'WgDemarrage')))
 def vitesse():

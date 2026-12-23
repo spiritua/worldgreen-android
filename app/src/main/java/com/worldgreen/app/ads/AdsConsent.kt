@@ -2,10 +2,14 @@ package com.worldgreen.app.ads
 
 import android.app.Activity
 import android.content.Context
+import android.os.SystemClock
 import com.google.android.gms.ads.MobileAds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -19,9 +23,26 @@ object Ads {
     /** Bannière adaptative de test officielle Google. Remplacer par votre ID d'unité avant publication. */
     const val BANNER_TEST_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
 
+    /**
+     * Rien n'est chargé (ni AdMob, ni la WebView de la bannière) avant ce délai après le premier affichage de l'Accueil :
+     * le démarrage reste rapide, et la WebView n'est plus ouverte pendant que les services Google Play se mettent à jour.
+     */
+    private const val DELAY_MS = 30_000L
+    private val homeShownAt = MutableStateFlow(0L)
+
+    /** L'Accueil affiche ses fiches : le délai commence. */
+    fun homeShown() { homeShownAt.compareAndSet(0L, SystemClock.elapsedRealtime()) }
+
+    /** Attend la fin du délai, puis démarre AdMob. Appelé seulement par la bannière de l'Accueil, écran visible. */
+    suspend fun awaitTurn(context: Context) {
+        val t0 = homeShownAt.first { it > 0L }
+        delay((t0 + DELAY_MS - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        initialize(context)
+    }
+
     private val started = AtomicBoolean(false)
 
-    fun initialize(context: Context) {
+    private fun initialize(context: Context) {
         if (!started.compareAndSet(false, true)) return
         // L'initialisation peut être longue : hors du thread principal.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {

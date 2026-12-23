@@ -10,6 +10,7 @@ import com.worldgreen.app.domain.FoodCat
 import com.worldgreen.app.domain.FoodState
 import com.worldgreen.app.data.foods.FoodCatalogueRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import com.worldgreen.app.domain.MatchResult
@@ -115,6 +116,8 @@ class HomeViewModel(
             if (st !is CatalogueState.Ready) emptyMap()
             else plants.mapNotNull { p -> p.plante.nomScientifique?.let { catalogue.idOfName(it) }?.let { it to p.id } }.toMap()
         }
+        // La liste ne doit pas attendre ces rapprochements.
+        .onStart { emit(emptyMap()) }
 
     /** Recherche catalogue (anti-rebond 250 ms), relancée quand le catalogue devient prêt. */
     private val catalogueSearch = combine(query, catalogue.state.map { it is CatalogueState.Ready }.distinctUntilChanged()) { q, ready -> q.trim() to ready }
