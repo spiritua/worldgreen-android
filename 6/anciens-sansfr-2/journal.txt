@@ -1,0 +1,28 @@
+5 s devant True pid 3880 22.65 5.67 1.90 40/2615 4194
+10 s devant True pid 3880 24.36 6.31 2.13 37/2780 4509
+15 s devant True pid 3880 25.86 6.92 2.35 53/2880 4701
+20 s devant True pid 3880 27.23 7.52 2.56 51/2957 4878
+25 s devant True pid 3880 27.29 7.86 2.70 20/2947 4973
+30 s devant True pid 3880 27.27 8.17 2.83 20/2951 5034
+35 s devant True pid 3880 25.88 8.20 2.87 7/2995 5182
+40 s devant True pid 3880 24.61 8.24 2.91 7/2942 5207
+45 s devant True pid 3880 23.36 8.25 2.94 2/2929 5304
+50 s devant True pid 3880 22.85 8.39 3.02 14/2942 5432
+55 s devant True pid 3880 21.98 8.45 3.07 9/2947 5530
+60 s devant True pid 3880 21.98 8.68 3.17 14/2952 5663
+== langue affichée 
+    Pixel Launcher isn't responding | Close app | Wait
+Pixel Launcher isn't responding | Close app | Wait
+INCIDENTS premier : 5
+   12-23 04:19:36.901  3880  3880 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:43.430  3880  3880 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:46.135  3880  3880 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:49.622  3880  3880 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:58.028  3880  3880 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+INCIDENTS fin : 5
+   12-23 04:19:36.901  3880  3880 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:43.430  3880  3880 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:46.135  3880  3880 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:49.622  3880  3880 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 04:19:58.028  3880  3880 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
