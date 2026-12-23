@@ -1,0 +1,31 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+CATALOGUE PAS PRÊT
+premier lancement → catalogue prêt : 81 s
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Les\ plus\ riches\ en…|Richest\ in…)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== classer 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== classer suite 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | Paramètres | Photos | Gmail | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INTROUVABLE : ^(Comparer|Compare)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== comparer 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== filtres 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== riches en fer 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== fer suite 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | Paramètres | Photos | Gmail | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INCIDENTS fin : 7
+   12-23 08:38:26.195  3847  3847 I Choreographer: Skipped 223 frames!  The application may be doing too much work on its main thread.
+   12-23 08:38:30.902  7249  7249 I Choreographer: Skipped 280 frames!  The application may be doing too much work on its main thread.
+   12-23 08:38:42.925  7778  7778 E AndroidRuntime: FATAL EXCEPTION: main
+   12-23 08:38:48.278  7871  7884 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+   12-23 08:38:57.943  3652  4495 I ActivityManager: Killing 7249:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 08:38:57.943  3652  4495 I am_kill : [0,7249,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 08:38:58.008  3652  4495 I am_proc_died: [0,7249,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 3 · appli vivante : False
