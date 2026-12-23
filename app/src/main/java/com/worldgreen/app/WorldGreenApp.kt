@@ -8,7 +8,6 @@ import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
-import com.worldgreen.app.ads.Ads
 import com.worldgreen.app.data.images.Net
 import com.worldgreen.app.di.AppContainer
 import okio.Path.Companion.toOkioPath
@@ -24,6 +23,7 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        Demarrage.etape("application")
         container = AppContainer(this)
         // Catalogue mondial : décompression en tâche de fond (une seule fois par version), progression sur l'Accueil.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
@@ -36,8 +36,7 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
         Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
         Configuration.getInstance().userAgentValue = BuildConfig.APPLICATION_ID
 
-        // TODO RGPD : appeler Ads.gatherConsent() depuis MainActivity puis initialiser seulement si consentement.
-        Ads.initialize(this)
+        // La publicité n'est pas démarrée ici : voir Ads.awaitTurn (30 s après l'Accueil, et sur l'Accueil seulement).
     }
 
     /**
