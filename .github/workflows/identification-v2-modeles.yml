@@ -1,0 +1,44 @@
+name: Modèle d'identification v2 (libre et essai, mesure finale)
+# Réglages figés dans train2.py ; le banc final n'est lu qu'ici.
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['scripts/identification/modeles.trigger']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+  WG_V2_DIR: /tmp/v2
+  WG_ML_OUT: /tmp/fin
+jobs:
+  modele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        genre: [libre, essai]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Rassembler
+        run: |
+          pip install -q numpy pillow ai-edge-litert flatbuffers
+          mkdir -p /tmp/wgml /tmp/v2 /tmp/fin/${{ matrix.genre }}; U="https://github.com/${{ github.repository }}"
+          prendre() { rm -rf /tmp/t; if git clone -q --depth 1 -b "$1" "$U" /tmp/t; then rm -rf /tmp/t/.git; cp -r /tmp/t/* "$2"/; else echo "branche absente : $1"; fi; }
+          prendre camera-ml-out /tmp/wgml
+          for l in plants old old2 produce; do prendre camera-ml-vec-$l /tmp/wgml; done
+          for l in inat gbif commons produits oiflickr flickr banc; do prendre camera-ml-v2-$l /tmp/v2; done
+          for d in /tmp/wgml /tmp/v2; do cd $d; for f in *.npz.aa; do cat ${f%.aa}.a? > ${f%.aa}; rm ${f%.aa}.a?; done; done
+          ls -la /tmp/wgml /tmp/v2
+          cd "$GITHUB_WORKSPACE/scripts/identification" && python -c "import backbone; backbone.cut()"
+      - run: cd scripts/identification && python -u train2.py ${{ matrix.genre }} banc
+      - name: Garder
+        if: always()
+        run: |
+          rm -rf /tmp/r && mkdir /tmp/r && cd /tmp/r && B=camera-ml-v2-modele-${{ matrix.genre }}; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b $B "$U" . || (git init -q -b $B && git remote add origin "$U")
+          rm -rf ./* && cp -r /tmp/fin/${{ matrix.genre }}/* . && ls -la
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Modèle v2 ${{ matrix.genre }}" && git push -q origin HEAD:$B

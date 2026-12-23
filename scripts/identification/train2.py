@@ -91,7 +91,7 @@ P = [np.zeros((960, K), np.float32), np.full(K, -3, np.float32)]; P[0][:, :NO] =
 P[1][:NO] -= float(np.median((S(Fo[b_[:4000]]) @ P[0][:, :NO] + P[1][:NO]).max(1)))
 cn = np.bincount(y, minlength=K).astype(np.float32); done = os.path.join(OUT, "tete_plantes.npz")   # déjà apprise avec ces réglages : reprise
 if os.path.exists(done): z = np.load(done, allow_pickle=True); assert list(z["new"]) == new and int(z["n"]) == len(X); wj, bj = z["w"], z["b"]
-else: wj, bj = adam(X, y, (1 / np.maximum(cn, 1) ** CW)[y], P, EPOCHS, LR, NOISE); np.savez(done, w=wj, b=bj, new=np.array(new), n=len(X))
+else: wj, bj = adam(X, y, (1 / np.maximum(cn, 1) ** CW)[y], P, EPOCHS, LR, NOISE); np.savez_compressed(done, w=wj, b=bj, new=np.array(new), n=len(X))
 del X
 
 # ------------------------------------------------ fruits et légumes
