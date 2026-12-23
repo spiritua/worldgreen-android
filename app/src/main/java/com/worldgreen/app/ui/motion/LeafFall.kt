@@ -196,6 +196,7 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
         var t = 0f
         var last = -1L
         var first = -1L
+        var paced = -1L
         var frames = 0
         var running = true
         while (running && intro.active) {
@@ -203,8 +204,11 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
                 if (first < 0L) first = now
                 val wall = (now - first) / 1_000_000_000f
                 frames++
-                // Téléphone trop lent pour cette ouverture (moins de 16 images par seconde) : on montre tout de suite l'Accueil.
-                val slow = frames > 3 && wall / (frames - 1) > .06f
+                // Téléphone trop lent pour cette ouverture (moins de 14 images par seconde, sans compter les deux premières, toujours
+                // longues) : on montre tout de suite l'Accueil.
+                if (frames == 3) paced = now
+                val since = if (paced < 0L) 0f else (now - paced) / 1_000_000_000f
+                val slow = since > .35f && since / (frames - 3) > .07f
                 val dt = if (last < 0L) 1f / 60f else ((now - last) / 1_000_000_000f).coerceIn(.001f, .05f)
                 last = now
                 t += dt
