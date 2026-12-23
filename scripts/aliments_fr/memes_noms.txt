@@ -1,0 +1,14 @@
+# Noms français portés par des libellés USDA écrits autrement mais désignant le même aliment (vérifié à la main).
+Chou chinois pak-choï, cru
+Farine de pomme de terre
+Farine de riz complet
+Farine de riz blanc, non enrichie
+Farine de soja, dégraissée
+Laitue iceberg, crue
+Laitue à feuilles vertes, crue
+Laitue à feuilles rouges, crue
+Poivron vert, cru
+Poivron rouge, cru
+Poivron jaune, cru
+Courgette, avec peau, crue
+Tomate, concentré, appertisé, sans sel ajouté
