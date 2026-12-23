@@ -1,0 +1,57 @@
+name: Identification, fiabilité (lots de calage et banc neuf)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['scripts/identification/fiable.trigger']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+  WG_PROF: /tmp/prof
+  WG_MODELE: /tmp/modele
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { i: [2, 0, 1] } }   # un seul à la fois : 1 requête par seconde au plus vers iNaturalist
+    steps:
+      - &src { uses: actions/checkout@v4 }
+      - &py { uses: actions/setup-python@v5, with: { python-version: '3.12' } }
+      - &prep
+        name: Préparer
+        run: |
+          pip install -q numpy pillow ai-edge-litert flatbuffers
+          mkdir -p /tmp/wgml /tmp/v2 /tmp/prof; U="https://github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/modele
+          git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/test.json /tmp/wgml/
+          cp /tmp/modele/backbone.tflite /tmp/wgml/
+      - run: |
+          U="https://github.com/${{ github.repository }}"
+          for l in plants old old2; do git clone -q --depth 1 -b camera-ml-vec-$l "$U" /tmp/p_$l && cp /tmp/p_$l/meta_*.json.gz /tmp/wgml/ && rm -rf /tmp/p_$l; done
+          for l in inat banc; do git clone -q --depth 1 -b camera-ml-v2-$l "$U" /tmp/q_$l && cp /tmp/q_$l/liste_*.json.gz /tmp/v2/ && rm -rf /tmp/q_$l; done
+          git clone -q --depth 1 -b camera-ml-prof "$U" /tmp/pr && cp /tmp/pr/liste.json.gz /tmp/prof/
+          python -u scripts/identification/fiable.py liste ${{ matrix.i }} 3
+      - { uses: actions/upload-artifact@v4, with: { name: "fl-${{ matrix.i }}", path: /tmp/prof/fl_* } }
+  lire:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - *src
+      - *py
+      - *prep
+      - { uses: actions/download-artifact@v4, with: { pattern: 'fl-*', path: /tmp/prof, merge-multiple: true } }
+      - run: python -u scripts/identification/fiable.py lire ${{ matrix.i }} 8
+      - { uses: actions/upload-artifact@v4, with: { name: "fv-${{ matrix.i }}", path: /tmp/prof/fv_* } }
+  garder:
+    needs: lire
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - { uses: actions/download-artifact@v4, with: { pattern: 'f*', path: /tmp/r, merge-multiple: true } }
+      - run: |
+          cd /tmp/r && ls -la && git init -q -b camera-ml-fiable && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          if git fetch -q --depth 1 origin camera-ml-fiable; then git reset -q --soft FETCH_HEAD; fi
+          for f in *.npz; do [ $(stat -c %s "$f") -gt 45000000 ] && split -b 45m "$f" "$f." && rm "$f"; done; git add -A && git commit -qm "Fiabilité : listes et vecteurs" && git push -q origin HEAD:camera-ml-fiable
