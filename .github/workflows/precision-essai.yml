@@ -38,7 +38,7 @@ jobs:
           script: pip install -q --break-system-packages pillow numpy ai-edge-litert && QUOI=vitesse CONF=precision python3 -u essai/precision.py
       - name: Captures réduites dans le journal
         if: always()
-        run: for f in essai/out/*.jpg; do [ -f "$f" ] && echo "IMG $(basename "$f" .jpg) $(convert "$f" -resize 330x -quality 50 jpg:- | base64 -w0)"; done; true
+        run: sudo apt-get install -y -qq imagemagick > /dev/null 2>&1; for f in essai/out/*.jpg; do [ -f "$f" ] && echo "IMG $(basename "$f" .jpg) $(convert "$f" -resize 330x -quality 50 jpg:- | base64 -w0)"; done; true
   parite:
     if: contains(github.event.head_commit.message, '[parite]')
     runs-on: ubuntu-latest
