@@ -271,5 +271,225 @@
   },
   "balises": [],
   "mots": []
+ },
+ "https://floraoftheworld.org/about": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# /monitoring (Sentry tunnel) and /stats/ (Umami) carry no content.\n# Every page links to /sign-in?redirect_url=<itself>, so a crawler would fetch one sign-in page per page.\n# Each group repeats the rules because a crawler obeys only its own group.\n\n# Throttle aggressive crawlers\nUser-agent: Baiduspider\nCrawl-delay: 2\nDisallow: /admin\nDisallow: /monitoring\nDisallow: /stats/\nDisallow: /sign-in\nDisallow: /sign-up\n\nUser-agent: AhrefsBot\nCrawl-delay: 2\nDisallow: /admin\nDisallow: /monitoring\nDisallow: /stats/\nDisallow: /sign-in\nDisallow: /sign-up\n\nUser-agent: SemrushBot\nCrawl-delay: 2\nDisallow: /admin\nDisallow: /monitoring\nDisallow: /stats/\nDisallow: /sign-in\nDisallow: /sign-up\n\nUser-agent: Amazonbot\nCrawl-delay: 2\nDisallow: /admin\nDisallow: /monitoring\nDisallow: /stats/\nDisallow: /sign-in\nDisallow: /sign-up\n\nUser-agent: *\nDisallow: /admin\nDisallow: /monitoring\nDisallow: /stats/\nDisallow: /sign-in\nDisallow: /sign-up\nAllow: /\n\nSitemap: https://floraoftheworld.org/sitemap.xml",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://korupplants.myspecies.info/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": false,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 403,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://annonaceae.myspecies.info/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": false,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 403,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://congotrees.rbge.org.uk/species/": {
+  "date": "2026-12-23",
+  "robots_code": 404,
+  "robots": "",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://www.rbge.org.uk/terms-and-conditions": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: *\nDisallow: /app_data/\nDisallow: /app_plugins/\nDisallow: /bin/\nDisallow: /config/\nDisallow: /data/\nDisallow: /umbraco/\nDisallow: /views/\nSitemap: https://www.rbge.org.uk/sitemap/",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://forestcenter.iita.org/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: http://forestcenter.iita.org/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 307,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://observation.org/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# information from https://linuxreviews.org/Web_crawlers\n\nUser-agent: AhrefsBot\nDisallow: /\n\nUser-agent: BLEXBot\nDisallow: /\n\nUser-agent: dotbot\nDisallow: /\n\nUser-Agent: MJ12bot\nDisallow: /\n\nUser-Agent: SemrushBot\nDisallow: /\n\nUser-agent: 360Spider\nDisallow: /\n\nUser-agent: psbot\nDisallow: /\n\n# Block AI robots because a lot of them do not use a proper\n# user-agent string and they cause a lot of load on the server.\n# This list was taken from https://github.com/ai-robots-txt/ai.robots.txt/blob/main/robots.txt\nUser-agent: AdsBot-Google\nUser-agent: Amazonbot\nUser-agent: anthropic-ai\nUser-agent: Applebot-Extended\nUser-agent: Bytespider\nUser-agent: CCBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-Web\nUser-agent: cohere-ai\nUser-agent: Diffbot\nUser-agent: FacebookBot\nUser-agent: FriendlyCrawler\nUser-agent: Google-Extended\nUser-agent: GoogleOther\nUser-agent: GPTBot\nUser-agent: img2dataset\nUser-agent: omgili\nUser-agent: omgilibot\nUser-agent: peer39_crawler\nUser-agent: peer39_crawler/1.0\nUser-agent: PerplexityBot\nUser-agent: YouBot\nDisallow: /\n\n# All other robots\nUser-agent: *\nDisallow: /users/\n\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": false,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://api.openverse.org/v1/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# Block API endpoints\nUser-agent: *\nDisallow: /v1/images/\nDisallow: /v1/audio/\nDisallow: /v1/auth/\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Omgilibot\nDisallow: /\n\nUser-agent: Omgili\nDisallow: /\n\nUser-agent: FacebookBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: ImagesiftBot\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": true,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {
+   "x-ratelimit-available-anon_burst": "99",
+   "x-ratelimit-limit-anon_sustained": "1000/day",
+   "x-ratelimit-available-anon_sustained": "999"
+  },
+  "balises": [],
+  "mots": []
+ },
+ "https://www.flickr.com/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: Adsbot-Google\nUser-agent: Alexabot\nUser-agent: AppleBot\nUser-agent: archive.org_bot\nUser-agent: Assaybot\nUser-agent: baiduspider\nUser-agent: bitlybot\nUser-agent: bingbot\nUser-agent: BingPreview\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: coccocbot\nUser-agent: Discordbot\nUser-agent: DuckDuckBot\nUser-agent: facebookexternalhit\nUser-agent: Google-Site-Verification\nUser-agent: Google-Sitemaps\nUser-agent: Googlebot\nUser-agent: Googlebot-Image\nUser-agent: Googlebot-Mobile\nUser-agent: Googlebot-News\nUser-agent: Googlebot-Video\nUser-agent: gsa-crawler\nUser-Agent: HatenaBlog-bot\nUser-agent: ia_archiver\nUser-agent: Mediapartners-Google\nUser-agent: msnbot\nUser-agent: NAVER\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nUser-agent: PetalBot\nUser-agent: Pingdom\nUser-agent: Pinterest\nUser-agent: redditbot\nUser-agent: Slackbot\nUser-agent: Slurp\nUser-agent: snapchat\nUser-agent: Twitterbot\nUser-agent: wp.com\nUser-agent: Yandex\nUser-agent: YandexImages\nUser-agent: YandexVideoParser\nUser-agent: Yeti\nUser-agent: ZoomBot\nDisallow: /gp/\nDisallow: /report_abuse.gne\nDisallow: /abuse\nDisallow: /images/*\nDisallow: /apps/*\nDisallow: /tools/demos/*\nDisallow: /search\nDisallow: /services/oauth\nDisallow: /groups/10millionphotos/\nDisallow: /photos/youpy/\nDisallow: /photos/i_love_u_get_away_from_me/\nDisallow: /faves-i_love_u_get_away_from_me/\nDisallow: /photos/gbachelie/\nDisallow: /photos/archivesact/6011019532/nearby/\nDisallow: /yss_fragment.gne\nDisallow: /photos/tags/*/page*\nDisallow: /photos/*/lightbox/\nDisallow: /groups/*/lightbox/\nDisallow: /explore/*/lightbox/\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: *\nDisallow: /\n\nSitemap: https://www.flickr.com/sitemap/index/users/sitemap-index-users-00000000.xml.gz\nSitemap: https://www.flickr.com/sitemap/index/tags/sitemap-index-tags-00000000.xml.gz\nSitemap: https://www.flickr.com/sitemap/index/sets/sitemap-index-sets-00000000.xml.gz\nSitemap: https://www.flickr.com/sitemap/index/photos/sitemap-index-photos-00000000.xml.gz\nSitemap: https://www.flickr.com/sitemap/index/groups/sitemap-index-groups-00000000.xml.gz\nSitemap: https://www.flickr.com/sitemap/cameras/sitemap-cameras-00000000.xml.gz",
+  "permis": {
+   "WorldGreen": false,
+   "*": false,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": false,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
  }
 }
