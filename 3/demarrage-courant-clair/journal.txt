@@ -1,0 +1,119 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+PREMIER LANCEMENT
+ Starting: Intent { cmp=com.worldgreen.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.worldgreen.app/.MainActivity
+TotalTime: 2929
+WaitTime: 2957
+Complete
+
+  15 s : prêt
+MESURE catalogue prêt (s) : 15
+MÉMOIRE accueil, 1er lancement : TOTAL PSS 170800 Ko · Java 20124 · natif 78326 · graphique 0 · code 21728
+fichiers 0 s
+ -rw-rw---- 1 u0_a192 u0_a192   4096 2026-12-23 03:38 worldgreen.db
+-rw------- 1 u0_a192 u0_a192  32768 2026-12-23 03:38 worldgreen.db-shm
+-rw------- 1 u0_a192 u0_a192 243112 2026-12-23 03:38 worldgreen.db-wal
+-rw------- 1 u0_a192 u0_a192 2068480 2026-12-23 03:38 aliments.db
+-rw------- 1 u0_a192 u0_a192 108810240 2026-12-23 03:38 catalogue.db
+-rw------- 1 u0_a192 u0_a192 29118464 2026-12-23 03:38 chimie.db
+-rw------- 1 u0_a192 u0_a192        0 2026-12-23 03:38 chimie.db.tmp-journal
+-rw------- 1 u0_a192 u0_a192 43364352 2026-12-23 03:38 noms.db
+/dev/block/dm-40 7.7G 1.0G  6.6G  14% /mnt/pass_through/0/emulated
+
+fichiers 110 s
+ -rw-rw---- 1 u0_a192 u0_a192   4096 2026-12-23 03:38 worldgreen.db
+-rw------- 1 u0_a192 u0_a192  32768 2026-12-23 03:38 worldgreen.db-shm
+-rw------- 1 u0_a192 u0_a192 243112 2026-12-23 03:38 worldgreen.db-wal
+-rw------- 1 u0_a192 u0_a192 2068480 2026-12-23 03:38 aliments.db
+-rw------- 1 u0_a192 u0_a192 108810240 2026-12-23 03:38 catalogue.db
+-rw------- 1 u0_a192 u0_a192 29118464 2026-12-23 03:38 chimie.db
+-rw------- 1 u0_a192 u0_a192        0 2026-12-23 03:38 chimie.db.tmp-journal
+-rw------- 1 u0_a192 u0_a192 43364352 2026-12-23 03:38 noms.db
+/dev/block/dm-40 7.7G 1.1G  6.5G  16% /mnt/pass_through/0/emulated
+
+MÉMOIRE accueil, 2 min : TOTAL PSS 170211 Ko · Java 21748 · natif 74194 · graphique 0 · code 20444
+INCIDENTS premier : 4
+   12-23 03:38:39.116  7185  7185 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+   12-23 03:38:41.267  3020  3020 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 03:38:41.282  3020  3108 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-23 03:38:45.767  7185  7185 I Choreographer: Skipped 207 frames!  The application may be doing too much work on its main thread.
+DEUXIÈME LANCEMENT ['TotalTime: 2266']
+MESURE 2e lancement, liste affichée (s) : 11.8
+MÉMOIRE 2e lancement : TOTAL PSS 185196 Ko · Java 31036 · natif 90462 · graphique 0 · code 23320
+DÉMARRAGE 1 froid ['TotalTime: 1912'] devant=True pid=8799
+DÉMARRAGE 2 froid ['TotalTime: 1718'] devant=True pid=9013
+DÉMARRAGE 3 neuf ['TotalTime: 2027'] devant=True pid=9410
+DÉMARRAGE 4 froid ['TotalTime: 2199'] devant=True pid=9732
+DÉMARRAGE 5 froid ['TotalTime: 2183'] devant=True pid=10073
+DÉMARRAGE 6 neuf ['TotalTime: 1893'] devant=True pid=10334
+DÉMARRAGE 7 froid ['TotalTime: 1926'] devant=True pid=10788
+DÉMARRAGE 8 froid ['TotalTime: 2072'] devant=True pid=10999
+DÉMARRAGE 9 neuf ['TotalTime: 2087'] devant=True pid=11374
+DÉMARRAGE 10 froid ['TotalTime: 2172'] devant=True pid=11711
+DÉMARRAGE 11 froid ['TotalTime: 2070'] devant=True pid=12033
+DÉMARRAGE 12 neuf ['TotalTime: 2363'] devant=True pid=12308
+DÉMARRAGES RATÉS : 0
+INCIDENTS froids : 34
+   12-23 03:40:53.704  2822  3846 I am_kill : [0,7185,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8481]
+   12-23 03:41:08.831  2822  3250 I ActivityManager: Killing 8501:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8786
+   12-23 03:41:08.831  2822  3250 I am_kill : [0,8501,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8786]
+   12-23 03:41:23.973  2822  2850 I ActivityManager: Killing 8799:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8996
+   12-23 03:41:23.973  2822  2850 I am_kill : [0,8799,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8996]
+   12-23 03:41:48.824  2822  3250 I ActivityManager: Killing 9013:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9337
+   12-23 03:41:48.825  2822  3250 I am_kill : [0,9013,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9337]
+   12-23 03:41:55.283  3020  3108 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+   12-23 03:41:55.367  3020  3020 I Choreographer: Skipped 107 frames!  The application may be doing too much work on its main thread.
+   12-23 03:42:05.472  2822  4150 I ActivityManager: Killing 9410:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9718
+   12-23 03:42:05.473  2822  4150 I am_kill : [0,9410,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9718]
+   12-23 03:42:08.892  9732  9732 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   12-23 03:42:10.733  9732  9732 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 03:42:29.964  2822  4388 I ActivityManager: Killing 9732:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10052
+   12-23 03:42:29.964  2822  4388 I am_kill : [0,9732,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10052]
+   12-23 03:42:45.669  2822  4300 I ActivityManager: Killing 10073:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10270
+   12-23 03:42:45.669  2822  4300 I am_kill : [0,10073,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10270]
+   12-23 03:43:10.601  2822  4198 I ActivityManager: Killing 10334:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10769
+   12-23 03:43:10.601  2822  4198 I am_kill : [0,10334,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10769]
+   12-23 03:43:14.094 10788 10788 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 03:43:25.964  2822  4351 I ActivityManager: Killing 10788:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10985
+   12-23 03:43:25.964  2822  4351 I am_kill : [0,10788,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10985]
+   12-23 03:43:52.130  2822  4715 I ActivityManager: Killing 10999:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11303
+   12-23 03:43:52.133  2822  4715 I am_kill : [0,10999,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11303]
+   12-23 03:43:56.614 11374 11374 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+   12-23 03:44:08.450  2822  4260 I ActivityManager: Killing 11374:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 11688
+   12-23 03:44:08.450  2822  4260 I am_kill : [0,11374,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11688]
+   12-23 03:44:12.005 11711 11711 I Choreographer: Skipped 107 frames!  The application may be doing too much work on its main thread.
+   12-23 03:44:32.563  2822  4546 I ActivityManager: Killing 11711:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12008
+   12-23 03:44:32.563  2822  4546 I am_kill : [0,11711,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12008]
+   12-23 03:44:48.124  2822  3839 I ActivityManager: Killing 12033:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12245
+   12-23 03:44:48.124  2822  3839 I am_kill : [0,12033,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12245]
+   12-23 03:44:52.693 12308 12308 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-23 03:44:56.913 12308 12308 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+préparation interrompue à 3 s
+catalogue prêt
+reprise : True
+/data/anr:
+
+/data/tombstones:
+
+INCIDENTS fin : 18
+   12-23 03:40:53.704  2822  3846 I am_kill : [0,7185,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8481]
+   12-23 03:41:08.831  2822  3250 I am_kill : [0,8501,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8786]
+   12-23 03:41:23.973  2822  2850 I am_kill : [0,8799,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8996]
+   12-23 03:41:48.825  2822  3250 I am_kill : [0,9013,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9337]
+   12-23 03:42:05.473  2822  4150 I am_kill : [0,9410,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9718]
+   12-23 03:42:29.964  2822  4388 I am_kill : [0,9732,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10052]
+   12-23 03:42:45.669  2822  4300 I am_kill : [0,10073,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10270]
+   12-23 03:43:10.601  2822  4198 I am_kill : [0,10334,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10769]
+   12-23 03:43:25.964  2822  4351 I am_kill : [0,10788,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10985]
+   12-23 03:43:52.133  2822  4715 I am_kill : [0,10999,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11303]
+   12-23 03:44:08.450  2822  4260 I am_kill : [0,11374,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 11688]
+   12-23 03:44:32.563  2822  4546 I am_kill : [0,11711,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12008]
+   12-23 03:44:48.124  2822  3839 I am_kill : [0,12033,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12245]
+   12-23 03:45:13.239  2822  3006 I ActivityManager: Killing 12308:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to clear data
+   12-23 03:45:13.239  2822  3006 I am_kill : [0,12308,com.worldgreen.app,0,stop com.worldgreen.app due to clear data]
+   12-23 03:45:19.600  2822  4260 I ActivityManager: Killing 12708:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12918
+   12-23 03:45:19.600  2822  4260 I am_kill : [0,12708,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12918]
+   12-23 03:45:23.711 12931 12931 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
