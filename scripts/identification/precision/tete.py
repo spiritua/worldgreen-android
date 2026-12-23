@@ -80,7 +80,7 @@ def regler():
                 P = sm(S[k] / tt); Pg = P * G[k]; Pg /= Pg.sum(1, keepdims=True); i = np.arange(k.sum()); nll = -np.log(np.clip(P[i, T[k]], 1e-7, 1)).mean() - np.log(np.clip(Pg[i, T[k]], 1e-7, 1)).mean(); a, g = 100 * (rangs(P, T[k]) == 0).mean(), 100 * (rangs(Pg, T[k]) == 0).mean()
                 if tt == 1: base = a
                 r = (round((a + g) / 2, 3), w, s, tt, round(float(nll) / 2, 4), round(a, 2), round(g, 2)); cand = cands.setdefault((w, s), []); cand.append(r)
-            print(w, s, "sans lieu", round(base, 2), "| températures", [(x[3], x[4], x[6]) for x in cands[w, s]], flush=True)
+            pass
     def cle(ws): m = min(cands[ws], key=lambda x: x[4]); return m
     ch = max((cle(ws) for ws in cands), key=lambda r: r[0]); print("choix (1re place moyenne avec et sans lieu, à la température la plus vraisemblable) :", ch); _, w, s, tt = ch[:4]
     fin = min(np.arange(max(.5, tt - 1), tt + 1.01, .1), key=lambda x: float(-np.log(np.clip(sm((A[k] + w * N[k] + s * L4[k]) / x)[np.arange(k.sum()), T[k]], 1e-7, 1)).mean())); print("température", round(float(fin), 2))
