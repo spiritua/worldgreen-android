@@ -9,9 +9,12 @@ import com.worldgreen.app.data.foods.FoodCatalogueRepository
 import com.worldgreen.app.data.medecine.MedecineRepository
 import com.worldgreen.app.data.model.StatutLegal
 import com.worldgreen.app.data.noms.LocalNamesRepository
+import com.worldgreen.app.data.securite.FoodSafetyRepository
 import com.worldgreen.app.domain.ClassTables
+import com.worldgreen.app.domain.FoodSafety
 import com.worldgreen.app.domain.LawClass
 import com.worldgreen.app.domain.LocationGuard
+import com.worldgreen.app.domain.PartRule
 import com.worldgreen.app.domain.ProduceClass
 import com.worldgreen.app.domain.ToxLevel
 import com.worldgreen.app.domain.ToxRules
@@ -32,6 +35,8 @@ data class ResolvedCandidate(
     val tox: ToxLevel,
     /** Libellés des signaux de toxicité, dans la langue de l'appli. */
     val toxLabels: List<String>,
+    /** Plante alimentaire : partie en cause et sources, ou alerte générale si elle n'est pas connue. */
+    val part: PartRule?,
     /** Premier pays où l'espèce est interdite (fiches complètes seulement). */
     val ban: StatutLegal?,
     /** Interdite ou contrôlée (fiche de l'appli ou liste de LocationGuard) : jamais de position, signalement proposé. */
@@ -53,6 +58,7 @@ class CandidateResolver(
     private val foods: FoodCatalogueRepository,
     private val names: LocalNamesRepository,
     private val medecine: MedecineRepository,
+    private val safety: FoodSafetyRepository,
     private val produceTable: () -> List<ProduceClass>,
 ) {
     suspend fun toxicityAvailable(): Boolean = medecine.available()
@@ -97,11 +103,14 @@ class CandidateResolver(
         val ban = plant?.plante?.statutLegal?.firstOrNull { lawClass(it.statut) == LawClass.BAN }
         val shown = title ?: plant?.name ?: sci?.let { names.vernacular(it, fr) } ?: fallback?.replaceFirstChar { it.uppercase() } ?: sci.orEmpty()
         val level = maxOf(ToxRules.level(guards.map { it.text }), if (plant?.flags?.toxique == true) ToxLevel.REPORTED else ToxLevel.NONE)
+        val part = safety.rule(sci)
         return ResolvedCandidate(
             score = score, title = shown,
             scientific = sci, hit = hit, plant = plant, food = food,
             // Fruits et légumes courants : le signal reste affiché en tête, sans le ton d'alerte réservé aux plantes dangereuses.
-            tox = if (saved.produce) minOf(level, ToxLevel.REPORTED) else level,
+            // La partie en cause, quand elle est connue et sourcée, précise le signal (FoodSafety).
+            tox = FoodSafety.level(part, if (saved.produce) minOf(level, ToxLevel.REPORTED) else level),
+            part = part,
             toxLabels = guards.map { if (fr) it.textFr ?: it.text else it.text }.distinct(),
             ban = ban,
             controlled = ban != null || LocationGuard.isForbidden(synonyms + sci + name),

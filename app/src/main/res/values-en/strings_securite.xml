@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sfty_title_parts">Parts to avoid</string>
+    <string name="sfty_title_food">Warning: food with a known risk</string>
+    <string name="sfty_title_general">Toxicity signal</string>
+    <string name="sfty_unknown_part">Food plant. A source reports a toxicity signal without saying which part or dose. Details in the health section of the entry.</string>
+    <string name="sfty_unknown_short">part not specified</string>
+    <string name="sfty_animals">Animals: %1$s</string>
+    <string name="sfty_source">Source: %1$s</string>
+    <string name="sfty_id_note">“Common food” describes the species, not your photo: the identification may be wrong.</string>
+    <string name="sfty_guard_note">Food plant: the source reports these uses without specifying the plant part or dose.</string>
+</resources>

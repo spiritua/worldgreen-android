@@ -257,6 +257,10 @@ fun DetailScreen(
                         label = "pane",
                     ) { t ->
                         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp)) {
+                            // Partie à risque connue et sourcée : en tête de l'identité (le bandeau Sécurité reste en tête de Médecine).
+                            if (t == PlantTab.IDENTITE) com.worldgreen.app.ui.securite.SafetyCard(
+                                com.worldgreen.app.ui.securite.rememberPartRule(p.plante.nomScientifique), general = false,
+                            )
                             when (t) {
                                 PlantTab.IDENTITE -> PaneIdentity(p) { harm = true }
                                 PlantTab.NUTRITION -> PaneNutrition(p, food, onOpenFood)

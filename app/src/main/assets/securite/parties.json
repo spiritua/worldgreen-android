@@ -1,0 +1,1053 @@
+{
+ "Abelmoschus esculentus": {
+  "niveau": "general"
+ },
+ "Afzelia africana": {
+  "niveau": "general"
+ },
+ "Allium cepa": {
+  "niveau": "general",
+  "animaux": {
+   "fr": "Toxique pour les chats et les chiens.",
+   "en": "Toxic to cats and dogs."
+  },
+  "sources": [
+   {
+    "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+   }
+  ]
+ },
+ "Anacardium occidentale": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Amande décortiquée et bien grillée : aliment courant.",
+   "en": "Shelled, fully roasted kernel: common food."
+  },
+  "risque": {
+   "fr": "Coque et noix brute : huile très irritante, réaction de la peau, y compris si la noix en est souillée.",
+   "en": "Shell and raw nut: strongly irritant oil, skin reaction, including from contaminated nuts."
+  },
+  "allergie": {
+   "fr": "Allergie à la noix de cajou parfois grave (anaphylaxie) ; réaction croisée avec la pistache.",
+   "en": "Cashew allergy can be severe (anaphylaxis); cross-reaction with pistachio."
+  },
+  "sources": [
+   {
+    "titre": "DermNet : Cashew nut",
+    "url": "https://dermnetnz.org/topics/cashew-nut"
+   }
+  ]
+ },
+ "Ananas comosus": {
+  "niveau": "general"
+ },
+ "Anethum graveolens": {
+  "niveau": "general"
+ },
+ "Annona cherimola": {
+  "niveau": "general"
+ },
+ "Annona muricata": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Pulpe sans graines : aliment courant.",
+   "en": "Pulp without seeds: common food."
+  },
+  "risque": {
+   "fr": "Graines et écorce : toxiques. Fruit, feuilles et écorce contiennent aussi des substances toxiques pour les nerfs (acétogénines).",
+   "en": "Seeds and bark: toxic. Fruit, leaves and bark also contain nerve toxins (acetogenins)."
+  },
+  "sources": [
+   {
+    "titre": "FDA (États-Unis) : Import Alert, soursop",
+    "url": "https://www.accessdata.fda.gov/CMS_IA/importalert_1190.html"
+   },
+   {
+    "titre": "University of Florida IFAS : Sweetsop, Soursop, and Atemoya",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/home/plants/edible-plants/fruits/atemoya"
+   }
+  ]
+ },
+ "Annona reticulata": {
+  "niveau": "general"
+ },
+ "Annona squamosa": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Pulpe sans graines : aliment courant.",
+   "en": "Pulp without seeds: common food."
+  },
+  "risque": {
+   "fr": "Graines et écorce : toxiques.",
+   "en": "Seeds and bark: toxic."
+  },
+  "sources": [
+   {
+    "titre": "University of Florida IFAS : Sweetsop, Soursop, and Atemoya",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/home/plants/edible-plants/fruits/atemoya"
+   }
+  ]
+ },
+ "Arachis hypogaea": {
+  "niveau": "general"
+ },
+ "Armoracia rusticana": {
+  "niveau": "general"
+ },
+ "Avena sativa": {
+  "niveau": "general"
+ },
+ "Blighia sapida": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Arille mûr d'un fruit ouvert tout seul sur l'arbre : aliment courant.",
+   "en": "Ripe aril of a fruit that opened by itself on the tree: common food."
+  },
+  "risque": {
+   "fr": "Fruit pas mûr, graines et enveloppe : très toxiques (hypoglycine), coma et décès possibles.",
+   "en": "Unripe fruit, seeds and rind: very toxic (hypoglycin), coma and death possible."
+  },
+  "sources": [
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "FDA (États-Unis) : Natural Toxins in Food",
+    "url": "https://www.fda.gov/food/chemical-contaminants-metals-pesticides-food/natural-toxins-food"
+   }
+  ]
+ },
+ "Borago officinalis": {
+  "niveau": "general"
+ },
+ "Brassica oleracea": {
+  "niveau": "general"
+ },
+ "Byrsonima crassifolia": {
+  "niveau": "general"
+ },
+ "Canavalia ensiformis": {
+  "niveau": "fort",
+  "risque": {
+   "fr": "Graines : toxiques sans une préparation qui retire leurs toxines.",
+   "en": "Seeds: toxic unless prepared to remove their toxins."
+  },
+  "sources": [
+   {
+    "titre": "Purdue University, Famine Foods : Canavalia ensiformis",
+    "url": "https://www.purdue.edu/hla/sites/famine-foods/?p=4035"
+   }
+  ]
+ },
+ "Capsicum frutescens": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Fruit, comme épice : aliment courant.",
+   "en": "Fruit, as a spice: common food."
+  },
+  "risque": {
+   "fr": "Jus et huile du fruit : brûlent la peau et les yeux.",
+   "en": "Juice and oil of the fruit: burn the skin and eyes."
+  },
+  "sources": [
+   {
+    "titre": "Poison Control (NCPC, États-Unis) : Capsaicin, when the chili is too hot",
+    "url": "https://www.poison.org/articles/capsaicin-when-the-chili-is-too-hot"
+   }
+  ]
+ },
+ "Carica papaya": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair mûre : aliment courant.",
+   "en": "Ripe flesh: common food."
+  },
+  "risque": {
+   "fr": "Fruit vert (latex) : déconseillé, surtout pendant la grossesse ; irrite la peau, et l'œsophage en grande quantité.",
+   "en": "Unripe fruit (latex): not advised, especially in pregnancy; irritates the skin, and the oesophagus in large amounts."
+  },
+  "allergie": {
+   "fr": "Allergie au latex : réaction croisée possible.",
+   "en": "Latex allergy: cross-reaction possible."
+  },
+  "sources": [
+   {
+    "titre": "MedlinePlus (NIH) : Papaya",
+    "url": "https://medlineplus.gov/druginfo/natural/488.html"
+   },
+   {
+    "titre": "University of Manchester : Latex and food allergens",
+    "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
+   }
+  ]
+ },
+ "Carthamus tinctorius": {
+  "niveau": "general"
+ },
+ "Cenchrus americanus": {
+  "niveau": "general"
+ },
+ "Chenopodium album": {
+  "niveau": "general"
+ },
+ "Cicer arietinum": {
+  "niveau": "general"
+ },
+ "Citrullus lanatus": {
+  "niveau": "general"
+ },
+ "Citrus × aurantium": {
+  "niveau": "general"
+ },
+ "Cleome gynandra": {
+  "niveau": "general"
+ },
+ "Cocos nucifera": {
+  "niveau": "general"
+ },
+ "Cola nitida": {
+  "niveau": "general"
+ },
+ "Colocasia esculenta": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Tubercule bien cuit : aliment courant.",
+   "en": "Thoroughly cooked corm: common food."
+  },
+  "risque": {
+   "fr": "Toute la plante crue : toxique (oxalate de calcium), douleur et gonflement de la bouche et de la gorge.",
+   "en": "The whole raw plant: toxic (calcium oxalate), pain and swelling of the mouth and throat."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Colocasia esculenta",
+    "url": "https://plants.ces.ncsu.edu/plants/all/colocasia-esculenta/"
+   },
+   {
+    "titre": "Queensland Poisons Information Centre : Taro (Colocasia)",
+    "url": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/taro-colocasia"
+   }
+  ]
+ },
+ "Crocus sativus": {
+  "niveau": "general"
+ },
+ "Cydonia oblonga": {
+  "niveau": "general"
+ },
+ "Daucus carota": {
+  "niveau": "general"
+ },
+ "Detarium senegalense": {
+  "niveau": "general"
+ },
+ "Dioscorea bulbifera": {
+  "niveau": "fort",
+  "risque": {
+   "fr": "Tubercule cru ou mal préparé : toxique (diosbulbine), paralysie possible.",
+   "en": "Raw or poorly prepared tuber: toxic (diosbulbin), paralysis possible."
+  },
+  "sources": [
+   {
+    "titre": "Revue sur les ignames (Dioscorea), PMC7555206",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555206"
+   }
+  ]
+ },
+ "Dioscorea dumetorum": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Tubercule longuement trempé, lavé et cuit : aliment courant.",
+   "en": "Tuber soaked at length, washed and cooked: common food."
+  },
+  "risque": {
+   "fr": "Tubercule cru ou mal préparé : toxique (dioscorine), paralysie possible.",
+   "en": "Raw or poorly prepared tuber: toxic (dioscorine), paralysis possible."
+  },
+  "sources": [
+   {
+    "titre": "Purdue University, Famine Foods : Dioscorea dumetorum",
+    "url": "https://www.purdue.edu/hla/sites/famine-foods/famine_food/dioscorea-dumetorum/"
+   },
+   {
+    "titre": "Revue sur les ignames (Dioscorea), PMC7555206",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555206"
+   }
+  ]
+ },
+ "Dioscorea hispida": {
+  "niveau": "fort",
+  "risque": {
+   "fr": "Tubercule cru ou mal préparé : intoxication au cyanure.",
+   "en": "Raw or poorly prepared tuber: cyanide poisoning."
+  },
+  "sources": [
+   {
+    "titre": "Traditional detoxification of wild yam (Dioscorea hispida), PMC9761636",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761636"
+   }
+  ]
+ },
+ "Dioscorea pentaphylla": {
+  "niveau": "general"
+ },
+ "Diospyros virginiana": {
+  "niveau": "general"
+ },
+ "Elaeis guineensis": {
+  "niveau": "general"
+ },
+ "Eriobotrya japonica": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair mûre : aliment courant.",
+   "en": "Ripe flesh: common food."
+  },
+  "risque": {
+   "fr": "Graines, même en poudre : à ne pas manger (libèrent du cyanure).",
+   "en": "Seeds, even powdered: do not eat (they release cyanide)."
+  },
+  "sources": [
+   {
+    "titre": "Tokyo Metropolitan Government : Loquat (biwa) seeds",
+    "url": "https://www.fukushihoken.metro.tokyo.lg.jp/shokuhin/eng/faq/category06/108.html"
+   },
+   {
+    "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   }
+  ]
+ },
+ "Eruca sativa": {
+  "niveau": "general"
+ },
+ "Foeniculum vulgare": {
+  "niveau": "general"
+ },
+ "Ginkgo biloba": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Quelques graines cuites, jamais pour les enfants : aliment courant.",
+   "en": "A few cooked seeds, never for children: common food."
+  },
+  "risque": {
+   "fr": "Graines crues, ou cuites en quantité : vomissements, convulsions, décès possible.",
+   "en": "Raw seeds, or cooked in quantity: vomiting, convulsions, death possible."
+  },
+  "sources": [
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   }
+  ]
+ },
+ "Glebionis coronaria": {
+  "niveau": "general"
+ },
+ "Glycine max": {
+  "niveau": "general"
+ },
+ "Hordeum vulgare": {
+  "niveau": "general"
+ },
+ "Lablab purpureus": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Jeunes gousses cuites, grains secs longuement bouillis en changeant l'eau : aliment courant.",
+   "en": "Cooked young pods, dry beans boiled with several changes of water: common food."
+  },
+  "risque": {
+   "fr": "Grains secs mal cuits, en quantité : toxiques (cyanure), vomissements, convulsions.",
+   "en": "Poorly cooked dry beans, in quantity: toxic (cyanide), vomiting, convulsions."
+  },
+  "sources": [
+   {
+    "titre": "NC State Extension : Lablab purpureus",
+    "url": "https://plants.ces.ncsu.edu/plants/dolichos-lablab/"
+   }
+  ]
+ },
+ "Lactuca sativa": {
+  "niveau": "general"
+ },
+ "Lagenaria siceraria": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Fruit non amer : aliment courant.",
+   "en": "Non-bitter fruit: common food."
+  },
+  "risque": {
+   "fr": "Fruit amer, même cuit : toxique (cucurbitacines), vomissements, saignements digestifs. Goût amer : recracher.",
+   "en": "Bitter fruit, even cooked: toxic (cucurbitacins), vomiting, digestive bleeding. If it tastes bitter, spit it out."
+  },
+  "sources": [
+   {
+    "titre": "Bitter bottle gourd (Lagenaria siceraria) toxicity, PubMed 24360122",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24360122/"
+   },
+   {
+    "titre": "Anses : Attention aux courges amères !",
+    "url": "https://www.anses.fr/fr/content/attention-aux-courges-ameres"
+   }
+  ]
+ },
+ "Lathyrus oleraceus": {
+  "niveau": "general"
+ },
+ "Laurus nobilis": {
+  "niveau": "general"
+ },
+ "Lepidium sativum": {
+  "niveau": "general"
+ },
+ "Linum usitatissimum": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Graines cuites, ou en petite quantité : aliment courant.",
+   "en": "Seeds cooked, or in small amounts: common food."
+  },
+  "risque": {
+   "fr": "Graines crues moulues : à éviter chez les jeunes enfants, quantité limitée chez l'adulte (cyanure).",
+   "en": "Raw ground seeds: avoid for young children, limited amounts for adults (cyanide)."
+  },
+  "sources": [
+   {
+    "titre": "BfR (Allemagne) : Hydrocyanic acid and cadmium in linseeds",
+    "url": "https://www.bfr.bund.de/en/notification/hydrocyanic-acid-and-cadmium-in-linseeds"
+   }
+  ]
+ },
+ "Lupinus albus": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Graines douces ou désamérisées : aliment courant.",
+   "en": "Sweet or debittered seeds: common food."
+  },
+  "risque": {
+   "fr": "Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.",
+   "en": "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."
+  },
+  "sources": [
+   {
+    "titre": "BfR (Allemagne) : Lupin seeds, health impairments possible with bitter taste",
+    "url": "https://www.bfr.bund.de/en/press-release/lupin-seeds-health-impairments-possible-with-bitter-taste/"
+   }
+  ]
+ },
+ "Lycium barbarum": {
+  "niveau": "general"
+ },
+ "Mammea americana": {
+  "niveau": "general"
+ },
+ "Mangifera indica": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Peau du fruit et sève : peuvent provoquer une réaction de la peau (eczéma de contact).",
+   "en": "Fruit skin and sap: can cause a skin reaction (contact dermatitis)."
+  },
+  "allergie": {
+   "fr": "Allergie alimentaire à la mangue connue ; réaction croisée possible avec la noix de cajou et le sumac vénéneux.",
+   "en": "Mango food allergy is known; cross-reaction possible with cashew and poison ivy."
+  },
+  "sources": [
+   {
+    "titre": "DermNet : Mango",
+    "url": "https://dermnetnz.org/topics/mango"
+   }
+  ]
+ },
+ "Manihot esculenta": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Racine bien préparée et cuite : aliment courant.",
+   "en": "Properly prepared, cooked root: common food."
+  },
+  "risque": {
+   "fr": "Racine et feuilles crues ou mal préparées, surtout le manioc amer : intoxication au cyanure, parfois mortelle.",
+   "en": "Raw or poorly prepared root and leaves, especially bitter cassava: cyanide poisoning, sometimes fatal."
+  },
+  "sources": [
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   },
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   }
+  ]
+ },
+ "Medicago sativa": {
+  "niveau": "general"
+ },
+ "Momordica charantia": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Fruit cuisiné : aliment courant.",
+   "en": "Cooked fruit: common food."
+  },
+  "risque": {
+   "fr": "Graines : toxiques (maux de tête, fièvre, coma). Grossesse : à éviter.",
+   "en": "Seeds: toxic (headache, fever, coma). Pregnancy: avoid."
+  },
+  "sources": [
+   {
+    "titre": "Memorial Sloan Kettering : Bitter Melon",
+    "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/bitter-melon"
+   }
+  ]
+ },
+ "Moringa oleifera": {
+  "niveau": "general"
+ },
+ "Musa × paradisiaca": {
+  "niveau": "general"
+ },
+ "Mutarda nigra": {
+  "niveau": "general"
+ },
+ "Myristica fragrans": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Petite quantité comme épice : aliment courant.",
+   "en": "Small amounts as a spice: common food."
+  },
+  "risque": {
+   "fr": "Noix, macis et huile en grande quantité : intoxication (hallucinations, convulsions).",
+   "en": "Nutmeg, mace and oil in large amounts: poisoning (hallucinations, seizures)."
+  },
+  "sources": [
+   {
+    "titre": "MedlinePlus (NIH) : Myristica oil poisoning",
+    "url": "https://medlineplus.gov/ency/article/002899.htm"
+   }
+  ]
+ },
+ "Nasturtium officinale": {
+  "niveau": "general"
+ },
+ "Nephelium lappaceum": {
+  "niveau": "general"
+ },
+ "Ocimum basilicum": {
+  "niveau": "general"
+ },
+ "Origanum majorana": {
+  "niveau": "general"
+ },
+ "Oryza sativa": {
+  "niveau": "general"
+ },
+ "Pangium edule": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Amande longuement bouillie, trempée ou fermentée : aliment courant.",
+   "en": "Kernel boiled at length, soaked or fermented: common food."
+  },
+  "risque": {
+   "fr": "Graine crue ou mal préparée : toxique (cyanure).",
+   "en": "Raw or poorly prepared seed: toxic (cyanide)."
+  },
+  "sources": [
+   {
+    "titre": "National Parks Board (Singapour) : Pangium edule",
+    "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3050"
+   }
+  ]
+ },
+ "Panicum miliaceum": {
+  "niveau": "general"
+ },
+ "Passiflora edulis": {
+  "niveau": "general"
+ },
+ "Persea americana": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair mûre : aliment courant.",
+   "en": "Ripe flesh: common food."
+  },
+  "risque": {
+   "fr": "Noyau, même moulu : consommation déconseillée (troubles digestifs, étouffement, innocuité non établie).",
+   "en": "Pit, even ground: not recommended (stomach upset, choking, safety not established)."
+  },
+  "allergie": {
+   "fr": "Allergie au latex : réaction croisée possible.",
+   "en": "Latex allergy: cross-reaction possible."
+  },
+  "animaux": {
+   "fr": "Feuilles, noyau et fruit toxiques pour des animaux : oiseaux, lapins, chevaux, chèvres, moutons, vaches.",
+   "en": "Leaves, pit and fruit are toxic to some animals: birds, rabbits, horses, goats, sheep, cattle."
+  },
+  "sources": [
+   {
+    "titre": "Poison Control (NCPC, États-Unis) : Are avocado pits safe to eat?",
+    "url": "https://www.poison.org/articles/are-avocado-pits-safe-to-eat"
+   },
+   {
+    "titre": "MSD Veterinary Manual : Avocado (Persea spp) Toxicosis",
+    "url": "https://www.msdvetmanual.com/toxicology/food-hazards/avocado"
+   },
+   {
+    "titre": "University of Manchester : Latex and food allergens",
+    "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
+   }
+  ]
+ },
+ "Petroselinum crispum": {
+  "niveau": "general"
+ },
+ "Phaseolus lunatus": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Grains longuement bouillis, eau jetée : aliment courant.",
+   "en": "Beans boiled for a long time, water discarded: common food."
+  },
+  "risque": {
+   "fr": "Grains crus ou mal cuits : libèrent du cyanure.",
+   "en": "Raw or poorly cooked beans: release cyanide."
+  },
+  "sources": [
+   {
+    "titre": "Oregon State University Extension : Is there cyanide in lima beans?",
+    "url": "https://extension.oregonstate.edu/ask-extension/featured/there-cyanide-lima-beans"
+   },
+   {
+    "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
+    "url": "https://inchem.org/documents/jecfa/jecmono/v30je18.htm"
+   }
+  ]
+ },
+ "Phaseolus vulgaris": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Haricots bien cuits à l'eau bouillante : aliment courant.",
+   "en": "Beans thoroughly boiled: common food."
+  },
+  "risque": {
+   "fr": "Haricots crus ou pas assez cuits : toxiques (lectine), vomissements et diarrhée.",
+   "en": "Raw or undercooked beans: toxic (lectin), vomiting and diarrhoea."
+  },
+  "sources": [
+   {
+    "titre": "OMS : Natural toxins in food",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
+   },
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   },
+   {
+    "titre": "FDA (États-Unis) : Natural Toxins in Food",
+    "url": "https://www.fda.gov/food/chemical-contaminants-metals-pesticides-food/natural-toxins-food"
+   }
+  ]
+ },
+ "Phoenix dactylifera": {
+  "niveau": "general"
+ },
+ "Phytolacca americana": {
+  "niveau": "fort",
+  "risque": {
+   "fr": "Toute la plante est toxique, surtout racine, feuilles et tiges ; même cuite, elle reste déconseillée.",
+   "en": "The whole plant is toxic, especially root, leaves and stems; not recommended even cooked."
+  },
+  "sources": [
+   {
+    "titre": "MedlinePlus (NIH) : Pokeweed poisoning",
+    "url": "https://medlineplus.gov/ency/article/002874.htm"
+   }
+  ]
+ },
+ "Pimpinella anisum": {
+  "niveau": "general"
+ },
+ "Piper nigrum": {
+  "niveau": "general"
+ },
+ "Portulaca oleracea": {
+  "niveau": "general"
+ },
+ "Prunus amygdalus": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Amande douce : aliment courant.",
+   "en": "Sweet almond: common food."
+  },
+  "risque": {
+   "fr": "Amande amère : très toxique (cyanure) ; quelques-unes peuvent tuer un enfant.",
+   "en": "Bitter almond: very toxic (cyanide); a few can kill a child."
+  },
+  "sources": [
+   {
+    "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
+    "url": "https://inchem.org/documents/jecfa/jecmono/v30je18.htm"
+   },
+   {
+    "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   }
+  ]
+ },
+ "Prunus armeniaca": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Amande du noyau : à ne pas manger (libère du cyanure quand on la croque).",
+   "en": "Kernel inside the pit: do not eat (releases cyanide when chewed)."
+  },
+  "sources": [
+   {
+    "titre": "Anses : Amandes d'abricots, un risque d'intoxication au cyanure",
+    "url": "https://www.anses.fr/fr/content/amandes-dabricots-un-risque-dintoxication-au-cyanure"
+   },
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   }
+  ]
+ },
+ "Prunus avium": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Amande du noyau : à ne pas manger (libère du cyanure quand on la croque).",
+   "en": "Kernel inside the pit: do not eat (releases cyanide when chewed)."
+  },
+  "sources": [
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   }
+  ]
+ },
+ "Prunus cerasus": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Amande du noyau : à ne pas manger (libère du cyanure quand on la croque).",
+   "en": "Kernel inside the pit: do not eat (releases cyanide when chewed)."
+  },
+  "sources": [
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   }
+  ]
+ },
+ "Prunus domestica": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Amande du noyau : à ne pas manger (libère du cyanure quand on la croque).",
+   "en": "Kernel inside the pit: do not eat (releases cyanide when chewed)."
+  },
+  "sources": [
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   }
+  ]
+ },
+ "Prunus persica": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Amande du noyau : à ne pas manger (libère du cyanure quand on la croque).",
+   "en": "Kernel inside the pit: do not eat (releases cyanide when chewed)."
+  },
+  "sources": [
+   {
+    "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
+   },
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   }
+  ]
+ },
+ "Punica granatum": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Grains et jus : aliment courant.",
+   "en": "Seeds and juice: common food."
+  },
+  "risque": {
+   "fr": "Racine, tige et écorce du fruit : à ne pas manger (substances nocives).",
+   "en": "Root, stem and fruit peel: do not eat (harmful substances)."
+  },
+  "sources": [
+   {
+    "titre": "Memorial Sloan Kettering : Pomegranate",
+    "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/pomegranate"
+   },
+   {
+    "titre": "NCCIH (NIH) : Pomegranate",
+    "url": "https://www.nccih.nih.gov/health/pomegranate"
+   }
+  ]
+ },
+ "Pyrus communis": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Chair : aliment courant.",
+   "en": "Flesh: common food."
+  },
+  "risque": {
+   "fr": "Pépins : à ne pas croquer (ils libèrent du cyanure).",
+   "en": "Seeds: do not chew them (they release cyanide)."
+  },
+  "sources": [
+   {
+    "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
+   },
+   {
+    "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   }
+  ]
+ },
+ "Raphanus raphanistrum": {
+  "niveau": "general"
+ },
+ "Ribes nigrum": {
+  "niveau": "general"
+ },
+ "Ribes rubrum": {
+  "niveau": "general"
+ },
+ "Rumex acetosa": {
+  "niveau": "general"
+ },
+ "Salvia rosmarinus": {
+  "niveau": "general"
+ },
+ "Secale cereale": {
+  "niveau": "general"
+ },
+ "Sesamum indicum": {
+  "niveau": "general"
+ },
+ "Sinapis alba": {
+  "niveau": "general"
+ },
+ "Solanum lycopersicum": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Fruit mûr : aliment courant.",
+   "en": "Ripe fruit: common food."
+  },
+  "risque": {
+   "fr": "Tiges et feuilles : à ne pas manger. Tomates vertes : avec modération (glycoalcaloïdes).",
+   "en": "Stems and leaves: do not eat. Green tomatoes: in moderation (glycoalkaloids)."
+  },
+  "allergie": {
+   "fr": "Allergie au latex : réaction croisée possible.",
+   "en": "Latex allergy: cross-reaction possible."
+  },
+  "sources": [
+   {
+    "titre": "Santé Canada : Les glyco-alcaloïdes dans les aliments",
+    "url": "https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/rapports-publications/salubrite-aliments/glyco-alcaloides-aliments.html"
+   },
+   {
+    "titre": "OMS : Natural toxins in food",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
+   },
+   {
+    "titre": "University of Manchester : Latex and food allergens",
+    "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
+   }
+  ]
+ },
+ "Solanum melongena": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Fruit : aliment courant.",
+   "en": "Fruit: common food."
+  },
+  "risque": {
+   "fr": "Parties vertes : à éviter (solanine).",
+   "en": "Green parts: avoid (solanine)."
+  },
+  "sources": [
+   {
+    "titre": "OMS : Natural toxins in food",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
+   }
+  ]
+ },
+ "Solanum tuberosum": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Tubercule cuit, ni vert ni germé : aliment courant.",
+   "en": "Cooked tuber, neither green nor sprouted: common food."
+  },
+  "risque": {
+   "fr": "Parties vertes, germes, feuilles, tiges et baies : toxiques, même cuits (solanine).",
+   "en": "Green parts, sprouts, leaves, stems and berries: toxic, even cooked (solanine)."
+  },
+  "allergie": {
+   "fr": "Allergie au latex : réaction croisée possible.",
+   "en": "Latex allergy: cross-reaction possible."
+  },
+  "sources": [
+   {
+    "titre": "Santé Canada : Les glyco-alcaloïdes dans les aliments",
+    "url": "https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/rapports-publications/salubrite-aliments/glyco-alcaloides-aliments.html"
+   },
+   {
+    "titre": "OMS : Natural toxins in food",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
+   },
+   {
+    "titre": "University of Manchester : Latex and food allergens",
+    "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
+   }
+  ]
+ },
+ "Sorghum bicolor": {
+  "niveau": "partie",
+  "mange": {
+   "fr": "Grain : aliment courant.",
+   "en": "Grain: common food."
+  },
+  "risque": {
+   "fr": "Feuilles et jeune plante : à ne pas manger (cyanure).",
+   "en": "Leaves and young plant: do not eat (cyanide)."
+  },
+  "sources": [
+   {
+    "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   },
+   {
+    "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
+    "url": "https://inchem.org/documents/jecfa/jecmono/v30je18.htm"
+   }
+  ]
+ },
+ "Spondias mombin": {
+  "niveau": "general"
+ },
+ "Syzygium jambos": {
+  "niveau": "general"
+ },
+ "Talinum fruticosum": {
+  "niveau": "general"
+ },
+ "Taraxacum sect. Taraxacum": {
+  "niveau": "general"
+ },
+ "Theobroma cacao": {
+  "niveau": "general",
+  "animaux": {
+   "fr": "Cacao et chocolat toxiques pour les animaux de compagnie.",
+   "en": "Cocoa and chocolate are toxic to pets."
+  },
+  "sources": [
+   {
+    "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+   }
+  ]
+ },
+ "Triticum aestivum": {
+  "niveau": "general"
+ },
+ "Vicia faba": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Graines : aliment courant.",
+   "en": "Beans: common food."
+  },
+  "risque": {
+   "fr": "Déficit en G6PD (favisme) : à éviter sous toutes les formes, anémie brutale parfois mortelle.",
+   "en": "G6PD deficiency (favism): avoid in any form, sudden and sometimes fatal anaemia."
+  },
+  "sources": [
+   {
+    "titre": "Anses : Favisme",
+    "url": "https://www.anses.fr/fr/content/favisme"
+   }
+  ]
+ },
+ "Vigna mungo": {
+  "niveau": "general"
+ },
+ "Vigna unguiculata": {
+  "niveau": "general"
+ },
+ "Vitis vinifera": {
+  "niveau": "general",
+  "animaux": {
+   "fr": "Raisins frais et secs dangereux pour les chiens (reins).",
+   "en": "Grapes and raisins are dangerous for dogs (kidneys)."
+  },
+  "sources": [
+   {
+    "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
+   }
+  ]
+ },
+ "Xanthosoma sagittifolium": {
+  "niveau": "general"
+ },
+ "Zea mays": {
+  "niveau": "general"
+ },
+ "Zingiber officinale": {
+  "niveau": "general"
+ },
+ "Ziziphus jujuba": {
+  "niveau": "general"
+ },
+ "× Brassarda juncea": {
+  "niveau": "general"
+ }
+}
