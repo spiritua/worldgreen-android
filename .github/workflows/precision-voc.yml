@@ -1,0 +1,29 @@
+name: Mode précision (vocabulaire élargi)
+on:
+  push:
+    branches: [precision]
+    paths: ['scripts/identification/precision/voc.trigger']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  voc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'noms-*', path: /tmp/noms, run-id: '51307700242', github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu; pip install -q numpy pillow scipy
+          U="https://github.com/${{ github.repository }}"; mkdir -p /tmp/r /tmp/fia
+          git clone -q --depth 1 -b precision-vec "$U" /tmp/vec; git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/r/mo
+          git clone -q -b camera-ml-fiable "$U" /tmp/f; cd /tmp/f; for c in $(git log --format=%h); do for f in $(git ls-tree --name-only $c | grep '^fv_'); do [ -f /tmp/fia/$f ] || git show $c:$f > /tmp/fia/$f; done; done; ls /tmp/fia | wc -l
+      - run: |
+          read LOT ETAGES SORTES < scripts/identification/precision/voc.trigger
+          WG_OUT=/tmp/out WG_VEC=/tmp/vec WG_NOMS=/tmp/noms WG_FIA=/tmp/fia WG_R=/tmp/r WG_GRILLE=/tmp/vec/grille.npy WG_ML_DIR=/tmp/w PYTHONPATH=scripts/identification python -u scripts/identification/precision/vocabulaire.py $LOT $ETAGES $SORTES
+      - run: |
+          git config --global user.name github-actions; git config --global user.email github-actions@users.noreply.github.com
+          cd /tmp/vec; git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"; cp /tmp/out/voc_*.npz .; git add .; git commit -qm "Précision : meilleurs noms par photo"; for k in 1 2 3 4 5; do git pull -q --rebase origin precision-vec; git push -q origin precision-vec && exit 0; sleep 9; done; exit 1
