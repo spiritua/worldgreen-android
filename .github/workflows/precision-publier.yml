@@ -16,12 +16,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: modeles, path: /tmp/m, run-id: 51299800541, github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - uses: actions/download-artifact@v4
+        with: { name: pack, path: /tmp/n, run-id: 51345664900, github-token: '${{ secrets.GITHUB_TOKEN }}' }
       - run: |
           set -e; T=app/src/main/assets/precision/pack.tsv; V=$(awk -F'\t' '$1=="version"{print $2}' $T); mkdir /tmp/r
-          cp /tmp/m/int8.tflite /tmp/r/tour.tflite; git fetch -q --depth 1 origin precision-vec; git show FETCH_HEAD:tete.bin > /tmp/r/tete.bin
+          cp /tmp/m/int8.tflite /tmp/r/tour.tflite; cp /tmp/n/noms.bin /tmp/r/noms.bin; cp /tmp/n/tete2.bin /tmp/r/tete.bin
           cp scripts/identification/precision/LICENCE_BIOCLIP2.txt scripts/identification/precision/CREDITS.txt /tmp/r/
           awk -F'\t' 'NF==4{print $3"  "$1}' $T > /tmp/r/SHA256SUMS; (cd /tmp/r && sha256sum -c SHA256SUMS)
-          [ "$(awk -F'\t' 'NF==4{s+=$2}END{print s}' $T)" = "$(cat /tmp/r/tour.tflite /tmp/r/tete.bin | wc -c)" ]
+          [ "$(awk -F'\t' 'NF==4{s+=$2}END{print s}' $T)" = "$(cat /tmp/r/tour.tflite /tmp/r/noms.bin /tmp/r/tete.bin | wc -c)" ]
           gh release create "precision-$V" /tmp/r/* --prerelease --target "$GITHUB_SHA" --title "Mode précision, pack $V (essai)" --notes-file scripts/identification/precision/CREDITS.txt
           gh release view "precision-$V" --json assets -q '.assets[]|[.name,.size,.url]|@tsv'
       - name: Relire comme un téléphone (reprise comprise)

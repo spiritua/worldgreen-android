@@ -1,0 +1,2 @@
+{"tour.tflite": "74e923def36d1d53d9f1514df0b8844d4dcaa04834cd158df3e3edcb0f680758", "noms.bin": "bf781874ab9df66b0edba59e3267711d2c34a1ef05e8aac1003896bf45313b02", "tete.bin": "b0db74886c49467222dbd19603ce3fabc79e5708a2f5a781a83855f90270c091",
+ "tete": "prof_tete_v3", "modele_embarque": "tetes.bin 15959e83", "noms": 60, "part": 0.3, "temperature": 1.2, "axes": 384, "nombre_de_noms": 166563, "decalage": 3.0, "seuils": {"espece": 0.999, "genre": 0.9701}, "fige": "23 déc. 2026, avant la lecture du lot final"}
