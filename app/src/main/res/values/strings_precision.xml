@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mode précision (ui/precision). -->
+<resources>
+    <string name="prc_title">Mode précision</string>
+    <string name="prc_text">Un modèle plus grand vérifie le résultat rapide et se trompe nettement moins. Il se télécharge une fois, puis fonctionne sans réseau. Vos photos restent sur le téléphone.</string>
+    <string name="prc_mb">%1$d\u00A0Mo</string>
+    <string name="prc_size">Facultatif. Place nécessaire\u00A0: %1$s. Wi-Fi conseillé.</string>
+    <string name="prc_install">Installer (%1$s)</string>
+    <string name="prc_resume">Reprendre (%1$s sur %2$s)</string>
+    <string name="prc_abandon">Effacer le début du téléchargement</string>
+    <string name="prc_downloading">Téléchargement\u00A0: %1$s sur %2$s</string>
+    <string name="prc_downloading_note">Vous pouvez continuer à utiliser l\'appli. Si elle se ferme, le téléchargement reprendra où il s\'est arrêté.</string>
+    <string name="prc_pause">Mettre en pause</string>
+    <string name="prc_verifying">Contrôle du fichier…</string>
+    <string name="prc_on">Activé</string>
+    <string name="prc_off">Désactivé</string>
+    <string name="prc_timing">%1$s\u00A0s par photo sur ce téléphone</string>
+    <string name="prc_timing_load">Mise en route\u00A0: %1$s\u00A0s, à la première photo.</string>
+    <string name="prc_timing_none">Le temps par photo s\'affichera ici après la première identification.</string>
+    <string name="prc_delete">Supprimer (libère %1$s)</string>
+    <string name="prc_delete_title">Supprimer le mode précision\u00A0?</string>
+    <string name="prc_delete_text">L\'identification rapide continuera de fonctionner. Il faudra télécharger de nouveau le modèle pour retrouver le mode précision.</string>
+    <string name="prc_delete_yes">Supprimer</string>
+    <string name="prc_cancel">Annuler</string>
+    <string name="prc_mobile_title">Télécharger sans Wi-Fi\u00A0?</string>
+    <string name="prc_mobile_text">Vous êtes sur une connexion à volume limité. Ce téléchargement consommera %1$s de votre forfait.</string>
+    <string name="prc_mobile_yes">Utiliser mes données</string>
+    <string name="prc_mobile_no">Attendre le Wi-Fi</string>
+    <string name="prc_err_network">Connexion coupée. Ce qui est déjà reçu est gardé.</string>
+    <string name="prc_err_mobile">Le Wi-Fi n\'est plus là\u00A0: téléchargement arrêté pour ne pas utiliser votre forfait. Ce qui est déjà reçu est gardé.</string>
+    <string name="prc_err_space">Pas assez de place\u00A0: libérez encore %1$s sur le téléphone, puis réessayez.</string>
+    <string name="prc_err_corrupt">Le fichier reçu était abîmé et a été effacé. Relancez le téléchargement.</string>
+    <string name="prc_err_server">Le fichier n\'est pas disponible pour le moment. Réessayez plus tard.</string>
+    <string name="prc_limit_abi">Ce téléphone ne peut pas faire tourner ce modèle\u00A0: il faut un appareil 64 bits. L\'identification rapide reste disponible.</string>
+    <string name="prc_limit_memory">Ce téléphone n\'a pas assez de mémoire pour ce modèle\u00A0: il faut au moins 4\u00A0Go. L\'identification rapide reste disponible.</string>
+    <string name="prc_stopped">L\'appli s\'est fermée pendant la dernière analyse précise, sans doute par manque de mémoire. Le mode est coupé\u00A0; vous pouvez le réactiver ici.</string>
+    <string name="prc_checking">Résultat rapide. Le mode précision vérifie…</string>
+    <string name="prc_line_precise">Résultat du mode précision</string>
+    <string name="prc_line_quick">Résultat rapide</string>
+    <string name="prc_line_offer">Le mode précision se trompe moins.</string>
+    <string name="prc_settings">Mode précision</string>
+    <string name="prc_failed_memory">Mode précision impossible cette fois\u00A0: le téléphone manque de mémoire libre. Fermez d\'autres applis et réessayez.</string>
+    <string name="prc_failed_engine">Le mode précision n\'a pas pu répondre. Si cela se répète, supprimez-le et installez-le de nouveau.</string>
+    <string name="prc_credit">Modèle d\'essai, non commercial\u00A0: BioCLIP\u00A02 (Imageomics Institute, licence MIT), complété par WorldGreen avec des photos Creative Commons, dont certaines réservées à un usage non commercial.</string>
+</resources>

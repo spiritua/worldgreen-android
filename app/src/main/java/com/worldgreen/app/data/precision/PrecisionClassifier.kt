@@ -1,0 +1,151 @@
+package com.worldgreen.app.data.precision
+
+import android.content.ComponentCallbacks2
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.os.SystemClock
+import android.util.Log
+import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.PrecisionHead
+import com.worldgreen.app.domain.PrecisionInput
+import com.worldgreen.app.domain.PrecisionRules
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import org.tensorflow.lite.Interpreter
+import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.min
+
+/** Pourquoi le grand modèle n'a pas répondu. */
+enum class PrecisionFailure { MEMORY, ENGINE }
+class PrecisionException(val reason: PrecisionFailure, cause: Throwable? = null) : Exception(reason.name, cause)
+
+/** [probabilities] : mêmes classes que le modèle embarqué, sans le lieu ; [kinds] : plante, animal ou autre, champignon. */
+class PrecisionReading(val probabilities: FloatArray, val kinds: FloatArray, val likely: Float, val photoMs: Long)
+
+/** Second avis d'un grand modèle, sur le téléphone. L'écran Identifier n'en connaît que cette interface. */
+interface ClassifieurPrecision {
+    /** Installé, activé et supporté par ce téléphone. */
+    val usable: Boolean
+
+    /** [quick] : réponse du modèle embarqué pour chaque photo. Lève [PrecisionException] : on garde alors le résultat rapide. */
+    suspend fun read(photos: List<File>, quick: List<FloatArray>): PrecisionReading
+
+    /** Libère la mémoire. */
+    suspend fun close()
+}
+
+/**
+ * Tour image de BioCLIP 2 (ViT-L/14, MIT) sur 8 bits, exécutée par LiteRT, puis tête de WorldGreen. Le fichier est lu en place
+ * (mmap) ; environ 330 Mo de mémoire en plus pendant le calcul. Chargé au premier besoin, une seule fois, libéré après
+ * [IDLE_MS] sans analyse, quand l'écran se ferme ou quand l'appli passe à l'arrière-plan.
+ */
+class PrecisionClassifier(private val context: Context, private val store: PrecisionStore) : ClassifieurPrecision {
+    private class Model(val net: Interpreter, val head: PrecisionHead)
+
+    private val lock = Mutex()
+    private var model: Model? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var idle: Job? = null
+    private val seen = LinkedHashMap<String, FloatArray>()
+
+    init {
+        context.registerComponentCallbacks(object : ComponentCallbacks2 {
+            override fun onTrimMemory(level: Int) { if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) release() }
+            override fun onConfigurationChanged(c: Configuration) {}
+            @Deprecated("Deprecated in Java") override fun onLowMemory() = release()
+        })
+    }
+
+    override val usable: Boolean get() = store.usable
+
+    override suspend fun read(photos: List<File>, quick: List<FloatArray>): PrecisionReading = withContext(Dispatchers.Default) {
+        require(photos.isNotEmpty() && photos.size == quick.size)
+        lock.withLock {
+            idle?.cancel()
+            try {
+                val t0 = SystemClock.elapsedRealtime()
+                val fresh = photos.count { it.path !in seen }
+                val cold = model == null
+                if (cold) store.memory().let { if (!PrecisionRules.memoryOk(it.availMem, it.threshold)) throw PrecisionException(PrecisionFailure.MEMORY) }
+                store.running(true)
+                val m = model ?: load().also { model = it }
+                val t1 = SystemClock.elapsedRealtime()
+                val z = photos.map { f -> currentCoroutineContext().ensureActive(); seen.getOrPut(f.path) { vector(m, f) } }
+                val photoMs = if (fresh > 0) (SystemClock.elapsedRealtime() - t1) / fresh else store.timing.value?.photoMs ?: 0
+                if (fresh > 0) {
+                    store.measured(PrecisionTiming(photoMs, if (cold) t1 - t0 else store.timing.value?.loadMs ?: 0))
+                    // Durées seules : ni photo, ni résultat.
+                    Log.i(TAG, "analyse précise : $fresh photo(s), $photoMs ms par photo, chargement ${t1 - t0} ms")
+                }
+                PrecisionReading(
+                    IdRules.average(z.zip(quick) { v, q -> m.head.probabilities(v, q) }),
+                    IdRules.average(z.map { m.head.kinds(it) }), m.head.likely, photoMs,
+                )
+            } catch (e: CancellationException) { throw e } catch (e: PrecisionException) { throw e } catch (e: OutOfMemoryError) {
+                Log.w(TAG, "mémoire insuffisante"); free(); throw PrecisionException(PrecisionFailure.MEMORY, e)
+            } catch (e: Throwable) {
+                Log.w(TAG, "modèle indisponible", e); free(); throw PrecisionException(PrecisionFailure.ENGINE, e)
+            } finally {
+                store.running(false)
+                while (seen.size > IdRules.MAX_PHOTOS) seen.remove(seen.keys.first())
+                idle = scope.launch { delay(IDLE_MS); close() }
+            }
+        }
+    }
+
+    private fun load(): Model {
+        val head = PrecisionHead.parse(store.file(HEAD).readBytes())
+        val net = Interpreter(store.file(TOWER), Interpreter.Options().setNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4)))
+        return try {
+            check(net.getInputTensor(0).shape().contentEquals(intArrayOf(1, 3, PrecisionInput.SIDE, PrecisionInput.SIDE)) && net.getOutputTensor(0).shape().last() == head.dim) { "modèle inattendu" }
+            Model(net, head)
+        } catch (e: Throwable) { net.close(); throw e }
+    }
+
+    private fun vector(m: Model, photo: File): FloatArray {
+        val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(photo.path, o)
+        var sample = 1
+        while (min(o.outWidth, o.outHeight) / (sample * 2) >= 2 * PrecisionInput.SIDE) sample *= 2
+        val b = BitmapFactory.decodeFile(photo.path, BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 }) ?: error("photo illisible")
+        val n = min(b.width, b.height); val px = IntArray(n * n)
+        b.getPixels(px, 0, n, (b.width - n) / 2, (b.height - n) / 2, n, n); b.recycle()
+        val x = PrecisionInput.of(px, n)
+        val input = ByteBuffer.allocateDirect(x.size * 4).order(ByteOrder.nativeOrder()).also { it.asFloatBuffer().put(x) }
+        val out = Array(1) { FloatArray(m.head.dim) }
+        m.net.run(input, out)
+        check(out[0].all { it.isFinite() }) { "réponse invalide" }
+        return out[0]
+    }
+
+    private fun free() {
+        val m = model ?: return
+        model = null
+        runCatching { m.net.close() }.onFailure { Log.w(TAG, "fermeture", it) }
+        Log.i(TAG, "mémoire libérée")
+    }
+
+    private fun release() { scope.launch { close() } }
+
+    override suspend fun close() = lock.withLock { free(); seen.clear() }
+
+    private companion object {
+        const val TAG = "PrecisionClassifier"
+        const val TOWER = "tour.tflite"; const val HEAD = "tete.bin"
+        const val IDLE_MS = 45_000L
+    }
+}

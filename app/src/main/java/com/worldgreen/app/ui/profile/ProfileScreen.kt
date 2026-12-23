@@ -171,6 +171,7 @@ fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> U
                         }
                     }
                 }
+                Section(stringResource(R.string.prc_title), WgIcons.Leaf) { com.worldgreen.app.ui.precision.PrecisionCard(c.precision, c.precise) }
                 Section(stringResource(R.string.sec_settings), WgIcons.Info) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.setting_dark), Modifier.weight(1f))

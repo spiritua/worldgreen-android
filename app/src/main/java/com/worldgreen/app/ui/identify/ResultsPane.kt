@@ -77,6 +77,7 @@ import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.motion.rememberSpringPop
 import com.worldgreen.app.ui.motion.springPop
+import com.worldgreen.app.ui.precision.PrecisionLine
 import com.worldgreen.app.ui.theme.Motion
 import com.worldgreen.app.ui.theme.ScientificStyle
 import com.worldgreen.app.ui.theme.WgTheme
@@ -113,7 +114,8 @@ internal fun ResultsPane(
         if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, open)
         o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { report = c } }
 
-        if (o.refining) RefiningNote()
+        if (o.refining) RefiningNote(o.checking)
+        PrecisionLine(o, vm.precision)
         CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, vm::addPhoto)
         PlaceRow(o, vm) { place = true }
 
@@ -431,7 +433,7 @@ private fun MethodNote(o: IdOutcome) {
         if (plantNet) {
             TextButton(onClick = { runCatching { uri.openUri("https://my.plantnet.org/") } }) { Text(stringResource(R.string.idn_credit_plantnet), fontSize = 12.sp) }
         } else {
-            Muted(stringResource(if (o.mode == IdMode.PLANT) R.string.idn_credit_local_plant else R.string.idn_credit_local_produce), Modifier.padding(top = 4.dp), small = true)
+            Muted(stringResource(if (o.precise != null) R.string.prc_credit else if (o.mode == IdMode.PLANT) R.string.idn_credit_local_plant else R.string.idn_credit_local_produce), Modifier.padding(top = 4.dp), small = true)
         }
     }
 }

@@ -15,12 +15,17 @@ import com.worldgreen.app.data.identify.PlaceUse
 import com.worldgreen.app.data.identify.ResolvedCandidate
 import com.worldgreen.app.data.identify.SavedIdentification
 import com.worldgreen.app.data.identify.ViewFrame
+import com.worldgreen.app.data.precision.ClassifieurPrecision
+import com.worldgreen.app.data.precision.PrecisionException
+import com.worldgreen.app.data.precision.PrecisionFailure
+import com.worldgreen.app.data.precision.PrecisionStore
 import com.worldgreen.app.data.remote.PlantNetClient
 import com.worldgreen.app.data.remote.PlantNetReply
 import com.worldgreen.app.domain.Certainty
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
 import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.PlantClass
 import com.worldgreen.app.domain.PlantNetError
 import com.worldgreen.app.domain.PlantOrgan
 import com.worldgreen.app.domain.ToxRules
@@ -60,7 +65,16 @@ data class IdOutcome(
     val run: Long = 0,
     /** La photo ressemble plutôt à un champignon. */
     val mushroom: Boolean = false,
+    /** Mode précision : le résultat rapide est affiché, le grand modèle calcule encore. */
+    val checking: Boolean = false,
+    /** Le grand modèle a répondu ; null : c'est le modèle embarqué. */
+    val precise: PreciseBy? = null,
+    /** Le grand modèle n'a pas pu tourner : le résultat affiché est celui du modèle embarqué. */
+    val preciseFailure: PrecisionFailure? = null,
 )
+
+/** [likely] : seuil « probable » du grand modèle ; [photoMs] : temps par photo sur ce téléphone (null dans l'historique). */
+data class PreciseBy(val likely: Float, val photoMs: Long?)
 
 enum class IdFailure { CAPTURE, READ, ENGINE }
 
@@ -89,6 +103,8 @@ class IdentifyViewModel(
     val place: IdentifyPlace,
     val history: IdentificationHistory,
     private val lang: String,
+    private val precise: ClassifieurPrecision,
+    val precision: PrecisionStore,
 ) : ViewModel() {
     private val _ui = MutableStateFlow(IdentifyUi())
     val ui: StateFlow<IdentifyUi> = _ui.asStateFlow()
@@ -135,14 +151,31 @@ class IdentifyViewModel(
         run++
         try {
             val where = if (s.mode == IdMode.PLANT) place.current() else null
-            classifier.classify(s.photos.map { it.file }, s.mode, where?.zones.orEmpty()) { place.prior }.collect { present(s, it, where) }
+            var quick: LocalResult? = null
+            classifier.classify(s.photos.map { it.file }, s.mode, where?.zones.orEmpty()) { place.prior }.collect {
+                quick = it
+                present(s, it, where, checking = !it.partial && s.mode == IdMode.PLANT && precise.usable)
+            }
+            quick?.let { if (s.mode == IdMode.PLANT && precise.usable) check(s, it, where) }
         } catch (e: CancellationException) { throw e } catch (e: Throwable) {
             Log.e(TAG, "analyse impossible", e)
             _ui.update { it.copy(phase = IdPhase.Failed(IdFailure.ENGINE)) }
         }
     }
 
-    private suspend fun present(s: IdentifyUi, r: LocalResult, where: PlaceUse?) {
+    /** Mode précision, après le résultat rapide. En cas d'échec, le résultat rapide devient le résultat. */
+    private suspend fun check(s: IdentifyUi, quick: LocalResult, where: PlaceUse?) {
+        val r = try { precise.read(s.photos.map { it.file }, quick.byPhoto) } catch (e: PrecisionException) {
+            present(s, quick, where, failure = e.reason); return
+        }
+        // Une plante que seul le résultat rapide évoquait nettement garde son alerte de toxicité.
+        val sure = classifier.rank(r.probabilities, r.kinds, where?.zones.orEmpty()) { place.prior }
+        present(s, sure, where, by = PreciseBy(r.likely, r.photoMs), also = quick.plants.filter { q -> q.second >= LOOKALIKE && sure.plants.none { it.first == q.first } })
+    }
+
+    private suspend fun present(
+        s: IdentifyUi, r: LocalResult, where: PlaceUse?, checking: Boolean = false, by: PreciseBy? = null, failure: PrecisionFailure? = null, also: List<Pair<PlantClass, Float>> = emptyList(),
+    ) {
         val list = if (s.mode == IdMode.PLANT) resolver.plants(r.plants.map { it.first.key to it.second }, lang, fragile = r.plants.filter { it.first.fragile }.map { it.first.key }.toSet())
             .map { c -> if (c.saved.name in r.outside) c.copy(outside = true, cultivated = place.prior.cultivated(c.saved.name)) else c }
             else resolver.produce(r.produce.filter { it.second >= IdRules.MIN_SHOWN }, lang)
@@ -151,9 +184,10 @@ class IdentifyViewModel(
             val known = list.mapNotNull { it.scientific }.toSet()
             resolver.plants(r.plants.filter { it.second >= LOOKALIKE && it.first.key !in known }.map { it.first.key to it.second }, lang)
                 .map { it.copy(lookalike = true) }
-        } else resolver.plants(r.setAside.filter { it.second >= SET_ASIDE }.map { it.first.key to it.second }, lang).map { it.copy(lookalike = true) }
+        } else resolver.plants((r.setAside.filter { it.second >= SET_ASIDE } + also).distinctBy { it.first.key }.map { it.first.key to it.second }, lang).map { it.copy(lookalike = true) }
         val nothing = if (s.mode == IdMode.PLANT) r.notPlant >= IdRules.NOT_PLANT else r.notProduce >= .5f && r.notProduce > (list.firstOrNull()?.score ?: 0f)
-        show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing, refining = r.partial, where = where, mushroom = nothing && s.mode == IdMode.PLANT && r.mushroom)
+        show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing, refining = r.partial || checking, where = where, mushroom = nothing && s.mode == IdMode.PLANT && r.mushroom,
+            checking = checking, by = by, failure = failure)
     }
 
     /** Lieu changé : le résultat du téléphone affiché est recalculé (les photos, elles, ne sont pas relues). */
@@ -166,16 +200,20 @@ class IdentifyViewModel(
         job = viewModelScope.launch { analyse() }
     }
 
-    private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean, refining: Boolean = false, where: PlaceUse? = null, mushroom: Boolean = false) {
+    private suspend fun show(
+        list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean, refining: Boolean = false, where: PlaceUse? = null, mushroom: Boolean = false,
+        checking: Boolean = false, by: PreciseBy? = null, failure: PrecisionFailure? = null,
+    ) {
         val s = _ui.value
         val cert = if (nothingSeen) Certainty.NONE else
-            IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true, if (refining || method != IdMethod.ON_DEVICE || s.mode != IdMode.PLANT) IdRules.NEVER_LIKELY else IdRules.LIKELY)
-        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN } + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable(), refining = refining, place = where, run = run, mushroom = mushroom)
+            IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true, if (refining || method != IdMethod.ON_DEVICE || s.mode != IdMode.PLANT) IdRules.NEVER_LIKELY else by?.likely ?: IdRules.LIKELY)
+        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN } + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable(), refining = refining, place = where, run = run, mushroom = mushroom,
+            checking = checking, precise = by, preciseFailure = failure)
         val photo = s.photos.first().file
         val res = IdPhase.Results(out, photo)
         // L'utilisateur a pu repasser à l'appareil photo pendant l'affinage : il n'en est pas chassé.
         _ui.update { it.copy(phase = if (it.phase == IdPhase.Camera) it.phase else res, previous = res) }
-        if (list.isNotEmpty() && !refining) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }, nothingSeen), photo)
+        if (list.isNotEmpty() && !refining) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }, nothingSeen, by?.likely), photo)
     }
 
     fun setOrgan(index: Int, organ: PlantOrgan) =
@@ -218,8 +256,8 @@ class IdentifyViewModel(
         job = viewModelScope.launch {
             val list = resolver.saved(item.candidates, lang)
             val c = if (item.nothingSeen) Certainty.NONE else IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true,
-                if (item.idMethod != IdMethod.ON_DEVICE || item.idMode != IdMode.PLANT) IdRules.NEVER_LIKELY else IdRules.LIKELY)
-            val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN }, { it.tox }, { it.score }), c, item.nothingSeen, !resolver.toxicityAvailable(), fromHistory = true)
+                if (item.idMethod != IdMethod.ON_DEVICE || item.idMode != IdMode.PLANT) IdRules.NEVER_LIKELY else item.preciseLikely ?: IdRules.LIKELY)
+            val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN }, { it.tox }, { it.score }), c, item.nothingSeen, !resolver.toxicityAvailable(), fromHistory = true, precise = item.preciseLikely?.let { PreciseBy(it, null) })
             _ui.value = IdentifyUi(mode = item.idMode, phase = IdPhase.Results(out, history.photo(item.id)))
         }
     }
@@ -228,7 +266,7 @@ class IdentifyViewModel(
     fun clearHistory() { viewModelScope.launch { history.clear() } }
 
     override fun onCleared() {
-        CoroutineScope(Dispatchers.IO).launch { files.clear(); classifier.close() }
+        CoroutineScope(Dispatchers.IO).launch { files.clear(); classifier.close(); precise.close() }
     }
 
     private companion object {

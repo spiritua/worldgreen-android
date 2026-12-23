@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Precision mode (ui/precision). -->
+<resources>
+    <string name="prc_title">Precision mode</string>
+    <string name="prc_text">A larger model checks the quick result and makes far fewer mistakes. Download it once, then use it offline. Your photos stay on the phone.</string>
+    <string name="prc_mb">%1$d\u00A0MB</string>
+    <string name="prc_size">Optional. Space needed: %1$s. Wi-Fi recommended.</string>
+    <string name="prc_install">Install (%1$s)</string>
+    <string name="prc_resume">Resume (%1$s of %2$s)</string>
+    <string name="prc_abandon">Delete the partial download</string>
+    <string name="prc_downloading">Downloading: %1$s of %2$s</string>
+    <string name="prc_downloading_note">You can keep using the app. If it closes, the download will resume where it stopped.</string>
+    <string name="prc_pause">Pause</string>
+    <string name="prc_verifying">Checking the file…</string>
+    <string name="prc_on">On</string>
+    <string name="prc_off">Off</string>
+    <string name="prc_timing">%1$s\u00A0s per photo on this phone</string>
+    <string name="prc_timing_load">Start-up: %1$s\u00A0s, on the first photo.</string>
+    <string name="prc_timing_none">The time per photo will appear here after the first identification.</string>
+    <string name="prc_delete">Delete (frees %1$s)</string>
+    <string name="prc_delete_title">Delete precision mode?</string>
+    <string name="prc_delete_text">Quick identification will keep working. You will need to download the model again to use precision mode.</string>
+    <string name="prc_delete_yes">Delete</string>
+    <string name="prc_cancel">Cancel</string>
+    <string name="prc_mobile_title">Download without Wi-Fi?</string>
+    <string name="prc_mobile_text">You are on a metered connection. This download will use %1$s of your data plan.</string>
+    <string name="prc_mobile_yes">Use my data</string>
+    <string name="prc_mobile_no">Wait for Wi-Fi</string>
+    <string name="prc_err_network">Connection lost. What was already received is kept.</string>
+    <string name="prc_err_mobile">Wi-Fi is gone: the download stopped so as not to use your data plan. What was already received is kept.</string>
+    <string name="prc_err_space">Not enough space: free up %1$s more on the phone, then try again.</string>
+    <string name="prc_err_corrupt">The file received was damaged and has been deleted. Start the download again.</string>
+    <string name="prc_err_server">The file is not available right now. Try again later.</string>
+    <string name="prc_limit_abi">This phone cannot run this model: a 64-bit device is needed. Quick identification remains available.</string>
+    <string name="prc_limit_memory">This phone does not have enough memory for this model: at least 4\u00A0GB is needed. Quick identification remains available.</string>
+    <string name="prc_stopped">The app closed during the last precision analysis, probably because memory ran out. The mode is off; you can turn it back on here.</string>
+    <string name="prc_checking">Quick result. Precision mode is checking…</string>
+    <string name="prc_line_precise">Precision mode result</string>
+    <string name="prc_line_quick">Quick result</string>
+    <string name="prc_line_offer">Precision mode makes fewer mistakes.</string>
+    <string name="prc_settings">Precision mode</string>
+    <string name="prc_failed_memory">Precision mode could not run this time: the phone is low on free memory. Close other apps and try again.</string>
+    <string name="prc_failed_engine">Precision mode could not answer. If this keeps happening, delete it and install it again.</string>
+    <string name="prc_credit">Trial model, non-commercial: BioCLIP\u00A02 (Imageomics Institute, MIT licence), completed by WorldGreen with Creative Commons photos, some of them for non-commercial use only.</string>
+</resources>

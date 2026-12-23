@@ -70,7 +70,7 @@ fun IdentifyScreen(
     val c = appContainer()
     val lang = if (LocalConfiguration.current.locales[0].language == "en") "en" else "fr"
     val vm: IdentifyViewModel = viewModel(key = "identify-$lang") {
-        IdentifyViewModel(c.idPhotos, c.classifier, c.idResolver, c.plantNet, c.idPlace, c.idHistory, lang)
+        IdentifyViewModel(c.idPhotos, c.classifier, c.idResolver, c.plantNet, c.idPlace, c.idHistory, lang, c.precise, c.precision)
     }
     val ui by vm.ui.collectAsStateWithLifecycle()
     var history by rememberSaveable { mutableStateOf(false) }

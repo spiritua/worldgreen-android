@@ -46,6 +46,8 @@ class LocalResult(
     val partial: Boolean = false,
     /** La photo ressemble plutôt à un champignon : l'appli n'en identifie aucun. */
     val mushroom: Boolean = false,
+    /** Réponse complète (toutes les classes, sans le lieu), photo par photo : point de départ du mode précision. */
+    val byPhoto: List<FloatArray> = emptyList(),
 )
 
 /**
@@ -73,6 +75,9 @@ class LocalClassifier(private val context: Context) {
         val plants: List<PlantClass>, val produce: List<ProduceClass>,
     ) {
         val byKey = HashMap<String, PlantClass>().apply { plants.forEach { putIfAbsent(it.key, it) } }
+        /** Première classe de chaque espèce : une espèce présente sous deux noms ne compte qu'une fois. */
+        private val first = HashMap<String, Int>().let { h -> IntArray(plants.size) { i -> h.getOrPut(plants[i].key) { i } } }
+        fun merged(p: FloatArray) = FloatArray(p.size).also { o -> for (i in p.indices) o[if (i < first.size) first[i] else i] += p[i] }
         fun filterProbabilities(f: FloatArray) = IdRules.softmax(FloatArray(filter.size) { c ->
             val w = filter[c]; var s = w[f.size]
             for (i in f.indices) s += w[i] * f[i]
@@ -153,13 +158,28 @@ class LocalClassifier(private val context: Context) {
     }.flowOn(Dispatchers.Default)
 
     private fun result(m: Model, feats: List<List<FloatArray>>, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean): LocalResult {
-        val raw = IdRules.average(feats.map { vs -> IdRules.average(vs.map { m.plantProbabilities(it) }) })
+        val byPhoto = feats.map { vs -> IdRules.average(vs.map { m.plantProbabilities(it) }) }
         val q = IdRules.average(feats.map { vs -> IdRules.average(vs.map { m.produceHead.probabilities(it) }) })
+        val seenAs = IdRules.average(feats.map { m.filterProbabilities(IdRules.average(it)) })
+        return assemble(m, IdRules.average(byPhoto), seenAs, q, mode, place, prior, partial, byPhoto.map { m.merged(it) })
+    }
+
+    /** Même présentation (lieu, longueur de liste, plantes écartées) pour la réponse du mode précision, sur les mêmes classes. */
+    suspend fun rank(raw: FloatArray, seenAs: FloatArray, place: Set<String>, prior: () -> GeoPrior): LocalResult = withContext(Dispatchers.Default) {
+        lock.withLock {
+            val m = model ?: load().also { model = it }
+            require(raw.size == m.plants.size + 1) { "classes incohérentes" }
+            assemble(m, raw, seenAs, FloatArray(m.produce.size + 1), IdMode.PLANT, place, prior, partial = false, byPhoto = emptyList())
+        }
+    }
+
+    private fun assemble(
+        m: Model, raw: FloatArray, seenAs: FloatArray, q: FloatArray, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean, byPhoto: List<FloatArray>,
+    ): LocalResult {
         // Fruits et légumes : vendus partout, le lieu ne dit rien.
         val geo = if (mode == IdMode.PLANT && place.isNotEmpty()) prior() else null
         val p = geo?.apply(raw, place) { m.plants.getOrNull(it)?.key } ?: raw
         val byKey = m.byKey
-        val seenAs = IdRules.average(feats.map { m.filterProbabilities(IdRules.average(it)) })
         fun best(x: FloatArray) = IdRules.best(x, IdRules.LONG_LIST) { i -> m.plants.getOrNull(i)?.key }.map { (k, s) -> byKey.getValue(k) to s }
         val plants = best(p).let { l -> l.take(IdRules.listLength(l.map { it.second })) }
         return LocalResult(
@@ -171,6 +191,7 @@ class LocalClassifier(private val context: Context) {
             outside = if (geo == null) emptySet() else plants.map { it.first.key }.filterTo(HashSet()) { geo.fit(it, place) == ZoneFit.OUTSIDE || geo.fit(it, place) == ZoneFit.NEARBY },
             setAside = if (geo == null) emptyList() else best(raw).filter { r -> plants.none { it.first == r.first && it.second >= IdRules.MIN_SHOWN } },
             partial = partial,
+            byPhoto = byPhoto,
         )
     }
 
