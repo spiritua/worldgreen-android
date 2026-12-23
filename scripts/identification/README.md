@@ -2,9 +2,11 @@
 
 Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/identification/` (≈ 10 Mo) + moteur LiteRT 1.4.1 (≈ 6,9 Mo pour les deux ABI ARM).
 
-> **À remplacer ou à faire valider avant le Play Store.** Le modèle embarqué (« essai ») a appris en partie sur des photos CC BY-NC et CC BY-NC-SA
-> (12 260 sur 123 544). Le modèle « libre » (CC0, CC BY, CC BY-SA seulement) est prêt : copier `assets/` de la branche `camera-ml-v2-modele-libre` dans
-> `app/src/main/assets/identification/`, son `attributions.tsv.gz` ici, et revoir les textes `idn_credit_local_plant`.
+> **Ne pas publier ce modèle, ni « libre ».** Les [conditions d'iNaturalist](https://www.inaturalist.org/terms) (article 7) interdisent d'entraîner une IA à des
+> fins commerciales avec ses données ; leur articulation avec les licences CC des photos n'y est pas précisée. 101 239 des 123 544 photos apprises viennent
+> d'iNaturalist, et Iris 9 lui-même a appris sur iNaturalist, GBIF et Wikimedia Commons (sa fiche). Le modèle embarqué (« essai ») a en plus appris sur
+> 12 260 photos CC BY-NC et CC BY-NC-SA. « Libre » (branche `camera-ml-v2-modele-libre`) n'a pas de photo NC, mais il est concerné de la même façon.
+> Décision du 23 décembre 2026 : la version publiée sur le Play Store reposera sur un modèle appris **sans aucune photo iNaturalist**.
 
 | Fichier | Contenu |
 |---|---|
@@ -17,6 +19,33 @@ Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/ident
 2436 espèces (909 ajoutées à Iris) et 83 fruits et légumes ; « libre » : 2305 espèces. Réponse = `a · Iris + (1 − a) · tête réapprise`, avec
 `a = 0,6 × (part donnée aux espèces d'Iris)^0,3`. Quelques classes d'Iris sans correspondance sûre dans la WCVP sont montrées sans fiche ; cinq (oiseaux, algues) ne sont jamais proposées.
 
+## Cadrages et lieu
+
+La réponse est la moyenne de quatre lectures de la photo : centre, deux plans plus serrés (76 % et 50 %), bord (ou miroir si la photo est carrée). Fruits et légumes : deux lectures.
+Si le calcul complet s'annonce plus long que 1,5 s, un premier résultat (centre seul) est montré puis affiné. Plusieurs photos : moyenne des photos.
+
+Le lieu est **facultatif et désactivé par défaut** : pays choisi, ou position approximative si elle est déjà autorisée ailleurs dans l'appli (l'écran ne la demande jamais).
+La position est réduite sur le téléphone à une zone botanique (grille de 0,25°) ; elle n'est ni enregistrée ni envoyée. Le score d'une espèce est multiplié par 0,4 si elle n'est connue
+que dans une zone de la même grande région, par 0,1 si elle n'y est pas connue du tout ; par 0,8 et 0,3 si elle est comestible ou introduite dans au moins 40 zones. Jamais par zéro.
+L'écran signale les espèces hors de leur zone connue ; une plante toxique que le lieu fait sortir de la liste reste signalée.
+
+Tables écrites par `zones.py` : `zones.tsv`, `regions.tsv`, `pays.tsv` (répartition WCVP, zones WGSRPD) et `grille.bin` (contours WGSRPD, <https://github.com/tdwg/wgsrpd>).
+
+Réglages choisis sur un lot séparé (3 029 photos, 2025 - septembre 2026, autres auteurs). Banc ci-dessous, en % (1re place / 5 premières) ; il a été lu pour plusieurs variantes :
+
+| Réglage | Tout (3 535) | Afrique | Courantes |
+|---|---|---|---|
+| 1 cadrage | 62,3 / 81,4 | 63,3 / 81,2 | 56,0 / 77,8 |
+| 4 cadrages | 66,6 / 84,3 | 67,7 / 85,1 | 60,1 / 81,3 |
+| **4 cadrages + position** | **70,9 / 87,4** | 72,7 / 86,9 | 65,8 / 85,8 |
+| 4 cadrages + pays | 70,4 / 86,6 | 73,1 / 86,4 | 65,0 / 84,7 |
+| Photo carrée (cadre de visée) + position | 70,4 / 87,1 | 71,9 / 86,7 | 65,5 / 85,6 |
+| 4 cadrages + mauvais pays, tiré au sort | 64,2 / 84,0 | 68,3 / 84,9 | 61,6 / 83,7 |
+
+Quand la bonne espèce est hors de sa zone connue (22 % du banc), le lieu coûte 3,4 points (67,1 → 63,7). Sans l'adoucissement pour les plantes cultivées, il coûtait plus :
+57,9 contre 64,9 sur le lot de réglage. Deux photos d'une même observation au lieu d'une : 60,8 → 66,5 (1 178 observations, 1 cadrage).
+Fruits et légumes, deux cadrages : 54,3 → 56,1 (798 photos de contrôle).
+
 ## Licences
 
 - Iris 9 : Bruno Paiva, <https://huggingface.co/brunopaiva15/iris>, CC BY 4.0. Modifié ici (têtes complétées).
@@ -25,7 +54,7 @@ Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/ident
   Les auteurs ne figurent pas dans les métadonnées d'Open Images utilisées : retrouvables par identifiant.
 - LiteRT : Apache 2.0.
 
-## Mesure finale (une seule, réglages figés avant)
+## Mesure finale de la version 2 (une seule, réglages figés avant ; 1 cadrage, sans lieu)
 
 3 535 photos iNaturalist publiées depuis le 1er octobre 2026, d'auteurs absents de l'apprentissage et des réglages (presque toutes CC BY-NC, utilisées pour mesurer seulement).
 Bonne réponse en 1re place / parmi les 5 premières, en %. Une espèce absente d'un modèle compte comme une erreur.
@@ -47,7 +76,8 @@ Autres mesures (`mesures.json`, `mesures_libre.json`) :
 - fruits et légumes (734 photos) : 55,3 / 78,2 % ; sur les seuls produits déjà connus (512) : 56,1 / 80,1 % contre 54,3 / 78,9 % ;
 - photos sans plante (600) : reconnues comme telles 65,5 fois sur 100 (version 1 : 77 sur un autre lot) ; 5 % reçoivent un score ≥ 0,8.
 
-Seuils : ≥ 0,80 → « probable » (93,7 % de bonnes réponses sur le banc, 43,7 % des photos) ; ≥ 0,50 → « possible » (82,1 % ; 65,9 %) ; en dessous « Identification incertaine ».
+Seuils, choisis sur le lot de réglage avec 4 cadrages : ≥ 0,70 → « probable » (96,8 % de bonnes réponses sur le banc, 41 % des photos ; avec le lieu 96,0 % et 50,5 %) ; ≥ 0,50 → « possible »
+(90,7 % ; 56,5 %). Premier résultat et Pl@ntNet : ≥ 0,80. En dessous de 0,50 « Identification incertaine ».
 Une plante absente du modèle peut recevoir un score élevé : non mesuré.
 
 « Peu sûres » : moins de 25 photos d'apprentissage, ou moins de 5 photos de contrôle, ou moins de 25 % de bonnes premières réponses (`prudence.py`). Les deux derniers critères ont été
@@ -87,7 +117,7 @@ manioc (racine), taro, navet.
 
 ## Refaire le modèle
 
-`v2.py` (comptes, listes, vecteurs, licences) → `train2.py libre|essai` (têtes, mesures) → `export2.py` (fichiers de l'appli) → `prudence.py` (espèces peu sûres). `produce_filter.py` : tri des photos de produits.
+`v2.py` (comptes, listes, vecteurs, licences) → `train2.py libre|essai` (têtes, mesures) → `export2.py` (fichiers de l'appli) → `prudence.py` (espèces peu sûres) → `zones.py` (lieu). `produce_filter.py` : tri des photos de produits.
 Exécuté dans GitHub Actions sur la branche `camera-ml` ; vecteurs sur `camera-ml-vec-*` et `camera-ml-v2-*`, modèles sur `camera-ml-v2-modele-essai` et `camera-ml-v2-modele-libre`.
 Version 1 (comparaison des modèles publics, `evaluate.py`, `features.py`, `produits.py`, `train.py`, `export.py`) : voir l'historique de ce fichier.
 `plantnet_check.py` : essai ponctuel de la clé (workflow manuel).
