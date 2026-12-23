@@ -17,6 +17,8 @@ rows = json.load(open(f"{P}/b_prof/textes.json")); Z = np.load(f"{P}/b_prof/text
 S = sum(B @ nz(Z[t]).T for t in range(3)); T = np.full((len(B), len(sp)), -9, np.float32)
 for j, r in enumerate(rows): i = ix[r[0]]; T[:, i] = np.maximum(T[:, i], S[:, j])
 REJ = {r["cle"]: r["motif"] for r in csv.DictReader(open(H + "/relecture.tsv"), delimiter="\t") if r["decision"] == "rejet"}
+TITRE = {r["cle"] for r in csv.DictReader(open(H + "/relecture.tsv"), delimiter="\t") if r["decision"] in ("bon", "titre")}   # troisième lecture (produits) : liste fermée, titre et type d'image contrôlés un par un
+L3 = {x["k"] for x in json.load(gzip.open(H + "/listes/lecture_3.json.gz", "rt"))}
 VU = {r["cle"] for r in csv.DictReader(open(H + "/relecture.tsv"), delimiter="\t") if r["decision"] == "bon"}
 OBSVU = {(k.split("/")[0], m.get("obs")) for m in M for k in [m["k"]] if k in VU and m["src"] == "inat"}
 D = np.array([[int(m["dh"], 16), int(m["ph"], 16)] for m in M], np.uint64); bit = lambda a: np.unpackbits(a.view(np.uint8).reshape(len(a), 8), axis=1).sum(1)
@@ -28,6 +30,7 @@ par, ob = C.Counter(), C.Counter(); tri = lambda i: (M[i]["src"] == "floraofthew
 for i in sorted((i for i, m in enumerate(M) if m["lot"] == "nouveau"), key=tri):
     m = M[i]; n = m["name"]; r = None; tdm = m["lic"] == "sans-licence-libre"
     if m["k"] in REJ: r = "relecture"
+    elif m["k"] in L3 and m["k"] not in TITRE: r = "produit : titre ou type d'image"
     elif m["mauvais"] > .6: r = "tri automatique"
     elif tdm and m["visages"]: r = "visage (lot sans licence libre)"
     elif m["src"] == "inat" and n in ABONDANTES and m["q"] != "research" and not m.get("confirme") and m["by"] not in SURS and m["k"] not in VU and not 0 <= m["rang"] < 5: r = "étiquette d'une seule personne"; conf.append(m)

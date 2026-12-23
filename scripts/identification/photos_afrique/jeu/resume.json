@@ -442,6 +442,7 @@
    "non": 18
   },
   "ecartees": {
+   "produit : titre ou type d'image": 50,
    "tri automatique": 5,
    "relecture": 3,
    "doublon": 2
@@ -449,47 +450,50 @@
  },
  "kola": {
   "deja": 107,
-  "nouvelles": 14,
+  "nouvelles": 19,
   "jeux": {
-   "libre": 14
+   "libre": 19
   },
   "sources": {
-   "commons": 14
+   "commons": 19
   },
   "usage": {
-   "apprendre": 10,
-   "controle": 4
+   "apprendre": 13,
+   "controle": 6
   },
-  "auteurs": 12,
+  "auteurs": 16,
   "relues": {
-   "oui": 1,
-   "non": 13
+   "oui": 3,
+   "non": 16
   },
   "ecartees": {
+   "produit : titre ou type d'image": 82,
    "relecture": 8,
    "tri automatique": 4
   }
  },
  "bitter-kola": {
   "deja": 0,
-  "nouvelles": 7,
+  "nouvelles": 9,
   "jeux": {
-   "libre": 7
+   "libre": 9
   },
   "sources": {
-   "commons": 7
+   "commons": 9
   },
   "usage": {
-   "apprendre": 7
+   "apprendre": 8,
+   "controle": 1
   },
-  "auteurs": 6,
+  "auteurs": 8,
   "relues": {
-   "oui": 2,
+   "oui": 4,
    "non": 5
   },
   "ecartees": {
    "tri automatique": 4,
-   "relecture": 29
+   "relecture": 29,
+   "produit : titre ou type d'image": 5
   }
  },
  "njansang": {
@@ -501,6 +505,7 @@
   "auteurs": 0,
   "relues": {},
   "ecartees": {
+   "produit : titre ou type d'image": 9,
    "relecture": 2
   }
  },
@@ -529,76 +534,95 @@
  },
  "okok": {
   "deja": 0,
-  "nouvelles": 6,
+  "nouvelles": 8,
   "jeux": {
-   "libre": 6
+   "libre": 8
   },
   "sources": {
-   "commons": 6
+   "commons": 8
   },
   "usage": {
-   "apprendre": 3,
+   "apprendre": 5,
    "controle": 3
   },
-  "auteurs": 4,
+  "auteurs": 6,
   "relues": {
-   "oui": 5,
+   "oui": 7,
    "non": 1
   },
   "ecartees": {
+   "produit : titre ou type d'image": 151,
    "tri automatique": 15,
    "relecture": 8
   }
  },
  "manioc": {
   "deja": 145,
-  "nouvelles": 12,
+  "nouvelles": 40,
   "jeux": {
-   "libre": 12
+   "libre": 40
   },
   "sources": {
-   "commons": 12
+   "commons": 40
   },
   "usage": {
-   "apprendre": 12
+   "apprendre": 33,
+   "controle": 7
   },
-  "auteurs": 8,
+  "auteurs": 28,
   "relues": {
-   "non": 12
+   "oui": 1,
+   "non": 39
   },
   "ecartees": {
+   "produit : titre ou type d'image": 272,
    "relecture": 12,
-   "doublon": 2,
+   "doublon": 6,
    "tri automatique": 6
   }
  },
  "taro": {
   "deja": 250,
-  "nouvelles": 0,
-  "jeux": {},
-  "sources": {},
-  "usage": {},
-  "auteurs": 0,
-  "relues": {},
-  "ecartees": {}
+  "nouvelles": 9,
+  "jeux": {
+   "libre": 9
+  },
+  "sources": {
+   "commons": 9
+  },
+  "usage": {
+   "apprendre": 6,
+   "controle": 3
+  },
+  "auteurs": 8,
+  "relues": {
+   "oui": 1,
+   "non": 8
+  },
+  "ecartees": {
+   "produit : titre ou type d'image": 247,
+   "doublon": 1
+  }
  },
  "navet": {
   "deja": 249,
-  "nouvelles": 6,
+  "nouvelles": 8,
   "jeux": {
-   "libre": 6
+   "libre": 8
   },
   "sources": {
-   "commons": 6
+   "commons": 8
   },
   "usage": {
-   "apprendre": 6
+   "apprendre": 6,
+   "controle": 2
   },
-  "auteurs": 4,
+  "auteurs": 5,
   "relues": {
-   "non": 6
+   "non": 8
   },
   "ecartees": {
+   "produit : titre ou type d'image": 267,
    "relecture": 6,
    "tri automatique": 9,
    "doublon": 1
@@ -606,23 +630,49 @@
  },
  "igname": {
   "deja": 239,
-  "nouvelles": 0,
-  "jeux": {},
-  "sources": {},
-  "usage": {},
-  "auteurs": 0,
-  "relues": {},
-  "ecartees": {}
+  "nouvelles": 41,
+  "jeux": {
+   "libre": 41
+  },
+  "sources": {
+   "commons": 41
+  },
+  "usage": {
+   "apprendre": 29,
+   "controle": 12
+  },
+  "auteurs": 29,
+  "relues": {
+   "oui": 1,
+   "non": 40
+  },
+  "ecartees": {
+   "produit : titre ou type d'image": 114,
+   "doublon": 5
+  }
  },
  "banane-plantain": {
   "deja": 115,
-  "nouvelles": 0,
-  "jeux": {},
-  "sources": {},
-  "usage": {},
-  "auteurs": 0,
-  "relues": {},
-  "ecartees": {}
+  "nouvelles": 23,
+  "jeux": {
+   "libre": 23
+  },
+  "sources": {
+   "commons": 23
+  },
+  "usage": {
+   "apprendre": 20,
+   "controle": 3
+  },
+  "auteurs": 21,
+  "relues": {
+   "oui": 1,
+   "non": 22
+  },
+  "ecartees": {
+   "produit : titre ou type d'image": 314,
+   "doublon": 1
+  }
  },
  "ndole": {
   "deja": 82,
@@ -647,27 +697,29 @@
   "ecartees": {
    "doublon": 7,
    "plafond par auteur ou observation": 10,
-   "tri automatique": 2
+   "tri automatique": 2,
+   "produit : titre ou type d'image": 127
   }
  },
  "gombo": {
   "deja": 312,
-  "nouvelles": 8,
+  "nouvelles": 12,
   "jeux": {
-   "libre": 8
+   "libre": 12
   },
   "sources": {
-   "commons": 8
+   "commons": 12
   },
   "usage": {
-   "apprendre": 7,
+   "apprendre": 11,
    "controle": 1
   },
-  "auteurs": 6,
+  "auteurs": 10,
   "relues": {
-   "non": 8
+   "non": 12
   },
   "ecartees": {
+   "produit : titre ou type d'image": 58,
    "relecture": 14,
    "doublon": 1,
    "tri automatique": 1

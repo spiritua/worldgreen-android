@@ -10,7 +10,7 @@ Aucune image dans le dépôt : listes, empreintes, vecteurs. Le modèle « libre
 | `jeu/vec_afrique_sanslicence.*` | exception de fouille de données (art. L122-5-3 CPI), modèle d'essai seulement, à apprendre avec ou sans |
 | `exclusions_deja_utilisees.tsv` | photos DÉJÀ apprises à retirer (nom, source, identifiant, motif) |
 | `jeu/a_confirmer.tsv` | étiquettes posées par une seule personne, non utilisées |
-| `relecture.tsv` | décisions de la relecture à l'œil |
+| `relecture.tsv` | `bon` : photo vue ; `titre` : gardée sur le titre et le type d'image, non vue ; `rejet` : écartée |
 | `listes/journal_*.json` | règles constatées site par site (robots.txt, TDM, mentions), avec date |
 
 `usage` : `apprendre` ; `controle` (auteurs réservés, ne jamais apprendre) ; `mesure` (photo ou auteur présents dans les bancs de l'agent caméra, ne jamais apprendre).
