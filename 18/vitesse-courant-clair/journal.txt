@@ -1,0 +1,38 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+PREMIER {'application': '451', 'ouverture': '4797', 'liste': '7959', 'catalogue': '9198'}
+OUVERTURE 1 cache chaud {'application': '483', 'catalogue': '500', 'ouverture': '3815', 'liste': '5512'}
+OUVERTURE 2 cache vidé {'application': '223', 'catalogue': '381', 'ouverture': '3630', 'liste': '5363'}
+OUVERTURE 3 cache chaud {'application': '74', 'catalogue': '85', 'ouverture': '3566', 'liste': '4883'}
+OUVERTURE 4 cache vidé {'application': '194', 'catalogue': '299', 'ouverture': '3466', 'liste': '4945'}
+OUVERTURE 5 cache chaud {'application': '149', 'catalogue': '170', 'ouverture': '3169', 'liste': '4560'}
+OUVERTURE 6 cache vidé {'application': '275', 'catalogue': '374', 'ouverture': '3437', 'liste': '5093'}
+OUVERTURE 7 cache chaud {'application': '159', 'catalogue': '180', 'ouverture': '3139', 'liste': '4803'}
+OUVERTURE 8 cache vidé {'application': '405', 'catalogue': '523', 'ouverture': '3698', 'liste': '5441'}
+OUVERTURE 9 cache chaud {'application': '210', 'catalogue': '231', 'ouverture': '3368', 'liste': '5383'}
+OUVERTURE 10 cache vidé {'application': '280', 'catalogue': '331', 'ouverture': '3556', 'liste': '4939'}
+OUVERTURE 11 cache chaud {'application': '147', 'catalogue': '165', 'ouverture': '3379', 'liste': '5171'}
+OUVERTURE 12 cache vidé {'application': '168', 'catalogue': '280', 'ouverture': '3346', 'liste': '5173'}
+MÉDIANE liste chaud 5171 [4560, 4803, 4883, 5171, 5383, 5512]
+MÉDIANE liste froid 5173 [4939, 4945, 5093, 5173, 5363, 5441]
+MÉDIANE catalogue chaud 180 [85, 165, 170, 180, 231, 500]
+MÉDIANE catalogue froid 374 [280, 299, 331, 374, 381, 523]
+MÉDIANE ouverture chaud 3379 [3139, 3169, 3368, 3379, 3566, 3815]
+MÉDIANE ouverture froid 3556 [3346, 3437, 3466, 3556, 3630, 3698]
+INCIDENTS fin : 16
+   12-23 09:46:11.924  2763  3835 I am_kill : [0,6584,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 7963]
+   12-23 09:46:31.974  2763  3599 I am_kill : [0,7994,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8169]
+   12-23 09:46:52.295  2763  4036 I am_kill : [0,8204,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8284]
+   12-23 09:47:11.611  2763  4036 I am_kill : [0,8299,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8372]
+   12-23 09:47:31.124  2763  3237 I am_kill : [0,8399,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8475]
+   12-23 09:47:50.144  2763  2946 I am_kill : [0,8491,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8552]
+   12-23 09:48:09.866  2763  3237 I am_kill : [0,8570,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8652]
+   12-23 09:48:28.896  2763  3291 I am_kill : [0,8667,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8769]
+   12-23 09:48:48.585  2763  4037 I am_kill : [0,8788,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8856]
+   12-23 09:49:07.847  2763  3237 I am_kill : [0,8871,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8938]
+   12-23 09:49:27.523  2763  4037 I am_kill : [0,8956,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9018]
+   12-23 09:49:46.751  2763  3442 I am_kill : [0,9038,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9107]
+   12-23 09:49:52.580  9125  9125 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   12-23 09:50:06.329  2763  4037 I ActivityManager: Killing 9125:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9188
+   12-23 09:50:06.329  2763  4037 I am_kill : [0,9125,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9188]
+   12-23 09:50:11.354  9202  9202 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
