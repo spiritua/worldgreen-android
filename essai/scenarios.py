@@ -1,0 +1,207 @@
+import sys, time, re, os, subprocess, urllib.request
+sys.path.insert(0, 'essai')
+import lib; from lib import *
+
+def demarrage():
+    installe(); t0 = time.time(); r = lance(); log('PREMIER LANCEMENT\n', r); shot('t0'); vus = set(); fin = None
+    while time.time() - t0 < 300:
+        t = texts(); e = round(time.time() - t0)
+        pr = [x for x in t if 'Préparation' in x]
+        k = pr[0] if pr else ('prêt' if any('espèces ·' in x for x in t) else 'autre')
+        if k not in vus: vus.add(k); log(f'  {e} s : {k}'); shot(f'attente-{e}s')
+        if k == 'prêt': fin = e; break
+    log('MESURE catalogue prêt (s) :', fin); mem('accueil, 1er lancement')
+    for i in range(12):
+        s = sh(f'ls -l /data/data/{P}/files/* /data/data/{P}/databases 2>/dev/null | grep -E "db|tsv" ; df -h /data | tail -1'); time.sleep(10)
+        if i in (0, 11): log('fichiers', i*10, 's\n', s)
+    mem('accueil, 2 min'); incidents('premier')
+    sh(f'am force-stop {P}'); time.sleep(2); t0 = time.time(); log('DEUXIÈME LANCEMENT', re.findall(r'TotalTime: \d+', lance())); attend('espèces ·', 60); log('MESURE 2e lancement, liste affichée (s) :', round(time.time()-t0, 1)); shot('deuxieme'); mem('2e lancement')
+    adb('logcat', '-c'); ko = 0
+    for i in range(12):   # démarrages à froid ; un sur trois après effacement des données (vrai premier lancement)
+        sh(f'am force-stop {P}'); neuf = i % 3 == 2
+        if neuf: sh(f'pm clear {P}'); [sh(f'pm grant {P} android.permission.{x}') for x in ('CAMERA', 'ACCESS_FINE_LOCATION')]
+        if i >= 9: sh('settings put global hide_error_dialogs 1')
+        time.sleep(1); r = lance(); time.sleep(4)
+        if i % 2: tap(K('tab_identify'), wait=10, must=False)
+        time.sleep(8); ok = devant() and bool(pid()); ko += not ok
+        log(f'DÉMARRAGE {i+1} {"neuf" if neuf else "froid"} {re.findall(r"TotalTime: \d+", r)} devant={ok} pid={pid()}')
+        if not ok: shot(f'ferme-{i}')
+    log('DÉMARRAGES RATÉS :', ko); incidents('froids')
+    adb('logcat', '-c'); sh(f'pm clear {P}'); lance(); time.sleep(3); sh(f'am force-stop {P}'); log('préparation interrompue à 3 s'); lance(); log('reprise :', pret(240)); shot('reprise')
+    log(sh('ls -t /data/anr /data/tombstones 2>/dev/null | head')); a = sh('ls -t /data/anr | head -1').strip()
+    if a: open(f'{OUT}/anr.txt', 'w').write(sh(f'cat /data/anr/{a}')[:60000])
+
+def anciens():
+    """Conditions exactes du run où l'appli avait disparu : dialogues d'erreur cachés, premier lancement juste après le démarrage de l'émulateur."""
+    adb('logcat', '-G', '16M'); adb('install', '-g', glob.glob('**/*release*.apk', recursive=True)[0], t=240); sh(f'cmd locale set-app-locales {P} --locales fr')
+    sh('settings put global hide_error_dialogs 1'); adb('logcat', '-c'); sh(f'am start -n {P}/.MainActivity')
+    for i in range(12): time.sleep(5); log(5*(i+1), 's devant', devant(), 'pid', pid(), sh('cat /proc/loadavg').strip())
+    shot('apres-60s'); log(say('langue affichée')[:200]); incidents('premier')
+
+def lang_mixte():
+    """Téléphone réglé en français PUIS anglais ; puis téléphone en anglais avec français choisi dans l'appli."""
+    depart('fr-FR,en-US'); shot('telephone-fr-en'); log('LOCALES', sh('settings get system system_locales')); say('téléphone fr,en')
+    onglet('tab_map'); shot('carte-fr-en'); say('carte fr,en')
+    adb('logcat', '-c'); langue('en-US'); regle(); lance(); time.sleep(12); shot('telephone-en'); onglet('tab_profile')
+    tap_bas('^Français$', 8); time.sleep(4); shot('francais-choisi'); say('français choisi dans l’appli'); haut(); shot('profil-fr'); onglet('tab_home'); time.sleep(3); shot('accueil-fr-choisi'); say('accueil, français choisi')
+
+def loupe_ouvre(): tap(r'^Rechercher —|^Recherche :|^Search', wait=10)
+def cherche(q, nom, m=2):
+    if not find('^Fermer la recherche$'): loupe_ouvre()
+    time.sleep(1); efface(); ecrit(q); time.sleep(5); shot(nom + '-barre'); tap('^Fermer la recherche$', must=False); time.sleep(2)
+    for i in range(m): shot(f'{nom}-{i}'); say(f'RECHERCHE {q} ({i})'); bas()
+    haut()
+def accueil():
+    depart(); shot('plantes'); say('accueil plantes'); bas(); shot('plantes-1'); say('accueil 1'); bas(); shot('plantes-2'); bas(); bas(); shot('plantes-3'); haut()
+    for q, nom in (('moringa oleifera', 'scientifique'), ('ndole', 'local'), ('dacryodes edulis', 'ancien'), ('quercetin', 'molecule'), ('toux', 'usage'), ('riche en fer', 'fer'), ('zzzzqq', 'rien')): cherche(q, nom)
+    h = find('^Recherche :|^Rechercher —')
+    if h:
+        x, y = centre(h[0]); sh(f'input swipe {x} {y} {x} {y} 900'); time.sleep(2); shot('loupe-appui-long'); say('après appui long')
+    h = find('^Rechercher —|^Recherche :')
+    if h: x, y = centre(h[0]); sh(f'input swipe {x} {y} {int(W*.2)} {int(H*.35)} 700'); time.sleep(2); shot('loupe-a-gauche')
+    loupe_ouvre(); shot('loupe-ouverte-haut'); back(); time.sleep(1)
+    tap('^Fiches complètes$', must=False); time.sleep(2); shot('fiches-completes'); tap('^Toxique$', must=False); shot('toxique'); tap('^Toxique$', must=False); tap('^Toutes les espèces$', must=False)
+    tap('Parcourir par famille', wait=3, must=False) or tap_bas('Parcourir par famille', 12); time.sleep(2); shot('familles'); ecrit(''); tap('^Acanthaceae', must=False, wait=5); time.sleep(3); shot('famille'); back(); back(); haut()
+    tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); say('aliments'); bas(); shot('aliments-1'); haut()
+    cherche('mangue', 'aliment-mangue'); mem('accueil après recherches')
+    tap(K('food_tool_compare'), must=False); time.sleep(3); shot('comparer'); say('comparer'); back(); tap(K('food_tool_rank'), must=False); time.sleep(3); shot('classer'); say('classer'); back()
+
+def ouvre(q, nom):
+    haut() if False else None
+    if not find('^Fermer la recherche$'): loupe_ouvre()
+    time.sleep(1); efface(); ecrit(q); time.sleep(6); tap('^Fermer la recherche$'); time.sleep(1)
+    h = cherche_bas(nom, 8)
+    if h: tapxy(*centre(h)); time.sleep(8); return True
+    log('FICHE INTROUVABLE', q, nom); shot('fiche-introuvable'); return False
+def fiches():
+    depart()
+    # espèce du catalogue avec beaucoup de données, sans fiche complète
+    if ouvre('mangifera indica', 'Mangifera indica'):
+        shot('manguier-haut'); g = say('manguier'); pages('manguier', 34, .55); mem('fiche manguier'); back(); haut()
+    if ouvre('moringa oleifera', 'Moringa oleifera'):
+        pages('moringa', 6); haut()
+        for k in ('tab_nutrition', 'tab_chemistry', 'tab_medicine', 'tab_legal', 'tab_sources'):
+            if tap(K(k), wait=6): time.sleep(1.5); pages(k, 9, .55); haut()
+        if tap(K('m3d_open'), wait=5, must=False): time.sleep(15); shot('3d'); say('3D'); swipe(.3, .4, .7, .4); time.sleep(2); shot('3d-tournee'); back()
+        back(); haut()
+def fiches2():
+    depart()
+    if ouvre('dacryodes edulis', 'edulis'): pages('safoutier', 5); back(); haut()
+    if ouvre('ocimum gratissimum', 'Ocimum gratissimum'):
+        pages('ocimum', 26, .55)
+        haut()
+        if tap_bas('Afficher \\d+ de plus', 25, must=False): shot('chimie-plus')
+        back(); haut()
+    if ouvre('acalypha abingdonii', 'Acalypha abingdonii'): time.sleep(6); pages('sans-photo', 8); back(); haut()
+    if ouvre('quercetin', '(?i)^quercetin'): time.sleep(8); pages('molecule', 6); back(); haut()
+    if ouvre('toux', 'Usages traditionnels'): time.sleep(3); pages('usage-toux', 3); back(); haut()
+    if ouvre('riche en fer', 'Plantes riches en'): time.sleep(3); pages('riches-fer', 3); back(); haut()
+    tap(K('home_tab_foods')); time.sleep(3)
+    if ouvre('mangue', '(?i)^mangue'): pages('aliment-mangue', 16, .55); back()
+    if ouvre('epinard', '(?i)épinard'): pages('aliment-epinard', 14, .55)
+
+def bouton(): h = find('^Bouton de défilement'); return centre(h[0]) if h else None
+def defilement():
+    depart(); shot('accueil'); b = bouton(); log('BOUTON', b, 'LOUPE', [box(x) for x in find('^Rechercher —')])
+    if not b: return
+    d = W * .13
+    def g(dx, ms=250):
+        x, y = b; sh(f'input swipe {x} {y} {int(x+dx)} {y} {ms}'); time.sleep(1.5)
+    g(-d); shot('gauche-1'); g(d); shot('droite-1'); say('après droite'); g(d); shot('droite-2'); say('après droite 2')
+    def maintenir():
+        x, y = b; sh(f'input motionevent DOWN {x} {y}'); [sh(f'input motionevent MOVE {int(x+d*i/4)} {y}') for i in range(1, 5)]; time.sleep(3); shot('maintenu'); sh(f'input motionevent UP {int(x+d)} {y}'); time.sleep(1)
+    video('maintien', 9, maintenir); shot('apres-maintien'); say('après maintien')
+    def dbl(): x, y = b; sh(f'input tap {x} {y} & input tap {x} {y}; wait')
+    def gouttes():
+        dbl(); time.sleep(3); log('après double tap, bouton :', bouton()); x, y = int(W*.12), int(H*.13); tapxy(x, y); time.sleep(3)
+    haut(); video('goutte-soleil-gauche', 14, gouttes); log('après tap à gauche :', bouton()); shot('soleil-gauche')
+    b2 = bouton()
+    if b2:
+        b = b2; dbl(); time.sleep(3); log('masqué de nouveau :', bouton() is None); shot('masque'); tapxy(W*.88, H*.13) ; time.sleep(3); log('après tap à droite :', bouton()); shot('soleil-droite')
+    b = bouton() or b
+    log('sur les autres écrans :')
+    tap(K('home_tab_foods')); time.sleep(2); shot('aliments'); log(' aliments', bouton()); tap(K('home_tab_plants')); time.sleep(2)
+    if ouvre('mangifera indica', 'Mangifera indica'):
+        shot('fiche'); log(' fiche', bouton()); b = bouton()
+        if b: g(d); shot('fiche-photo-2'); g(d); shot('fiche-photo-3'); g(-d); shot('fiche-retour'); bas(); shot('fiche-bas'); log(' fiche plus bas', bouton())
+        back()
+    loupe_ouvre(); time.sleep(1); shot('recherche-ouverte'); log(' recherche ouverte', bouton()); back()
+    onglet('tab_map'); time.sleep(4); shot('carte'); log(' carte', bouton()); onglet('tab_identify'); time.sleep(3); shot('identifier'); log(' identifier', bouton()); onglet('tab_profile'); shot('profil'); log(' profil', bouton())
+
+def filtres():
+    depart(); tap('^Filtres'); time.sleep(5); shot('plantes'); say('filtres plantes'); tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); say('filtres aliments')
+    tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau'); say('panneau aliments')
+    tap(K('flt_add_nutrient'), must=False); time.sleep(2); shot('nutriment-choix'); say('choix nutriment'); ecrit('fer'); time.sleep(2); shot('nutriment-fer'); say('fer'); tap('^Fer', must=False); time.sleep(2); shot('fer'); say('fer choisi')
+    tap(K('flt_most'), must=False, wait=5)
+    tap(K('flt_add_nutrient'), must=False); time.sleep(1); ecrit('sucre'); time.sleep(2); say('sucres'); tap('[Ss]ucres$', must=False); time.sleep(2); h = find(K('flt_least'))
+    if h: tapxy(*centre(h[-1])); time.sleep(2)
+    shot('fer-sucres'); say('fer et sucres'); tap_bas(K('flt_form_fresh'), 8, must=False); shot('frais'); say('frais')
+    pages('panneau-suite', 7); tap('^Voir .* aliment', must=False); time.sleep(3); shot('resultat'); say('RÉSULTAT fer+ sucres- frais'); bas(); shot('resultat-1')
+    haut(); tap('^Modifier les filtres', must=False); time.sleep(2); tap_bas('^(Haut|Élevé) \\(70', 10, must=False); say('IG élevé'); tap('^Voir .* aliment', must=False); time.sleep(2); shot('vide'); say('état vide'); tap(K('flt_clear'), must=False); time.sleep(3); shot('efface'); say('tout effacé')
+    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('(?i)^afrique centrale(?!$)|(?i)^afrique.*centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
+    pages('panneau-plantes', 8); tap('^Voir .* plante', must=False); time.sleep(4); shot('afrique-centrale'); say('RÉSULTAT Afrique centrale'); bas(); shot('afrique-centrale-1'); mem('filtres')
+    haut(); tap(K('flt_clear'), must=False); time.sleep(3); shot('plantes-efface'); back(); shot('retour'); say('retour accueil')
+
+def carte_cherche(q, nom):
+    tap(K('carte_search_open'), must=False, wait=10) or tap(K('carte_search_hint')); time.sleep(1.5); efface(); ecrit(q); time.sleep(4); shot('recherche-' + q.split()[0]); h = find(nom)
+    h = [x for x in h if 'EditText' not in x.get('class', '')]
+    if h: tapxy(*centre(h[0])); time.sleep(10); return True
+    log('carte : introuvable', q, texts()[:30]); return False
+def pince(cx=.5, cy=.45):   # zoom : double tap
+    x, y = int(W*cx), int(H*cy); sh(f'input tap {x} {y} & input tap {x} {y}; wait'); time.sleep(3)
+def carte():
+    installe(); adb('emu', 'geo', 'fix', '9.7085', '4.0483'); lance(); pret(); time.sleep(15); onglet('tab_map'); time.sleep(8); shot('vide'); say('carte vide')
+    if carte_cherche('moringa', 'Moringa oleifera'):
+        shot('moringa-zones'); say('moringa'); [pince() for _ in range(2)]; time.sleep(5); shot('moringa-densite')
+    if carte_cherche('mangue', '(?i)mangue|Mangifera'): shot('mangue'); say('mangue')
+    tap(K('carte_near'), must=False); time.sleep(3); shot('autour-demande'); tap(K('carte_continue'), must=False, wait=3); time.sleep(15); shot('autour'); say('Autour de moi Douala'); time.sleep(10); shot('autour-2'); tap(K('carte_near_expand'), must=False, wait=5); time.sleep(2); shot('autour-liste'); say('liste'); back(); time.sleep(3)
+    if carte_cherche('mangue', '(?i)mangue|Mangifera'): time.sleep(6); shot('mangue-cameroun-0'); [pince() for _ in range(3)]; time.sleep(6); shot('mangue-zoom'); say('mangue zoom')
+    if carte_cherche('prunus africana', 'Prunus africana'): shot('protegee'); say('protégée')
+    if carte_cherche('cannabis sativa', 'Cannabis'): shot('interdite'); say('interdite')
+    if carte_cherche('tabernanthe iboga', 'Tabernanthe iboga'): shot('iboga'); say('iboga')
+    if carte_cherche('moringa', 'Moringa oleifera'):
+        tap(K('communaute_filter_gbif')); time.sleep(3); shot('sans-gbif'); say('sans GBIF'); tap(K('communaute_filter_gbif')); tap(K('communaute_filter_shared')); time.sleep(2); shot('sans-worldgreen'); tap(K('communaute_filter_shared'))
+    tap(K('map_rules_title')); time.sleep(2); shot('regles'); back()
+    tap(K('communaute_add_here')); time.sleep(5); shot('ajout'); say('ajout'); tap(K('communaute_my_position'), must=False); time.sleep(6); shot('ajout-position'); tap(K('communaute_next')); time.sleep(2); shot('ajout-details'); say('détails'); tap(K('communaute_next')); time.sleep(4); shot('ajout-relecture'); say('relecture')
+    # Arrêt à l'écran de connexion : sans compte, « Publier » garde seulement un brouillon sur l'émulateur.
+    if '1.3' in CONF: bas()
+    tap_bas(K('communaute_ack'), 5); tap_bas(K('communaute_publish'), 5); time.sleep(4); shot('ajout-resultat'); say('résultat'); tap(K('communaute_sign_in'), must=False); time.sleep(3); shot('connexion'); say('connexion'); back(); back(); mem('carte')
+
+I = "https://inaturalist-open-data.s3.amazonaws.com/photos/"; O = "https://open-images-dataset.s3.amazonaws.com/"
+IMG = dict(moringa=I+"763822327/large.jpg", mangue=O+"validation/521d40004c99ac64.jpg", papaye=O+"validation/6a31b50e248ad2ec.jpg")
+def galerie(k):
+    os.makedirs('/tmp/img', exist_ok=True); open(f'/tmp/img/{k}.jpg', 'wb').write(urllib.request.urlopen(urllib.request.Request(IMG[k], headers={'User-Agent': 'WorldGreen/1.0'}), timeout=60).read())
+    adb('push', f'/tmp/img/{k}.jpg', f'/sdcard/Pictures/{k}.jpg'); sh(f'touch /sdcard/Pictures/{k}.jpg; content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
+    tap(K('idn_gallery')); time.sleep(4); tap(r'^Photo (taken|prise)|^Photo'); time.sleep(10)
+def camera():
+    depart(); onglet('tab_identify'); time.sleep(5); shot('viseur'); say('viseur')
+    galerie('moringa'); shot('moringa'); say('moringa'); pages('moringa', 5); back(); time.sleep(2)
+    tap(K('idn_mode_produce')); shot('mode-fruit'); galerie('mangue'); shot('mangue'); say('MANGUE'); pages('mangue', 5); back(); time.sleep(2); galerie('papaye'); pages('papaye', 4); mem('identifier')
+    tap(K('idn_open_food'), must=False, wait=4); time.sleep(4); shot('fiche-depuis-id'); back(); back(); tap(K('idn_history'), must=False); time.sleep(2); shot('historique'); say('historique'); back(); tap(K('idn_shutter')); time.sleep(9); shot('declencheur'); say('déclencheur')
+
+def tourne(v): sh(f'settings put system accelerometer_rotation 0; settings put system user_rotation {v}'); time.sleep(5)
+def profil():
+    depart(); onglet('tab_profile'); pages('profil', 7); haut()
+    tap_bas(K('communaute_mine_d'), 5, must=False); time.sleep(3); shot('mes-observations'); say('mes observations'); back(); haut()
+    tap_bas(K('new_plant_button'), 5, must=False); time.sleep(2); shot('nouvelle-plante'); back(); haut()
+    tap_bas('^English$', 10); time.sleep(5); shot('anglais-profil'); say('anglais'); onglet('tab_home'); time.sleep(4); shot('anglais-accueil'); say('accueil anglais'); tap(K('home_tab_foods')); time.sleep(3); shot('anglais-aliments'); say('aliments anglais'); tap(K('home_tab_plants')); onglet('tab_map'); time.sleep(3); shot('anglais-carte'); say('carte anglais'); onglet('tab_identify'); time.sleep(2); shot('anglais-identifier')
+    onglet('tab_profile'); tap_bas('^Français$', 10); time.sleep(4); shot('retour-francais')
+    onglet('tab_home'); time.sleep(3); cherche('moringa', 'avant-rotation', 1); sizes = lib.W, lib.H
+    for nom, k in (('accueil', 'tab_home'), ('identifier', 'tab_identify'), ('carte', 'tab_map'), ('profil', 'tab_profile')):
+        onglet(k); time.sleep(3); tourne(1); lib.W, lib.H = sizes[1], sizes[0]; shot('paysage-' + nom); say('paysage ' + nom); tourne(0); lib.W, lib.H = sizes; shot('portrait-' + nom)
+    onglet('tab_home'); time.sleep(2)
+    if ouvre('mangifera indica', 'Mangifera indica'):
+        tourne(1); lib.W, lib.H = sizes[1], sizes[0]; shot('paysage-fiche'); tourne(0); lib.W, lib.H = sizes; shot('portrait-fiche'); say('fiche après rotation'); back(); say('retour système')
+    onglet('tab_profile'); back(); log('retour depuis Profil →', texts()[:6]); back(); time.sleep(1); log('retour depuis Accueil : appli devant =', devant()); lance(); time.sleep(4); shot('reouverte')
+
+def avion():
+    installe(); sh('cmd connectivity airplane-mode enable; svc wifi disable; svc data disable'); time.sleep(4); t = time.time(); lance(); pret(); log(f'premier lancement hors ligne : {time.time()-t:.0f} s'); time.sleep(15); shot('accueil'); say('hors ligne')
+    if ouvre('mangifera indica', 'Mangifera indica'): time.sleep(5); pages('fiche', 6); back(); haut()
+    if ouvre('quercetin', '(?i)^quercetin'): time.sleep(5); pages('molecule', 2); back()
+    tap(K('home_tab_foods')); time.sleep(2); shot('aliments'); onglet('tab_map'); time.sleep(6); shot('carte'); say('carte hors ligne')
+    if carte_cherche('moringa', 'Moringa oleifera'): shot('carte-moringa'); say('moringa hors ligne')
+    tap(K('carte_near'), must=False); time.sleep(12); shot('autour'); say('autour hors ligne'); tap(K('carte_near_close'), must=False, wait=3)
+    tap(K('communaute_add_here'), must=False); time.sleep(4); shot('ajout'); say('ajout hors ligne'); back(); onglet('tab_identify'); time.sleep(3); shot('identifier'); say('identifier hors ligne'); tap(K('idn_shutter')); time.sleep(8); shot('identifie'); onglet('tab_profile'); shot('profil')
+    sh('cmd connectivity airplane-mode disable; svc wifi enable; svc data enable'); time.sleep(20); onglet('tab_map'); time.sleep(8); shot('reseau-revenu'); say('réseau revenu')
+
+joue(globals()[sys.argv[1]])

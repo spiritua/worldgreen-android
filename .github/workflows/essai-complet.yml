@@ -1,0 +1,67 @@
+name: Essai complet sur émulateur
+# Captures et journaux envoyés sur la branche de travail essai-out (les artefacts ne sont pas lisibles partout).
+on:
+  push:
+    branches: [essai]
+    paths: ['essai/plan.json']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: { plan: "${{ steps.p.outputs.plan }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "plan=$(jq -c . essai/plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          sed -i 's/abiFilters += listOf("arm64-v8a", "armeabi-v7a")/abiFilters += listOf("x86_64")/' app/build.gradle.kts
+          yes | $(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1) --licenses > /dev/null || true
+          chmod +x gradlew
+          for i in 1 2 3; do ./gradlew assembleRelease testDebugUnitTest && exit 0; sleep 45; done; exit 1
+      - uses: actions/upload-artifact@v4
+        with: { name: apk-essai, path: app/build/outputs/apk/release/*.apk, retention-days: 3 }
+  essai:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: { cas: "${{ fromJson(needs.build.outputs.plan) }}" }
+    env:
+      CONF: ${{ matrix.cas.conf }}
+      SORTIE: essai/out
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-essai, path: apk }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q pillow --break-system-packages
+      - timeout-minutes: 50
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.cas.api || 34 }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 8G
+          disable-animations: false
+          script: python3 essai/scenarios.py ${{ matrix.cas.quoi }}
+      - name: Captures vers essai-out
+        if: always()
+        run: |
+          git config --global user.name github-actions; git config --global user.email github-actions@users.noreply.github.com
+          for i in $(seq 1 12); do
+            rm -rf /tmp/o; git clone -q --depth 1 -b essai-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/o
+            D="/tmp/o/${{ github.run_number }}/${{ matrix.cas.quoi }}-${{ matrix.cas.conf }}"; mkdir -p "$D"; cp -r essai/out/. "$D/"
+            cd /tmp/o; git add -A; git commit -qm "Essai ${{ github.run_number }} ${{ matrix.cas.quoi }} ${{ matrix.cas.conf }}"; git push -q origin essai-out && exit 0; cd -; sleep $((RANDOM % 12 + 2))
+          done; exit 1
