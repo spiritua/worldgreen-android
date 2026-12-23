@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -110,30 +111,38 @@ internal fun ResultsPane(
     }
     var report by remember { mutableStateOf<ResolvedCandidate?>(null) }
     var expanded by remember(o.run) { mutableIntStateOf(0) }
+    var more by remember(o.run) { mutableStateOf(false) }
     var place by remember { mutableStateOf(false) }
     val pop = rememberSpringPop(o.run)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
         // Petit écran ou grande police : alerte repliée sur deux lignes, conseils sous le premier résultat, pour voir celui-ci sans défiler.
         val compact = LocalConfiguration.current.let { it.screenHeightDp < 720 || it.fontScale > 1.15f } && o.candidates.isNotEmpty()
+        // Rien de reconnu, champignon, photo sans plante : le message complet reste avant les candidats.
+        val split = compact && o.certainty != Certainty.NONE
         if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, compact, open)
         o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { report = c } }
 
         if (o.refining) RefiningNote()
-        CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, if (compact) HeaderPart.VERDICT else HeaderPart.ALL, vm::addPhoto)
-        if (!compact) PlaceRow(o, vm) { place = true }
+        CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, if (split) HeaderPart.VERDICT else HeaderPart.ALL, vm::addPhoto)
+        if (!split) PlaceRow(o, vm) { place = true }
 
-        o.candidates.forEachIndexed { i, c ->
+        val visible = if (more) o.candidates else o.candidates.take(IdRules.SHOWN)
+        visible.forEachIndexed { i, c ->
             CandidateCard(
                 c, rank = i + 1, best = i == 0 && o.certainty != Certainty.NONE, expanded = expanded == i, photo = phase.photo,
                 onToggle = { expanded = if (expanded == i) -1 else i },
                 onPlant = { open(c) }, onFood = { c.food?.let { onOpenFood(it.id) } },
                 modifier = if (i == 0) Modifier.springPop(pop) else Modifier,
             )
-            if (i == 0 && compact) {
+            if (i == 0 && split) {
                 CertaintyHeader(o, canAdd, secondPhoto = canAdd && o.mode == IdMode.PLANT && ui.photos.size == 1, HeaderPart.ADVICE, vm::addPhoto)
                 PlaceRow(o, vm) { place = true }
             }
+        }
+
+        if (visible.size < o.candidates.size) TextButton(onClick = { more = true }, modifier = Modifier.padding(bottom = 8.dp)) {
+            Text(pluralStringResource(R.plurals.idn_more, o.candidates.size - visible.size, o.candidates.size - visible.size))
         }
 
         if (o.mode == IdMode.PLANT && !o.fromHistory && vm.plantNetAvailable) PlantNetPanel(ui, o, vm, canAdd)
@@ -248,10 +257,10 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean,
     val w = WgTheme.colors
     val cs = MaterialTheme.colorScheme
     val (title, text) = when (o.certainty) {
-        Certainty.LIKELY -> R.string.idn_likely to R.string.idn_likely_text
+        Certainty.LIKELY -> R.string.idn_likely to R.string.idn_likely_known
         Certainty.POSSIBLE -> R.string.idn_possible to if (o.mode == IdMode.PLANT) R.string.idn_possible_text else R.string.idn_possible_text_produce
         Certainty.UNCERTAIN -> R.string.idn_uncertain to if (o.mode == IdMode.PLANT) R.string.idn_uncertain_text_plant else R.string.idn_uncertain_text_produce
-        Certainty.NONE -> (if (o.nothingSeen) if (o.mode == IdMode.PLANT) R.string.idn_not_plant else R.string.idn_not_produce else R.string.idn_none) to
+        Certainty.NONE -> if (o.mushroom) R.string.idn_mushroom to R.string.idn_mushroom_text else (if (o.nothingSeen) if (o.mode == IdMode.PLANT) R.string.idn_not_plant else R.string.idn_not_produce else R.string.idn_none) to
             if (o.mode == IdMode.PLANT) R.string.idn_uncertain_text_plant else R.string.idn_uncertain_text_produce
     }
     val doubt = o.certainty == Certainty.UNCERTAIN || o.certainty == Certainty.NONE
@@ -265,6 +274,7 @@ private fun CertaintyHeader(o: IdOutcome, canAdd: Boolean, secondPhoto: Boolean,
             Text(stringResource(title), color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
         }
         if (advice) Text(stringResource(text), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = if (verdict) 4.dp else 0.dp))
+        if (verdict && doubt && o.mode == IdMode.PLANT && !o.nothingSeen && !o.refining) Text(stringResource(R.string.idn_maybe_absent), color = fg, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
         // Les autres candidats sont plus bas dans la page : ils sont nommés dès ici tant que le premier n'est pas « probable ».
         if (verdict && (o.certainty == Certainty.POSSIBLE || o.certainty == Certainty.UNCERTAIN)) {
             val others = o.candidates.drop(1).take(3)
@@ -371,7 +381,7 @@ private fun ScoreBar(score: Float, animate: Boolean) {
     val anim = remember { Animatable(if (animate && !calm) 0f else target) }
     LaunchedEffect(score) { anim.animateTo(target, tween(760, easing = Motion.EmphasizedDecelerate)) }
     val cs = MaterialTheme.colorScheme
-    val color = when { score >= IdRules.LIKELY -> cs.primary; score >= IdRules.POSSIBLE -> cs.tertiary; else -> cs.outline }
+    val color = when { score >= .8f -> cs.primary; score >= IdRules.POSSIBLE -> cs.tertiary; else -> cs.outline }
     Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).height(6.dp).background(cs.surfaceContainerHighest, RoundedCornerShape(3.dp))) {
             Box(Modifier.fillMaxWidth(anim.value).height(6.dp).background(color, RoundedCornerShape(3.dp)))

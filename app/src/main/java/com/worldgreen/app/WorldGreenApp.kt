@@ -14,6 +14,7 @@ import okio.Path.Companion.toOkioPath
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
 
@@ -25,6 +26,8 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         Demarrage.etape("application")
         container = AppContainer(this)
+        // Base des fiches ouverte tout de suite, pendant que l'écran se crée.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { container.plants.observePlants().first() }
         // Catalogue mondial : décompression en tâche de fond (une seule fois par version), progression sur l'Accueil.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             container.catalogue.prepare()

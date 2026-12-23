@@ -86,7 +86,10 @@ private fun oneEach(foods: List<FoodItem>) = onePerFood(foods, { it.id }, { it.v
 
 private class AllFoods(val items: List<FoodItem>, val total: Int, val loading: Boolean, val preparing: Boolean)
 
-private val collator: Collator = Collator.getInstance(Locale.FRENCH).apply { strength = Collator.PRIMARY }
+private fun frenchCollator(): Collator = Collator.getInstance(Locale.FRENCH).apply { strength = Collator.PRIMARY }
+private val collator: Collator = frenchCollator()
+/** À part : un Collator ne se partage pas entre deux fils d'exécution. */
+private val plantCollator: Collator = frenchCollator()
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModel(
@@ -161,7 +164,7 @@ class HomeViewModel(
             if (m !is MatchResult.Match) return@mapNotNull null
             if (f.any { !item.flags.has(it) }) return@mapNotNull null
             HomeRow(item, m.via)
-        }.sortedWith(compareBy(collator) { it.item.name })
+        }.sortedWith(compareBy(plantCollator) { it.item.name })
         HomeUiState(loading = !ready && plants.isEmpty(), query = q, filters = f, total = plants.size, rows = rows)
     }
 
@@ -172,9 +175,17 @@ class HomeViewModel(
                 catalogue = cs,
                 search = search?.copy(rows = search.rows.map { it.copy(enrichedId = links[it.hit.id]) }),
             )
-        }.combine(reverseSuggestion) { st, rev -> st.copy(reverse = rev) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
+        }.combine(reverseSuggestion) { st, rev -> st.copy(reverse = rev) }
+            // Hors du fil principal : chaque étape y attendait la fin du dessin en cours, et la liste arrivait plusieurs secondes après.
+            .flowOn(Dispatchers.Default)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     init {
+        // Les fiches se chargent dès la création de l'écran, sans attendre son premier dessin.
+        viewModelScope.launch(Dispatchers.Default) {
+            state.first { it.rows.isNotEmpty() }
+            com.worldgreen.app.Demarrage.etape("fiches")
+        }
         setLang(lang)
         // Noms locaux : décompression en tâche de fond une fois le catalogue prêt (la 1re recherche reste rapide).
         viewModelScope.launch {
