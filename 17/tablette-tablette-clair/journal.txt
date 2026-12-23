@@ -1,0 +1,27 @@
+ÉCRAN 1600 2560 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 26 s
+INCIDENTS fin : 21
+   12-23 09:27:50.638  3831  3831 I Choreographer: Skipped 136 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:51.114  2973  2973 I Choreographer: Skipped 166 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:51.548  3217  3217 I Choreographer: Skipped 241 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:56.364  2973  2973 I Choreographer: Skipped 314 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:58.815  3831  3831 I Choreographer: Skipped 400 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:59.219  6518  6518 I Choreographer: Skipped 410 frames!  The application may be doing too much work on its main thread.
+   12-23 09:27:59.449  2973  3194 I Choreographer: Skipped 424 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:00.049  3217  3217 I Choreographer: Skipped 508 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:00.229  2973  2973 I Choreographer: Skipped 227 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:03.285  2781  2802 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:03.388  3831  3831 I Choreographer: Skipped 203 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:03.526  6518  6518 I Choreographer: Skipped 258 frames!  The application may be doing too much work on its main thread.
+   12-23 09:28:03.590  3217  3217 I Choreographer: Skipped 211 frames!  The application may be doing too much work on its main thread.
+   12-23 09:29:52.913  6518  6518 I Choreographer: Skipped 275 frames!  The application may be doing too much work on its main thread.
+   12-23 09:29:57.070  6518  6518 I Choreographer: Skipped 247 frames!  The application may be doing too much work on its main thread.
+   12-23 09:30:02.063  2973  2973 I Choreographer: Skipped 159 frames!  The application may be doing too much work on its main thread.
+   12-23 09:30:04.170  6518  6518 I Choreographer: Skipped 269 frames!  The application may be doing too much work on its main thread.
+   12-23 09:31:13.907  6518  6518 I Choreographer: Skipped 260 frames!  The application may be doing too much work on its main thread.
+   12-23 09:31:18.517  6518  6518 I Choreographer: Skipped 275 frames!  The application may be doing too much work on its main thread.
+   12-23 09:31:23.186  6518  6518 I Choreographer: Skipped 279 frames!  The application may be doing too much work on its main thread.
+   12-23 09:31:37.254  3559  3559 I Choreographer: Skipped 219 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
