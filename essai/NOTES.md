@@ -23,3 +23,5 @@ FontsProvider : encore 2 cas après retrait d'EmojiCompat ; la bannière (WebVie
 ## Deuxième lot livré sur main (identifier, petit écran, GPS, liste autour de moi). Run 9 = contrôle final du contenu exact de main.
 Langue (dabc19f) ABANDONNÉE : 6 fermetures sur 6 avec, 1 sur 6 sans (WebView 113, français imposé avant le 1er lancement). Choisir Français dans l'appli marche déjà, même après relance (runs 1, 7).
 EmojiCompat (f73ec97) ABANDONNÉ : gain non prouvé (6/21 avant, 3/29 après).
+
+## Troisième lot livré : 0eab3e1 (Signature), edb9e0a (fiche aliment, grande police). Essais terminés (run 12), rapport à rendre.
