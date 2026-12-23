@@ -1,0 +1,80 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 12 s
+capture ratée 3d cannot identify image file <_io.BytesIO object at 0x7f6425498590>
+== 3D 
+    
+capture ratée 3d-tournee cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+capture ratée retour-3d cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+capture ratée sources cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+== sources 
+    
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+FICHE INTROUVABLE quercetin (?i)^quercetin$
+capture ratée fiche-introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+FICHE INTROUVABLE toux Usages traditionnels
+capture ratée fiche-introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+FICHE INTROUVABLE riche en fer Plantes riches en
+capture ratée fiche-introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+FICHE INTROUVABLE zamioculcas zamiifolia Zamioculcas
+capture ratée fiche-introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+FICHE INTROUVABLE dichapetalum gelonioides Dichapetalum gelonioides
+capture ratée fiche-introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+capture ratée aliments cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^(Comparer|Compare)$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+capture ratée comparer cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+== comparer 
+    
+INTROUVABLE : ^(Les\ plus\ riches\ en…|Richest\ in…)$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+capture ratée classer cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+== classer 
+    
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : []
+capture ratée introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+FICHE INTROUVABLE mangue (?i)^mangue
+capture ratée fiche-introuvable cannot identify image file <_io.BytesIO object at 0x7f642552b010>
+MÉMOIRE fiche aliment : TOTAL PSS ? Ko · Java ? · natif ? · graphique ? · code ?
+adb bloqué ('logcat', '-d', '-b', 'all')
+INCIDENTS fin : 0
+ÉTAPES MANQUÉES : 15 · appli vivante : False
