@@ -1,0 +1,19 @@
+25686
+b3 25686 sur 25686
+b3 25686 sur 25686
+absentes nommées 44042 noms 120759
+photos 25686
+=== lieu non pris en compte
+espèces connues          n=15523 | 1re 91.4 genre 95.3 | espèce 40.6 % : 6274/6309 = 99.45 % (basse 99.2) | genre 38.1 % : 5884/5913 = 99.51 % (basse 99.3) | en tout 78.7 % : 12158/12222 = 99.48 % (basse 99.3)
+22 plantes africaines    n=166 | 1re 75.3 genre 77.7 | espèce 19.9 % : 33/33 = 100.00 % (basse 89.4) | genre 16.3 % : 27/27 = 100.00 % (basse 87.2) | en tout 36.1 % : 60/60 = 100.00 % (basse 94.0)
+tout-venant              n=8338 | 1re 26.3 genre 46.5 | espèce 15.1 % : 1248/1262 = 98.89 % (basse 98.1) | genre 16.8 % : 1368/1404 = 97.44 % (basse 96.5) | en tout 32.0 % : 2616/2666 = 98.12 % (basse 97.5)
+  tout-venant, connues   n=2346 | 1re 93.6 genre 95.7 | espèce 53.4 % : 1248/1253 = 99.60 % (basse 99.1) | genre 31.2 % : 728/731 = 99.59 % (basse 98.8) | en tout 84.6 % : 1976/1984 = 99.60 % (basse 99.2)
+  tout-venant, Afrique   n=486 | 1re 25.5 genre 50.0 | espèce 12.3 % : 58/60 = 96.67 % (basse 88.5) | genre 19.8 % : 96/96 = 100.00 % (basse 96.2) | en tout 32.1 % : 154/156 = 98.72 % (basse 95.4)
+sans plante affirmées 11 / 1659 | nom absent devant de 0,04 : tout-venant 4344/8338 = 52.10 % (basse 51.0) dont vraiment absentes 4329/4344 = 99.65 % (basse 99.4) nom exact 3455/4344 = 79.53 % (basse 78.3) ; connues à tort 122/15523 = 0.79 % (basse 0.7)
+=== lieu position
+espèces connues          n=15523 | 1re 92.3 genre 95.8 | espèce 53.1 % : 8197/8242 = 99.45 % (basse 99.3) | genre 29.1 % : 4490/4519 = 99.36 % (basse 99.1) | en tout 82.2 % : 12687/12761 = 99.42 % (basse 99.3)
+22 plantes africaines    n=166 | 1re 78.9 genre 80.7 | espèce 28.3 % : 47/47 = 100.00 % (basse 92.5) | genre 13.9 % : 23/23 = 100.00 % (basse 85.2) | en tout 42.2 % : 70/70 = 100.00 % (basse 94.9)
+tout-venant              n=8338 | 1re 26.5 genre 46.3 | espèce 18.9 % : 1548/1575 = 98.29 % (basse 97.5) | genre 13.6 % : 1098/1133 = 96.91 % (basse 95.7) | en tout 32.5 % : 2646/2708 = 97.71 % (basse 97.1)
+  tout-venant, connues   n=2346 | 1re 94.3 genre 96.2 | espèce 66.3 % : 1548/1555 = 99.55 % (basse 99.1) | genre 20.6 % : 482/484 = 99.59 % (basse 98.5) | en tout 86.9 % : 2030/2039 = 99.56 % (basse 99.2)
+  tout-venant, Afrique   n=486 | 1re 25.5 genre 50.4 | espèce 16.7 % : 77/81 = 95.06 % (basse 87.8) | genre 16.7 % : 80/81 = 98.77 % (basse 93.3) | en tout 33.3 % : 157/162 = 96.91 % (basse 92.9)
+sans plante affirmées 10 / 1659 | nom absent devant de 0,04 : tout-venant 4167/8338 = 49.98 % (basse 48.9) dont vraiment absentes 4159/4167 = 99.81 % (basse 99.6) nom exact 3560/4167 = 85.43 % (basse 84.3) ; connues à tort 73/15523 = 0.47 % (basse 0.4)
