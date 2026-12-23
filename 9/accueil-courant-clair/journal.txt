@@ -1,0 +1,77 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 21 s
+== accueil plantes 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== accueil 1 
+    Agenda | Appareil photo | Chrome | Contacts | Drive | Fichiers | Gmail | Google | Horloge | Maps | Messages | Paramètres | Photos | Téléphone | TMoble | WorldGreen | YouTube | YT Music | YouTube | Paramètres | Photos | Gmail | Rechercher | Appli Google | Rech. applis, Web, etc. | Recherche vocale | Google Lens | Accueil
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Réduire', 'Il y a 1\xa0minute', 'Réduire', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Développer', 'Gérer', '04:55', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE moringa oleifera (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Réduire | Il y a 2 minutes | Réduire | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Développer | Gérer | 04:56 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+== RECHERCHE moringa oleifera (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '04:56', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal\xa0: bon', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE ndole (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Gérer | 04:57 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+== RECHERCHE ndole (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '04:57', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE dacryodes edulis (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Gérer | 04:58 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+== RECHERCHE dacryodes edulis (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Réduire', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Développer', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Développer', 'Gérer', '04:58', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE quercetin (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Réduire | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Développer | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Développer | Gérer | 04:59 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal : bon | Batterie en charge : 100 %. | 100 %
+== RECHERCHE quercetin (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== RECHERCHE toux (0) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== RECHERCHE toux (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '05:00', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE riche en fer (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Gérer | 05:01 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal : bon | Batterie en charge : 100 %. | 100 %
+== RECHERCHE riche en fer (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '05:01', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE zzzzqq (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Gérer | 05:02 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+== RECHERCHE zzzzqq (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '05:02', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '05:03', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal\xa0: bon', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+INTROUVABLE en défilant : Parcourir par famille
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Développer', '2', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Gérer', '05:06', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== aliments 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Gérer | 05:06 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Internet, AndroidWifi', 'Internet', 'Bluetooth, Activé', 'Bluetooth', 'Lampe de poche, Désactivé', 'Lampe de poche', 'Ne pas déranger, Désactivé', 'Ne pas déranger', 'Silencieux', 'Système Android', 'Réduire', 'Il y a 13\xa0minutes', 'Réduire', 'Console série activée', 'Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader.', 'Configurer AT Translated Set 2 keyboard', 'Appuyez pour sélectionner la langue et la disposition', 'Développer', 'Gérer', '05:07', 'Mer. 23 déc.', 'Signal Wi-Fi excellent', 'Signal excellent', 'Batterie en charge\xa0: 100\xa0%.', '100\xa0%']
+== RECHERCHE mangue (0) 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Réduire | Il y a 13 minutes | Réduire | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Développer | Gérer | 05:07 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal : bon | Batterie en charge : 100 %. | 100 %
+== RECHERCHE mangue (1) 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+MÉMOIRE accueil après recherches : TOTAL PSS ? Ko · Java ? · natif ? · graphique ? · code ?
+== comparer 
+    Internet, AndroidWifi | Internet | Bluetooth, Activé | Bluetooth | Lampe de poche, Désactivé | Lampe de poche | Ne pas déranger, Désactivé | Ne pas déranger | Silencieux | Système Android | Développer | 2 | Console série activée | Les performances sont affectées. Pour désactiver la console série, vérifiez le bootloader. | Configurer AT Translated Set 2 keyboard | Appuyez pour sélectionner la langue et la disposition | Gérer | 05:08 | Mer. 23 déc. | Signal Wi-Fi excellent | Signal excellent | Batterie en charge : 100 %. | 100 %
+== classer 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INCIDENTS fin : 6
+   12-23 04:54:33.502  6448  6448 I Choreographer: Skipped 246 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:35.361  6448  6448 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:39.876  6448  6448 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 04:55:06.213  2757  5649 I ActivityManager: Killing 6448:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 04:55:06.213  2757  5649 I am_kill : [0,6448,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 04:55:06.319  2757  4069 I am_proc_died: [0,6448,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 12 · appli vivante : False
