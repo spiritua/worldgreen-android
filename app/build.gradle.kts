@@ -88,6 +88,33 @@ android {
     }
 }
 
+/**
+ * Copie les textes français (values/) dans values-fr/ à la compilation. Sans « fr » déclaré, Android croit que l'appli
+ * n'existe qu'en anglais : un téléphone réglé en « français puis anglais », ou « Français » choisi dans l'appli sur un
+ * téléphone anglais, affichait l'anglais. values/ reste la seule source à modifier.
+ */
+abstract class CopyFrenchStrings : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.NAME_ONLY) abstract val strings: ConfigurableFileCollection
+    @get:OutputDirectory abstract val output: DirectoryProperty
+
+    @TaskAction fun copy() {
+        val dir = output.get().asFile.resolve("values-fr")
+        dir.deleteRecursively(); dir.mkdirs()
+        // Les textes « translatable=false » n'ont pas le droit d'exister dans un dossier de langue.
+        val fixed = Regex("""<string\b[^>]*translatable="false"[^>]*>.*?</string>""", RegexOption.DOT_MATCHES_ALL)
+        strings.forEach { f -> dir.resolve(f.name).writeText(f.readText().replace(fixed, "")) }
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val task = tasks.register<CopyFrenchStrings>("copyFrenchStrings${variant.name.replaceFirstChar { it.uppercase() }}") {
+            strings.from(fileTree("src/main/res/values") { include("strings*.xml") })
+        }
+        variant.sources.res?.addGeneratedSourceDirectory(task, CopyFrenchStrings::output)
+    }
+}
+
 ksp {
     arg("room.generateKotlin", "true")
 }
