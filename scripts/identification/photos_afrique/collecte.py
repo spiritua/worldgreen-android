@@ -1,5 +1,5 @@
 """Listes de photos candidates (aucune image n'est téléchargée ici). Une source par fichier, reprenable.
-  collecte.py <source> <dossier>    source : commons openverse gbif inat eol pmc wikis robots
+  collecte.py <source> <dossier>    source : commons openverse gbif inat pmc wikis sites robots
 Exclus d'emblée : ND, licence inconnue (gardées à part, usage décidé ensuite), Pl@ntNet (consigne : aucune requête), planches d'herbier."""
 import collections, gzip, html, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
@@ -135,18 +135,6 @@ def s_inat():
         print(sp, len(L), flush=True)
 
 
-def s_eol():
-    for sp in SP:
-        d = get("https://eol.org/api/search/1.0.json?" + Q(dict(q=sp, page=1, exact="true"))) or {}
-        for r in (d.get("results") or [])[:2]:
-            p = get(f"https://eol.org/api/pages/1.0/{r['id']}.json?" + Q(dict(details="true", images_per_page=75, images_page=1, licenses="all"))) or {}
-            for o in ((p.get("taxonConcept") or p).get("dataObjects") or []):
-                if "StillImage" not in str(o.get("dataType")): continue
-                who = [a.get("full_name") for a in o.get("agents") or [] if a.get("role") in ("photographer", "creator", "author")]
-                add(name=sp, url=o.get("eolMediaURL") or o.get("mediaURL"), page=o.get("source"), src="eol", id=str(o.get("identifier")), lic=lic_of(o.get("license")), lic_brut=o.get("license"), by=(who or [o.get("rightsHolder") or "?"])[0], date="", q=r.get("title"), desc=strip(o.get("title"))[:200], cats=strip(o.get("description"))[:200], orig=o.get("mediaURL"))
-        print(sp, len(L), flush=True)
-
-
 BAD = re.compile(r"chromatogra|spectr|histolog|microscop|graph|\bmap\b|HPLC|scheme|structure|phylogen|expression|docking|western|gel |curve|diagram|flow ?chart|plot|SEM\b|rats?\b|mice|cells?\b", re.I)
 def s_pmc():
     """Figures d'articles en accès libre (Europe PMC) dont la LÉGENDE nomme l'espèce."""
@@ -187,6 +175,41 @@ def s_robots():
         time.sleep(2); c, hd, t = brut(u); e["page_code"] = c; e["entetes"] = {k: v for k, v in hd.items() if re.search("robots|tdm|ai", k, re.I)}; e["balises"] = re.findall(r"<meta[^>]+(?:robots|tdm|noai)[^>]*>", t, re.I)[:5]; e["mots"] = sorted({m.lower() for m in re.findall(r"text and data mining|data mining|machine learning|artificial intelligence|fouille de|scrap\w+|44b|automated|noai", t, re.I)})
         print(u, e["robots_code"], e["permis"], e["tdmrep"], e["page_code"], e["entetes"], e["balises"], e["mots"], "\n   ", e["robots"][:1500].replace("\n", " | "), flush=True); time.sleep(2)
     json.dump(J, open(os.path.join(OUT, "journal_sites.json"), "w"), ensure_ascii=False, indent=1)
+
+
+def s_sites():
+    """Sites botaniques sous licence CC affichée : Flora of the World (BY-NC-SA par photo), Korup (Scratchpad, BY), Annonaceae (Scratchpad, BY)."""
+    page = lambda u, g=1.5: (get(u, g, 2, raw=True) or b"").decode("utf-8", "replace")
+    F = {"Garcinia": "Clusiaceae", "Gnetum": "Gnetaceae", "Ricinodendron": "Euphorbiaceae", "Irvingia": "Irvingiaceae", "Tabernanthe": "Apocynaceae", "Prunus": "Rosaceae", "Cola": "Malvaceae", "Aframomum": "Zingiberaceae", "Alstonia": "Apocynaceae", "Milicia": "Moraceae", "Combretum": "Combretaceae", "Xylopia": "Annonaceae", "Dacryodes": "Burseraceae", "Pachylobus": "Burseraceae"}
+    H = "https://floraoftheworld.org"
+    for sp, (syn, _) in SP.items():
+        for n in [sp] + syn:
+            g, e = n.split()
+            if g not in F: continue
+            t = page(f"{H}/families/{F[g]}/genera/{g}"); tax = set(re.findall(r'/taxons/([0-9a-f-]{36})"[^>]*>(?:(?!</a>).)*?' + e, t, re.S)); occ = set()
+            for i in tax: occ |= set(re.findall(r"/occurrences/([0-9a-f-]{36})", page(f"{H}/taxons/{i}")))
+            print("FOTW", n, len(t), "taxons", len(tax), "obs", len(occ), flush=True)
+            for o in sorted(occ):
+                t = page(f"{H}/occurrences/{o}")
+                if n not in strip(re.search(r"<title>(.*?)</title>", t, re.S)[1] if "<title>" in t else ""): continue
+                li = re.findall(r"creativecommons\.org/licenses/([a-z-]+)", t); by = re.findall(r'/persons/[0-9a-f-]+"[^>]*>([^<]+)<', t)
+                for m in re.finditer(r'<img[^>]+alt="([^"]*photo \d+)"[^>]*>', t):
+                    u = re.search(r'src="([^"]+)"', m[0])
+                    if u and li: add(name=sp, url=urllib.parse.urljoin(H, html.unescape(u[1])), page=f"{H}/occurrences/{o}", src="floraoftheworld", id=f"{o}/{m[1][-8:]}", lic="cc-" + li[0], by=strip(by[0]) if by else "Flora of the World", obs=o, date="", q="photo de terrain", desc=html.unescape(m[1]))
+    noms = {n: sp for sp, (syn, _) in SP.items() for n in [sp] + syn}
+    H = "https://korupplants.myspecies.info"
+    for i in range(35, 420):
+        t = page(f"{H}/taxonomy/term/{i}", 1.2); ti = strip(re.search(r"<title>(.*?)</title>", t, re.S)[1]) if "<title>" in t else ""
+        sp = next((s for n, s in noms.items() if ti.startswith(n)), None)
+        if not sp: continue
+        ok = "creativecommons.org/licen" in t and "/by/" in t; fs = set(re.findall(r'href="(/sites/korupplants\.myspecies\.info/files/[^"]+\.(?:jpe?g|png))"', t, re.I)); print("Korup", ti, len(fs), ok, flush=True)
+        t2 = page(f"{H}/taxonomy/term/{i}/media", 1.2); fs |= set(re.findall(r'href="(/sites/korupplants\.myspecies\.info/files/[^"]+\.(?:jpe?g|png))"', t2, re.I))
+        for f in sorted(fs) if ok else []: add(name=sp, url=H + urllib.parse.quote(urllib.parse.unquote(f)), page=f"{H}/taxonomy/term/{i}", src="korup", id=f.split("/")[-1], lic="cc-by", by="Vascular Plants of Korup National Park", obs=f, date="", q=ti, desc=f.split("/")[-1])
+    H = "https://annonaceae.myspecies.info"
+    for i in (4020, 4021, 4022, 78, 82, 486, 487, 488):   # page « Xylopia aethiopica », 8 images
+        t = page(f"{H}/file/{i}"); li = re.search(r"creativecommons\.org/licen[sc]es/([a-z-]+)", t); im = re.search(r'src="([^"]+/(?:files|assets)/[^"]+\.(?:jpe?g|png)[^"]*)"', t, re.I)
+        if li and im: add(name="Xylopia aethiopica", url=urllib.parse.urljoin(H, html.unescape(im[1])), page=f"{H}/file/{i}", src="annonaceae", id=str(i), lic="cc-" + li[1], by="African Annonaceae (T. Couvreur et al.)", obs=str(i), date="", q="Scratchpad Annonaceae", desc=strip(re.search(r"<title>(.*?)</title>", t, re.S)[1]))
+        else: print("Annonaceae", i, bool(li), bool(im), len(t))
 
 
 globals()["s_" + SRC]()

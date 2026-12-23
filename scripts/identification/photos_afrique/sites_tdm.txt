@@ -9,3 +9,12 @@ https://zenodo.org/
 https://www.ebi.ac.uk/europepmc/webservices/rest/search
 https://commons.wikimedia.org/w/api.php
 https://eol.org/api/search/1.0.json
+https://floraoftheworld.org/about
+https://korupplants.myspecies.info/
+https://annonaceae.myspecies.info/
+https://congotrees.rbge.org.uk/species/
+https://www.rbge.org.uk/terms-and-conditions
+https://forestcenter.iita.org/
+https://observation.org/
+https://api.openverse.org/v1/
+https://www.flickr.com/
