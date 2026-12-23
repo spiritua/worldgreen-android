@@ -31,7 +31,7 @@ def nodes():
         try: return [x.attrib for x in ET.fromstring(t[t.index('<'):]).iter('node')]
         except Exception: time.sleep(1)
     return []
-APK = (glob.glob(f"apk/{'sansfr' if 'sansfr' in CONF else 'avec'}-release.apk") or ['absent'])[0]
+APK = (glob.glob('apk/' + ('avant' if 'avant' in CONF else 'exact' if 'exact' in CONF else 'avec') + '-release.apk') or ['absent'])[0]
 def label(x): return x.get('text') or x.get('content-desc') or ''
 def texts(): return [label(x) for x in nodes() if label(x)]
 def say(t): r = ' | '.join(texts()); log('==', t, '\n   ', r[:3500]); return r
@@ -104,6 +104,7 @@ def regle():
     if CONF.startswith('petit'): sh('wm size 720x1280'); sh('wm density 320')
     if '1.3' in CONF: sh('settings put system font_scale 1.3')
     sh('cmd uimode night ' + ('yes' if 'sombre' in CONF else 'no')); time.sleep(3)
+    if 'tablette' in CONF: sh('wm size 1600x2560'); sh('wm density 320')
     m = re.findall(r'(\d+)x(\d+)', sh('wm size')); W, H = map(int, m[-1]); log('ÉCRAN', W, H, sh('wm density').strip(), 'langue', sh('getprop persist.sys.locale').strip())
 def langue(l='fr-FR'):
     if sh('getprop persist.sys.locale').strip() != l or l not in sh('settings get system system_locales'):

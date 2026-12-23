@@ -13,6 +13,7 @@ jobs:
     outputs: { plan: "${{ steps.p.outputs.plan }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - id: p
         run: echo "plan=$(jq -c . essai/plan.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v5
@@ -25,11 +26,14 @@ jobs:
           chmod +x gradlew
           for i in 1 2 3; do ./gradlew assembleRelease testDebugUnitTest && break; sleep 45; [ $i = 3 ] && exit 1; done
           mkdir -p sortie; cp app/build/outputs/apk/release/*.apk sortie/avec-release.apk
-          if grep -q sansfr essai/plan.json; then
-            python3 - <<'PY'
-          s=open('app/build.gradle.kts').read(); i=s.index('/**\n * Copie les textes français'); j=s.index('ksp {\n    arg'); open('app/build.gradle.kts','w').write(s[:i]+s[j:])
-          PY
-            ./gradlew assembleRelease; cp app/build/outputs/apk/release/*.apk sortie/sansfr-release.apk
+          if grep -q avant essai/plan.json; then
+            git worktree add -q ../avant $(cat essai/avant.sha); cp local.properties gradlew ../avant/
+            sed -i 's/abiFilters += listOf("arm64-v8a", "armeabi-v7a")/abiFilters += listOf("x86_64")/' ../avant/app/build.gradle.kts
+            (cd ../avant && chmod +x gradlew && ./gradlew assembleRelease); cp ../avant/app/build/outputs/apk/release/*.apk sortie/avant-release.apk
+          fi
+          if grep -q exact essai/plan.json; then
+            git fetch -q origin apk; for f in $(git ls-tree --name-only FETCH_HEAD | grep part-); do git show FETCH_HEAD:$f >> sortie/exact-release.apk; done
+            git log -1 --format=%s FETCH_HEAD; [ "$(sha256sum < sortie/exact-release.apk | cut -d' ' -f1)" = "$(git show FETCH_HEAD:WorldGreen.apk.sha256 | cut -d' ' -f1)" ]
           fi
       - uses: actions/upload-artifact@v4
         with: { name: apk-essai, path: sortie/*.apk, retention-days: 3 }

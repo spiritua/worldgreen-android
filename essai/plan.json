@@ -1,10 +1,22 @@
 [
 {
-"quoi": "reste",
-"conf": "petit-sombre-1.3"
+"quoi": "vitesse",
+"conf": "courant-clair-avant"
 },
 {
-"quoi": "reste",
-"conf": "courant-clair"
+"quoi": "services",
+"conf": "courant-clair-avant"
+},
+{
+"quoi": "services",
+"conf": "courant-clair-avant-2"
+},
+{
+"quoi": "camera",
+"conf": "courant-clair-exact"
+},
+{
+"quoi": "demarrage",
+"conf": "petit-clair-exact"
 }
 ]

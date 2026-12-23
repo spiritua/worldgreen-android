@@ -31,6 +31,30 @@ def demarrage():
     log(sh('ls -t /data/anr /data/tombstones 2>/dev/null | head')); a = sh('ls -t /data/anr | head -1').strip()
     if a: open(f'{OUT}/anr.txt', 'w').write(sh(f'cat /data/anr/{a}')[:60000])
 
+def temps():
+    return dict(re.findall(r'WgDemarrage: (\w+) (\d+) ms', adb('logcat', '-d', '-s', 'WgDemarrage')))
+def vitesse():
+    """Durées mesurées par l'appli elle-même (uiautomator attend l'immobilité et fausse la mesure)."""
+    installe(); adb('root'); time.sleep(4); adb('wait-for-device'); lance(); time.sleep(75); log('PREMIER', temps()); r = []
+    for i in range(12):
+        sh(f'am force-stop {P}'); time.sleep(3)
+        if i % 2: sh('sync; echo 3 > /proc/sys/vm/drop_caches')
+        adb('logcat', '-c'); lance(); time.sleep(14); t = temps(); r.append(t); log('OUVERTURE', i + 1, 'cache vidé' if i % 2 else 'cache chaud', t); i or shot('ouverture')
+    for k in ('liste', 'catalogue'):
+        for n, q in (('chaud', r[::2]), ('froid', r[1::2])):
+            v = sorted(int(x[k]) for x in q if k in x); log('MÉDIANE', k, n, v[len(v)//2] if v else None, v)
+    sh(f'am force-stop {P}'); time.sleep(2); sh(f'am start -W -S --start-profiler /data/local/tmp/p.trace --sampling 1000 -n {P}/.MainActivity', t=60); time.sleep(9); sh(f'am profile stop {P}'); time.sleep(6)
+    sh('gzip -f /data/local/tmp/p.trace'); adb('pull', '/data/local/tmp/p.trace.gz', f'{OUT}/p.trace.gz')
+def services():
+    """Redémarrage provoqué des services Google Play t secondes après l'ouverture : l'appli survit-elle ?"""
+    installe(); adb('root'); time.sleep(4); adb('wait-for-device'); lance(); time.sleep(60); bilan = {}
+    for tour in range(6):
+        for t in (6, 12, 18, 25, 45):
+            sh(f'am force-stop {P}'); time.sleep(2); lance(); time.sleep(t); a = pid()
+            lien = 'FontsProvider' in sh(f'dumpsys activity providers com.google.android.gms | grep -E "FontsProvider|{P}" | grep -B1 {P}')
+            sh('kill -9 $(pidof com.google.android.gms.persistent)'); time.sleep(3); vit = bool(a) and pid() == a
+            bilan.setdefault(t, []).append(vit); log('SERVICES', t, 's', 'vivante' if vit else 'FERMÉE', 'lien' if lien else ''); time.sleep(6)
+    log('BILAN', {t: f'{v.count(False)}/{len(v)}' for t, v in bilan.items()}); [log(x[-240:]) for x in incidents('services') if 'depends on' in x][:4]
 def anciens():
     """Conditions exactes du run où l'appli avait disparu : dialogues d'erreur cachés, premier lancement juste après le démarrage de l'émulateur."""
     adb('logcat', '-G', '16M'); adb('install', '-g', lib.APK, t=240); 'anglais' in CONF or sh(f'cmd locale set-app-locales {P} --locales fr')
