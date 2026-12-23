@@ -1,0 +1,59 @@
+
+=== PROFESSEUR BioCLIP 2 + tête + noms : banc 3535, erreurs 388 (11.0 %)
+  même genre                    33.2 % des erreurs (129)
+  même famille, autre genre     19.6 % des erreurs (76)
+  autre famille                 47.2 % des erreurs (183)
+  bonne réponse dans les 5 premières : 70.4 % des erreurs ; au-delà de 5 : 115
+  vraie espèce inconnue de la zone (WGSRPD 3) : 29.9 % des erreurs ; part dans tout le banc 22.8 % ; taux d'erreur hors zone 14.4 % contre 10.0 %
+  espèces à 0-10 photos d'apprentissage : 7 photos, erreur 71.4 %
+  espèces à 10-30 photos d'apprentissage : 65 photos, erreur 18.5 %
+  espèces à 30-100 photos d'apprentissage : 3455 photos, erreur 10.7 %
+  espèces à 100-1000000 photos d'apprentissage : 8 photos, erreur 12.5 %
+  plantes cultivées (captive) : 13.6 % du banc, erreur 21.0 % contre 9.4 %
+  bon genre (somme des probabilités) : 92.8 [91.8 ; 93.6] ; bonne famille : 94.8
+  photos dont le genre n'a qu'une espèce dans notre liste : 32.9 %, erreur 7.0 % ; genre à 2+ espèces : erreur 12.9 %
+  confusions fréquentes : Cucurbita pepo -> Cucurbita maxima ×8; Fragaria vesca -> Fragaria × ananassa ×7; Wisteria sinensis -> Wisteria floribunda ×6; Musa acuminata -> Musa × paradisiaca ×5; Arctium lappa -> Arctium minus ×4; Vachellia nilotica -> Senegalia catechu ×4; Ziziphus mauritiana -> Ziziphus abyssinica ×3; Mentha spicata -> Mentha × piperita ×3; Paulownia tomentosa -> Juglans cinerea ×3; Ceiba pentandra -> Adansonia digitata ×3; Cucurbita maxima -> Cucurbita pepo ×3; Medicago sativa -> Trigonella foenum-graecum ×3
+  20 espèces = 36 % des erreurs : Wisteria sinensis 12/20; Cucurbita pepo 11/20; Citrus maxima 10/13; Prunus avium 8/20; Acer opalus 8/20; Ceiba pentandra 7/20; Vachellia nilotica 7/20; Fragaria vesca 7/20; Spiraea salicifolia 7/20; Musa acuminata 6/20; Quercus robur 6/20; Hesperocyparis lusitanica 6/20; Vaccinium corymbosum 6/20; Brassica rapa 6/20; Hydrangea paniculata 6/20; Khaya senegalensis 6/10; Pyrus communis 5/20; Arctium lappa 5/20; Chamaedorea seifrizii 5/20; Catalpa bignonioides 5/20
+
+=== ACTUEL 1 cadrage : banc 3535, erreurs 1331 (37.7 %)
+  même genre                    12.2 % des erreurs (163)
+  même famille, autre genre     14.6 % des erreurs (194)
+  autre famille                 73.2 % des erreurs (974)
+  bonne réponse dans les 5 premières : 50.6 % des erreurs ; au-delà de 5 : 657
+  vraie espèce inconnue de la zone (WGSRPD 3) : 22.8 % des erreurs ; part dans tout le banc 22.8 % ; taux d'erreur hors zone 37.6 % contre 37.7 %
+  espèces à 0-10 photos d'apprentissage : 7 photos, erreur 85.7 %
+  espèces à 10-30 photos d'apprentissage : 65 photos, erreur 41.5 %
+  espèces à 30-100 photos d'apprentissage : 3455 photos, erreur 37.5 %
+  espèces à 100-1000000 photos d'apprentissage : 8 photos, erreur 25.0 %
+  plantes cultivées (captive) : 13.6 % du banc, erreur 46.5 % contre 36.3 %
+  bon genre (somme des probabilités) : 67.0 [65.5 ; 68.7] ; bonne famille : 73.0
+  photos dont le genre n'a qu'une espèce dans notre liste : 32.9 %, erreur 37.5 % ; genre à 2+ espèces : erreur 37.7 %
+  confusions fréquentes : Cucurbita pepo -> Cucurbita maxima ×8; Musa acuminata -> Musa × paradisiaca ×5; Quercus robur -> Quercus pubescens ×5; Spiraea salicifolia -> Spiraea alba ×5; Hedera helix -> Hedera canariensis ×4; Cucurbita maxima -> Cucurbita pepo ×4; Fragaria vesca -> Fragaria × ananassa ×4; Quercus robur -> Quercus rubra ×4; Leucojum vernum -> Leucojum aestivum ×4; Chamaedorea seifrizii -> Chamaedorea elegans ×4; Malus domestica -> Malus sylvestris ×3; Quercus robur -> Quercus petraea ×3
+  20 espèces = 21 % des erreurs : Quercus robur 18/20; Vaccinium corymbosum 17/20; Cucurbita pepo 16/20; Daucus carota 16/20; Hesperocyparis lusitanica 16/20; Vachellia nilotica 15/20; Cedrus deodara 15/20; Wisteria sinensis 15/20; Thlaspi arvense 15/20; Ceiba pentandra 13/20; Ziziphus mauritiana 13/20; Prunus avium 13/20; Atropa bella-donna 13/20; Paulownia tomentosa 13/20; Phaseolus vulgaris 13/19; Dioscorea bulbifera 12/20; Malus domestica 12/20; Pyrus communis 12/20; Ficus carica 12/20; Brassica oleracea 12/20
+
+=== ACTUEL 4 cadrages : banc 3535, erreurs 1180 (33.4 %)
+  même genre                    14.5 % des erreurs (171)
+  même famille, autre genre     15.3 % des erreurs (181)
+  autre famille                 70.2 % des erreurs (828)
+  bonne réponse dans les 5 premières : 53.1 % des erreurs ; au-delà de 5 : 554
+  vraie espèce inconnue de la zone (WGSRPD 3) : 22.8 % des erreurs ; part dans tout le banc 22.8 % ; taux d'erreur hors zone 33.4 % contre 33.4 %
+  espèces à 0-10 photos d'apprentissage : 7 photos, erreur 85.7 %
+  espèces à 10-30 photos d'apprentissage : 65 photos, erreur 40.0 %
+  espèces à 30-100 photos d'apprentissage : 3455 photos, erreur 33.2 %
+  espèces à 100-1000000 photos d'apprentissage : 8 photos, erreur 12.5 %
+  plantes cultivées (captive) : 13.6 % du banc, erreur 42.1 % contre 32.0 %
+  bon genre (somme des probabilités) : 71.8 [70.3 ; 73.3] ; bonne famille : 77.7
+  photos dont le genre n'a qu'une espèce dans notre liste : 32.9 %, erreur 32.2 % ; genre à 2+ espèces : erreur 34.0 %
+  confusions fréquentes : Cucurbita pepo -> Cucurbita maxima ×8; Quercus robur -> Quercus pubescens ×7; Musa acuminata -> Musa × paradisiaca ×5; Catalpa bignonioides -> Catalpa speciosa ×5; Ziziphus mauritiana -> Ziziphus abyssinica ×5; Hedera helix -> Hedera canariensis ×5; Fragaria vesca -> Fragaria × ananassa ×5; Rubus fruticosus -> Rubus ursinus ×4; Cucurbita maxima -> Cucurbita pepo ×4; Begonia cucullata -> (aucune) ×4; Khaya senegalensis -> Khaya anthotheca ×4; Curcuma longa -> Curcuma zedoaria ×4
+  20 espèces = 23 % des erreurs : Cucurbita pepo 18/20; Hesperocyparis lusitanica 18/20; Quercus robur 17/20; Vaccinium corymbosum 16/20; Prunus avium 15/20; Wisteria sinensis 15/20; Daucus carota 14/20; Paulownia tomentosa 14/20; Thlaspi arvense 14/20; Vachellia nilotica 14/20; Ceiba pentandra 12/20; Pyrus communis 12/20; Brassica oleracea 12/20; Mentha spicata 12/20; Juglans regia 12/20; Catalpa bignonioides 12/20; Dioscorea bulbifera 11/20; Ziziphus mauritiana 11/20; Punica granatum 11/20; Atropa bella-donna 11/20
+
+banc : prof faux et actuel(4c) faux 320 | prof faux seul 68 | actuel faux seul 860 | au moins un juste (oracle) 90.9
+
+Politique espèce si confiance >= s, sinon genre (s choisi sur réglage pour une précision visée)
+  cible 0.95 : seuil 0.518 ; banc : espèce donnée pour 88.1 % des photos, juste 95.0 % ; sinon genre, juste 56.0 % ; réponse juste (espèce ou genre) au total 90.4 %
+  cible 0.97 : seuil 0.658 ; banc : espèce donnée pour 82.1 % des photos, juste 97.1 % ; sinon genre, juste 65.1 % ; réponse juste (espèce ou genre) au total 91.4 %
+  cible 0.98 : seuil 0.757 ; banc : espèce donnée pour 77.7 % des photos, juste 98.0 % ; sinon genre, juste 70.1 % ; réponse juste (espèce ou genre) au total 91.7 %
+  cible 0.99 : seuil 0.848 ; banc : espèce donnée pour 71.8 % des photos, juste 98.6 % ; sinon genre, juste 75.4 % ; réponse juste (espèce ou genre) au total 92.0 %
+  (espèce si conf>=0.9) genre si conf genre >= 0.8 : 15.1 % des photos, juste 98.9 % ; abstention 17.4 %
+  (espèce si conf>=0.9) genre si conf genre >= 0.9 : 9.5 % des photos, juste 98.8 % ; abstention 23.0 %
+  (espèce si conf>=0.9) genre si conf genre >= 0.95 : 7.9 % des photos, juste 98.9 % ; abstention 24.6 %
