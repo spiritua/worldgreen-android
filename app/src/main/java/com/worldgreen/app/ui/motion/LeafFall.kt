@@ -234,7 +234,7 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
                 // longues) : on montre tout de suite l'Accueil.
                 if (frames == 3) paced = now
                 val since = if (paced < 0L) 0f else (now - paced) / 1_000_000_000f
-                val slow = since > .35f && since / (frames - 3) > .07f
+                val slow = (since > .35f && since / (frames - 3) > .07f) || (wall > .9f && wall / (frames - 1) > .12f)
                 if (slow) tooSlow = true
                 val dt = if (last < 0L) 1f / 60f else ((now - last) / 1_000_000_000f).coerceIn(.001f, .05f)
                 last = now
