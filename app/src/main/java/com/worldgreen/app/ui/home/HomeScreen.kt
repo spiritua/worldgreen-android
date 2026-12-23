@@ -62,6 +62,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -223,7 +224,7 @@ fun HomeScreen(
                 Box(
                     Modifier.fillMaxSize().graphicsLayer {
                         if (motion.rich) applyVortexPage(vortexIntensity(pager.currentPage + pager.currentPageOffsetFraction), blur, ix)
-                    },
+                    }.clipToBounds(), // les cartes de l'Herbier débordaient sur la page Aliments
                 ) {
                     if (page == 0) PlantsPage(state, plantGrid, vm, onOpen, onOpenCatalogue, onOpenFamilies, plantWind, intro, onOpenReverse)
                     else FoodsPage(food, foodGrid, vm, onOpenFood, onCompare = { sheet = SHEET_COMPARE }, onRank = { sheet = SHEET_RANK }, wind = foodWind)
@@ -398,7 +399,8 @@ private fun PlantsPage(
             when {
                 state.loading -> Unit
                 state.total == 0 && ready == null -> EmptyState(WgIcons.Leaf, stringResource(R.string.home_empty_title), stringResource(R.string.home_empty_msg))
-                state.rows.isEmpty() && catRows.isEmpty() && !searchBusy && (searching || !state.showCatalogue) ->
+                // Aucune espèce ne porte ce nom : la liste reste affichée si elle peut proposer un usage (« toux »), un nutriment ou une molécule.
+                state.rows.isEmpty() && catRows.isEmpty() && !searchBusy && !(searching && state.showCatalogue && ready != null) && (searching || !state.showCatalogue) ->
                     EmptyState(WgIcons.Search, null, stringResource(R.string.home_no_match)) {
                         TextButton(onClick = vm::reset) { Text(stringResource(R.string.home_reset)) }
                     }
@@ -483,7 +485,10 @@ private fun PlantsPage(
                                 }
                             } else if (catRows.isEmpty()) {
                                 item(span = { GridItemSpan(maxLineSpan) }, key = "cat-none") {
-                                    Muted(stringResource(R.string.catalogue_no_match), Modifier.padding(4.dp), small = true)
+                                    Column {
+                                        Muted(stringResource(R.string.catalogue_no_match), Modifier.padding(4.dp), small = true)
+                                        if (state.rows.isEmpty()) TextButton(onClick = vm::reset) { Text(stringResource(R.string.home_reset)) }
+                                    }
                                 }
                             }
                             itemsIndexed(catRows, key = { _, r -> "cat-${r.hit.id}" }, span = { _, _ -> GridItemSpan(maxLineSpan) }) { i, r ->

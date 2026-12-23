@@ -86,6 +86,14 @@ private val TABS = listOf(
 private fun NavBackStackEntry.tabIndex(): Int =
     TABS.indexOfFirst { t -> destination.hierarchy.any { it.hasRoute(t.klass) } }
 
+/**
+ * Retour demandé par l'écran [from]. Ignoré si cet écran est déjà parti : un double toucher sur la flèche, ou deux gestes
+ * pendant l'animation, retiraient aussi l'écran précédent, jusqu'à laisser l'Accueil vide.
+ */
+private fun NavHostController.back(from: NavBackStackEntry) {
+    if (currentBackStackEntry?.id == from.id && previousBackStackEntry != null) popBackStack()
+}
+
 /* Material Motion : « fade through » entre onglets, axe partagé X selon le sens, axe Y pour les écrans plein écran. */
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabEnter(): EnterTransition {
     val from = initialState.tabIndex(); val to = targetState.tabIndex()
@@ -179,7 +187,7 @@ fun WorldGreenNavHost(
                         val route = entry.toRoute<CatalogueRoute>()
                         CatalogueDetailScreen(
                             id = route.id,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenComplete = { navController.navigate(DetailRoute(it)) },
                             onOpenFamily = { fid, name -> navController.navigate(FamilyRoute(fid, name)) },
                             onOpenFood = { navController.navigate(FoodRoute(it)) },
@@ -188,7 +196,7 @@ fun WorldGreenNavHost(
                     composable<MedecineSearchRoute> { entry ->
                         com.worldgreen.app.ui.medecine.MedecineSearchScreen(
                             initialQuery = entry.toRoute<MedecineSearchRoute>().query,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
@@ -199,7 +207,7 @@ fun WorldGreenNavHost(
                         val route = entry.toRoute<FiltersRoute>()
                         com.worldgreen.app.ui.filters.FiltersScreen(
                             startFoods = route.foods, query = route.query,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenFood = { navController.navigate(FoodRoute(it)) },
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                             onOpenRich = { navController.navigate(ReverseRoute(nutrient = "fer_mg")) },
@@ -211,16 +219,16 @@ fun WorldGreenNavHost(
                             nutrient = route.nutrient,
                             region = route.region,
                             regionLabel = route.regionLabel,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
                     composable<FamiliesRoute>(
                         enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
                         popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
-                    ) {
+                    ) { entry ->
                         FamiliesScreen(
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenFamily = { navController.navigate(FamilyRoute(it.id, it.name)) },
                         )
                     }
@@ -232,7 +240,7 @@ fun WorldGreenNavHost(
                         FamilyScreen(
                             id = route.id,
                             name = route.name,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
@@ -268,7 +276,7 @@ fun WorldGreenNavHost(
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                             onGuide = { navController.navigate(it) },
                             request = remember(r) { com.worldgreen.app.ui.map.MapRequest(r.scientific, r.food, r.foodVerified) },
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onEditShared = { navController.navigate(AddObservationRoute(editId = it)) },
                         )
                     }
@@ -284,16 +292,16 @@ fun WorldGreenNavHost(
                     ) { entry ->
                         com.worldgreen.app.ui.community.AddScreen(
                             entry.toRoute<AddObservationRoute>(), dark,
-                            onClose = { if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack() },
+                            onClose = { navController.back(entry) },
                             onFixDraft = { navController.popBackStack(); navController.navigate(AddObservationRoute(draftId = it)) },
                         )
                     }
                     composable<MyObservationsRoute>(
                         enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
                         popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
-                    ) {
+                    ) { entry ->
                         com.worldgreen.app.ui.community.MineScreen(
-                            onBack = { navController.popBackStack() }, onAdd = { navController.navigate(AddObservationRoute()) },
+                            onBack = { navController.back(entry) }, onAdd = { navController.navigate(AddObservationRoute()) },
                             onEdit = { navController.navigate(AddObservationRoute(editId = it)) }, onFixDraft = { navController.navigate(AddObservationRoute(draftId = it)) },
                         )
                     }
@@ -313,7 +321,7 @@ fun WorldGreenNavHost(
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                             DetailScreen(
                                 id = route.id,
-                                onBack = { navController.popBackStack() },
+                                onBack = { navController.back(entry) },
                                 onOpenFood = { navController.navigate(FoodRoute(it)) },
                                 onOpen3D = { navController.navigate(Viewer3DRoute(route.id)) },
                                 pendingTab = pendingTab,
@@ -334,7 +342,7 @@ fun WorldGreenNavHost(
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                             FoodDetailScreen(
                                 id = route.id,
-                                onBack = { navController.popBackStack() },
+                                onBack = { navController.back(entry) },
                                 onOpenPlant = { navController.navigate(DetailRoute(it)) },
                                 onOpenFood = { navController.navigate(FoodRoute(it)) },
                             )
@@ -367,7 +375,7 @@ fun WorldGreenNavHost(
                     ) { entry ->
                         MoleculeScreen(
                             id = entry.toRoute<MoleculeRoute>().id,
-                            onBack = { navController.popBackStack() },
+                            onBack = { navController.back(entry) },
                             onOpenSpecies = { navController.navigate(CatalogueRoute(it)) },
                         )
                     }
@@ -375,7 +383,7 @@ fun WorldGreenNavHost(
                         enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 8 } + fadeIn(tween(Motion.SHORT)) },
                         popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 8 } + fadeOut(tween(Motion.SHORT)) },
                     ) { entry ->
-                        GuideScreen(route = entry.toRoute<GuideRoute>(), onClose = { navController.popBackStack() })
+                        GuideScreen(route = entry.toRoute<GuideRoute>(), onClose = { navController.back(entry) })
                     }
                 }
             }

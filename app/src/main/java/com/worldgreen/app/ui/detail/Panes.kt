@@ -113,12 +113,18 @@ fun PaneIdentity(item: PlantItem, onReportHarm: () -> Unit = {}) {
             Text(zone, fontWeight = FontWeight.Medium, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 names.forEach { n ->
-                    Row(Modifier.background(cs.surfaceContainerHigh, RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 3.dp)) {
-                        Text(n.nom!!.trim(), fontSize = 13.5.sp)
-                        n.langue?.takeIf { it.isNotBlank() }?.let {
-                            Text(" · $it", fontSize = 13.5.sp, color = cs.onSurfaceVariant, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
-                        }
-                    }
+                    // Un seul texte : à la ligne entre les mots, même avec une grande police.
+                    Text(
+                        androidx.compose.ui.text.buildAnnotatedString {
+                            append(n.nom!!.trim())
+                            n.langue?.takeIf { it.isNotBlank() }?.let {
+                                pushStyle(androidx.compose.ui.text.SpanStyle(color = cs.onSurfaceVariant, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic))
+                                append(" · $it"); pop()
+                            }
+                        },
+                        fontSize = 13.5.sp,
+                        modifier = Modifier.background(cs.surfaceContainerHigh, RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 3.dp),
+                    )
                 }
             }
         }
@@ -206,22 +212,22 @@ fun PaneNutrition(item: PlantItem, food: FoodItem? = null, onOpenFood: (String) 
     val cs = MaterialTheme.colorScheme
     Section(stringResource(R.string.nut_per100) + if (sub.isNotEmpty()) " — $sub" else "", WgIcons.Eat) {
         Row(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-            Text(stringResource(R.string.nut_col_nutrient), Modifier.weight(1.2f), fontSize = 12.sp, color = cs.onSurfaceVariant)
+            Text(stringResource(R.string.nut_col_nutrient), Modifier.weight(1.5f), fontSize = 12.sp, color = cs.onSurfaceVariant)
             Text(stringResource(R.string.nut_col_amount), Modifier.weight(1f), fontSize = 12.sp, color = cs.onSurfaceVariant, textAlign = TextAlign.End)
-            Text(stringResource(R.string.nut_col_ri), Modifier.weight(1.4f).padding(start = 10.dp), fontSize = 12.sp, color = cs.onSurfaceVariant)
+            Text(stringResource(R.string.nut_col_ri), Modifier.weight(1.1f).padding(start = 10.dp), fontSize = 12.sp, lineHeight = 15.sp, color = cs.onSurfaceVariant)
         }
         var k = 0
         NUTRIENTS.forEach { ref ->
             val v = n.pour100g[ref.key]
             Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(NUTRIENT_LABELS.getValue(ref.key)), Modifier.weight(1.2f), fontSize = 14.sp)
+                Text(stringResource(NUTRIENT_LABELS.getValue(ref.key)), Modifier.weight(1.5f), fontSize = 14.sp)
                 Text(
                     if (v == null) "—" else "${fmt.format(v)} ${ref.unit}",
                     Modifier.weight(1f), fontSize = 14.sp, textAlign = TextAlign.End,
                     color = if (v == null) cs.onSurfaceVariant else cs.onSurface,
                     fontWeight = if (v == null) FontWeight.Normal else FontWeight.Medium,
                 )
-                Row(Modifier.weight(1.4f).padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1.1f).padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (v != null) {
                         val target = (v / ref.reference).toFloat().coerceIn(.02f, 1f)
                         NutrientBar(target, k++, Modifier.weight(1f))

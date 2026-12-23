@@ -18,7 +18,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.worldgreen.app.R
@@ -55,15 +58,14 @@ fun CatalogueListRow(hit: CatalogueHit, complete: Boolean, modifier: Modifier = 
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        hit.name, style = ScientificStyle.copy(fontSize = 15.sp), color = cs.onSurface,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
-                    )
-                    hit.author?.let {
-                        Text(" $it", fontSize = 12.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
+                // Un seul texte : si la place manque, c'est l'auteur qui est coupé, jamais le nom de la plante.
+                Text(
+                    buildAnnotatedString {
+                        withStyle(ScientificStyle.copy(fontSize = 15.sp).toSpanStyle()) { append(hit.name) }
+                        hit.author?.let { withStyle(SpanStyle(fontSize = 12.sp, color = cs.onSurfaceVariant)) { append(" $it") } }
+                    },
+                    color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
                 // Nom vernaculaire principal (FR/EN, hors ligne) ou nom local qui a permis de trouver l'espèce.
                 val vern = rememberVernacular(hit.name)
                 if (hit.viaLocal != null) {

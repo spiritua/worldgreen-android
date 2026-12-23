@@ -31,11 +31,13 @@ object IdRules {
     const val MIN_SHOWN = 0.02f
 
     /**
-     * Seuils choisis d'après les photos de contrôle (scripts/identification/README.md) : au-dessus de [LIKELY], plus de
-     * 9 premières réponses sur 10 étaient justes ; au-dessus de [POSSIBLE], environ 8 sur 10. Une plante absente du modèle
-     * peut malgré tout obtenir un score élevé : jamais de certitude.
+     * Seuils choisis sur le lot de réglage (scripts/identification/README.md) : au-dessus de [LIKELY], environ 95 premières
+     * réponses sur 100 étaient justes ; au-dessus de [POSSIBLE], près de 9 sur 10. Une plante absente du modèle peut malgré
+     * tout obtenir un score élevé : jamais de certitude.
      */
-    const val LIKELY = 0.80f
+    const val LIKELY = 0.70f
+    /** Un seul cadrage (premier résultat) ou Pl@ntNet : scores moins prudents ou d'une autre échelle. */
+    const val LIKELY_STRICT = 0.80f
     const val POSSIBLE = 0.50f
     /** Écart minimal avec le deuxième candidat pour dire « probable ». */
     const val MARGIN = 0.25f
@@ -43,9 +45,9 @@ object IdRules {
     const val NOTHING = 0.10f
 
     /** [fragile] : l'espèce proposée a été apprise sur peu de photos ; on ne dit alors jamais « probable ». */
-    fun certainty(best: Float?, second: Float?, fragile: Boolean = false): Certainty = when {
+    fun certainty(best: Float?, second: Float?, fragile: Boolean = false, likely: Float = LIKELY): Certainty = when {
         best == null || best < NOTHING -> Certainty.NONE
-        !fragile && best >= LIKELY && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
+        !fragile && best >= likely && best - (second ?: 0f) >= MARGIN -> Certainty.LIKELY
         best >= POSSIBLE -> Certainty.POSSIBLE
         else -> Certainty.UNCERTAIN
     }

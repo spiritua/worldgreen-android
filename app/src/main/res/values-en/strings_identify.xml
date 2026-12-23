@@ -28,6 +28,8 @@
     <string name="idn_likely_text">Compare with the catalogue photo before concluding.</string>
     <string name="idn_possible">Possible identification</string>
     <string name="idn_possible_text">Several species look alike. A photo of another part helps decide.</string>
+    <string name="idn_possible_text_produce">Several fruits or vegetables look alike. Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
+    <string name="idn_others">It could also be: %1$s</string>
     <string name="idn_uncertain">Uncertain identification</string>
     <string name="idn_uncertain_text_plant">Add a sharp photo of a flower or fruit, then of both sides of a leaf, with no other plant in the frame.</string>
     <string name="idn_uncertain_text_produce">Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
@@ -84,4 +86,22 @@
     <string name="idn_history_clear_title">Delete the whole history?</string>
     <string name="idn_history_clear_text">Saved photos and results will be erased from this phone. This cannot be undone.</string>
     <string name="idn_fragile">Less reliable: recognition of this species is weak or little tested</string>
+    <string name="idn_refining">First result, still refining…</string>
+    <string name="idn_second_photo">A second photo of the same plant, for example the flower or a close-up leaf, often settles it.</string>
+    <string name="idn_place_line">Place: %1$s</string>
+    <string name="idn_place_off">not used</string>
+    <string name="idn_place_position">approximate position</string>
+    <string name="idn_place_edit">Change</string>
+    <string name="idn_place_unknown">Position not found: the result does not use it.</string>
+    <string name="idn_place_offer">Optional: giving the country helps tell similar plants apart.</string>
+    <string name="idn_place_title">Where the plant is</string>
+    <string name="idn_place_text">A plant already known in the region you give ranks above one that is not known there. None is ruled out: a cultivated plant can grow far from its range.</string>
+    <string name="idn_place_privacy">Used on this phone only. The position is neither stored nor sent.</string>
+    <string name="idn_place_none">Do not use the place</string>
+    <string name="idn_place_use_position">My approximate position</string>
+    <string name="idn_place_position_denied">Only available if location is already allowed, for example from the Map.</string>
+    <string name="idn_place_search">Search a country</string>
+    <string name="idn_place_no_country">No country by that name</string>
+    <string name="idn_outside">Outside its known range</string>
+    <string name="idn_outside_cultivated">Outside its known range, but often grown elsewhere</string>
 </resources>

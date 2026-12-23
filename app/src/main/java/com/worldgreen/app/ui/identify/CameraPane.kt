@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -71,6 +72,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -80,6 +82,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.worldgreen.app.R
 import com.worldgreen.app.data.identify.ViewFrame
 import com.worldgreen.app.domain.IdMode
@@ -126,6 +129,8 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
     var flash by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(flash) { controller.imageCaptureFlashMode = if (flash) ImageCapture.FLASH_MODE_ON else ImageCapture.FLASH_MODE_OFF }
     var shooting by remember { mutableStateOf(false) }
+    var place by rememberSaveable { mutableStateOf(false) }
+    if (place) PlaceSheet(vm) { place = false }
 
     BoxWithConstraints(
         Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(28.dp)).background(CameraBlack),
@@ -133,6 +138,8 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
         val dens = LocalDensity.current
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val side = minOf(w * FRAME_W, h * .47f)
+        // Petit écran ou grande police : la consigne et le zoom recouvraient le cadre. Le pincement reste disponible pour zoomer.
+        val compact = with(dens) { h.toDp() } < 430.dp
         val frame = ViewFrame(w, h, w / 2f, h * FRAME_CY, side)
 
         if (granted) {
@@ -160,23 +167,36 @@ internal fun CameraPane(ui: IdentifyUi, vm: IdentifyViewModel, onHistory: () -> 
                 if (flash) IdIcons.FlashOn else IdIcons.FlashOff,
                 stringResource(if (flash) R.string.idn_flash_on else R.string.idn_flash_off), enabled = granted,
             ) { flash = !flash }
-            ModeSwitch(ui.mode, enabled = ui.photos.isEmpty(), onMode = vm::setMode)
+            ModeSwitch(ui.mode, enabled = ui.photos.isEmpty(), narrow = with(dens) { w.toDp() } < 350.dp, onMode = vm::setMode)
             GlassButton(WgIcons.History, stringResource(R.string.idn_history), onClick = onHistory)
         }
 
+        // Lieu pris en compte : visible dès l'appareil photo quand il reste de la place au-dessus du cadre (sinon, sur la page de résultat).
+        if (ui.mode == IdMode.PLANT && with(dens) { (frame.cy - side / 2).toDp() } >= 104.dp) {
+            val choice by vm.place.choice.collectAsStateWithLifecycle()
+            Row(
+                Modifier.align(Alignment.TopCenter).padding(top = 60.dp).clip(RoundedCornerShape(18.dp)).background(Color.Black.copy(alpha = .45f))
+                    .clickable(role = Role.Button) { place = true }.padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(WgIcons.Pin, null, Modifier.size(16.dp), tint = Color.White)
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.idn_place_line, placeLabel(choice)), color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+
         Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = 16.dp),
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = if (compact) 8.dp else 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            if (granted) ZoomRow(controller)
-            Spacer(Modifier.height(10.dp))
+            if (granted && !compact) { ZoomRow(controller); Spacer(Modifier.height(10.dp)) }
             Text(
                 if (ui.photos.isNotEmpty()) stringResource(R.string.idn_add_hint, ui.photos.size + 1, IdRules.MAX_PHOTOS)
                 else stringResource(if (ui.mode == IdMode.PLANT) R.string.idn_hint_plant else R.string.idn_hint_produce),
-                color = Color.White, fontSize = 13.sp, textAlign = TextAlign.Center,
+                color = Color.White, fontSize = 13.sp, lineHeight = 17.sp, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 20.dp).background(Color.Black.copy(alpha = .45f), RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 5.dp),
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(if (compact) 6.dp else 12.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                     GlassButton(IdIcons.Gallery, stringResource(R.string.idn_gallery), onClick = openPicker)
@@ -229,7 +249,7 @@ private fun NoCamera(refused: Boolean, onAsk: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun ModeSwitch(mode: IdMode, enabled: Boolean, onMode: (IdMode) -> Unit) {
+private fun ModeSwitch(mode: IdMode, enabled: Boolean, narrow: Boolean, onMode: (IdMode) -> Unit) {
     Row(Modifier.background(Color.Black.copy(alpha = .45f), RoundedCornerShape(24.dp)).padding(4.dp).selectableGroup()) {
         listOf(IdMode.PLANT to R.string.idn_mode_plant, IdMode.PRODUCE to R.string.idn_mode_produce).forEach { (m, label) ->
             val on = m == mode
@@ -238,7 +258,7 @@ private fun ModeSwitch(mode: IdMode, enabled: Boolean, onMode: (IdMode) -> Unit)
                 color = if (on) Color(0xFF00210B) else Color.White.copy(alpha = if (enabled) 1f else .5f),
                 modifier = Modifier.clip(RoundedCornerShape(20.dp)).background(if (on) Color(0xFFB4F1BE) else Color.Transparent)
                     .selectable(selected = on, enabled = enabled, role = Role.RadioButton) { onMode(m) }
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = if (narrow) 7.dp else 12.dp, vertical = 10.dp),
             )
         }
     }

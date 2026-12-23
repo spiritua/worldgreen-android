@@ -189,10 +189,12 @@ fun FiltersScreen(
                 PlantResults(plants, pq, Modifier.weight(1f), vm::setPlants, vm::morePlants, clear, onOpenSpecies)
             }
         }
+        val edit = if (active > 0) stringResource(R.string.flt_edit_n, active) else stringResource(R.string.flt_edit)
         ExtendedFloatingActionButton(
             onClick = { panel = true },
-            icon = { Icon(TuneIcon, null) },
-            text = { Text(if (active > 0) stringResource(R.string.flt_edit_n, active) else stringResource(R.string.flt_edit)) },
+            // Le texte d'un bouton flottant étendu n'est pas lu par TalkBack : c'est l'icône qui porte le libellé.
+            icon = { Icon(TuneIcon, edit) },
+            text = { Text(edit) },
             containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp),
         )
@@ -350,7 +352,7 @@ private fun CountRow(text: String, sort: String, options: List<Pair<String, () -
 private fun <T> NoResult(relax: List<Pair<T, Int>>, label: @Composable (T) -> String, onRemove: (T) -> Unit, onClear: () -> Unit) {
     EmptyState(WgIcons.Search, stringResource(R.string.flt_empty_title), stringResource(if (relax.isEmpty()) R.string.flt_empty_all else R.string.flt_empty_msg)) {
         relax.take(4).forEach { (p, n) ->
-            TextButton(onClick = { onRemove(p) }) { Text(stringResource(R.string.flt_empty_remove, label(p), formatInt(n))) }
+            TextButton(onClick = { onRemove(p) }) { Text(stringResource(R.string.flt_empty_remove, label(p).removeSurrounding("« ", " »"), formatInt(n))) }
         }
         TextButton(onClick = onClear) { Text(stringResource(R.string.flt_clear)) }
     }
