@@ -1,0 +1,72 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 8 s
+== filtres plantes 
+    Retour | Filtres | Aliments | Plantes | Nom courant, scientifique ou local | Afrique centrale | Reliées à un aliment | 365 813 plantes | Tri : Nom, de A à Z | Nom, de A à Z | Une plante sans signal de toxicité dans nos sources n'est pas pour autant sans danger. | Aa achalensis | Aa achalensis |  Schltr. | Orchidaceae | Aa argyrolepis | Aa argyrolepis |  Rchb.f. | Orchidaceae | Aa aurantiaca | Aa aurantiaca |  D.Trujillo | Orchidaceae | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== filtres aliments 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== panneau aliments 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== choix nutriment 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== fer 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== fer choisi 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== sucres 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== fer et sucres 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== frais 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | Retirer Aliments frais seulement | Aliments frais seulement | 646 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot pays, pulpe, cru, prélevé à la Martinique | Abricot, dénoyauté, cru | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== PAGE panneau-suite 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | Retirer Aliments frais seulement | Aliments frais seulement | 646 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot pays, pulpe, cru, prélevé à la Martinique | Abricot, dénoyauté, cru | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer | Alfalfa seeds, sprouted, raw | Légume · Cru · USDA SR Legacy | Amaranth leaves, raw | Légume · Cru · USDA SR Legacy | Ananas Victoria ou ananas Queen Victoria, pulpe crue, prélevé à La Réunion Ananas comosus (L.) merr var. Queen) | Fruit · Cru · Ciqual | Ananas, pulpe, cru | Fruit · Cru · Ciqual | Ananas, pulpe, cru , prélevé à la Martinique | Apples, fuji, with skin, raw | Fruit · Cru · USDA Foundation | Apples, fuji, with skin, raw | Fruit · Cru · USDA Foundation | Apples, gala, with skin, raw | Fruit · Cru · USDA Foundation | Apples, granny smith, with skin, raw | Apples, honeycrisp, with skin, raw | Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program) | Apples, raw, gala, with skin (Includes foods for USDA's Food Distribution Program) | Apples, raw, golden delicious, with skin | Apples, raw, granny smith, with skin (Includes foods for USDA's Food Distribution Program) | Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)
+== RÉSULTAT fer+ sucres- frais 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | Retirer Aliments frais seulement | Aliments frais seulement | 646 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Fruit · Cru · USDA SR Legacy | Apples, red delicious, with skin, raw | Fruit · Cru · USDA Foundation | Apples, red delicious, with skin, raw | Fruit · Cru · USDA Foundation | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== IG élevé 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT | Riches en fer | Riches en protéines | Retirer « VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT » | « VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT » | 0 aliment | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Aucun résultat | Retirez un filtre pour retrouver des résultats : | Retirer « « VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT » » (646) | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== état vide 
+    Retour | Filtres | Tout effacer | Plantes | Aliments | VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT | Riches en fer | Riches en protéines | Retirer « VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT » | « VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT » | 0 aliment | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Aucun résultat | Retirez un filtre pour retrouver des résultats : | Retirer « « VTT VTT VTT VTT VTT VTT VTT VTT VTT VTT » » (646) | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== tout effacé 
+    Retour | Filtres | Plantes | Aliments | Aliment, nom scientifique, catégorie | Riches en fer | Riches en protéines | 2 841 aliments | Tri : Nom, de A à Z | Nom, de A à Z | Aliments frais seulement | Abiyuch, raw | Fruit · Cru · USDA SR Legacy | Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen) | Fruit · En conserve · Ciqual | Abricot au sirop léger, appertisé, égoutté | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== panneau plantes 
+    Retour | Filtres | Aliments | Plantes | Nom courant, scientifique ou local | Afrique centrale | Reliées à un aliment | 365 813 plantes | Tri : Nom, de A à Z | Nom, de A à Z | Une plante sans signal de toxicité dans nos sources n'est pas pour autant sans danger. | Aa achalensis | Aa achalensis |  Schltr. | Orchidaceae | Aa argyrolepis | Aa argyrolepis |  Rchb.f. | Orchidaceae | Aa aurantiaca | Aa aurantiaca |  D.Trujillo | Orchidaceae | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== zone 
+    Retour | Filtres | Tout effacer | Aliments | Plantes | afrique centrale | Afrique centrale | Reliées à un aliment | Retirer « afrique centrale » | « afrique centrale » | 0 plante | Tri : Nom, de A à Z | Nom, de A à Z | Une plante sans signal de toxicité dans nos sources n'est pas pour autant sans danger. | Aucun résultat | Retirez un filtre pour retrouver des résultats : | Retirer « « afrique centrale » » (365 813) | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+ERREUR DU SCRIPT
+ Traceback (most recent call last):
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 121, in joue
+    try: f()
+         ~^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/scenarios.py", line 141, in filtres
+    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('(?i)^afrique centrale(?!$)|(?i)^afrique.*centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
+                                                                                                                                                                                                                                                                                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 47, in tap
+    h = find(what)
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 39, in find
+    r = [x for x in (ns if ns is not None else nodes()) if re.search(what, x.get('text') or '') or re.search(what, x.get('content-desc') or '')]
+                                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 177, in search
+    return _compile(pattern, flags).search(string)
+           ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 350, in _compile
+    p = _compiler.compile(pattern, flags)
+  File "/usr/lib/python3.14/re/_compiler.py", line 762, in compile
+    p = _parser.parse(p, flags)
+  File "/usr/lib/python3.14/re/_parser.py", line 973, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+  File "/usr/lib/python3.14/re/_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       not nested and not items))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/_parser.py", line 834, in _parse
+    raise source.error('global flags not at the start '
+                       'of the expression',
+                       source.tell() - start)
+re.PatternError: global flags not at the start of the expression at position 27
+
+INCIDENTS fin : 1
+   12-23 02:45:08.006  7312  7312 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
