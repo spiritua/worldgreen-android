@@ -1,8 +1,10 @@
 package com.worldgreen.app.data.precision
 
 import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.net.ConnectivityManager
+import android.os.Build
 import android.os.Process
 import android.util.Log
 import androidx.core.content.edit
@@ -69,8 +71,15 @@ class PrecisionStore(private val context: Context) {
     private val _timing = MutableStateFlow(prefs.getLong(PHOTO_MS, 0).takeIf { it > 0 }?.let { PrecisionTiming(it, prefs.getLong(LOAD_MS, 0)) })
     val timing: StateFlow<PrecisionTiming?> = _timing.asStateFlow()
     /** L'appli s'est arrêtée pendant le dernier calcul : le mode reste coupé jusqu'à ce que l'utilisateur le relance. */
-    private val _stopped = MutableStateFlow(prefs.getBoolean(RUNNING, false))
+    private val _stopped = MutableStateFlow(prefs.getBoolean(RUNNING, false) && killed())
     val stopped: StateFlow<Boolean> = _stopped.asStateFlow()
+
+    /** Fermée par l'utilisateur pendant un calcul : rien à signaler. Avant Android 11, la raison n'est pas connue : prudence. */
+    private fun killed(): Boolean {
+        if (Build.VERSION.SDK_INT < 30) return true
+        val last = runCatching { context.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(null, 0, 1).firstOrNull() }.getOrNull() ?: return true
+        return last.reason != ApplicationExitInfo.REASON_USER_REQUESTED && last.reason != ApplicationExitInfo.REASON_USER_STOPPED
+    }
 
     /** Prêt à servir : pack contrôlé, mode activé, téléphone suffisant, pas d'arrêt brutal la dernière fois. */
     val usable: Boolean get() = _state.value == PackState.Ready && _enabled.value && limit == null && !_stopped.value

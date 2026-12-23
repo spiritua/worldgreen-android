@@ -47,7 +47,8 @@ Les zones viennent de la WCVP (listes de Kew), pas des observations GBIF ou iNat
 ## Écart entre Python et l'appli (émulateur x86, 200 photos du calage, sans lieu)
 
 Même première réponse : 197 sur 200 pour la tête, 192 sur 200 avec tous les noms ; écart moyen de score 0,015 et 0,017. Le modèle embarqué seul a le même écart (192 sur 200) : la lecture des JPEG diffère.
-2,6 s par photo sur l'émulateur (version de débogage), 8,1 s pour la première ; recherche parmi les noms 0,07 s.
+Temps par photo sur l'émulateur : 2,6 s lors de cet essai, mais 18 à 51 s lors de deux autres (deux cœurs ; au dernier, processeur virtuel sans les instructions AVX2). Ces durées ne disent rien d'un vrai téléphone, où rien n'a été mesuré :
+l'appli affiche son propre temps par photo. Mémoire de l'appli : 121 Mo avant, 873 Mo modèle chargé (fichier lu en place compris), 273 Mo après libération.
 
 ## Choix (mesurés sur le calage)
 

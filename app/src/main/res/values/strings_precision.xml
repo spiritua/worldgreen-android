@@ -42,4 +42,5 @@
     <string name="prc_failed_memory">Mode précision impossible cette fois\u00A0: le téléphone manque de mémoire libre. Fermez d\'autres applis et réessayez.</string>
     <string name="prc_failed_engine">Le mode précision n\'a pas pu répondre. Si cela se répète, supprimez-le et installez-le de nouveau.</string>
     <string name="prc_credit">Modèle d\'essai, non commercial\u00A0: BioCLIP\u00A02 (Imageomics Institute, licence MIT), complété par WorldGreen avec des photos Creative Commons, dont certaines réservées à un usage non commercial.</string>
+    <string name="prc_line_stopped">Le mode précision est coupé.</string>
 </resources>

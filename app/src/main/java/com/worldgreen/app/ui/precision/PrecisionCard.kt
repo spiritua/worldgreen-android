@@ -170,7 +170,7 @@ internal fun PrecisionLine(o: IdOutcome, store: PrecisionStore) {
         by != null -> stringResource(R.string.prc_line_precise) to by.photoMs?.takeIf { it > 0 }?.let { stringResource(R.string.prc_timing, seconds(it)) }
         o.preciseFailure != null -> stringResource(R.string.prc_line_quick) to stringResource(if (o.preciseFailure == PrecisionFailure.MEMORY) R.string.prc_failed_memory else R.string.prc_failed_engine)
         o.refining -> return
-        else -> stringResource(R.string.prc_line_quick) to if (o.fromHistory || store.limit != null || store.usable) null else stringResource(R.string.prc_line_offer)
+        else -> stringResource(R.string.prc_line_quick) to if (o.fromHistory || store.limit != null || store.usable) null else stringResource(if (store.stopped.value) R.string.prc_line_stopped else R.string.prc_line_offer)
     }
     Row(
         Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(12.dp))

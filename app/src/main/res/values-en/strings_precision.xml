@@ -42,4 +42,5 @@
     <string name="prc_failed_memory">Precision mode could not run this time: the phone is low on free memory. Close other apps and try again.</string>
     <string name="prc_failed_engine">Precision mode could not answer. If this keeps happening, delete it and install it again.</string>
     <string name="prc_credit">Trial model, non-commercial: BioCLIP\u00A02 (Imageomics Institute, MIT licence), completed by WorldGreen with Creative Commons photos, some of them for non-commercial use only.</string>
+    <string name="prc_line_stopped">Precision mode is off.</string>
 </resources>
