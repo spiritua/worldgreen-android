@@ -1,0 +1,30 @@
+5 s devant True pid 3801 23.30 5.63 1.87 48/2614 4133
+10 s devant True pid 3801 25.60 6.40 2.14 32/2728 4366
+15 s devant True pid 3801 28.59 7.34 2.47 42/2831 4612
+20 s devant True pid 3801 31.62 8.69 2.96 47/2966 4918
+25 s devant True pid 3801 34.06 9.58 3.28 33/3013 5080
+30 s devant True pid 3801 33.57 9.88 3.41 22/2984 5117
+35 s devant True pid 3801 32.16 9.98 3.48 24/3017 5292
+40 s devant True pid 3801 30.39 9.99 3.52 7/3008 5348
+45 s devant True pid 3801 28.52 9.94 3.54 19/2975 5420
+50 s devant True pid 3801 26.31 9.79 3.52 11/2885 5467
+55 s devant True pid 3801 25.57 9.91 3.59 19/2910 5607
+60 s devant True pid 3801 24.96 10.04 3.67 7/2924 5732
+== langue affichée 
+    Plants | Foods | Toggle dark mode | Filters | Filters | All species | Full profiles | Edible | Herbarium | Arc | Tarot | Herbarium: Bitter kola (petit cola). Tap to open the entry, swipe to change plant. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365,813 species · 10 full profiles | Full profiles | Bitter kola (petit cola) | Iboga | Search — drag to move the magnifier | Test Ad | Home | Identify | Map | Profile | Scroll button: drag right or left to move from one image to the next, hold to keep scrolling, double-tap to hide it
+Plants | Foods | Toggle dark mode | Filters | Filters | All species | Full profiles | Edible | Herbarium | Arc | Tarot | Herbarium: Bitter kola (petit cola). Tap to open the entry, swipe to change pla
+INCIDENTS premier : 6
+   12-23 04:13:55.306  3801  3801 I Choreographer: Skipped 151 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:58.538   836   836 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:00.149  3801  3801 I Choreographer: Skipped 289 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:03.490  3801  3801 I Choreographer: Skipped 168 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:06.142  3772  3772 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:06.808  3801  3801 I Choreographer: Skipped 198 frames!  The application may be doing too much work on its main thread.
+INCIDENTS fin : 6
+   12-23 04:13:55.306  3801  3801 I Choreographer: Skipped 151 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:58.538   836   836 I Choreographer: Skipped 145 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:00.149  3801  3801 I Choreographer: Skipped 289 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:03.490  3801  3801 I Choreographer: Skipped 168 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:06.142  3772  3772 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:06.808  3801  3801 I Choreographer: Skipped 198 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
