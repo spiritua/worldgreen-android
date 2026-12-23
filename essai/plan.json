@@ -4,7 +4,11 @@
 "conf": "courant-clair"
 },
 {
-"quoi": "tablette",
-"conf": "tablette-clair"
+"quoi": "vitesse",
+"conf": "courant-clair-2"
+},
+{
+"quoi": "camera",
+"conf": "courant-clair"
 }
 ]
