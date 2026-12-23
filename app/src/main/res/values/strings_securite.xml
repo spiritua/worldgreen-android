@@ -9,4 +9,6 @@
     <string name="sfty_source">Source : %1$s</string>
     <string name="sfty_id_note">« Aliment courant » décrit l\'espèce, pas votre photo : l\'identification peut être fausse.</string>
     <string name="sfty_guard_note">Plante alimentaire : la source rapporte ces usages sans préciser la partie de la plante ni la dose.</string>
+    <string name="sfty_title_plant">Attention : plante dangereuse</string>
+    <string name="sfty_see_health">Signaux rapportés par des sources, avec leur détail dans la rubrique santé de la fiche. En cas de doute, ne touchez pas et ne goûtez pas.</string>
 </resources>

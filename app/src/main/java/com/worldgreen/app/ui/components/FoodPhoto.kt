@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import com.worldgreen.app.data.FoodItem
-import com.worldgreen.app.data.images.PhotoRepository
 import com.worldgreen.app.domain.FoodCat
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.theme.DarkWg
@@ -49,8 +48,8 @@ fun FoodCat.accent(): Color = Color(color)
  */
 @Composable
 fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = false, contentDescription: String? = null) {
-    // Fiches du catalogue (USDA / Ciqual) : vignette précalculée chargée directement (pas d'API dans les listes) ;
-    // sans photo précalculée, la grande photo de la fiche tente encore une recherche Wikipédia en dernier recours.
+    // Fiches du catalogue : seulement une photo contrôlée à l'œil (scripts/aliments_fr/photos.txt). Sans elle, illustration neutre :
+    // jamais de recherche automatique, qui a déjà montré une autre espèce ou un objet sans rapport.
     // Fiche vérifiée, ou fiche du catalogue illustrée par la photo embarquée du même aliment.
     val asset = if (food.isCatalogue) food.photoAsset else food.id.takeIf { food.hasPhoto }
     if (food.isCatalogue && asset == null) {
@@ -60,8 +59,6 @@ fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = fals
                 FoodArt(food.cat, Modifier.fillMaxSize())
                 WebImage(if (big) p.url else p.thumbUrl, contentDescription, Modifier.fillMaxSize())
             }
-        } else if (big) {
-            FoodWebHero(food, modifier, contentDescription)
         } else {
             FoodArt(food.cat, modifier)
         }
@@ -84,20 +81,6 @@ fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = fals
                 FoodArt(food.cat, Modifier.fillMaxSize())
             }
         }
-    }
-}
-
-/** Grande photo d'une fiche du catalogue (même recherche que la vignette, image plus grande). */
-@Composable
-private fun FoodWebHero(food: FoodItem, modifier: Modifier, contentDescription: String?) {
-    val repo = com.worldgreen.app.ui.appContainer().photos
-    val q = food.photoQuery.orEmpty()
-    val photo by produceState(repo.peek(PhotoRepository.Kind.FOOD, q)?.first, q) {
-        if (q.length >= 2) value = repo.thumb(PhotoRepository.Kind.FOOD, q, q)
-    }
-    Box(modifier) {
-        FoodArt(food.cat, Modifier.fillMaxSize())
-        photo?.let { WebImage(it.url, contentDescription, Modifier.fillMaxSize()) }
     }
 }
 

@@ -317,7 +317,7 @@ fun CatalogueDetailScreen(
         }
         item(key = "securite") {
             Column(Modifier.padding(horizontal = 16.dp)) {
-                com.worldgreen.app.ui.securite.SafetyCard(com.worldgreen.app.ui.securite.rememberPartRule(sp.name), Modifier.padding(top = 8.dp))
+                com.worldgreen.app.ui.securite.SpeciesAlert(sp.name, Modifier.padding(top = 8.dp))
             }
         }
         item(key = "identity") {

@@ -40,7 +40,7 @@ private class FoodRow(
     val norm: String,
     val values: Map<String, Double>,
     val photo: WebPhoto? = null,
-    /** « fiche:id » (photo embarquée) ou fiche du même aliment d'où vient la photo ; null = photo propre. */
+    /** « fiche:id » : photo embarquée d'une fiche vérifiée ; sinon null. */
     val photoFrom: String? = null,
 )
 
@@ -61,8 +61,6 @@ class FoodCatalogueRepository(private val context: Context) {
     private var sources: Map<String, SourceInfo> = emptyMap()
     /** Fiche -> fiches du même aliment dans le même état, de la préférée à la moins préférée. */
     @Volatile private var groups: Map<String, List<String>> = emptyMap()
-    /** Fiche -> titre Wikipédia de sa photo (note des photos réutilisées). */
-    private var wikiOf: Map<String, String?> = emptyMap()
     private var cacheLang: String? = null
     private var cacheItems: List<FoodItem> = emptyList()
 
@@ -164,7 +162,6 @@ class FoodCatalogueRepository(private val context: Context) {
                     )
                 }
             }
-            wikiOf = out.associate { "${it.src}-${it.code}" to it.wiki }
             return out
         }
     }
@@ -219,7 +216,7 @@ class FoodCatalogueRepository(private val context: Context) {
         )
         return FoodItem(
             aliment = a, cat = foodCatOf(r.cat), hasPhoto = false, credit = null, origin = origin, state = state,
-            photoQuery = r.photoFrom?.let { wikiOf[it] } ?: r.wiki, photo = r.photo,
+            photo = r.photo,
             variants = variantsOf(id), originalName = original, photoAsset = r.photoFrom?.takeIf { it.startsWith(ASSET_PHOTO) }?.removePrefix(ASSET_PHOTO),
             searchText = r.norm + " " + CatalogueRepository.normalize(stateLabel(state, true) + " " + stateLabel(state, false)),
         )

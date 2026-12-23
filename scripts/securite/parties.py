@@ -61,8 +61,8 @@ MURE = ("Chair mûre : aliment courant.", "Ripe flesh: common food.")
 
 # nom accepté : (niveau, partie mangée, risque, allergie, animaux, sources)
 R = {
- 'Persea americana': ('partie', MURE, ("Noyau, même moulu : consommation déconseillée (troubles digestifs, étouffement, innocuité non établie).", "Pit, even ground: not recommended (stomach upset, choking, safety not established)."),
-    LATEX, ("Feuilles, noyau et fruit toxiques pour des animaux : oiseaux, lapins, chevaux, chèvres, moutons, vaches.", "Leaves, pit and fruit are toxic to some animals: birds, rabbits, horses, goats, sheep, cattle."), ['poison-avocat', 'msdvet-avocat', 'manchester-latex']),
+ 'Persea americana': ('partie', MURE, ("Noyau : déconseillé, même moulu (troubles digestifs, étouffement, innocuité non établie).", "Pit: not recommended, even ground (stomach upset, choking, safety not established)."),
+    LATEX, ("Feuilles, noyau et fruit toxiques pour les oiseaux, lapins, chevaux, chèvres, moutons et vaches.", "Leaves, pit and fruit are toxic to birds, rabbits, horses, goats, sheep, cattle."), ['poison-avocat', 'msdvet-avocat', 'manchester-latex']),
  'Mangifera indica': ('partie', CHAIR, ("Peau du fruit et sève : peuvent provoquer une réaction de la peau (eczéma de contact).", "Fruit skin and sap: can cause a skin reaction (contact dermatitis)."),
     ("Allergie alimentaire à la mangue connue ; réaction croisée possible avec la noix de cajou et le sumac vénéneux.", "Mango food allergy is known; cross-reaction possible with cashew and poison ivy."), None, ['dermnet-mangue']),
  'Pyrus communis': ('partie', CHAIR, ("Pépins : à ne pas croquer (ils libèrent du cyanure).", "Seeds: do not chew them (they release cyanide)."), None, None, ['cfs-toxines', 'mpi-cyano']),

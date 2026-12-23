@@ -29,8 +29,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.worldgreen.app.R
+import com.worldgreen.app.data.medecine.MedGuard
+import com.worldgreen.app.data.medecine.MedecineRepository
 import com.worldgreen.app.data.securite.FoodSafetyRepository
 import com.worldgreen.app.domain.PartRule
+import com.worldgreen.app.domain.ToxLevel
+import com.worldgreen.app.domain.ToxRules
 import com.worldgreen.app.ui.components.safeUrl
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.theme.WgTheme
@@ -41,6 +45,41 @@ fun rememberPartRule(accepted: String?): PartRule? {
     val context = LocalContext.current
     val rule by produceState<PartRule?>(null, accepted) { value = FoodSafetyRepository.get(context).rule(accepted) }
     return rule
+}
+
+/**
+ * Alerte en tête d'une fiche du catalogue : partie à risque d'une plante alimentaire, sinon signal de la base médecine,
+ * pour qu'une plante dangereuse ne soit jamais moins signalée qu'un aliment.
+ */
+@Composable
+fun SpeciesAlert(accepted: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val fr = LocalConfiguration.current.locales[0].language != "en"
+    val state by produceState<Pair<PartRule?, List<MedGuard>>?>(null, accepted) {
+        val rule = FoodSafetyRepository.get(context).rule(accepted)
+        value = rule to if (rule != null) emptyList() else MedecineRepository.get(context).fiche(accepted)?.guards.orEmpty().filter { it.kind == 1 }
+    }
+    val (rule, signals) = state ?: return
+    if (rule != null) { SafetyCard(rule, modifier); return }
+    if (signals.isEmpty()) return
+    val severe = ToxRules.level(signals.map { it.text }) == ToxLevel.SEVERE
+    val cs = MaterialTheme.colorScheme
+    val fg = if (severe) cs.onErrorContainer else WgTheme.colors.warnFg
+    Column(
+        modifier.fillMaxWidth().padding(bottom = 12.dp).background(if (severe) cs.errorContainer else WgTheme.colors.warnBg, RoundedCornerShape(16.dp)).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(WgIcons.Warn, null, Modifier.size(20.dp), tint = fg)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(if (severe) R.string.sfty_title_plant else R.string.sfty_title_general),
+                color = fg, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() },
+            )
+        }
+        Text(signals.map { if (fr) it.textFr ?: it.text else it.text }.distinct().joinToString(" · "), color = fg, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.sfty_see_health), color = fg, style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 /**

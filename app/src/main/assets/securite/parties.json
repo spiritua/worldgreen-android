@@ -579,16 +579,16 @@
    "en": "Ripe flesh: common food."
   },
   "risque": {
-   "fr": "Noyau, même moulu : consommation déconseillée (troubles digestifs, étouffement, innocuité non établie).",
-   "en": "Pit, even ground: not recommended (stomach upset, choking, safety not established)."
+   "fr": "Noyau : déconseillé, même moulu (troubles digestifs, étouffement, innocuité non établie).",
+   "en": "Pit: not recommended, even ground (stomach upset, choking, safety not established)."
   },
   "allergie": {
    "fr": "Allergie au latex : réaction croisée possible.",
    "en": "Latex allergy: cross-reaction possible."
   },
   "animaux": {
-   "fr": "Feuilles, noyau et fruit toxiques pour des animaux : oiseaux, lapins, chevaux, chèvres, moutons, vaches.",
-   "en": "Leaves, pit and fruit are toxic to some animals: birds, rabbits, horses, goats, sheep, cattle."
+   "fr": "Feuilles, noyau et fruit toxiques pour les oiseaux, lapins, chevaux, chèvres, moutons et vaches.",
+   "en": "Leaves, pit and fruit are toxic to birds, rabbits, horses, goats, sheep, cattle."
   },
   "sources": [
    {

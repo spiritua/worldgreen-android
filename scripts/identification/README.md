@@ -1,11 +1,11 @@
-# Identification par photo : modèle embarqué (version 2, essai)
+# Identification par photo : modèle embarqué (version 3, essai)
 
 Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/identification/` (≈ 10 Mo) + moteur LiteRT 1.4.1 (≈ 6,9 Mo pour les deux ABI ARM).
 
 > **Modèles d'essai, non commerciaux, « libre » compris : ne pas publier (Play Store, publicité) sans l'accord d'iNaturalist ou un avis juridique.** Les [conditions d'iNaturalist](https://www.inaturalist.org/terms) (article 7) interdisent d'entraîner une IA à des
-> fins commerciales avec ses données ; leur articulation avec les licences CC des photos n'y est pas précisée. 101 239 des 123 544 photos apprises viennent
+> fins commerciales avec ses données ; leur articulation avec les licences CC des photos n'y est pas précisée. 101 620 des 123 725 photos apprises viennent
 > d'iNaturalist, et Iris 9 lui-même a appris sur iNaturalist, GBIF et Wikimedia Commons (sa fiche). Le modèle embarqué (« essai ») a en plus appris sur
-> 12 260 photos CC BY-NC et CC BY-NC-SA. « Libre » (branche `camera-ml-v2-modele-libre`) n'a pas de photo NC, mais il est concerné de la même façon.
+> 12 754 photos CC BY-NC et CC BY-NC-SA. « Libre » (branche `camera-ml-v2-modele-libre`) n'a pas de photo NC, mais il est concerné de la même façon.
 
 | Fichier | Contenu |
 |---|---|
@@ -78,6 +78,31 @@ Détail : `niveaux_final.txt`. « Basse » : borne basse de l'intervalle à 95 %
 
 **Photos refusées** avec un conseil : trop floues (variance du laplacien < 12 sur l'image réduite à 160 px), trop sombres (luminance < 12), trop claires (> 235). Mesuré sur 2 400 photos
 dégradées exprès (`qualite.py`) : au-delà, le modèle avait raison au plus une fois sur dix ; aucune photo d'origine n'était refusée.
+
+## Version 3 : photos africaines ajoutées (23 décembre 2026)
+
+`train3.py` : mêmes classes, même ordre et mêmes réglages que la version 2 ; 120 photos douteuses retirées, 621 photos de 15 plantes africaines ajoutées (branche `photos-afrique`).
+Seule la tête « toutes les espèces » de `tetes.bin` change. Bonnes réponses sur des photos d'auteurs réservés, quatre lectures de la photo, sans lieu :
+
+| Plante | Ajoutées | 1re place, avant → après | 5 premières, avant → après | Photos |
+|---|---|---|---|---|
+| Combretum micranthum (kinkeliba) | 110 | 1 → 9 | 7 → 15 | 17 |
+| Gymnanthemum amygdalinum (ndolé) | 95 | 8 → 9 | 16 → 17 | 19 |
+| Xylopia aethiopica | 20 | 2 → 6 | 9 → 12 | 16 |
+| Alstonia boonei | 32 | 1 → 2 | 3 → 3 | 13 |
+| Garcinia kola | 15 | 0 → 0 | 3 → 2 | 9 |
+| Irvingia gabonensis | 46 | 0 → 0 | 0 → 1 | 9 |
+| Milicia excelsa | 36 | 3 → 6 | 5 → 6 | 9 |
+| Prunus africana | 35 | 5 → 7 | 6 → 7 | 8 |
+| Ricinodendron heudelotii | 7 | 0 → 0 | 0 → 2 | 8 |
+| Cola nitida | 56 | 2 → 2 | 6 → 5 | 7 |
+| Cola acuminata | 24 | 2 → 1 | 2 → 2 | 3 |
+| Pachylobus edulis (safoutier) | 69 | 1 → 0 | 2 → 0 | 3 |
+| Aframomum melegueta, Gnetum africanum | 9 et 7 | 0 → 0 | 0 → 0 | 2 et 1 |
+| **Toutes** | | **25 → 42** | **59 → 72** | 124 |
+
+Sur les 69 photos « mesure » : 29 → 45 en 1re place. Avec si peu de photos, un chiffre par plante n'est qu'une indication (moins de 5 photos : ne pas conclure). Les 9 plantes notées « ? » le restent.
+Non-régression, banc 3 relu avec les mêmes seuils (`niveaux_final.txt`) : espèces connues 71,4 → 71,3 en 1re place ; réponses affirmées justes à 99,59 % (basse 99,4), contre 99,54 (99,3).
 
 ## Fiabilité, étape précédente à un seul seuil (lot final lu une seule fois, réglages figés avant : commit `4b6d0ec` de `camera-ml`)
 

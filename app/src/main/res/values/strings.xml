@@ -558,7 +558,7 @@
     <string name="rank_raw_only">Crus uniquement</string>
     <string name="rank_top">Les %1$d premiers sont affichés.</string>
     <string name="cmp_search">Rechercher un aliment</string>
-    <string name="food_photo_web_note">Photo d\'illustration trouvée sur Wikipédia pour « %1$s » (peut montrer la plante ou l\'aliment dans un autre état).</string>
+    <string name="food_photo_web_note">Photo choisie et contrôlée à l\'œil par WorldGreen. Elle peut montrer l\'aliment dans un autre état (cru, cuit, entier…).</string>
     <string name="food_source_note_catalogue">Toutes les valeurs du tableau viennent de cette table, pour 100 g d\'aliment dans l\'état indiqué (%1$s), sans calcul ni complément.</string>
     <string name="food_pro_note_catalogue">État : %1$s. n.d. : non disponible dans la source.</string>
     <string name="photo_kind_herbarium">Planche d’herbier</string>
