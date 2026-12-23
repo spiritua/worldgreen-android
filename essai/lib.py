@@ -110,7 +110,7 @@ def langue(l='fr-FR'):
 def installe(langues='fr-FR'):
     langue(langues); adb('logcat', '-G', '16M'); adb('install', '-r', '-g', glob.glob('**/*release*.apk', recursive=True)[0], t=240)
     sh('settings put global hide_error_dialogs 0'); regle(); adb('logcat', '-c')
-def pret(wait=300):
+def pret(wait=75):
     ok = attend(r'espèces ·|species ·', wait); log('catalogue prêt' if ok else 'CATALOGUE PAS PRÊT'); return ok
 def depart(langues='fr-FR'):
     installe(langues); t = time.time(); lance(); pret(); log(f'premier lancement → catalogue prêt : {time.time()-t:.0f} s'); time.sleep(20)

@@ -43,7 +43,7 @@ def lang_mixte():
     depart('fr-FR,en-US'); shot('telephone-fr-en'); log('LOCALES', sh('settings get system system_locales')); say('téléphone fr,en')
     onglet('tab_map'); shot('carte-fr-en'); say('carte fr,en')
     adb('logcat', '-c'); langue('en-US'); regle(); lance(); time.sleep(12); shot('telephone-en'); onglet('tab_profile')
-    tap_bas('^Français$', 8); time.sleep(4); shot('francais-choisi'); say('français choisi dans l’appli'); haut(); shot('profil-fr'); onglet('tab_home'); time.sleep(3); shot('accueil-fr-choisi'); say('accueil, français choisi')
+    tap_bas('^Français$', 8); time.sleep(4); shot('francais-choisi'); say('français choisi dans l’appli'); haut(); shot('profil-fr'); onglet('tab_home'); time.sleep(3); shot('accueil-fr-choisi'); say('accueil, français choisi'); sh(f'am force-stop {P}'); lance(); time.sleep(12); shot('relance-fr'); say('RELANCE avec français choisi')
 
 def loupe_ouvre(): tap(r'^Rechercher —|^Recherche :|^Search', wait=10)
 def cherche(q, nom, m=2):
@@ -54,6 +54,7 @@ def cherche(q, nom, m=2):
 def accueil():
     depart(); shot('plantes'); say('accueil plantes'); bas(); shot('plantes-1'); say('accueil 1'); bas(); shot('plantes-2'); bas(); bas(); shot('plantes-3'); haut()
     for q, nom in (('moringa oleifera', 'scientifique'), ('ndole', 'local'), ('dacryodes edulis', 'ancien'), ('quercetin', 'molecule'), ('toux', 'usage'), ('riche en fer', 'fer'), ('zzzzqq', 'rien')): cherche(q, nom)
+    loupe_ouvre(); time.sleep(1); efface(); ecrit('moringa'); time.sleep(4); tap('^Fermer la recherche$', must=False)
     h = find('^Recherche :|^Rechercher —')
     if h:
         x, y = centre(h[0]); sh(f'input swipe {x} {y} {x} {y} 900'); time.sleep(2); shot('loupe-appui-long'); say('après appui long')
