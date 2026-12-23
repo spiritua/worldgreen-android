@@ -25,6 +25,8 @@ import java.io.File
 data class SavedIdentification(val id: Long, val mode: String, val method: String, val candidates: List<SavedCandidate>, val nothingSeen: Boolean = false,
     /** Ce qui avait été affirmé (null : entrée ancienne, rien n'est affirmé). */
     val level: AnswerLevel? = null, val genus: String? = null,
+    /** Le mode précision avait répondu. */
+    val precise: Boolean = false,
 ) {
     val idMode: IdMode get() = runCatching { IdMode.valueOf(mode) }.getOrDefault(IdMode.PLANT)
     val idMethod: IdMethod get() = runCatching { IdMethod.valueOf(method) }.getOrDefault(IdMethod.ON_DEVICE)

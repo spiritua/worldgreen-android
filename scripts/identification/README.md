@@ -48,6 +48,10 @@ Quand la bonne espèce est hors de sa zone connue (22 % du banc), le lieu coûte
 57,9 contre 64,9 sur le lot de réglage. Deux photos d'une même observation au lieu d'une : 60,8 → 66,5 (1 178 observations, 1 cadrage).
 Fruits et légumes, deux cadrages : 54,3 → 56,1 (798 photos de contrôle).
 
+## Mode précision
+
+Second avis facultatif d'un grand modèle téléchargé à la demande (BioCLIP 2 et 166 563 noms) : `precision/README.md`.
+
 ## Licences
 
 - Iris 9 : Bruno Paiva, <https://huggingface.co/brunopaiva15/iris>, CC BY 4.0. Modifié ici (têtes complétées).

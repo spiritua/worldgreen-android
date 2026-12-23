@@ -9,11 +9,12 @@ import kotlin.math.min
  * c'est la préparation d'image avec laquelle le modèle a été appris. Pixels ARGB, alpha ignoré.
  */
 object Resample {
-    enum class Filter(val support: Double) { BOX(.5), BILINEAR(1.0) }
+    enum class Filter(val support: Double) { BOX(.5), BILINEAR(1.0), BICUBIC(2.0) }
 
     private fun weight(f: Filter, x: Double): Double = when (f) {
         Filter.BOX -> if (x > -.5 && x <= .5) 1.0 else 0.0
         Filter.BILINEAR -> max(0.0, 1.0 - abs(x))
+        Filter.BICUBIC -> abs(x).let { t -> if (t < 1) (1.5 * t - 2.5) * t * t + 1 else if (t < 2) -.5 * (((t - 5) * t + 8) * t - 4) else 0.0 }
     }
 
     private class Coeffs(val start: IntArray, val w: Array<DoubleArray>)

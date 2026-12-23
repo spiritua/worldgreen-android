@@ -85,9 +85,9 @@ internal fun PlaceRow(o: IdOutcome, vm: IdentifyViewModel, onEdit: () -> Unit) {
 
 /** Le premier résultat est là, les autres cadrages sont en cours de lecture. */
 @Composable
-internal fun RefiningNote() {
+internal fun RefiningNote(checking: Boolean = false) {
     Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
-        Text(stringResource(R.string.idn_refining), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(if (checking) R.string.prc_checking else R.string.idn_refining), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (!LocalMotion.current.calm) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp))
     }
 }
