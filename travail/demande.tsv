@@ -1,66 +1,34 @@
-q	pois_chiche	chickpeas dried
-q	cajou	cashew nuts bowl
-q	macadamia	macadamia kernels
-q	taro	taro root
-q	taro2	taro corms
-q	chou_rave	kohlrabi
-q	cardon	cardoon vegetable
-q	pissenlit	dandelion leaves edible
-q	roquette	rocket salad leaves
-q	ciboulette	chives bunch
-q	cresson	watercress
-q	griotte	sour cherries fruit
-q	haricot_beurre	yellow wax beans
-q	flageolet	flageolet beans
-q	navy	navy beans
-q	great_n	great northern beans
-q	cepe	Boletus edulis basket
-q	girolle	Cantharellus cibarius chanterelles
-q	portobello	portobello mushrooms raw
-q	cremini	cremini mushrooms
-q	potiron	pumpkin Cucurbita maxima
-q	soja_vert	edamame shelled soybeans
-q	soja	soybean seeds
-q	soja_germe	soybean sprouts
-q	salsifis	salsify root
-q	amarante	amaranth leaves
-q	aneth	fresh dill
-q	thym	fresh thyme
-q	wasabi	wasabi root
-q	crosne	Stachys affinis
-q	farine_mais	corn flour bowl
-q	farine_manioc	cassava flour
-q	farine_soja	soy flour bowl
-q	riz_sauvage	wild rice grains
-q	pepitas	pepitas
-q	lima	lima beans
-q	puree_leg	mashed vegetables
-q	chou_vert	green cauliflower
-q	gombo	okra pods
-q	bette	Swiss chard bunch
-q	pois_chiche2	canned chickpeas
-q	physalis	physalis fruit Cape gooseberry
-q	son_avoine	oat bran cereal raw
-q	germe	wheat germ food
-q	couscous	couscous grain
-q	plantain_vert	green plantains
-q	red_del	red delicious apple
-q	honeycrisp	honeycrisp apple
-q	pink_lady	pink lady apple
-q	peche_blanche	white peach
-q	jus_pomelo	grapefruit juice glass
-q	jus_lime	lime juice
-q	jus_mangue	mango juice
-q	jus_goyave	guava juice
-q	jus_passion	passion fruit juice
-q	menthe_poivree	peppermint leaves
-q	x1	kidney beans sprouted
-q	mesclun	mesclun salad
-q	x2	pickled mushrooms jar
-q	verm	glass noodles
-q	pdt_rouge	red potatoes
-q	olive_noire	canned black olives
-q	raisin_rouge	red grapes
-q	raisin_blanc	green grapes
-q	tomate_conserve	canned tomatoes
-q	sucrine	lettuce little gem
+u	g0	https://upload.wikimedia.org/wikipedia/commons/8/81/Piment%C3%B3n_Tap_de_Cort%C3%AD_%28cropped%29.jpg			
+u	g1	https://upload.wikimedia.org/wikipedia/commons/9/92/95apple.jpeg			
+u	g2	https://upload.wikimedia.org/wikipedia/commons/a/ab/ChineseCabbage.jpg			
+u	g3	https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/WAKAME_en_s%C3%A9chage.jpg/960px-WAKAME_en_s%C3%A9chage.jpg			
+u	g4	https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Solanum_lycopersicum_%27Aunt_Ruby%27s_German_Green%27_%28tomato%29_%28SaatPilot%29.jpg/960px-Solanum_lycopersicum_%27Aunt_Ruby%27s_German_Green%27_%28tomato%29_%28SaatPilot%29.jpg			
+u	g5	https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/MashedPotatoes.jpg/960px-MashedPotatoes.jpg			
+u	g6	https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/-2021-05-30_Pan_fried_sauteed_new_potatoes_in_butter_and_garlic%2C_Trimingham%2C_Norfolk.JPG/960px--2021-05-30_Pan_fried_sauteed_new_potatoes_in_butter_and_garlic%2C_Trimingham%2C_Norfolk.JPG			
+u	g7	https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Fruit_salad_in_tezpur_university.jpg/960px-Fruit_salad_in_tezpur_university.jpg			
+u	g8	https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Dried_chickpeas_for_sale_-_market_in_Israel.jpg/960px-Dried_chickpeas_for_sale_-_market_in_Israel.jpg			
+u	g9	https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Macadamia_nut_kernels.jpg/960px-Macadamia_nut_kernels.jpg			
+u	g10	https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Taro_sold_in_supermarkets.jpg/960px-Taro_sold_in_supermarkets.jpg			
+u	g11	https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Dandelions_%28Taraxacum_officinale%29_-_geograph.org.uk_-_1282917.jpg/960px-Dandelions_%28Taraxacum_officinale%29_-_geograph.org.uk_-_1282917.jpg			
+u	g12	https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Watercress_%282%29.JPG/960px-Watercress_%282%29.JPG			
+u	g13	https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Sour_cherry.jpg/960px-Sour_cherry.jpg			
+u	g14	https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Starr-180602-3912-Phaseolus_vulgaris-Eureka_yellow_wax_bush_beans_in_veggie_garden-Hawea_Pl_Olinda-Maui_%2843429908242%29.jpg/960px-Starr-180602-3912-Phaseolus_vulgaris-Eureka_yellow_wax_bush_beans_in_veggie_garden-Hawea_Pl_Olinda-Maui_%2843429908242%29.jpg			
+u	g15	https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Canned_flageolets.jpg/960px-Canned_flageolets.jpg			
+u	g16	https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2007-07-14_Cantharellus_cibarius.jpg/960px-2007-07-14_Cantharellus_cibarius.jpg			
+u	g17	https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Cucurbita_maxima_02_-_Orange.jpg/960px-Cucurbita_maxima_02_-_Orange.jpg			
+u	g18	https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Kongnamul_%28soybean_sprout%29_2.jpg/960px-Kongnamul_%28soybean_sprout%29_2.jpg			
+u	g19	https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Fresh_Dill_Leaves.JPG/960px-Fresh_Dill_Leaves.JPG			
+u	g20	https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Fresh_thyme.jpg/960px-Fresh_thyme.jpg			
+u	g21	https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Physalis_peruviana_calix_open_close-up.jpg/960px-Physalis_peruviana_calix_open_close-up.jpg			
+u	g22	https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Liat_Portal_for_Foodie_Disorder_-_Couscous_%28Prepared%29.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Couscous_%28Prepared%29.jpg			
+u	g23	https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Plantains_%285194455568%29.jpg/960px-Plantains_%285194455568%29.jpg			
+u	g24	https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Red_Delicious_Apple_Mexico.jpg/960px-Red_Delicious_Apple_Mexico.jpg			
+u	g25	https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Honeycrisp-Apple.jpg/960px-Honeycrisp-Apple.jpg			
+u	g26	https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Pink_Lady_Apple_%284107712628%29.jpg/960px-Pink_Lady_Apple_%284107712628%29.jpg			
+u	g27	https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Mango_Juice_03.jpg/960px-Mango_Juice_03.jpg			
+u	g28	https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Guava_juice_%283110765359%29.jpg/960px-Guava_juice_%283110765359%29.jpg			
+u	g29	https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Passion_Fruit_juice.jpg/960px-Passion_Fruit_juice.jpg			
+u	g30	https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/2021-07-11_13_07_30_Red_table_grapes_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/960px-2021-07-11_13_07_30_Red_table_grapes_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg			
+u	g31	https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Green_grapes_%2820240716%29.jpg/960px-Green_grapes_%2820240716%29.jpg			
+u	g32	https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Pumpkin_seed._img_016.jpg/960px-Pumpkin_seed._img_016.jpg			
+u	g33	https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Wasabi_by_malias_in_Tsukiji_Fish_Market.jpg/960px-Wasabi_by_malias_in_Tsukiji_Fish_Market.jpg			
