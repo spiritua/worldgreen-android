@@ -1,0 +1,82 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 16 s
+INTROUVABLE : ^Filtres 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== filtres plantes 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== filtres aliments 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== panneau aliments 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== choix nutriment 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== fer 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== fer choisi 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== sucres 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== fer et sucres 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== frais 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== PAGE panneau-suite 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== RÉSULTAT fer+ sucres- frais 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== IG élevé 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== état vide 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== tout effacé 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Plantes|Plants)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== panneau plantes 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== zone 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+ERREUR DU SCRIPT
+ Traceback (most recent call last):
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 121, in joue
+    try: f()
+         ~^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/scenarios.py", line 141, in filtres
+    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('(?i)^afrique centrale(?!$)|(?i)^afrique.*centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
+                                                                                                                                                                                                                                                                                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 47, in tap
+    h = find(what)
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 39, in find
+    r = [x for x in (ns if ns is not None else nodes()) if re.search(what, x.get('text') or '') or re.search(what, x.get('content-desc') or '')]
+                                                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 177, in search
+    return _compile(pattern, flags).search(string)
+           ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/__init__.py", line 350, in _compile
+    p = _compiler.compile(pattern, flags)
+  File "/usr/lib/python3.14/re/_compiler.py", line 762, in compile
+    p = _parser.parse(p, flags)
+  File "/usr/lib/python3.14/re/_parser.py", line 973, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+  File "/usr/lib/python3.14/re/_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       not nested and not items))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/_parser.py", line 834, in _parse
+    raise source.error('global flags not at the start '
+                       'of the expression',
+                       source.tell() - start)
+re.PatternError: global flags not at the start of the expression at position 27
+
+INCIDENTS fin : 6
+   12-23 02:44:55.146  7047  7047 I Choreographer: Skipped 221 frames!  The application may be doing too much work on its main thread.
+   12-23 02:44:56.841  7047  7047 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 02:44:59.873  7047  7047 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+   12-23 02:45:14.370  3218  4509 I ActivityManager: Killing 7047:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 02:45:14.370  3218  4509 I am_kill : [0,7047,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 02:45:14.427  3218  3923 I am_proc_died: [0,7047,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 3 · appli vivante : False
