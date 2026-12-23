@@ -1,5 +1,6 @@
 package com.worldgreen.app.ui.motion
 
+import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -38,6 +40,27 @@ import kotlin.math.sin
 /** Une seule ouverture en feuilles par lancement de l'appli (processus). */
 object IntroGate {
     var played = false
+    private const val RETRY = 10
+
+    /**
+     * Après deux ouvertures de suite trop saccadées, l'Accueil s'affiche directement ; l'ouverture est retentée une fois sur
+     * [RETRY], au cas où la lenteur était passagère. Une seule ne compte pas : au premier lancement, les bases se préparent.
+     */
+    fun allowed(context: Context): Boolean {
+        val p = prefs(context)
+        val slow = p.getInt("lentes", 0)
+        if (slow < 2) return true
+        val skipped = p.getInt("sautees", 0) + 1
+        p.edit().putInt("sautees", skipped % RETRY).apply()
+        return skipped >= RETRY
+    }
+
+    fun report(context: Context, slow: Boolean) {
+        val p = prefs(context)
+        p.edit().putInt("lentes", if (slow) p.getInt("lentes", 0) + 1 else 0).apply()
+    }
+
+    private fun prefs(context: Context) = context.getSharedPreferences("ouverture", Context.MODE_PRIVATE)
 }
 
 private const val MAX_CARDS = 6
@@ -131,6 +154,7 @@ private fun initShapes() {
 fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap?, modifier: Modifier = Modifier) {
     if (!intro.active) return
     val motion = LocalMotion.current
+    val context = LocalContext.current
     val origin = remember { FloatArray(2) }
     val size = remember { FloatArray(2) }
     val leaves = remember { Array(motion.count(7, 10, 14)) { Leaf() } }
@@ -199,6 +223,7 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
         var first = -1L
         var paced = -1L
         var frames = 0
+        var tooSlow = false
         var running = true
         while (running && intro.active) {
             running = withFrameNanos { now ->
@@ -210,6 +235,7 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
                 if (frames == 3) paced = now
                 val since = if (paced < 0L) 0f else (now - paced) / 1_000_000_000f
                 val slow = since > .35f && since / (frames - 3) > .07f
+                if (slow) tooSlow = true
                 val dt = if (last < 0L) 1f / 60f else ((now - last) / 1_000_000_000f).coerceIn(.001f, .05f)
                 last = now
                 t += dt
@@ -246,6 +272,8 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
                 busy && wall < 1.9f && !slow
             }
         }
+        // Interrompue par un toucher : ne dit rien de la vitesse.
+        if (intro.active || tooSlow) IntroGate.report(context, tooSlow)
         intro.finish()
     }
     Canvas(
