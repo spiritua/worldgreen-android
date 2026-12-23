@@ -144,3 +144,11 @@ espèces du catalogue : seules les fiches enrichies (vérifiées) en contiennent
 - **Plantes interdites** : arrêté français du 22 février 1990 (stupéfiants), fiches de l'appli, et par prudence des espèces
   contrôlées ailleurs (liste commentée dans `domain/LocationGuard.kt`).
 - **Fond de carte** : © les contributeurs d'OpenStreetMap (ODbL), serveur standard, sans préchargement.
+
+## Reconnaissance par photo (modèle embarqué)
+
+- Iris 9 (Bruno Paiva, CC BY 4.0) complété par WorldGreen ; photos d'apprentissage : iNaturalist, GBIF, Wikimedia Commons, Flickr, Open Images.
+  Source, identifiant, licence et auteur de chaque photo : `scripts/identification/attributions.tsv.gz`. Aucune photo n'est embarquée ni publiée ici.
+- **Modèle d'essai, à remplacer ou à faire valider avant le Play Store** : il a appris en partie sur des photos CC BY-NC et CC BY-NC-SA
+  (12 260 sur 123 544). Le modèle « libre » (CC0, CC BY, CC BY-SA seulement) est prêt sur la branche `camera-ml-v2-modele-libre` ;
+  marche à suivre : `scripts/identification/README.md`.
