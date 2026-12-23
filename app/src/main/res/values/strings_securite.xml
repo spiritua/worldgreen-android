@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sec_title_parts">Parties à éviter</string>
+    <string name="sec_title_food">Attention : aliment à risque</string>
+    <string name="sec_title_general">Signal de toxicité</string>
+    <string name="sec_unknown_part">Plante alimentaire. Une source rapporte un signal de toxicité sans dire quelle partie ni quelle dose. Détail dans la rubrique santé de la fiche.</string>
+    <string name="sec_unknown_short">partie non précisée</string>
+    <string name="sec_animals">Animaux : %1$s</string>
+    <string name="sec_source">Source : %1$s</string>
+    <string name="sec_id_note">« Aliment courant » décrit l\'espèce, pas votre photo : l\'identification peut être fausse.</string>
+    <string name="sec_guard_note">Plante alimentaire : la source rapporte ces usages sans préciser la partie de la plante ni la dose.</string>
+</resources>

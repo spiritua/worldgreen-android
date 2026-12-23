@@ -109,8 +109,11 @@ object IdRules {
 
 /* ------------------------------------------------------------------ toxicité */
 
-/** Gravité d'un signal de toxicité de la base médecine (libellés d'origine de la base Duke). */
-enum class ToxLevel { NONE, REPORTED, SEVERE }
+/**
+ * Gravité d'un signal de toxicité, de la moins à la plus haute dans la liste des alertes : partie qu'on ne mange pas d'habitude (PARTS),
+ * signal de la base médecine sans partie connue (REPORTED), aliment toxique cru ou mal préparé (FOOD), plante dangereuse (SEVERE).
+ */
+enum class ToxLevel { NONE, PARTS, REPORTED, FOOD, SEVERE }
 
 object ToxRules {
     private val SEVERE = Regex("fatal|homicide|suicide|arrow|criminal|mortel", RegexOption.IGNORE_CASE)

@@ -176,13 +176,23 @@ internal fun ResultsPane(
  */
 @Composable
 private fun ToxicPanel(alerts: List<ResolvedCandidate>, compact: Boolean, onOpen: (ResolvedCandidate) -> Unit) {
-    val severe = alerts.any { it.tox == ToxLevel.SEVERE }
+    val top = alerts.maxOf { it.tox }
+    val severe = top >= ToxLevel.FOOD
+    val fr = LocalConfiguration.current.locales[0].language != "en"
     val cs = MaterialTheme.colorScheme
     val w = WgTheme.colors
     val bg = if (severe) cs.errorContainer else w.warnBg
     val fg = if (severe) cs.onErrorContainer else w.warnFg
     var open by rememberSaveable { mutableStateOf(false) }
-    val title = stringResource(if (severe) R.string.idn_tox_title_severe else R.string.idn_tox_title)
+    val title = stringResource(
+        when (top) {
+            ToxLevel.SEVERE -> R.string.idn_tox_title_severe
+            ToxLevel.FOOD -> R.string.sec_title_food
+            ToxLevel.PARTS -> R.string.sec_title_parts
+            else -> R.string.idn_tox_title
+        },
+    )
+    val unknown = stringResource(R.string.sec_unknown_short)
     val action = stringResource(if (open) R.string.cat_hide else R.string.cat_show)
     Column(
         Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(16.dp)).background(bg)
@@ -194,7 +204,16 @@ private fun ToxicPanel(alerts: List<ResolvedCandidate>, compact: Boolean, onOpen
             Icon(WgIcons.Warn, null, Modifier.size(22.dp), tint = fg)
             Spacer(Modifier.width(8.dp))
             if (compact && !open) {
-                val list = alerts.joinToString(" ; ") { c -> c.title + if (c.toxLabels.isEmpty()) "" else " (" + c.toxLabels.joinToString(", ") + ")" }
+                val list = alerts.joinToString(" ; ") { c ->
+                    // Plante alimentaire : la partie et le risque, jamais l'usage rapporté (« mort-aux-rats »), qui reste dans la fiche.
+                    val risk = c.part?.risk?.of(fr)
+                    when {
+                        risk != null -> c.title + (if (fr) " : " else ": ") + risk.trimEnd('.').replaceFirstChar { it.lowercase() }
+                        c.part != null -> "${c.title} ($unknown)"
+                        c.toxLabels.isEmpty() -> c.title
+                        else -> c.title + " (" + c.toxLabels.joinToString(", ") + ")"
+                    }
+                }
                 Text(
                     buildAnnotatedString {
                         withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(title) }
@@ -221,10 +240,22 @@ private fun ToxicPanel(alerts: List<ResolvedCandidate>, compact: Boolean, onOpen
                     color = fg, style = MaterialTheme.typography.titleSmall,
                 )
                 c.scientific?.takeIf { it != c.title }?.let { Text(it, color = fg, style = ScientificStyle.copy(fontSize = 13.sp)) }
-                if (c.toxLabels.isNotEmpty()) Text(c.toxLabels.joinToString(" · "), color = fg, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                val part = c.part
+                if (part != null) {
+                    val small = MaterialTheme.typography.bodySmall
+                    Text(part.risk?.of(fr) ?: stringResource(R.string.sec_unknown_part), color = fg, style = small, fontWeight = FontWeight.SemiBold)
+                    part.eaten?.let { Text(it.of(fr), color = fg, style = small) }
+                    part.allergy?.let { Text(it.of(fr), color = fg, style = small) }
+                    part.animals?.let { Text(stringResource(R.string.sec_animals, it.of(fr)), color = fg, style = small) }
+                    if (part.sources.isNotEmpty()) Text(
+                        stringResource(R.string.sec_source, part.sources.joinToString(" ; ") { it.titre.substringBefore(" : ") }),
+                        color = fg.copy(alpha = .85f), style = small,
+                    )
+                } else if (c.toxLabels.isNotEmpty()) Text(c.toxLabels.joinToString(" · "), color = fg, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
-        Text(stringResource(R.string.idn_tox_note), color = fg, style = MaterialTheme.typography.bodySmall)
+        if (alerts.any { it.part != null }) Text(stringResource(R.string.sec_id_note), color = fg, style = MaterialTheme.typography.bodySmall)
+        if (alerts.any { it.part?.known != true }) Text(stringResource(R.string.idn_tox_note), color = fg, style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -321,7 +352,7 @@ private fun CandidateCard(
                         modifier = Modifier.padding(vertical = 2.dp).background(cs.surfaceContainerHighest, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp))
                     c.hit?.family?.takeIf { it.isNotBlank() }?.let { Muted(it, small = true) }
                 }
-                if (c.tox != ToxLevel.NONE) Icon(WgIcons.Warn, stringResource(R.string.idn_tox_title), Modifier.size(20.dp), tint = if (c.tox == ToxLevel.SEVERE) cs.error else WgTheme.colors.warnFg)
+                if (c.tox != ToxLevel.NONE) Icon(WgIcons.Warn, stringResource(R.string.idn_tox_title), Modifier.size(20.dp), tint = if (c.tox >= ToxLevel.FOOD) cs.error else WgTheme.colors.warnFg)
             }
             ScoreBar(c.score, animate = rank == 1)
             AnimatedVisibility(expanded) {
