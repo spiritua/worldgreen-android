@@ -249,7 +249,7 @@ private fun ToxicPanel(alerts: List<ResolvedCandidate>, compact: Boolean, onOpen
                     part.allergy?.let { Text(it.of(fr), color = fg, style = small) }
                     part.animals?.let { Text(stringResource(R.string.sfty_animals, it.of(fr)), color = fg, style = small) }
                     if (part.sources.isNotEmpty()) Text(
-                        stringResource(R.string.sfty_source, part.sources.joinToString(" ; ") { it.titre.substringBefore(" : ") }),
+                        stringResource(R.string.sfty_source, part.sources.joinToString(if (fr) " ; " else "; ") { it.short(fr) }),
                         color = fg.copy(alpha = .85f), style = small,
                     )
                 } else if (c.toxLabels.isNotEmpty()) Text(c.toxLabels.joinToString(" · "), color = fg, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -361,6 +361,12 @@ private fun CandidateCard(
                 if (c.tox != ToxLevel.NONE) Icon(WgIcons.Warn, stringResource(R.string.idn_tox_title), Modifier.size(20.dp), tint = if (c.tox >= ToxLevel.FOOD) cs.error else WgTheme.colors.warnFg)
             }
             ScoreBar(c.score, animate = rank == 1)
+            // Allergie sourcée : une ligne sous le résultat, même quand l'aliment n'a aucune alerte de toxicité.
+            c.part?.allergy?.let { a ->
+                val fr = LocalConfiguration.current.locales[0].language != "en"
+                Text(stringResource(R.string.sfty_title_allergy), color = cs.onSurface, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+                if (expanded) Text(a.of(fr), color = cs.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            }
             AnimatedVisibility(expanded) {
                 Column {
                     // La photo prise à côté de celle du catalogue : c'est l'utilisateur qui compare.
