@@ -1,0 +1,6371 @@
+{
+ "reglages": {
+  "LAMBDA": 0.6,
+  "GAMMA": 0.3,
+  "LR": 0.001,
+  "EPOCHS": 14,
+  "NOISE": 0.3,
+  "CW": 0.75
+ },
+ "especes": 2436,
+ "ajoutees_v2": 389,
+ "peu_sures": 160,
+ "aliments": 83,
+ "mesures": {
+  "controle_ajoutees_v1": {
+   "n": 6992,
+   "especes": 519,
+   "nouveau": {
+    "top1": 60.6,
+    "top5": 79.5,
+    "seuils": {
+     "0.4": [
+      75.7,
+      73.9
+     ],
+     "0.5": [
+      66.7,
+      78.9
+     ],
+     "0.6": [
+      58.3,
+      83.4
+     ],
+     "0.7": [
+      50.9,
+      86.5
+     ],
+     "0.8": [
+      42.0,
+      90.3
+     ],
+     "0.9": [
+      30.1,
+      93.7
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 55.4,
+    "top5": 81.9,
+    "seuils": {
+     "0.4": [
+      54.1,
+      66.3
+     ],
+     "0.5": [
+      45.7,
+      68.7
+     ],
+     "0.6": [
+      37.8,
+      71.3
+     ],
+     "0.7": [
+      30.5,
+      73.7
+     ],
+     "0.8": [
+      23.6,
+      76.3
+     ],
+     "0.9": [
+      14.9,
+      78.5
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 0.0,
+    "top5": 0.0,
+    "seuils": {
+     "0.4": [
+      64.2,
+      0.0
+     ],
+     "0.5": [
+      51.4,
+      0.0
+     ],
+     "0.6": [
+      39.4,
+      0.0
+     ],
+     "0.7": [
+      29.5,
+      0.0
+     ],
+     "0.8": [
+      20.7,
+      0.0
+     ],
+     "0.9": [
+      12.6,
+      0.0
+     ]
+    }
+   }
+  },
+  "controle_iris": {
+   "n": 9159,
+   "especes": 1515,
+   "nouveau": {
+    "top1": 71.6,
+    "top5": 88.1,
+    "seuils": {
+     "0.4": [
+      82.2,
+      82.1
+     ],
+     "0.5": [
+      74.6,
+      86.2
+     ],
+     "0.6": [
+      67.0,
+      90.0
+     ],
+     "0.7": [
+      60.5,
+      92.8
+     ],
+     "0.8": [
+      54.2,
+      95.3
+     ],
+     "0.9": [
+      46.5,
+      98.1
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 61.5,
+    "top5": 75.7,
+    "seuils": {
+     "0.4": [
+      66.1,
+      80.6
+     ],
+     "0.5": [
+      61.0,
+      83.2
+     ],
+     "0.6": [
+      55.5,
+      86.1
+     ],
+     "0.7": [
+      50.3,
+      88.8
+     ],
+     "0.8": [
+      44.5,
+      91.5
+     ],
+     "0.9": [
+      37.2,
+      94.1
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 74.5,
+    "top5": 89.0,
+    "seuils": {
+     "0.4": [
+      86.2,
+      82.8
+     ],
+     "0.5": [
+      80.4,
+      86.0
+     ],
+     "0.6": [
+      74.6,
+      89.1
+     ],
+     "0.7": [
+      68.1,
+      92.3
+     ],
+     "0.8": [
+      62.1,
+      94.7
+     ],
+     "0.9": [
+      53.4,
+      97.2
+     ]
+    }
+   }
+  },
+  "banc_afrique": {
+   "n": 616,
+   "especes": 38,
+   "nouveau": {
+    "top1": 63.3,
+    "top5": 81.2,
+    "seuils": {
+     "0.4": [
+      75.8,
+      77.3
+     ],
+     "0.5": [
+      66.2,
+      83.1
+     ],
+     "0.6": [
+      58.6,
+      87.3
+     ],
+     "0.7": [
+      51.9,
+      90.6
+     ],
+     "0.8": [
+      42.7,
+      93.9
+     ],
+     "0.9": [
+      34.3,
+      96.7
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 53.2,
+    "top5": 74.0,
+    "seuils": {
+     "0.4": [
+      59.1,
+      67.3
+     ],
+     "0.5": [
+      51.5,
+      71.0
+     ],
+     "0.6": [
+      43.0,
+      77.4
+     ],
+     "0.7": [
+      35.1,
+      82.9
+     ],
+     "0.8": [
+      29.7,
+      85.8
+     ],
+     "0.9": [
+      22.7,
+      89.3
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 26.5,
+    "top5": 31.3,
+    "seuils": {
+     "0.4": [
+      69.6,
+      35.7
+     ],
+     "0.5": [
+      56.2,
+      40.5
+     ],
+     "0.6": [
+      45.5,
+      47.5
+     ],
+     "0.7": [
+      40.1,
+      51.4
+     ],
+     "0.8": [
+      32.6,
+      59.2
+     ],
+     "0.9": [
+      23.9,
+      71.4
+     ]
+    }
+   }
+  },
+  "banc_courantes": {
+   "n": 1042,
+   "especes": 54,
+   "nouveau": {
+    "top1": 56.0,
+    "top5": 77.8,
+    "seuils": {
+     "0.4": [
+      72.6,
+      69.6
+     ],
+     "0.5": [
+      62.6,
+      76.4
+     ],
+     "0.6": [
+      53.7,
+      80.2
+     ],
+     "0.7": [
+      44.7,
+      84.3
+     ],
+     "0.8": [
+      36.9,
+      90.9
+     ],
+     "0.9": [
+      29.9,
+      94.6
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 45.5,
+    "top5": 63.2,
+    "seuils": {
+     "0.4": [
+      58.4,
+      62.1
+     ],
+     "0.5": [
+      51.1,
+      66.0
+     ],
+     "0.6": [
+      46.2,
+      68.8
+     ],
+     "0.7": [
+      38.5,
+      73.8
+     ],
+     "0.8": [
+      31.4,
+      78.3
+     ],
+     "0.9": [
+      25.0,
+      85.4
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 54.2,
+    "top5": 73.5,
+    "seuils": {
+     "0.4": [
+      77.4,
+      66.0
+     ],
+     "0.5": [
+      68.9,
+      70.5
+     ],
+     "0.6": [
+      61.4,
+      74.7
+     ],
+     "0.7": [
+      52.2,
+      80.9
+     ],
+     "0.8": [
+      44.5,
+      86.6
+     ],
+     "0.9": [
+      35.5,
+      91.6
+     ]
+    }
+   }
+  },
+  "banc_tirage": {
+   "n": 1877,
+   "especes": 111,
+   "nouveau": {
+    "top1": 65.5,
+    "top5": 83.5,
+    "seuils": {
+     "0.4": [
+      78.2,
+      78.6
+     ],
+     "0.5": [
+      67.7,
+      84.6
+     ],
+     "0.6": [
+      59.5,
+      89.6
+     ],
+     "0.7": [
+      53.7,
+      92.0
+     ],
+     "0.8": [
+      47.8,
+      94.9
+     ],
+     "0.9": [
+      41.4,
+      97.0
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 56.4,
+    "top5": 72.5,
+    "seuils": {
+     "0.4": [
+      65.8,
+      74.7
+     ],
+     "0.5": [
+      60.0,
+      77.5
+     ],
+     "0.6": [
+      52.9,
+      82.6
+     ],
+     "0.7": [
+      48.1,
+      84.9
+     ],
+     "0.8": [
+      42.8,
+      88.7
+     ],
+     "0.9": [
+      35.5,
+      92.1
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 67.1,
+    "top5": 84.7,
+    "seuils": {
+     "0.4": [
+      82.5,
+      77.5
+     ],
+     "0.5": [
+      74.9,
+      81.6
+     ],
+     "0.6": [
+      68.0,
+      85.4
+     ],
+     "0.7": [
+      61.9,
+      88.6
+     ],
+     "0.8": [
+      54.7,
+      92.4
+     ],
+     "0.9": [
+      46.9,
+      96.0
+     ]
+    }
+   }
+  },
+  "banc_afrique_courantes": {
+   "n": 1658,
+   "especes": 92,
+   "nouveau": {
+    "top1": 58.7,
+    "top5": 79.1,
+    "seuils": {
+     "0.4": [
+      73.8,
+      72.5
+     ],
+     "0.5": [
+      63.9,
+      79.0
+     ],
+     "0.6": [
+      55.5,
+      83.0
+     ],
+     "0.7": [
+      47.4,
+      86.9
+     ],
+     "0.8": [
+      39.0,
+      92.1
+     ],
+     "0.9": [
+      31.5,
+      95.4
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 48.4,
+    "top5": 67.2,
+    "seuils": {
+     "0.4": [
+      58.7,
+      64.0
+     ],
+     "0.5": [
+      51.2,
+      67.8
+     ],
+     "0.6": [
+      45.0,
+      71.8
+     ],
+     "0.7": [
+      37.2,
+      77.0
+     ],
+     "0.8": [
+      30.8,
+      81.0
+     ],
+     "0.9": [
+      24.1,
+      86.8
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 43.9,
+    "top5": 57.8,
+    "seuils": {
+     "0.4": [
+      74.5,
+      55.5
+     ],
+     "0.5": [
+      64.2,
+      60.7
+     ],
+     "0.6": [
+      55.5,
+      66.4
+     ],
+     "0.7": [
+      47.7,
+      71.7
+     ],
+     "0.8": [
+      40.1,
+      78.3
+     ],
+     "0.9": [
+      31.2,
+      85.9
+     ]
+    }
+   }
+  },
+  "banc_tout": {
+   "n": 3535,
+   "especes": 203,
+   "nouveau": {
+    "top1": 62.3,
+    "top5": 81.4,
+    "seuils": {
+     "0.4": [
+      76.1,
+      75.8
+     ],
+     "0.5": [
+      65.9,
+      82.1
+     ],
+     "0.6": [
+      57.6,
+      86.6
+     ],
+     "0.7": [
+      50.7,
+      89.7
+     ],
+     "0.8": [
+      43.7,
+      93.7
+     ],
+     "0.9": [
+      36.8,
+      96.4
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 52.6,
+    "top5": 70.0,
+    "seuils": {
+     "0.4": [
+      62.5,
+      70.0
+     ],
+     "0.5": [
+      55.9,
+      73.4
+     ],
+     "0.6": [
+      49.2,
+      78.0
+     ],
+     "0.7": [
+      43.0,
+      81.7
+     ],
+     "0.8": [
+      37.1,
+      85.7
+     ],
+     "0.9": [
+      30.2,
+      90.1
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 56.2,
+    "top5": 72.1,
+    "seuils": {
+     "0.4": [
+      78.8,
+      67.7
+     ],
+     "0.5": [
+      69.8,
+      72.6
+     ],
+     "0.6": [
+      62.1,
+      77.5
+     ],
+     "0.7": [
+      55.2,
+      81.8
+     ],
+     "0.8": [
+      47.9,
+      86.9
+     ],
+     "0.9": [
+      39.5,
+      92.3
+     ]
+    }
+   }
+  },
+  "especes_v2_auteurs_reserves": {
+   "n": 7088,
+   "especes": 344,
+   "nouveau": {
+    "top1": 53.2,
+    "top5": 70.7,
+    "seuils": {
+     "0.4": [
+      71.1,
+      69.0
+     ],
+     "0.5": [
+      61.9,
+      74.3
+     ],
+     "0.6": [
+      53.5,
+      79.8
+     ],
+     "0.7": [
+      45.8,
+      83.9
+     ],
+     "0.8": [
+      37.9,
+      88.6
+     ],
+     "0.9": [
+      27.1,
+      92.5
+     ]
+    }
+   },
+   "actuel": {
+    "top1": 0.0,
+    "top5": 0.0,
+    "seuils": {
+     "0.4": [
+      29.3,
+      0.0
+     ],
+     "0.5": [
+      22.6,
+      0.0
+     ],
+     "0.6": [
+      17.3,
+      0.0
+     ],
+     "0.7": [
+      12.8,
+      0.0
+     ],
+     "0.8": [
+      8.9,
+      0.0
+     ],
+     "0.9": [
+      5.1,
+      0.0
+     ]
+    }
+   },
+   "iris_seul": {
+    "top1": 0.0,
+    "top5": 0.0,
+    "seuils": {
+     "0.4": [
+      57.3,
+      0.0
+     ],
+     "0.5": [
+      44.0,
+      0.0
+     ],
+     "0.6": [
+      33.4,
+      0.0
+     ],
+     "0.7": [
+      24.7,
+      0.0
+     ],
+     "0.8": [
+      16.9,
+      0.0
+     ],
+     "0.9": [
+      10.2,
+      0.0
+     ]
+    }
+   }
+  },
+  "produits": {
+   "n": 734,
+   "nouveau": [
+    55.3,
+    78.2
+   ],
+   "actuel": [
+    37.9,
+    55.0
+   ],
+   "seuils": {
+    "0.4": [
+     35.4,
+     90.8
+    ],
+    "0.5": [
+     29.0,
+     92.5
+    ],
+    "0.6": [
+     24.3,
+     95.5
+    ],
+    "0.7": [
+     18.1,
+     96.2
+    ],
+    "0.8": [
+     14.4,
+     98.1
+    ],
+    "0.9": [
+     9.3,
+     100.0
+    ]
+   },
+   "produits_deja_connus": {
+    "n": 512,
+    "nouveau": [
+     56.1,
+     80.1
+    ],
+    "actuel": [
+     54.3,
+     78.9
+    ]
+   }
+  }
+ },
+ "par_espece": {
+  "Abelmoschus esculentus": {
+   "photos_controle": 20,
+   "apprentissage": 36,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.0,
+   "top5": 65.0,
+   "avant": [
+    25.0,
+    40.0
+   ]
+  },
+  "Achillea fragrantissima": {
+   "photos_controle": 5,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 20.0,
+   "top5": 40.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Actiniopteris australis": {
+   "photos_controle": 0,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Adansonia digitata": {
+   "photos_controle": 20,
+   "apprentissage": 41,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 90.0,
+   "avant": [
+    50.0,
+    75.0
+   ]
+  },
+  "Adenia lobata": {
+   "photos_controle": 5,
+   "apprentissage": 21,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Aegilops neglecta": {
+   "photos_controle": 20,
+   "apprentissage": 86,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.0,
+   "top5": 60.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Afraegle paniculata": {
+   "photos_controle": 0,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Aframomum melegueta": {
+   "photos_controle": 2,
+   "apprentissage": 18,
+   "africaine_visee": true,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Afzelia africana": {
+   "photos_controle": 32,
+   "apprentissage": 76,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 43.8,
+   "top5": 53.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Agelaea pentagyna": {
+   "photos_controle": 25,
+   "apprentissage": 80,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 48.0,
+   "top5": 72.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ageratum conyzoides": {
+   "photos_controle": 20,
+   "apprentissage": 63,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 65.0,
+   "top5": 85.0,
+   "avant": [
+    50.0,
+    80.0
+   ]
+  },
+  "Allium ascalonicum": {
+   "photos_controle": 2,
+   "apprentissage": 50,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Allium porrum": {
+   "photos_controle": 21,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 38.1,
+   "top5": 61.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Allophylus africanus": {
+   "photos_controle": 56,
+   "apprentissage": 46,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 41.1,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Alpinia officinarum": {
+   "photos_controle": 25,
+   "apprentissage": 47,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 56.0,
+   "top5": 60.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Alstonia boonei": {
+   "photos_controle": 2,
+   "apprentissage": 33,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Alstonia congensis": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Annona nana": {
+   "photos_controle": 10,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 60.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Annona senegalensis": {
+   "photos_controle": 5,
+   "apprentissage": 36,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 80.0,
+   "avant": [
+    80.0,
+    80.0
+   ]
+  },
+  "Anonychium africanum": {
+   "photos_controle": 22,
+   "apprentissage": 63,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 31.8,
+   "top5": 72.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Antiaris toxicaria": {
+   "photos_controle": 57,
+   "apprentissage": 106,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 15.8,
+   "top5": 33.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Aristea alata": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Aristolochia albida": {
+   "photos_controle": 23,
+   "apprentissage": 77,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.9,
+   "top5": 69.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Aristolochia bracteolata": {
+   "photos_controle": 30,
+   "apprentissage": 84,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 83.3,
+   "top5": 93.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Artemisia herba-alba": {
+   "photos_controle": 16,
+   "apprentissage": 91,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Artemisia judaica": {
+   "photos_controle": 12,
+   "apprentissage": 34,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 33.3,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Asparagus microraphis": {
+   "photos_controle": 0,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Asparagus ramosissimus": {
+   "photos_controle": 31,
+   "apprentissage": 57,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 58.1,
+   "top5": 74.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Asparagus vaginellatus": {
+   "photos_controle": 2,
+   "apprentissage": 22,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Aspidoglossum biflorum": {
+   "photos_controle": 6,
+   "apprentissage": 25,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 33.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Aspidoglossum lamellatum": {
+   "photos_controle": 2,
+   "apprentissage": 22,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Aspilia africana": {
+   "photos_controle": 14,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 35.7,
+   "top5": 78.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Athrixia angustissima": {
+   "photos_controle": 17,
+   "apprentissage": 28,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 52.9,
+   "top5": 70.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Baccharoides adoensis": {
+   "photos_controle": 29,
+   "apprentissage": 72,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 72.4,
+   "top5": 86.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Baccharoides calvoana": {
+   "photos_controle": 8,
+   "apprentissage": 30,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 50.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Balanites aegyptiaca": {
+   "photos_controle": 5,
+   "apprentissage": 56,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 80.0,
+   "avant": [
+    60.0,
+    80.0
+   ]
+  },
+  "Baphia nitida": {
+   "photos_controle": 14,
+   "apprentissage": 96,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 78.6,
+   "top5": 85.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bauhinia rufescens": {
+   "photos_controle": 9,
+   "apprentissage": 91,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Berkheya discolor": {
+   "photos_controle": 4,
+   "apprentissage": 56,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Bidens pilosa": {
+   "photos_controle": 20,
+   "apprentissage": 44,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 70.0,
+   "top5": 70.0,
+   "avant": [
+    60.0,
+    75.0
+   ]
+  },
+  "Blainvillea acmella": {
+   "photos_controle": 13,
+   "apprentissage": 63,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 84.6,
+   "top5": 92.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Blighia sapida": {
+   "photos_controle": 20,
+   "apprentissage": 67,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 65.0,
+   "top5": 95.0,
+   "avant": [
+    65.0,
+    85.0
+   ]
+  },
+  "Blighia unijugata": {
+   "photos_controle": 17,
+   "apprentissage": 29,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 11.8,
+   "top5": 35.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Blumea lacera": {
+   "photos_controle": 15,
+   "apprentissage": 75,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 73.3,
+   "top5": 86.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bobgunnia madagascariensis": {
+   "photos_controle": 17,
+   "apprentissage": 59,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 41.2,
+   "top5": 47.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Brachystegia spiciformis": {
+   "photos_controle": 23,
+   "apprentissage": 89,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 4.3,
+   "top5": 65.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bridelia ferruginea": {
+   "photos_controle": 6,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 50.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Brucea antidysenterica": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Buddleja corrugata": {
+   "photos_controle": 6,
+   "apprentissage": 14,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 83.3,
+   "top5": 83.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Bulbine asphodeloides": {
+   "photos_controle": 9,
+   "apprentissage": 18,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 11.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cadaba farinosa": {
+   "photos_controle": 10,
+   "apprentissage": 47,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 90.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Callichilia barteri": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Caloncoba echinata": {
+   "photos_controle": 0,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Calotropis procera": {
+   "photos_controle": 20,
+   "apprentissage": 58,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 85.0,
+   "avant": [
+    80.0,
+    90.0
+   ]
+  },
+  "Calpurnia intrusa": {
+   "photos_controle": 4,
+   "apprentissage": 28,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Campyloneurum angustifolium": {
+   "photos_controle": 29,
+   "apprentissage": 83,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 82.8,
+   "top5": 96.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Canarium multiflorum": {
+   "photos_controle": 0,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Canarium ovatum": {
+   "photos_controle": 3,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Canarium schweinfurthii": {
+   "photos_controle": 8,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Canavalia ensiformis": {
+   "photos_controle": 35,
+   "apprentissage": 103,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 57.1,
+   "top5": 77.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Canscora alata": {
+   "photos_controle": 13,
+   "apprentissage": 42,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 69.2,
+   "top5": 92.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Capparis brassii": {
+   "photos_controle": 35,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 42.9,
+   "top5": 54.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Capparis erythrocarpos": {
+   "photos_controle": 0,
+   "apprentissage": 28,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Carex ludwigii": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Cassinopsis ilicifolia": {
+   "photos_controle": 38,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.3,
+   "top5": 81.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Catharanthus roseus": {
+   "photos_controle": 20,
+   "apprentissage": 43,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.0,
+   "top5": 95.0,
+   "avant": [
+    75.0,
+    95.0
+   ]
+  },
+  "Catunaregam obovata": {
+   "photos_controle": 32,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 56.2,
+   "top5": 71.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ceiba pentandra": {
+   "photos_controle": 20,
+   "apprentissage": 44,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 35.0,
+   "top5": 75.0,
+   "avant": [
+    60.0,
+    75.0
+   ]
+  },
+  "Celosia trigyna": {
+   "photos_controle": 23,
+   "apprentissage": 49,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 56.5,
+   "top5": 78.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cenchrus americanus": {
+   "photos_controle": 42,
+   "apprentissage": 216,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 38.1,
+   "top5": 64.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cephalaria attenuata": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Chamaecrista absus": {
+   "photos_controle": 23,
+   "apprentissage": 86,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 91.3,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Chironia krebsii": {
+   "photos_controle": 22,
+   "apprentissage": 55,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 45.5,
+   "top5": 77.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Chironia palustris": {
+   "photos_controle": 34,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 67.6,
+   "top5": 88.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Chromolaena odorata": {
+   "photos_controle": 20,
+   "apprentissage": 65,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 90.0,
+   "top5": 100.0,
+   "avant": [
+    55.0,
+    85.0
+   ]
+  },
+  "Chrozophora plicata": {
+   "photos_controle": 3,
+   "apprentissage": 35,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Chrysopogon zizanioides": {
+   "photos_controle": 56,
+   "apprentissage": 92,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 39.3,
+   "top5": 58.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cineraria aspera": {
+   "photos_controle": 8,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 37.5,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cinnamomum aromaticum": {
+   "photos_controle": 9,
+   "apprentissage": 53,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.6,
+   "top5": 77.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cissampelos mucronata": {
+   "photos_controle": 32,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.0,
+   "top5": 81.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Citrus reticulata": {
+   "photos_controle": 54,
+   "apprentissage": 117,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 35.2,
+   "top5": 64.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Clerodendrum umbellatum": {
+   "photos_controle": 26,
+   "apprentissage": 42,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 76.9,
+   "top5": 80.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cliffortia linearifolia": {
+   "photos_controle": 20,
+   "apprentissage": 80,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 95.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Clutia hirsuta": {
+   "photos_controle": 9,
+   "apprentissage": 14,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 22.2,
+   "top5": 22.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Clutia natalensis": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Cnestis ferruginea": {
+   "photos_controle": 25,
+   "apprentissage": 80,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 92.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Coccinia hirtella": {
+   "photos_controle": 8,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 37.5,
+   "top5": 50.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cochlospermum tinctorium": {
+   "photos_controle": 31,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 87.1,
+   "top5": 93.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cola acuminata": {
+   "photos_controle": 12,
+   "apprentissage": 53,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 33.3,
+   "top5": 41.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cola nitida": {
+   "photos_controle": 29,
+   "apprentissage": 96,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 20.7,
+   "top5": 65.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Colchicum longipes": {
+   "photos_controle": 15,
+   "apprentissage": 54,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 73.3,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Colchicum ritchii": {
+   "photos_controle": 12,
+   "apprentissage": 91,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.0,
+   "top5": 91.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Combretum micranthum": {
+   "photos_controle": 22,
+   "apprentissage": 84,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 45.5,
+   "top5": 63.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Combretum racemosum": {
+   "photos_controle": 26,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 88.5,
+   "top5": 96.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Commiphora gileadensis": {
+   "photos_controle": 17,
+   "apprentissage": 17,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 5.9,
+   "top5": 17.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Commiphora wightii": {
+   "photos_controle": 13,
+   "apprentissage": 65,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 38.5,
+   "top5": 69.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Conium chaerophylloides": {
+   "photos_controle": 6,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 16.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Convolvulus aschersonii": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Corchorus olitorius": {
+   "photos_controle": 12,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 83.3,
+   "avant": [
+    33.3,
+    83.3
+   ]
+  },
+  "Cotula anthemoides": {
+   "photos_controle": 2,
+   "apprentissage": 39,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Crabbea acaulis": {
+   "photos_controle": 13,
+   "apprentissage": 87,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 84.6,
+   "top5": 84.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Crassula peploides": {
+   "photos_controle": 25,
+   "apprentissage": 75,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 84.0,
+   "top5": 88.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Crateva eminens": {
+   "photos_controle": 0,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Crateva religiosa": {
+   "photos_controle": 41,
+   "apprentissage": 136,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 39.0,
+   "top5": 43.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Crossopteryx febrifuga": {
+   "photos_controle": 21,
+   "apprentissage": 80,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 33.3,
+   "top5": 61.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Croton macrostachyus": {
+   "photos_controle": 10,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cryptolepis nigrescens": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Cucumis prophetarum": {
+   "photos_controle": 38,
+   "apprentissage": 59,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 34.2,
+   "top5": 60.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cuminum cyminum": {
+   "photos_controle": 31,
+   "apprentissage": 121,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 25.8,
+   "top5": 64.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Curcuma zedoaria": {
+   "photos_controle": 64,
+   "apprentissage": 80,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.9,
+   "top5": 78.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cussonia arborea": {
+   "photos_controle": 36,
+   "apprentissage": 69,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cymbopogon schoenanthus": {
+   "photos_controle": 8,
+   "apprentissage": 31,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cynoglossum hispidum": {
+   "photos_controle": 36,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 47.2,
+   "top5": 72.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cyperus fastigiatus": {
+   "photos_controle": 23,
+   "apprentissage": 78,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.9,
+   "top5": 82.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cyperus nigricans": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Cyperus nitidus": {
+   "photos_controle": 27,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cyperus usitatus": {
+   "photos_controle": 14,
+   "apprentissage": 86,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.7,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Cyphostemma junceum": {
+   "photos_controle": 24,
+   "apprentissage": 34,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 79.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Daniellia oliveri": {
+   "photos_controle": 33,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 42.4,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Datura metel": {
+   "photos_controle": 20,
+   "apprentissage": 56,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 90.0,
+   "avant": [
+    35.0,
+    50.0
+   ]
+  },
+  "Denekia capensis": {
+   "photos_controle": 18,
+   "apprentissage": 83,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 77.8,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Detarium microcarpum": {
+   "photos_controle": 22,
+   "apprentissage": 93,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.9,
+   "top5": 77.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Detarium senegalense": {
+   "photos_controle": 19,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 15.8,
+   "top5": 26.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dialium guineense": {
+   "photos_controle": 31,
+   "apprentissage": 81,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 35.5,
+   "top5": 38.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dianthus basuticus": {
+   "photos_controle": 21,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 76.2,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dianthus caespitosus": {
+   "photos_controle": 21,
+   "apprentissage": 88,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 90.5,
+   "top5": 95.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dianthus scaber": {
+   "photos_controle": 6,
+   "apprentissage": 74,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 83.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dicoma tomentosa": {
+   "photos_controle": 23,
+   "apprentissage": 77,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 82.6,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dierama igneum": {
+   "photos_controle": 38,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 57.9,
+   "top5": 73.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Digitaria exilis": {
+   "photos_controle": 20,
+   "apprentissage": 27,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dioscorea bulbifera": {
+   "photos_controle": 20,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 50.0,
+   "avant": [
+    35.0,
+    55.0
+   ]
+  },
+  "Dioscorea dumetorum": {
+   "photos_controle": 6,
+   "apprentissage": 54,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 83.3,
+   "top5": 83.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dioscorea pentaphylla": {
+   "photos_controle": 21,
+   "apprentissage": 129,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 47.6,
+   "top5": 71.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Diospyros batocana": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Diospyros loureiroana": {
+   "photos_controle": 6,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dipcadi marlothii": {
+   "photos_controle": 32,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 71.9,
+   "top5": 87.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dracaena cinnabari": {
+   "photos_controle": 57,
+   "apprentissage": 114,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 71.9,
+   "top5": 84.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Drimia indica": {
+   "photos_controle": 11,
+   "apprentissage": 59,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 27.3,
+   "top5": 45.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Drimia macrocentra": {
+   "photos_controle": 37,
+   "apprentissage": 48,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.5,
+   "top5": 51.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Drimia sanguinea": {
+   "photos_controle": 18,
+   "apprentissage": 82,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 83.3,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Drimia sphaerocephala": {
+   "photos_controle": 34,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 73.5,
+   "top5": 79.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Drimia uniflora": {
+   "photos_controle": 34,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.9,
+   "top5": 70.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Dryopteris athamantica": {
+   "photos_controle": 33,
+   "apprentissage": 57,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 87.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Duguetia staudtii": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Elaeis guineensis": {
+   "photos_controle": 20,
+   "apprentissage": 34,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.0,
+   "top5": 75.0,
+   "avant": [
+    50.0,
+    80.0
+   ]
+  },
+  "Eleusine coracana": {
+   "photos_controle": 54,
+   "apprentissage": 155,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 37.0,
+   "top5": 59.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Elytraria acaulis": {
+   "photos_controle": 25,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 92.0,
+   "top5": 96.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Emilia citrina": {
+   "photos_controle": 7,
+   "apprentissage": 26,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 28.6,
+   "top5": 57.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Enicostema axillare": {
+   "photos_controle": 31,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 83.9,
+   "top5": 90.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Enneapogon scoparius": {
+   "photos_controle": 7,
+   "apprentissage": 18,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 28.6,
+   "top5": 42.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Entandrophragma cylindricum": {
+   "photos_controle": 3,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Ephedra ciliata": {
+   "photos_controle": 10,
+   "apprentissage": 49,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 80.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eragrostis plana": {
+   "photos_controle": 11,
+   "apprentissage": 89,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 27.3,
+   "top5": 36.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eragrostis tef": {
+   "photos_controle": 22,
+   "apprentissage": 156,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 54.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Erica algida": {
+   "photos_controle": 19,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 84.2,
+   "top5": 94.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Erica alopecurus": {
+   "photos_controle": 21,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 81.0,
+   "top5": 95.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Erica dominans": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Erica maesta": {
+   "photos_controle": 2,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Eriocephalus punctulatus": {
+   "photos_controle": 17,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 82.4,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eriosema glomeratum": {
+   "photos_controle": 2,
+   "apprentissage": 23,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Eriosema parviflorum": {
+   "photos_controle": 33,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 84.8,
+   "top5": 97.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eriospermum ornithogaloides": {
+   "photos_controle": 9,
+   "apprentissage": 44,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Erythrina senegalensis": {
+   "photos_controle": 33,
+   "apprentissage": 67,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 48.5,
+   "top5": 69.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Erythrophleum couminga": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Erythrophleum suaveolens": {
+   "photos_controle": 16,
+   "apprentissage": 46,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 18.8,
+   "top5": 56.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ethulia conyzoides": {
+   "photos_controle": 29,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.9,
+   "top5": 82.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euclea coriacea": {
+   "photos_controle": 6,
+   "apprentissage": 23,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eucomis bicolor": {
+   "photos_controle": 30,
+   "apprentissage": 70,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 90.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eumorphia sericea": {
+   "photos_controle": 10,
+   "apprentissage": 16,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 30.0,
+   "top5": 90.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euphorbia abyssinica": {
+   "photos_controle": 11,
+   "apprentissage": 39,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 18.2,
+   "top5": 63.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euphorbia bupleurifolia": {
+   "photos_controle": 27,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 51.9,
+   "top5": 63.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euphorbia candelabrum": {
+   "photos_controle": 36,
+   "apprentissage": 59,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euphorbia dracunculoides": {
+   "photos_controle": 5,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 80.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euphorbia drupifera": {
+   "photos_controle": 9,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 11.1,
+   "top5": 33.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euphorbia inaequilatera": {
+   "photos_controle": 24,
+   "apprentissage": 77,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 87.5,
+   "top5": 95.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euploca strigosa": {
+   "photos_controle": 10,
+   "apprentissage": 96,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 70.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Euryops evansii": {
+   "photos_controle": 22,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 81.8,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Eutrema japonicum": {
+   "photos_controle": 43,
+   "apprentissage": 214,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.5,
+   "top5": 72.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Farsetia stylosa": {
+   "photos_controle": 6,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 50.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ficus asperifolia": {
+   "photos_controle": 3,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Funtumia elastica": {
+   "photos_controle": 5,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 40.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Gambeya albida": {
+   "photos_controle": 15,
+   "apprentissage": 30,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 53.3,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Garcinia kola": {
+   "photos_controle": 2,
+   "apprentissage": 28,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Gardenia ternifolia": {
+   "photos_controle": 31,
+   "apprentissage": 75,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 54.8,
+   "top5": 58.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Geophila obvallata": {
+   "photos_controle": 4,
+   "apprentissage": 17,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Geum capense": {
+   "photos_controle": 28,
+   "apprentissage": 72,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 64.3,
+   "top5": 82.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Gladiolus bojeri": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Gladiolus cruentus": {
+   "photos_controle": 0,
+   "apprentissage": 25,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Gloriosa superba": {
+   "photos_controle": 20,
+   "apprentissage": 41,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 90.0,
+   "top5": 95.0,
+   "avant": [
+    90.0,
+    100.0
+   ]
+  },
+  "Gnetum africanum": {
+   "photos_controle": 3,
+   "apprentissage": 23,
+   "africaine_visee": true,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Gnidia gymnostachya": {
+   "photos_controle": 4,
+   "apprentissage": 26,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Gossypium arboreum": {
+   "photos_controle": 16,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 12.5,
+   "top5": 37.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Grewia mollis": {
+   "photos_controle": 6,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 16.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Griffonia simplicifolia": {
+   "photos_controle": 1,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Grona adscendens": {
+   "photos_controle": 20,
+   "apprentissage": 99,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.0,
+   "top5": 65.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Grona ramosissima": {
+   "photos_controle": 3,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Guiera senegalensis": {
+   "photos_controle": 34,
+   "apprentissage": 67,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 70.6,
+   "top5": 79.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Gymnanthemum amygdalinum": {
+   "photos_controle": 12,
+   "apprentissage": 52,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 58.3,
+   "avant": [
+    25.0,
+    66.7
+   ]
+  },
+  "Gymnanthemum coloratum": {
+   "photos_controle": 20,
+   "apprentissage": 88,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Gymnosporia heterophylla": {
+   "photos_controle": 49,
+   "apprentissage": 51,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 32.7,
+   "top5": 55.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Harpagophytum procumbens": {
+   "photos_controle": 27,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 70.4,
+   "top5": 85.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Harungana madagascariensis": {
+   "photos_controle": 3,
+   "apprentissage": 52,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Hebenstretia comosa": {
+   "photos_controle": 30,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 33.3,
+   "top5": 70.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hebenstretia dura": {
+   "photos_controle": 24,
+   "apprentissage": 76,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 62.5,
+   "top5": 83.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Helichrysum callicomum": {
+   "photos_controle": 13,
+   "apprentissage": 87,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 61.5,
+   "top5": 76.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Helichrysum calocephalum": {
+   "photos_controle": 4,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Helichrysum dasycephalum": {
+   "photos_controle": 8,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 25.0,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Helichrysum dregeanum": {
+   "photos_controle": 9,
+   "apprentissage": 30,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 44.4,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Helichrysum sutherlandii": {
+   "photos_controle": 21,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.7,
+   "top5": 95.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Helichrysum trilineatum": {
+   "photos_controle": 25,
+   "apprentissage": 75,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 56.0,
+   "top5": 80.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hemarthria altissima": {
+   "photos_controle": 34,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 76.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hermannia geniculata": {
+   "photos_controle": 30,
+   "apprentissage": 70,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 83.3,
+   "top5": 93.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hilleria latifolia": {
+   "photos_controle": 6,
+   "apprentissage": 22,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 83.3,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hymenocardia acida": {
+   "photos_controle": 35,
+   "apprentissage": 57,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 17.1,
+   "top5": 37.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hyparrhenia dregeana": {
+   "photos_controle": 2,
+   "apprentissage": 19,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Hyphaene thebaica": {
+   "photos_controle": 47,
+   "apprentissage": 135,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 57.4,
+   "top5": 74.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Hypoxis multiceps": {
+   "photos_controle": 38,
+   "apprentissage": 52,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 42.1,
+   "top5": 71.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Indigastrum fastigiatum": {
+   "photos_controle": 25,
+   "apprentissage": 14,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 56.0,
+   "top5": 92.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Indigofera oblongifolia": {
+   "photos_controle": 4,
+   "apprentissage": 40,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Indigofera spinescens": {
+   "photos_controle": 24,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 91.7,
+   "top5": 91.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ipomoea coptica": {
+   "photos_controle": 29,
+   "apprentissage": 75,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 79.3,
+   "top5": 86.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Irvingia gabonensis": {
+   "photos_controle": 5,
+   "apprentissage": 25,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Jamesbrittenia filicaulis": {
+   "photos_controle": 10,
+   "apprentissage": 28,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Jatropha curcas": {
+   "photos_controle": 20,
+   "apprentissage": 44,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 85.0,
+   "avant": [
+    30.0,
+    40.0
+   ]
+  },
+  "Juncus exsertus": {
+   "photos_controle": 10,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 70.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Kalanchoe pinnata": {
+   "photos_controle": 20,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.0,
+   "top5": 95.0,
+   "avant": [
+    75.0,
+    95.0
+   ]
+  },
+  "Kedrostis foetidissima": {
+   "photos_controle": 15,
+   "apprentissage": 88,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 93.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Khaya anthotheca": {
+   "photos_controle": 18,
+   "apprentissage": 83,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 33.3,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Khaya senegalensis": {
+   "photos_controle": 10,
+   "apprentissage": 27,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 10.0,
+   "avant": [
+    10.0,
+    40.0
+   ]
+  },
+  "Kigelia africana": {
+   "photos_controle": 20,
+   "apprentissage": 55,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 45.0,
+   "top5": 75.0,
+   "avant": [
+    55.0,
+    75.0
+   ]
+  },
+  "Lachnagrostis lachnantha": {
+   "photos_controle": 7,
+   "apprentissage": 34,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 14.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Laggera alata": {
+   "photos_controle": 2,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Lannea schweinfurthii": {
+   "photos_controle": 19,
+   "apprentissage": 81,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 15.8,
+   "top5": 36.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lasiospermum bipinnatum": {
+   "photos_controle": 17,
+   "apprentissage": 57,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 70.6,
+   "top5": 82.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lecaniodiscus cupanioides": {
+   "photos_controle": 0,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Lepisanthes senegalensis": {
+   "photos_controle": 8,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 12.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Leptactina benguelensis": {
+   "photos_controle": 23,
+   "apprentissage": 63,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 78.3,
+   "top5": 87.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Leptadenia lanceolata": {
+   "photos_controle": 23,
+   "apprentissage": 77,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 43.5,
+   "top5": 60.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lessertia stricta": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Limosella grandiflora": {
+   "photos_controle": 32,
+   "apprentissage": 45,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 81.2,
+   "top5": 87.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Linzia nigritiana": {
+   "photos_controle": 16,
+   "apprentissage": 17,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 68.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lippia scaberrima": {
+   "photos_controle": 12,
+   "apprentissage": 88,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 91.7,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Liquidambar orientalis": {
+   "photos_controle": 20,
+   "apprentissage": 82,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 65.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lithospermum cinereum": {
+   "photos_controle": 0,
+   "apprentissage": 16,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Lobelia fervens": {
+   "photos_controle": 6,
+   "apprentissage": 44,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 83.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lonchocarpus sericeus": {
+   "photos_controle": 5,
+   "apprentissage": 48,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 60.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lotononis viminea": {
+   "photos_controle": 15,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 33.3,
+   "top5": 53.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Luffa echinata": {
+   "photos_controle": 4,
+   "apprentissage": 36,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Lycium acutifolium": {
+   "photos_controle": 5,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Lycium horridum": {
+   "photos_controle": 16,
+   "apprentissage": 100,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 62.5,
+   "top5": 68.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Macropsychanthus comosus": {
+   "photos_controle": 45,
+   "apprentissage": 43,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 75.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Mallotus oppositifolius": {
+   "photos_controle": 16,
+   "apprentissage": 54,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Manihot esculenta": {
+   "photos_controle": 20,
+   "apprentissage": 46,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 85.0,
+   "avant": [
+    65.0,
+    85.0
+   ]
+  },
+  "Markhamia zanzibarica": {
+   "photos_controle": 36,
+   "apprentissage": 65,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 47.2,
+   "top5": 58.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Massonia jasminiflora": {
+   "photos_controle": 7,
+   "apprentissage": 37,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.7,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Melolobium alpinum": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Melolobium microphyllum": {
+   "photos_controle": 6,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Melothria sphaerocarpa": {
+   "photos_controle": 2,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Mesembryanthemum emarcidum": {
+   "photos_controle": 5,
+   "apprentissage": 29,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 40.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Mesembryanthemum tortuosum": {
+   "photos_controle": 14,
+   "apprentissage": 86,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 35.7,
+   "top5": 85.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Microglossa pyrifolia": {
+   "photos_controle": 28,
+   "apprentissage": 81,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.0,
+   "top5": 85.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Milicia excelsa": {
+   "photos_controle": 61,
+   "apprentissage": 90,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 27.9,
+   "top5": 50.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Mitragyna inermis": {
+   "photos_controle": 23,
+   "apprentissage": 77,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 47.8,
+   "top5": 65.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Monodora myristica": {
+   "photos_controle": 16,
+   "apprentissage": 71,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 68.8,
+   "top5": 87.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Monodora tenuifolia": {
+   "photos_controle": 11,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 9.1,
+   "top5": 36.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Monsonia brevirostrata": {
+   "photos_controle": 0,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Moraea natalensis": {
+   "photos_controle": 15,
+   "apprentissage": 54,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 73.3,
+   "top5": 86.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Morinda lucida": {
+   "photos_controle": 2,
+   "apprentissage": 16,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Moringa oleifera": {
+   "photos_controle": 20,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 75.0,
+   "avant": [
+    50.0,
+    75.0
+   ]
+  },
+  "Moringa peregrina": {
+   "photos_controle": 22,
+   "apprentissage": 103,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 68.2,
+   "top5": 81.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Muraltia alticola": {
+   "photos_controle": 3,
+   "apprentissage": 27,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Myrianthus arboreus": {
+   "photos_controle": 10,
+   "apprentissage": 21,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 50.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Nerine angustifolia": {
+   "photos_controle": 21,
+   "apprentissage": 78,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 90.5,
+   "top5": 95.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Newbouldia laevis": {
+   "photos_controle": 22,
+   "apprentissage": 59,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 63.6,
+   "top5": 72.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Nidorella pinnata": {
+   "photos_controle": 7,
+   "apprentissage": 34,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 42.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Nitraria retusa": {
+   "photos_controle": 27,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 74.1,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Nolletia ciliaris": {
+   "photos_controle": 4,
+   "apprentissage": 26,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Ocimum gratissimum": {
+   "photos_controle": 20,
+   "apprentissage": 67,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 85.0,
+   "avant": [
+    75.0,
+    95.0
+   ]
+  },
+  "Oenothera longiflora": {
+   "photos_controle": 4,
+   "apprentissage": 19,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Oryza glaberrima": {
+   "photos_controle": 28,
+   "apprentissage": 139,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 67.9,
+   "top5": 78.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Othonna natalensis": {
+   "photos_controle": 61,
+   "apprentissage": 39,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 42.6,
+   "top5": 60.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Oxalis semiloba": {
+   "photos_controle": 29,
+   "apprentissage": 77,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 62.1,
+   "top5": 86.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Oxalis tragopoda": {
+   "photos_controle": 32,
+   "apprentissage": 45,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 53.1,
+   "top5": 68.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Oxyanthus speciosus": {
+   "photos_controle": 39,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 64.1,
+   "top5": 79.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ozoroa insignis": {
+   "photos_controle": 37,
+   "apprentissage": 27,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 48.6,
+   "top5": 75.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ozoroa mucronata": {
+   "photos_controle": 22,
+   "apprentissage": 78,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 68.2,
+   "top5": 86.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pachycarpus lineolatus": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Pachycarpus vexillaris": {
+   "photos_controle": 10,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 70.0,
+   "top5": 80.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pachylobus edulis": {
+   "photos_controle": 18,
+   "apprentissage": 82,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.6,
+   "top5": 77.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Palisota hirsuta": {
+   "photos_controle": 32,
+   "apprentissage": 19,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 71.9,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pangium edule": {
+   "photos_controle": 18,
+   "apprentissage": 47,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 27.8,
+   "top5": 33.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Panicum schinzii": {
+   "photos_controle": 6,
+   "apprentissage": 19,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 16.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Panicum turgidum": {
+   "photos_controle": 15,
+   "apprentissage": 85,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 53.3,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Parkia biglobosa": {
+   "photos_controle": 50,
+   "apprentissage": 161,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 54.0,
+   "top5": 80.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Parkia filicoidea": {
+   "photos_controle": 3,
+   "apprentissage": 22,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Passerina montana": {
+   "photos_controle": 32,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.0,
+   "top5": 96.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pelargonium antidysentericum": {
+   "photos_controle": 46,
+   "apprentissage": 54,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 52.2,
+   "top5": 73.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pelargonium bowkeri": {
+   "photos_controle": 10,
+   "apprentissage": 16,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 60.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pentaclethra macrophylla": {
+   "photos_controle": 7,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 14.3,
+   "top5": 42.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Perideridia oregana": {
+   "photos_controle": 12,
+   "apprentissage": 28,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 0.0,
+   "top5": 0.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Periploca aphylla": {
+   "photos_controle": 18,
+   "apprentissage": 82,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 77.8,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pervillaea venenata": {
+   "photos_controle": 20,
+   "apprentissage": 78,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 90.0,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Petersianthus macrocarpus": {
+   "photos_controle": 6,
+   "apprentissage": 17,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 16.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Phyllanthus amarus": {
+   "photos_controle": 20,
+   "apprentissage": 61,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 65.0,
+   "top5": 100.0,
+   "avant": [
+    85.0,
+    95.0
+   ]
+  },
+  "Phyllanthus muellerianus": {
+   "photos_controle": 9,
+   "apprentissage": 24,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 44.4,
+   "top5": 55.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Phyllanthus salviifolius": {
+   "photos_controle": 50,
+   "apprentissage": 50,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 68.0,
+   "top5": 86.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Piliostigma reticulatum": {
+   "photos_controle": 32,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 46.9,
+   "top5": 71.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pimpinella anisum": {
+   "photos_controle": 49,
+   "apprentissage": 145,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 30.6,
+   "top5": 55.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Piper cubeba": {
+   "photos_controle": 9,
+   "apprentissage": 20,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 11.1,
+   "top5": 11.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Piper guineense": {
+   "photos_controle": 13,
+   "apprentissage": 44,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 7.7,
+   "top5": 30.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Piper longum": {
+   "photos_controle": 38,
+   "apprentissage": 76,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 47.4,
+   "top5": 57.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Piptadeniastrum africanum": {
+   "photos_controle": 0,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Platostoma africanum": {
+   "photos_controle": 4,
+   "apprentissage": 33,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Plicosepalus acaciae": {
+   "photos_controle": 15,
+   "apprentissage": 85,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 73.3,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Polygala amatymbica": {
+   "photos_controle": 26,
+   "apprentissage": 74,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.8,
+   "top5": 96.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Polygala hispida": {
+   "photos_controle": 6,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 33.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Polygala rehmannii": {
+   "photos_controle": 18,
+   "apprentissage": 36,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 61.1,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Printzia pyrifolia": {
+   "photos_controle": 15,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 20.0,
+   "top5": 46.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Priva cordifolia": {
+   "photos_controle": 4,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Prunus africana": {
+   "photos_controle": 50,
+   "apprentissage": 89,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 12.0,
+   "top5": 46.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Psammotropha mucronata": {
+   "photos_controle": 18,
+   "apprentissage": 82,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 61.1,
+   "top5": 77.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pseuderanthemum tunicatum": {
+   "photos_controle": 8,
+   "apprentissage": 26,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 87.5,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pseudospondias microcarpa": {
+   "photos_controle": 8,
+   "apprentissage": 20,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 12.5,
+   "top5": 12.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Psoralea polysticta": {
+   "photos_controle": 27,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 81.5,
+   "top5": 88.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Psorospermum febrifugum": {
+   "photos_controle": 31,
+   "apprentissage": 72,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 77.4,
+   "top5": 87.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Psydrax subcordatus": {
+   "photos_controle": 0,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Pterocarpus erinaceus": {
+   "photos_controle": 29,
+   "apprentissage": 79,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 24.1,
+   "top5": 51.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pterocarpus lucens": {
+   "photos_controle": 15,
+   "apprentissage": 55,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 6.7,
+   "top5": 26.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pteronia onobromoides": {
+   "photos_controle": 25,
+   "apprentissage": 75,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 88.0,
+   "top5": 92.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pulicaria undulata": {
+   "photos_controle": 13,
+   "apprentissage": 87,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 61.5,
+   "top5": 76.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Pycnanthus angolensis": {
+   "photos_controle": 8,
+   "apprentissage": 20,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 12.5,
+   "top5": 25.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Rauvolfia mombasiana": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Rauvolfia vomitoria": {
+   "photos_controle": 21,
+   "apprentissage": 63,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 76.2,
+   "top5": 95.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Rhynchosia adenodes": {
+   "photos_controle": 2,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Ricinodendron heudelotii": {
+   "photos_controle": 2,
+   "apprentissage": 17,
+   "africaine_visee": true,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Ricinus communis": {
+   "photos_controle": 20,
+   "apprentissage": 39,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.0,
+   "top5": 95.0,
+   "avant": [
+    75.0,
+    85.0
+   ]
+  },
+  "Rogeria adenophylla": {
+   "photos_controle": 20,
+   "apprentissage": 80,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.0,
+   "top5": 80.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Rothmannia longiflora": {
+   "photos_controle": 15,
+   "apprentissage": 11,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 46.7,
+   "top5": 53.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Rumex lanceolatus": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Rumex nepalensis": {
+   "photos_controle": 50,
+   "apprentissage": 74,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 62.0,
+   "top5": 86.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Rumex woodii": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Rungia repens": {
+   "photos_controle": 6,
+   "apprentissage": 25,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 83.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ruspolia hypocrateriformis": {
+   "photos_controle": 30,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 56.7,
+   "top5": 73.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Saba senegalensis": {
+   "photos_controle": 52,
+   "apprentissage": 86,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 26.9,
+   "top5": 48.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Sabdariffa gossypiifolia": {
+   "photos_controle": 20,
+   "apprentissage": 38,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.0,
+   "top5": 90.0,
+   "avant": [
+    85.0,
+    95.0
+   ]
+  },
+  "Salvia dianthera": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Salvia repens": {
+   "photos_controle": 26,
+   "apprentissage": 74,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 76.9,
+   "top5": 92.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Salvia stenophylla": {
+   "photos_controle": 17,
+   "apprentissage": 83,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 41.2,
+   "top5": 76.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Schizozygia coffeoides": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Searsia divaricata": {
+   "photos_controle": 30,
+   "apprentissage": 70,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 96.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Sebaea exigua": {
+   "photos_controle": 6,
+   "apprentissage": 18,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 66.7,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Secamone afzelii": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Semecarpus anacardium": {
+   "photos_controle": 45,
+   "apprentissage": 92,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 35.6,
+   "top5": 51.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Senecio asperulus": {
+   "photos_controle": 27,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 59.3,
+   "top5": 81.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Senecio brachypodus": {
+   "photos_controle": 42,
+   "apprentissage": 33,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 31.0,
+   "top5": 52.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Senecio bupleuroides": {
+   "photos_controle": 41,
+   "apprentissage": 59,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 56.1,
+   "top5": 82.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Senecio rhyncholaenus": {
+   "photos_controle": 37,
+   "apprentissage": 63,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 48.6,
+   "top5": 78.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Senegalia catechu": {
+   "photos_controle": 17,
+   "apprentissage": 86,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 41.2,
+   "top5": 58.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Senna alata": {
+   "photos_controle": 20,
+   "apprentissage": 63,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 85.0,
+   "top5": 95.0,
+   "avant": [
+    40.0,
+    80.0
+   ]
+  },
+  "Senna occidentalis": {
+   "photos_controle": 20,
+   "apprentissage": 61,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 65.0,
+   "top5": 75.0,
+   "avant": [
+    55.0,
+    80.0
+   ]
+  },
+  "Sesamum angolense": {
+   "photos_controle": 20,
+   "apprentissage": 50,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 95.0,
+   "top5": 95.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Sesamum radiatum": {
+   "photos_controle": 40,
+   "apprentissage": 83,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 72.5,
+   "top5": 87.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Sesamum sesamoides": {
+   "photos_controle": 35,
+   "apprentissage": 66,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 60.0,
+   "top5": 88.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Sherbournia calycina": {
+   "photos_controle": 0,
+   "apprentissage": 12,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Sisyranthus imberbis": {
+   "photos_controle": 29,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 75.9,
+   "top5": 89.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Smilax aristolochiifolia": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Smithia sensitiva": {
+   "photos_controle": 10,
+   "apprentissage": 53,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.0,
+   "top5": 50.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Solanecio angulatus": {
+   "photos_controle": 22,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 13.6,
+   "top5": 27.3,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Solanum aethiopicum": {
+   "photos_controle": 52,
+   "apprentissage": 170,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 67.3,
+   "top5": 86.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Solanum anguivi": {
+   "photos_controle": 39,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 71.8,
+   "top5": 79.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Solanum capense": {
+   "photos_controle": 6,
+   "apprentissage": 94,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 50.0,
+   "top5": 66.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Solanum macrocarpon": {
+   "photos_controle": 28,
+   "apprentissage": 92,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 71.4,
+   "top5": 92.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Spathodea campanulata": {
+   "photos_controle": 20,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 85.0,
+   "avant": [
+    15.0,
+    60.0
+   ]
+  },
+  "Sphaeranthus senegalensis": {
+   "photos_controle": 0,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Sporobolus fimbriatus": {
+   "photos_controle": 6,
+   "apprentissage": 19,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 16.7,
+   "top5": 16.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Stachytarpheta indica": {
+   "photos_controle": 40,
+   "apprentissage": 131,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 52.5,
+   "top5": 75.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Stapelia grandiflora": {
+   "photos_controle": 16,
+   "apprentissage": 84,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 87.5,
+   "top5": 100.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Sterculia tragacantha": {
+   "photos_controle": 14,
+   "apprentissage": 21,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 7.1,
+   "top5": 7.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Stereospermum kunthianum": {
+   "photos_controle": 27,
+   "apprentissage": 74,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 51.9,
+   "top5": 74.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Striga hermonthica": {
+   "photos_controle": 2,
+   "apprentissage": 35,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Strophanthus gratus": {
+   "photos_controle": 34,
+   "apprentissage": 140,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 88.2,
+   "top5": 88.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Strophanthus kombe": {
+   "photos_controle": 32,
+   "apprentissage": 71,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 65.6,
+   "top5": 78.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Strychnos innocua": {
+   "photos_controle": 0,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Syzygium aromaticum": {
+   "photos_controle": 58,
+   "apprentissage": 197,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 19.0,
+   "top5": 46.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Tabernanthe iboga": {
+   "photos_controle": 8,
+   "apprentissage": 29,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 12.5,
+   "top5": 12.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Tamarindus indica": {
+   "photos_controle": 20,
+   "apprentissage": 43,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 55.0,
+   "top5": 80.0,
+   "avant": [
+    20.0,
+    25.0
+   ]
+  },
+  "Terminalia avicennioides": {
+   "photos_controle": 21,
+   "apprentissage": 13,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 14.3,
+   "top5": 23.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Terminalia brownii": {
+   "photos_controle": 18,
+   "apprentissage": 24,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 5.6,
+   "top5": 22.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Terminalia chebula": {
+   "photos_controle": 32,
+   "apprentissage": 69,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 21.9,
+   "top5": 56.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Terminalia ivorensis": {
+   "photos_controle": 17,
+   "apprentissage": 55,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 41.2,
+   "top5": 47.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Terminalia macroptera": {
+   "photos_controle": 35,
+   "apprentissage": 35,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 11.4,
+   "top5": 37.1,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Tetracera alnifolia": {
+   "photos_controle": 0,
+   "apprentissage": 9,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Tetrorchidium didymostemon": {
+   "photos_controle": 0,
+   "apprentissage": 10,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Teucrium decaisnei": {
+   "photos_controle": 0,
+   "apprentissage": 8,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Thelepogon elegans": {
+   "photos_controle": 1,
+   "apprentissage": 15,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Thesium costatum": {
+   "photos_controle": 17,
+   "apprentissage": 58,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 70.6,
+   "top5": 82.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Thonningia sanguinea": {
+   "photos_controle": 40,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 92.5,
+   "top5": 97.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Treculia africana": {
+   "photos_controle": 17,
+   "apprentissage": 68,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 17.6,
+   "top5": 41.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Trichilia capitata": {
+   "photos_controle": 0,
+   "apprentissage": 14,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Trifolium africanum": {
+   "photos_controle": 30,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 80.0,
+   "top5": 86.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Trilepisium madagascariense": {
+   "photos_controle": 22,
+   "apprentissage": 35,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 27.3,
+   "top5": 31.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Triticum monococcum": {
+   "photos_controle": 34,
+   "apprentissage": 105,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 44.1,
+   "top5": 61.8,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Tulbaghia leucantha": {
+   "photos_controle": 38,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 63.2,
+   "top5": 84.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Uraria picta": {
+   "photos_controle": 31,
+   "apprentissage": 72,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 54.8,
+   "top5": 74.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Uvaria chamae": {
+   "photos_controle": 16,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 37.5,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vachellia nilotica": {
+   "photos_controle": 20,
+   "apprentissage": 57,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 25.0,
+   "top5": 55.0,
+   "avant": [
+    45.0,
+    75.0
+   ]
+  },
+  "Valeriana capensis": {
+   "photos_controle": 22,
+   "apprentissage": 42,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 45.5,
+   "top5": 68.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Valeriana jatamansi": {
+   "photos_controle": 14,
+   "apprentissage": 30,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 28.6,
+   "top5": 42.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vangueria fulgida": {
+   "photos_controle": 23,
+   "apprentissage": 51,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 87.0,
+   "top5": 95.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vigna aconitifolia": {
+   "photos_controle": 8,
+   "apprentissage": 21,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 12.5,
+   "top5": 25.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vigna mungo": {
+   "photos_controle": 42,
+   "apprentissage": 132,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 45.2,
+   "top5": 69.0,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vigna subterranea": {
+   "photos_controle": 11,
+   "apprentissage": 40,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 18.2,
+   "top5": 45.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vitellaria paradoxa": {
+   "photos_controle": 37,
+   "apprentissage": 222,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 59.5,
+   "top5": 64.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Vitex doniana": {
+   "photos_controle": 22,
+   "apprentissage": 90,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 40.9,
+   "top5": 63.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Wahlenbergia denticulata": {
+   "photos_controle": 3,
+   "apprentissage": 32,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "mesure": "non mesurée"
+  },
+  "Watsonia lepida": {
+   "photos_controle": 36,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 86.1,
+   "top5": 94.4,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Xylopia aethiopica": {
+   "photos_controle": 14,
+   "apprentissage": 40,
+   "africaine_visee": true,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 42.9,
+   "top5": 85.7,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Xysmalobium parviflorum": {
+   "photos_controle": 27,
+   "apprentissage": 73,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 81.5,
+   "top5": 92.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Zanthoxylum gilletii": {
+   "photos_controle": 8,
+   "apprentissage": 18,
+   "africaine_visee": false,
+   "peu_sure": true,
+   "au_modele": true,
+   "top1": 12.5,
+   "top5": 62.5,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Zanthoxylum zanthoxyloides": {
+   "photos_controle": 19,
+   "apprentissage": 56,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 36.8,
+   "top5": 52.6,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Zapoteca portoricensis": {
+   "photos_controle": 29,
+   "apprentissage": 85,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 72.4,
+   "top5": 86.2,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ziziphus abyssinica": {
+   "photos_controle": 29,
+   "apprentissage": 64,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 48.3,
+   "top5": 75.9,
+   "avant": [
+    0.0,
+    0.0
+   ]
+  },
+  "Ziziphus mauritiana": {
+   "photos_controle": 20,
+   "apprentissage": 62,
+   "africaine_visee": false,
+   "peu_sure": false,
+   "au_modele": true,
+   "top1": 35.0,
+   "top5": 75.0,
+   "avant": [
+    50.0,
+    70.0
+   ]
+  }
+ },
+ "produits": {
+  "abricot": {
+   "photos_controle": 1,
+   "apprentissage": 80,
+   "mesure": "non mesuré"
+  },
+  "ail": {
+   "photos_controle": 2,
+   "apprentissage": 70,
+   "mesure": "non mesuré"
+  },
+  "amande": {
+   "photos_controle": 2,
+   "apprentissage": 132,
+   "mesure": "non mesuré"
+  },
+  "ananas": {
+   "photos_controle": 5,
+   "apprentissage": 222,
+   "top1": 20.0,
+   "top5": 60.0
+  },
+  "anacarde": {
+   "photos_controle": 3,
+   "apprentissage": 123,
+   "mesure": "non mesuré"
+  },
+  "arachide": {
+   "photos_controle": 2,
+   "apprentissage": 195,
+   "mesure": "non mesuré"
+  },
+  "artichaut": {
+   "photos_controle": 5,
+   "apprentissage": 164,
+   "top1": 40.0,
+   "top5": 80.0
+  },
+  "asperge": {
+   "photos_controle": 8,
+   "apprentissage": 230,
+   "top1": 75.0,
+   "top5": 100.0
+  },
+  "aubergine": {
+   "photos_controle": 11,
+   "apprentissage": 149,
+   "top1": 100.0,
+   "top5": 100.0
+  },
+  "aubergine-africaine": {
+   "photos_controle": 6,
+   "apprentissage": 106,
+   "top1": 33.3,
+   "top5": 50.0
+  },
+  "avocat": {
+   "photos_controle": 1,
+   "apprentissage": 229,
+   "mesure": "non mesuré"
+  },
+  "banane": {
+   "photos_controle": 20,
+   "apprentissage": 243,
+   "top1": 50.0,
+   "top5": 95.0
+  },
+  "banane-plantain": {
+   "photos_controle": 0,
+   "apprentissage": 55,
+   "mesure": "non mesuré"
+  },
+  "betterave": {
+   "photos_controle": 47,
+   "apprentissage": 156,
+   "top1": 66.0,
+   "top5": 83.0
+  },
+  "brocoli": {
+   "photos_controle": 7,
+   "apprentissage": 355,
+   "top1": 71.4,
+   "top5": 71.4
+  },
+  "cacao": {
+   "photos_controle": 0,
+   "apprentissage": 147,
+   "mesure": "non mesuré"
+  },
+  "carotte": {
+   "photos_controle": 9,
+   "apprentissage": 371,
+   "top1": 55.6,
+   "top5": 88.9
+  },
+  "cerise": {
+   "photos_controle": 12,
+   "apprentissage": 239,
+   "top1": 66.7,
+   "top5": 83.3
+  },
+  "champignon": {
+   "photos_controle": 35,
+   "apprentissage": 342,
+   "top1": 91.4,
+   "top5": 94.3
+  },
+  "chataigne": {
+   "photos_controle": 5,
+   "apprentissage": 135,
+   "top1": 100.0,
+   "top5": 100.0
+  },
+  "chou": {
+   "photos_controle": 10,
+   "apprentissage": 203,
+   "top1": 30.0,
+   "top5": 70.0
+  },
+  "chou-bruxelles": {
+   "photos_controle": 8,
+   "apprentissage": 76,
+   "top1": 25.0,
+   "top5": 62.5
+  },
+  "chou-fleur": {
+   "photos_controle": 5,
+   "apprentissage": 185,
+   "top1": 60.0,
+   "top5": 80.0
+  },
+  "citron": {
+   "photos_controle": 2,
+   "apprentissage": 263,
+   "mesure": "non mesuré"
+  },
+  "citron-vert": {
+   "photos_controle": 7,
+   "apprentissage": 212,
+   "top1": 71.4,
+   "top5": 71.4
+  },
+  "citrouille": {
+   "photos_controle": 30,
+   "apprentissage": 455,
+   "top1": 56.7,
+   "top5": 80.0
+  },
+  "clementine": {
+   "photos_controle": 5,
+   "apprentissage": 124,
+   "top1": 40.0,
+   "top5": 100.0
+  },
+  "noix-de-coco": {
+   "photos_controle": 4,
+   "apprentissage": 374,
+   "mesure": "non mesuré"
+  },
+  "concombre": {
+   "photos_controle": 5,
+   "apprentissage": 307,
+   "top1": 20.0,
+   "top5": 20.0
+  },
+  "corossol": {
+   "photos_controle": 0,
+   "apprentissage": 97,
+   "mesure": "non mesuré"
+  },
+  "courgette": {
+   "photos_controle": 10,
+   "apprentissage": 131,
+   "top1": 20.0,
+   "top5": 70.0
+  },
+  "datte": {
+   "photos_controle": 0,
+   "apprentissage": 121,
+   "mesure": "non mesuré"
+  },
+  "durian": {
+   "photos_controle": 2,
+   "apprentissage": 35,
+   "mesure": "non mesuré"
+  },
+  "epinard": {
+   "photos_controle": 15,
+   "apprentissage": 122,
+   "top1": 46.7,
+   "top5": 93.3
+  },
+  "figue": {
+   "photos_controle": 5,
+   "apprentissage": 155,
+   "top1": 60.0,
+   "top5": 80.0
+  },
+  "fraise": {
+   "photos_controle": 15,
+   "apprentissage": 398,
+   "top1": 66.7,
+   "top5": 80.0
+  },
+  "framboise": {
+   "photos_controle": 1,
+   "apprentissage": 163,
+   "mesure": "non mesuré"
+  },
+  "fruit-a-pain": {
+   "photos_controle": 1,
+   "apprentissage": 54,
+   "mesure": "non mesuré"
+  },
+  "fruit-de-la-passion": {
+   "photos_controle": 3,
+   "apprentissage": 25,
+   "mesure": "non mesuré"
+  },
+  "pitaya": {
+   "photos_controle": 4,
+   "apprentissage": 172,
+   "mesure": "non mesuré"
+  },
+  "gingembre": {
+   "photos_controle": 3,
+   "apprentissage": 124,
+   "mesure": "non mesuré"
+  },
+  "gombo": {
+   "photos_controle": 1,
+   "apprentissage": 198,
+   "mesure": "non mesuré"
+  },
+  "goyave": {
+   "photos_controle": 2,
+   "apprentissage": 130,
+   "mesure": "non mesuré"
+  },
+  "grenade": {
+   "photos_controle": 2,
+   "apprentissage": 311,
+   "mesure": "non mesuré"
+  },
+  "haricot-vert": {
+   "photos_controle": 8,
+   "apprentissage": 128,
+   "top1": 37.5,
+   "top5": 75.0
+  },
+  "haricot-sec": {
+   "photos_controle": 54,
+   "apprentissage": 196,
+   "top1": 35.2,
+   "top5": 59.3
+  },
+  "igname": {
+   "photos_controle": 0,
+   "apprentissage": 145,
+   "mesure": "non mesuré"
+  },
+  "jacque": {
+   "photos_controle": 0,
+   "apprentissage": 116,
+   "mesure": "non mesuré"
+  },
+  "carambole": {
+   "photos_controle": 1,
+   "apprentissage": 100,
+   "mesure": "non mesuré"
+  },
+  "kaki": {
+   "photos_controle": 36,
+   "apprentissage": 120,
+   "top1": 52.8,
+   "top5": 88.9
+  },
+  "kiwi": {
+   "photos_controle": 11,
+   "apprentissage": 139,
+   "top1": 9.1,
+   "top5": 36.4
+  },
+  "laitue": {
+   "photos_controle": 7,
+   "apprentissage": 257,
+   "top1": 71.4,
+   "top5": 100.0
+  },
+  "litchi": {
+   "photos_controle": 4,
+   "apprentissage": 126,
+   "mesure": "non mesuré"
+  },
+  "mais": {
+   "photos_controle": 25,
+   "apprentissage": 260,
+   "top1": 68.0,
+   "top5": 84.0
+  },
+  "mangue": {
+   "photos_controle": 6,
+   "apprentissage": 326,
+   "top1": 33.3,
+   "top5": 66.7
+  },
+  "mangoustan": {
+   "photos_controle": 1,
+   "apprentissage": 71,
+   "mesure": "non mesuré"
+  },
+  "melon": {
+   "photos_controle": 3,
+   "apprentissage": 113,
+   "mesure": "non mesuré"
+  },
+  "mure": {
+   "photos_controle": 2,
+   "apprentissage": 230,
+   "mesure": "non mesuré"
+  },
+  "myrtille": {
+   "photos_controle": 0,
+   "apprentissage": 177,
+   "mesure": "non mesuré"
+  },
+  "noisette": {
+   "photos_controle": 2,
+   "apprentissage": 106,
+   "mesure": "non mesuré"
+  },
+  "noix": {
+   "photos_controle": 3,
+   "apprentissage": 152,
+   "mesure": "non mesuré"
+  },
+  "oignon": {
+   "photos_controle": 15,
+   "apprentissage": 286,
+   "top1": 33.3,
+   "top5": 66.7
+  },
+  "olive": {
+   "photos_controle": 8,
+   "apprentissage": 201,
+   "top1": 25.0,
+   "top5": 50.0
+  },
+  "orange": {
+   "photos_controle": 6,
+   "apprentissage": 387,
+   "top1": 50.0,
+   "top5": 100.0
+  },
+  "pamplemousse": {
+   "photos_controle": 1,
+   "apprentissage": 142,
+   "mesure": "non mesuré"
+  },
+  "papaye": {
+   "photos_controle": 8,
+   "apprentissage": 237,
+   "top1": 75.0,
+   "top5": 87.5
+  },
+  "pasteque": {
+   "photos_controle": 3,
+   "apprentissage": 180,
+   "mesure": "non mesuré"
+  },
+  "patate-douce": {
+   "photos_controle": 1,
+   "apprentissage": 208,
+   "mesure": "non mesuré"
+  },
+  "peche": {
+   "photos_controle": 1,
+   "apprentissage": 200,
+   "mesure": "non mesuré"
+  },
+  "piment": {
+   "photos_controle": 26,
+   "apprentissage": 253,
+   "top1": 61.5,
+   "top5": 73.1
+  },
+  "pistache": {
+   "photos_controle": 24,
+   "apprentissage": 112,
+   "top1": 45.8,
+   "top5": 62.5
+  },
+  "poire": {
+   "photos_controle": 10,
+   "apprentissage": 349,
+   "top1": 70.0,
+   "top5": 80.0
+  },
+  "poireau": {
+   "photos_controle": 21,
+   "apprentissage": 92,
+   "top1": 28.6,
+   "top5": 52.4
+  },
+  "pois": {
+   "photos_controle": 10,
+   "apprentissage": 207,
+   "top1": 50.0,
+   "top5": 90.0
+  },
+  "poivron": {
+   "photos_controle": 7,
+   "apprentissage": 238,
+   "top1": 85.7,
+   "top5": 85.7
+  },
+  "pomme": {
+   "photos_controle": 17,
+   "apprentissage": 379,
+   "top1": 52.9,
+   "top5": 88.2
+  },
+  "pomme-de-terre": {
+   "photos_controle": 12,
+   "apprentissage": 326,
+   "top1": 41.7,
+   "top5": 75.0
+  },
+  "prune": {
+   "photos_controle": 4,
+   "apprentissage": 147,
+   "mesure": "non mesuré"
+  },
+  "radis": {
+   "photos_controle": 3,
+   "apprentissage": 239,
+   "mesure": "non mesuré"
+  },
+  "raisin": {
+   "photos_controle": 16,
+   "apprentissage": 370,
+   "top1": 62.5,
+   "top5": 87.5
+  },
+  "rambutan": {
+   "photos_controle": 34,
+   "apprentissage": 137,
+   "top1": 91.2,
+   "top5": 94.1
+  },
+  "tamarin": {
+   "photos_controle": 0,
+   "apprentissage": 92,
+   "mesure": "non mesuré"
+  },
+  "tomate": {
+   "photos_controle": 23,
+   "apprentissage": 388,
+   "top1": 65.2,
+   "top5": 78.3
+  }
+ },
+ "pas_une_plante": {
+  "n": 600,
+  "rejete": 65.5,
+  "affirme": 5.0
+ },
+ "licences": {
+  "cc-by": 61917,
+  "cc0": 17977,
+  "cc-by-sa": 16723,
+  "cc-by-nc-sa": 635,
+  "cc-by-nc": 11625
+ }
+}
