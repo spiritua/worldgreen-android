@@ -73,7 +73,7 @@ def vitesse():
         sh(f'am force-stop {P}'); time.sleep(3)
         if i % 2: sh('sync; echo 3 > /proc/sys/vm/drop_caches')
         adb('logcat', '-c'); lance(); time.sleep(14); t = temps(); r.append(t); log('OUVERTURE', i + 1, 'cache vidé' if i % 2 else 'cache chaud', t); i or shot('ouverture')
-    for k in ('liste', 'catalogue', 'ouverture'):
+    for k in ('liste', 'fiches', 'catalogue', 'ouverture'):
         for n, q in (('chaud', r[::2]), ('froid', r[1::2])):
             v = sorted(int(x[k]) for x in q if k in x); log('MÉDIANE', k, n, v[len(v)//2] if v else None, v)
     sh(f'am force-stop {P}'); time.sleep(2); sh(f'am start -W -S --start-profiler /data/local/tmp/p.trace --sampling 1000 -n {P}/.MainActivity', t=60); time.sleep(9); sh(f'am profile stop {P}'); time.sleep(6)
