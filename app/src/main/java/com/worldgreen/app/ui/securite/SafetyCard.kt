@@ -121,7 +121,7 @@ fun SafetyCard(rule: PartRule?, modifier: Modifier = Modifier, general: Boolean 
         rule.sources.forEach { s ->
             val u = safeUrl(s.url)
             Text(
-                stringResource(R.string.sfty_source, s.titre), color = fg, style = MaterialTheme.typography.bodySmall, textDecoration = if (u != null) TextDecoration.Underline else null,
+                stringResource(R.string.sfty_source, s.title(fr)), color = fg, style = MaterialTheme.typography.bodySmall, textDecoration = if (u != null) TextDecoration.Underline else null,
                 modifier = if (u != null) Modifier.clickable { runCatching { uri.openUri(u) } }.padding(vertical = 4.dp) else Modifier,
             )
         }

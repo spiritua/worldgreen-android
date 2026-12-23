@@ -12,6 +12,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Abelmoschus esculentus",
+    "titre_en": "NC State Extension: Abelmoschus esculentus",
     "url": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/"
    }
   ]
@@ -32,10 +33,12 @@
   "sources": [
    {
     "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
+    "titre_en": "ASPCA Animal Poison Control: People Foods to Avoid Feeding Your Pets",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
    },
    {
     "titre": "NC State Extension : Allium cepa",
+    "titre_en": "NC State Extension: Allium cepa",
     "url": "https://plants.ces.ncsu.edu/plants/allium-cepa/"
    }
   ]
@@ -57,6 +60,7 @@
   "sources": [
    {
     "titre": "DermNet : Cashew nut",
+    "titre_en": "DermNet: Cashew nut",
     "url": "https://dermnetnz.org/topics/cashew-nut"
    }
   ]
@@ -74,6 +78,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Ananas comosus",
+    "titre_en": "NC State Extension: Ananas comosus",
     "url": "https://plants.ces.ncsu.edu/plants/ananas-comosus/"
    }
   ]
@@ -97,10 +102,12 @@
   "sources": [
    {
     "titre": "FDA (États-Unis) : Import Alert, soursop",
+    "titre_en": "FDA (United States): Import Alert, soursop",
     "url": "https://www.accessdata.fda.gov/CMS_IA/importalert_1190.html"
    },
    {
     "titre": "University of Florida IFAS : Sweetsop, Soursop, and Atemoya",
+    "titre_en": "University of Florida IFAS: Sweetsop, Soursop, and Atemoya",
     "url": "https://gardeningsolutions.ifas.ufl.edu/home/plants/edible-plants/fruits/atemoya"
    }
   ]
@@ -121,7 +128,22 @@
   "sources": [
    {
     "titre": "University of Florida IFAS : Sweetsop, Soursop, and Atemoya",
+    "titre_en": "University of Florida IFAS: Sweetsop, Soursop, and Atemoya",
     "url": "https://gardeningsolutions.ifas.ufl.edu/home/plants/edible-plants/fruits/atemoya"
+   }
+  ]
+ },
+ "Apium graveolens": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie : le céleri fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: celery is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
    }
   ]
  },
@@ -138,10 +160,12 @@
   "sources": [
    {
     "titre": "NC State Extension : Arachis hypogaea",
+    "titre_en": "NC State Extension: Arachis hypogaea",
     "url": "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/"
    },
    {
     "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
     "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
@@ -155,10 +179,39 @@
    "fr": "Grain cuit : aliment courant.",
    "en": "Cooked grain: common food."
   },
+  "allergie": {
+   "fr": "Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Contains gluten, one of the 14 allergens that must be declared in the European Union."
+  },
   "sources": [
    {
     "titre": "NC State Extension : Avena sativa",
+    "titre_en": "NC State Extension: Avena sativa",
     "url": "https://plants.ces.ncsu.edu/plants/avena-sativa/"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Bertholletia excelsa": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix du Brésil fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): Brazil nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -175,10 +228,12 @@
   "sources": [
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "FDA (États-Unis) : Natural Toxins in Food",
+    "titre_en": "FDA (United States): Natural Toxins in Food",
     "url": "https://www.fda.gov/food/chemical-contaminants-metals-pesticides-food/natural-toxins-food"
    }
   ]
@@ -195,6 +250,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Brassica oleracea",
+    "titre_en": "NC State Extension: Brassica oleracea",
     "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea/"
    }
   ]
@@ -211,6 +267,7 @@
   "sources": [
    {
     "titre": "Purdue University, Famine Foods : Canavalia ensiformis",
+    "titre_en": "Purdue University, Famine Foods: Canavalia ensiformis",
     "url": "https://www.purdue.edu/hla/sites/famine-foods/?p=4035"
    }
   ]
@@ -228,6 +285,7 @@
   "sources": [
    {
     "titre": "Poison Control (NCPC, États-Unis) : Capsaicin, when the chili is too hot",
+    "titre_en": "Poison Control (NCPC, United States): Capsaicin, when the chili is too hot",
     "url": "https://www.poison.org/articles/capsaicin-when-the-chili-is-too-hot"
    }
   ]
@@ -249,16 +307,51 @@
   "sources": [
    {
     "titre": "MedlinePlus (NIH) : Papaya",
+    "titre_en": "MedlinePlus (NIH): Papaya",
     "url": "https://medlineplus.gov/druginfo/natural/488.html"
    },
    {
     "titre": "University of Manchester : Latex and food allergens",
+    "titre_en": "University of Manchester: Latex and food allergens",
     "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
    }
   ]
  },
  "Carthamus tinctorius": {
   "niveau": "general"
+ },
+ "Carya illinoinensis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de pécan fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pecan is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Castanea sativa": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie au latex : réaction croisée possible.",
+   "en": "Latex allergy: cross-reaction possible."
+  },
+  "sources": [
+   {
+    "titre": "University of Manchester : Latex and food allergens",
+    "titre_en": "University of Manchester: Latex and food allergens",
+    "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
+   }
+  ]
  },
  "Cenchrus americanus": {
   "niveau": "general"
@@ -278,6 +371,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Citrullus lanatus",
+    "titre_en": "NC State Extension: Citrullus lanatus",
     "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/"
    }
   ]
@@ -307,11 +401,32 @@
   "sources": [
    {
     "titre": "NC State Extension : Colocasia esculenta",
+    "titre_en": "NC State Extension: Colocasia esculenta",
     "url": "https://plants.ces.ncsu.edu/plants/all/colocasia-esculenta/"
    },
    {
     "titre": "Queensland Poisons Information Centre : Taro (Colocasia)",
+    "titre_en": "Queensland Poisons Information Centre: Taro (Colocasia)",
     "url": "https://www.poisonsinfo.health.qld.gov.au/plants-and-mushrooms/taro-colocasia"
+   }
+  ]
+ },
+ "Corylus avellana": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -334,6 +449,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Daucus carota",
+    "titre_en": "NC State Extension: Daucus carota",
     "url": "https://plants.ces.ncsu.edu/plants/daucus-carota/"
    }
   ]
@@ -350,10 +466,12 @@
   "sources": [
    {
     "titre": "Hospital Authority Toxicology Reference Laboratory (Hong Kong) : Dioscorea bulbifera",
+    "titre_en": "Hospital Authority Toxicology Reference Laboratory (Hong Kong): Dioscorea bulbifera",
     "url": "https://www3.ha.org.hk/toxicplant/en/dioscorea_bulbifera.html"
    },
    {
     "titre": "Bioactivity, toxicity and detoxification assessment of Dioscorea bulbifera L., revue (AGRIS, FAO)",
+    "titre_en": "Bioactivity, toxicity and detoxification assessment of Dioscorea bulbifera L., review (AGRIS, FAO)",
     "url": "https://agris.fao.org/search/en/records/65dec2e27c7033e84bebb174"
    }
   ]
@@ -371,10 +489,12 @@
   "sources": [
    {
     "titre": "Purdue University, Famine Foods : Dioscorea dumetorum",
+    "titre_en": "Purdue University, Famine Foods: Dioscorea dumetorum",
     "url": "https://www.purdue.edu/hla/sites/famine-foods/famine_food/dioscorea-dumetorum/"
    },
    {
     "titre": "Revue sur les ignames (Dioscorea), PMC7555206",
+    "titre_en": "Review of yams (Dioscorea), PMC7555206",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555206"
    }
   ]
@@ -388,10 +508,12 @@
   "sources": [
    {
     "titre": "Traditional detoxification of wild yam (Dioscorea hispida), PMC9761636",
+    "titre_en": "Traditional detoxification of wild yam (Dioscorea hispida), PMC9761636",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761636"
    },
    {
     "titre": "Revue sur les ignames (Dioscorea), PMC7555206",
+    "titre_en": "Review of yams (Dioscorea), PMC7555206",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555206"
    }
   ]
@@ -418,10 +540,12 @@
   "sources": [
    {
     "titre": "Tokyo Metropolitan Government : Loquat (biwa) seeds",
+    "titre_en": "Tokyo Metropolitan Government: Loquat (biwa) seeds",
     "url": "https://www.fukushihoken.metro.tokyo.lg.jp/shokuhin/eng/faq/category06/108.html"
    },
    {
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
    }
   ]
@@ -438,6 +562,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Foeniculum vulgare",
+    "titre_en": "NC State Extension: Foeniculum vulgare",
     "url": "https://plants.ces.ncsu.edu/plants/foeniculum-vulgare/"
    }
   ]
@@ -455,6 +580,7 @@
   "sources": [
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    }
   ]
@@ -475,16 +601,48 @@
   "sources": [
    {
     "titre": "NC State Extension : Glycine max",
+    "titre_en": "NC State Extension: Glycine max",
     "url": "https://plants.ces.ncsu.edu/plants/glycine-max/"
    },
    {
     "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
     "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
  "Hordeum vulgare": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Contains gluten, one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Juglans regia": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): walnut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Lablab purpureus": {
   "niveau": "fort",
@@ -499,6 +657,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Lablab purpureus",
+    "titre_en": "NC State Extension: Lablab purpureus",
     "url": "https://plants.ces.ncsu.edu/plants/dolichos-lablab/"
    }
   ]
@@ -516,6 +675,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Lactuca sativa",
+    "titre_en": "NC State Extension: Lactuca sativa",
     "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/"
    }
   ]
@@ -533,10 +693,12 @@
   "sources": [
    {
     "titre": "Bitter bottle gourd (Lagenaria siceraria) toxicity, PubMed 24360122",
+    "titre_en": "Bitter bottle gourd (Lagenaria siceraria) toxicity, PubMed 24360122",
     "url": "https://pubmed.ncbi.nlm.nih.gov/24360122/"
    },
    {
     "titre": "Anses : Attention aux courges amères !",
+    "titre_en": "Anses: Attention aux courges amères !",
     "url": "https://www.anses.fr/fr/content/attention-aux-courges-ameres"
    }
   ]
@@ -550,6 +712,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Lathyrus oleraceus",
+    "titre_en": "NC State Extension: Lathyrus oleraceus",
     "url": "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"
    }
   ]
@@ -573,6 +736,7 @@
   "sources": [
    {
     "titre": "BfR (Allemagne) : Hydrocyanic acid and cadmium in linseeds",
+    "titre_en": "BfR (Germany): Hydrocyanic acid and cadmium in linseeds",
     "url": "https://www.bfr.bund.de/en/notification/hydrocyanic-acid-and-cadmium-in-linseeds"
    }
   ]
@@ -587,15 +751,137 @@
    "fr": "Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.",
    "en": "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."
   },
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
   "sources": [
    {
     "titre": "BfR (Allemagne) : Lupin seeds, health impairments possible with bitter taste",
+    "titre_en": "BfR (Germany): Lupin seeds, health impairments possible with bitter taste",
     "url": "https://www.bfr.bund.de/en/press-release/lupin-seeds-health-impairments-possible-with-bitter-taste/"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Lupinus angustifolius": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Lupinus luteus": {
+  "niveau": "fort",
+  "mange": {
+   "fr": "Graines douces ou désamérisées : aliment courant.",
+   "en": "Sweet or debittered seeds: common food."
+  },
+  "risque": {
+   "fr": "Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.",
+   "en": "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."
+  },
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "BfR (Allemagne) : Lupin seeds, health impairments possible with bitter taste",
+    "titre_en": "BfR (Germany): Lupin seeds, health impairments possible with bitter taste",
+    "url": "https://www.bfr.bund.de/en/press-release/lupin-seeds-health-impairments-possible-with-bitter-taste/"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
+ },
+ "Lupinus mutabilis": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
    }
   ]
  },
  "Lycium barbarum": {
   "niveau": "general"
+ },
+ "Macadamia integrifolia": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Macadamia ternifolia": {
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Macadamia tetraphylla": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Malus domestica": {
   "niveau": "partie",
@@ -610,14 +896,17 @@
   "sources": [
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    },
    {
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
    },
    {
     "titre": "FDA (États-Unis) : Natural Toxins in Food",
+    "titre_en": "FDA (United States): Natural Toxins in Food",
     "url": "https://www.fda.gov/food/chemical-contaminants-metals-pesticides-food/natural-toxins-food"
    }
   ]
@@ -642,6 +931,7 @@
   "sources": [
    {
     "titre": "DermNet : Mango",
+    "titre_en": "DermNet: Mango",
     "url": "https://dermnetnz.org/topics/mango"
    }
   ]
@@ -659,14 +949,17 @@
   "sources": [
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    },
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
    }
   ]
@@ -687,6 +980,7 @@
   "sources": [
    {
     "titre": "Memorial Sloan Kettering : Bitter Melon",
+    "titre_en": "Memorial Sloan Kettering: Bitter Melon",
     "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/bitter-melon"
    }
   ]
@@ -704,10 +998,12 @@
   "sources": [
    {
     "titre": "National Academies (États-Unis) : Lost Crops of Africa II, Moringa",
+    "titre_en": "National Academies (United States): Lost Crops of Africa II, Moringa",
     "url": "https://www.nationalacademies.org/read/11763/chapter/16"
    },
    {
     "titre": "Memorial Sloan Kettering : Moringa oleifera",
+    "titre_en": "Memorial Sloan Kettering: Moringa oleifera",
     "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/moringa-oleifera"
    }
   ]
@@ -721,12 +1017,24 @@
   "sources": [
    {
     "titre": "NC State Extension : Musa × paradisiaca",
+    "titre_en": "NC State Extension: Musa × paradisiaca",
     "url": "https://plants.ces.ncsu.edu/plants/musa-x-paradisiaca/"
    }
   ]
  },
  "Mutarda nigra": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  },
  "Myristica fragrans": {
   "niveau": "partie",
@@ -741,6 +1049,7 @@
   "sources": [
    {
     "titre": "MedlinePlus (NIH) : Myristica oil poisoning",
+    "titre_en": "MedlinePlus (NIH): Myristica oil poisoning",
     "url": "https://medlineplus.gov/ency/article/002899.htm"
    }
   ]
@@ -760,6 +1069,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Ocimum basilicum",
+    "titre_en": "NC State Extension: Ocimum basilicum",
     "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/"
    }
   ]
@@ -783,6 +1093,7 @@
   "sources": [
    {
     "titre": "National Parks Board (Singapour) : Pangium edule",
+    "titre_en": "National Parks Board (Singapore): Pangium edule",
     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3050"
    }
   ]
@@ -814,14 +1125,17 @@
   "sources": [
    {
     "titre": "Poison Control (NCPC, États-Unis) : Are avocado pits safe to eat?",
+    "titre_en": "Poison Control (NCPC, United States): Are avocado pits safe to eat?",
     "url": "https://www.poison.org/articles/are-avocado-pits-safe-to-eat"
    },
    {
     "titre": "MSD Veterinary Manual : Avocado (Persea spp) Toxicosis",
+    "titre_en": "MSD Veterinary Manual: Avocado (Persea spp) Toxicosis",
     "url": "https://www.msdvetmanual.com/toxicology/food-hazards/avocado"
    },
    {
     "titre": "University of Manchester : Latex and food allergens",
+    "titre_en": "University of Manchester: Latex and food allergens",
     "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
    }
   ]
@@ -839,6 +1153,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Petroselinum crispum",
+    "titre_en": "NC State Extension: Petroselinum crispum",
     "url": "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/"
    }
   ]
@@ -856,10 +1171,12 @@
   "sources": [
    {
     "titre": "Oregon State University Extension : Is there cyanide in lima beans?",
+    "titre_en": "Oregon State University Extension: Is there cyanide in lima beans?",
     "url": "https://extension.oregonstate.edu/ask-extension/featured/there-cyanide-lima-beans"
    },
    {
     "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
+    "titre_en": "JECFA (FAO/WHO): Cyanogenic glycosides, WHO Food Additives Series 30",
     "url": "https://inchem.org/documents/jecfa/jecmono/v30je18.htm"
    }
   ]
@@ -877,14 +1194,17 @@
   "sources": [
    {
     "titre": "OMS : Natural toxins in food",
+    "titre_en": "WHO: Natural toxins in food",
     "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
    },
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    },
    {
     "titre": "FDA (États-Unis) : Natural Toxins in Food",
+    "titre_en": "FDA (United States): Natural Toxins in Food",
     "url": "https://www.fda.gov/food/chemical-contaminants-metals-pesticides-food/natural-toxins-food"
    }
   ]
@@ -901,6 +1221,7 @@
   "sources": [
    {
     "titre": "MedlinePlus (NIH) : Pokeweed poisoning",
+    "titre_en": "MedlinePlus (NIH): Pokeweed poisoning",
     "url": "https://medlineplus.gov/ency/article/002874.htm"
    }
   ]
@@ -910,6 +1231,25 @@
  },
  "Piper nigrum": {
   "niveau": "general"
+ },
+ "Pistacia vera": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : la pistache fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): pistachio is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
  },
  "Portulaca oleracea": {
   "niveau": "partie",
@@ -924,6 +1264,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Portulaca oleracea",
+    "titre_en": "NC State Extension: Portulaca oleracea",
     "url": "https://plants.ces.ncsu.edu/plants/portulaca-oleracea/"
    }
   ]
@@ -938,14 +1279,30 @@
    "fr": "Amande amère : très toxique (cyanure) ; quelques-unes peuvent tuer un enfant.",
    "en": "Bitter almond: very toxic (cyanide); a few can kill a child."
   },
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : l'amande fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): almond is a major food allergen."
+  },
   "sources": [
    {
     "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
+    "titre_en": "JECFA (FAO/WHO): Cyanogenic glycosides, WHO Food Additives Series 30",
     "url": "https://inchem.org/documents/jecfa/jecmono/v30je18.htm"
    },
    {
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
+   },
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
@@ -962,14 +1319,17 @@
   "sources": [
    {
     "titre": "Anses : Amandes d'abricots, un risque d'intoxication au cyanure",
+    "titre_en": "Anses: Amandes d'abricots, un risque d'intoxication au cyanure",
     "url": "https://www.anses.fr/fr/content/amandes-dabricots-un-risque-dintoxication-au-cyanure"
    },
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    }
   ]
@@ -987,10 +1347,12 @@
   "sources": [
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    }
   ]
@@ -1008,10 +1370,12 @@
   "sources": [
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    }
   ]
@@ -1029,10 +1393,12 @@
   "sources": [
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    }
   ]
@@ -1050,10 +1416,12 @@
   "sources": [
    {
     "titre": "Agence canadienne d'inspection des aliments : Toxines naturelles dans les fruits et légumes frais",
+    "titre_en": "Canadian Food Inspection Agency: Toxines naturelles dans les fruits et légumes frais",
     "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-consommateurs/fiches-renseignements/produits-risques/fruits-legumes/toxines-naturelles"
    },
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    }
   ]
@@ -1071,10 +1439,12 @@
   "sources": [
    {
     "titre": "Memorial Sloan Kettering : Pomegranate",
+    "titre_en": "Memorial Sloan Kettering: Pomegranate",
     "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/pomegranate"
    },
    {
     "titre": "NCCIH (NIH) : Pomegranate",
+    "titre_en": "NCCIH (NIH): Pomegranate",
     "url": "https://www.nccih.nih.gov/health/pomegranate"
    }
   ]
@@ -1092,10 +1462,12 @@
   "sources": [
    {
     "titre": "Centre for Food Safety (Hong Kong) : Naturally Occurring Toxins in Vegetables and Fruits",
+    "titre_en": "Centre for Food Safety (Hong Kong): Naturally Occurring Toxins in Vegetables and Fruits",
     "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fc_02_05.html"
    },
    {
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
    }
   ]
@@ -1121,12 +1493,24 @@
   "sources": [
    {
     "titre": "NC State Extension : Salvia rosmarinus",
+    "titre_en": "NC State Extension: Salvia rosmarinus",
     "url": "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"
    }
   ]
  },
  "Secale cereale": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Contains gluten, one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  },
  "Sesamum indicum": {
   "niveau": "courant",
@@ -1141,12 +1525,24 @@
   "sources": [
    {
     "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
     "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
  },
  "Sinapis alba": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  },
  "Solanum lycopersicum": {
   "niveau": "partie",
@@ -1165,14 +1561,17 @@
   "sources": [
    {
     "titre": "Santé Canada : Les glyco-alcaloïdes dans les aliments",
+    "titre_en": "Health Canada: Les glyco-alcaloïdes dans les aliments",
     "url": "https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/rapports-publications/salubrite-aliments/glyco-alcaloides-aliments.html"
    },
    {
     "titre": "OMS : Natural toxins in food",
+    "titre_en": "WHO: Natural toxins in food",
     "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
    },
    {
     "titre": "University of Manchester : Latex and food allergens",
+    "titre_en": "University of Manchester: Latex and food allergens",
     "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
    }
   ]
@@ -1190,6 +1589,7 @@
   "sources": [
    {
     "titre": "OMS : Natural toxins in food",
+    "titre_en": "WHO: Natural toxins in food",
     "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
    }
   ]
@@ -1211,14 +1611,17 @@
   "sources": [
    {
     "titre": "Santé Canada : Les glyco-alcaloïdes dans les aliments",
+    "titre_en": "Health Canada: Les glyco-alcaloïdes dans les aliments",
     "url": "https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/rapports-publications/salubrite-aliments/glyco-alcaloides-aliments.html"
    },
    {
     "titre": "OMS : Natural toxins in food",
+    "titre_en": "WHO: Natural toxins in food",
     "url": "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
    },
    {
     "titre": "University of Manchester : Latex and food allergens",
+    "titre_en": "University of Manchester: Latex and food allergens",
     "url": "https://sites.manchester.ac.uk/foodallergens/allergy-facts/latex-and-food-allergens/"
    }
   ]
@@ -1236,10 +1639,12 @@
   "sources": [
    {
     "titre": "New Zealand Food Safety (MPI) : Cyanogenic glycosides in plant-based foods",
+    "titre_en": "New Zealand Food Safety (MPI): Cyanogenic glycosides in plant-based foods",
     "url": "https://www.mpi.govt.nz/dmsdocument/54547/direct"
    },
    {
     "titre": "JECFA (FAO/OMS) : Cyanogenic glycosides, WHO Food Additives Series 30",
+    "titre_en": "JECFA (FAO/WHO): Cyanogenic glycosides, WHO Food Additives Series 30",
     "url": "https://inchem.org/documents/jecfa/jecmono/v30je18.htm"
    }
   ]
@@ -1265,6 +1670,7 @@
   "sources": [
    {
     "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
+    "titre_en": "ASPCA Animal Poison Control: People Foods to Avoid Feeding Your Pets",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
    }
   ]
@@ -1282,10 +1688,31 @@
   "sources": [
    {
     "titre": "NC State Extension : Triticum aestivum",
+    "titre_en": "NC State Extension: Triticum aestivum",
     "url": "https://plants.ces.ncsu.edu/plants/triticum-aestivum/"
    },
    {
     "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+   }
+  ]
+ },
+ "Triticum turgidum": {
+  "niveau": "courant",
+  "allergie": {
+   "fr": "Allergie parfois grave (anaphylaxie) : le blé fait partie des grands allergènes alimentaires.",
+   "en": "Allergy can be severe (anaphylaxis): wheat is a major food allergen."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   },
+   {
+    "titre": "FDA (États-Unis) : Food Allergies",
+    "titre_en": "FDA (United States): Food Allergies",
     "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
    }
   ]
@@ -1303,6 +1730,7 @@
   "sources": [
    {
     "titre": "Anses : Favisme",
+    "titre_en": "Anses: Favisme",
     "url": "https://www.anses.fr/fr/content/favisme"
    }
   ]
@@ -1319,6 +1747,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Vigna unguiculata",
+    "titre_en": "NC State Extension: Vigna unguiculata",
     "url": "https://plants.ces.ncsu.edu/plants/vigna-unguiculata/"
    }
   ]
@@ -1336,10 +1765,12 @@
   "sources": [
    {
     "titre": "NC State Extension : Vitis vinifera",
+    "titre_en": "NC State Extension: Vitis vinifera",
     "url": "https://plants.ces.ncsu.edu/plants/vitis-vinifera/"
    },
    {
     "titre": "ASPCA Animal Poison Control : People Foods to Avoid Feeding Your Pets",
+    "titre_en": "ASPCA Animal Poison Control: People Foods to Avoid Feeding Your Pets",
     "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
    }
   ]
@@ -1356,6 +1787,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Zea mays",
+    "titre_en": "NC State Extension: Zea mays",
     "url": "https://plants.ces.ncsu.edu/plants/zea-mays/"
    }
   ]
@@ -1369,6 +1801,7 @@
   "sources": [
    {
     "titre": "NC State Extension : Zingiber officinale",
+    "titre_en": "NC State Extension: Zingiber officinale",
     "url": "https://plants.ces.ncsu.edu/plants/zingiber-officinale/common-name/ginger/"
    }
   ]
@@ -1377,6 +1810,17 @@
   "niveau": "general"
  },
  "× Brassarda juncea": {
-  "niveau": "general"
+  "niveau": "general",
+  "allergie": {
+   "fr": "Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.",
+   "en": "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."
+  },
+  "sources": [
+   {
+    "titre": "Union européenne : règlement (UE) 1169/2011, annexe II",
+    "titre_en": "European Union: Regulation (EU) 1169/2011, Annex II",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"
+   }
+  ]
  }
 }

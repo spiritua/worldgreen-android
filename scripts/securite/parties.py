@@ -75,6 +75,7 @@ S = {
  'nc-salvia-rosmarinus': ("NC State Extension : Salvia rosmarinus", "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"),
  'nc-lathyrus-oleraceus': ("NC State Extension : Lathyrus oleraceus", "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"),
  'nc-zingiber-officinale': ("NC State Extension : Zingiber officinale", "https://plants.ces.ncsu.edu/plants/zingiber-officinale/common-name/ginger/"),
+ 'ue-allergenes': ("Union européenne : règlement (UE) 1169/2011, annexe II", "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"),
  'fda-allergies': ("FDA (États-Unis) : Food Allergies", "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"),
  'nap-moringa': ("National Academies (États-Unis) : Lost Crops of Africa II, Moringa", "https://www.nationalacademies.org/read/11763/chapter/16"),
  'msk-moringa': ("Memorial Sloan Kettering : Moringa oleifera", "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/moringa-oleifera"),
@@ -126,11 +127,12 @@ R = {
  'Dioscorea hispida': ('fort', None, ("Tubercule cru ou mal préparé : toxique (cyanure et dioscorine), paralysie possible.", "Raw or poorly prepared tuber: toxic (cyanide and dioscorine), paralysis possible."), None, None, ['gadung', 'revue-ignames']),
  'Canavalia ensiformis': ('fort', None, ("Graines : toxiques sans une préparation qui retire leurs toxines.", "Seeds: toxic unless prepared to remove their toxins."), None, None, ['purdue-canavalia']),
  'Pangium edule': ('fort', ("Amande longuement bouillie, trempée ou fermentée : aliment courant.", "Kernel boiled at length, soaked or fermented: common food."), ("Graine crue ou mal préparée : toxique (cyanure).", "Raw or poorly prepared seed: toxic (cyanide)."), None, None, ['nparks-pangium']),
- 'Lupinus albus': ('fort', ("Graines douces ou désamérisées : aliment courant.", "Sweet or debittered seeds: common food."), ("Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.", "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."), None, None, ['bfr-lupin']),
+ 'Lupinus albus': ('fort', ("Graines douces ou désamérisées : aliment courant.", "Sweet or debittered seeds: common food."), ("Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.", "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."), ("Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."), None, ['bfr-lupin', 'ue-allergenes']),
+ 'Lupinus luteus': ('fort', ("Graines douces ou désamérisées : aliment courant.", "Sweet or debittered seeds: common food."), ("Graines amères : toxiques (alcaloïdes), atteinte du système nerveux, du cœur et de la digestion.", "Bitter seeds: toxic (alkaloids), affect the nervous system, circulation and digestion."), ("Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."), None, ['bfr-lupin', 'ue-allergenes']),
  'Ginkgo biloba': ('fort', ("Quelques graines cuites, jamais pour les enfants : aliment courant.", "A few cooked seeds, never for children: common food."), ("Graines crues, ou cuites en quantité : vomissements, convulsions, décès possible.", "Raw seeds, or cooked in quantity: vomiting, convulsions, death possible."), None, None, ['cfs-toxines']),
  'Phytolacca americana': ('fort', None, ("Toute la plante est toxique, surtout racine, feuilles et tiges ; même cuite, elle reste déconseillée.", "The whole plant is toxic, especially root, leaves and stems; not recommended even cooked."), None, None, ['ml-phytolaque']),
  'Lagenaria siceraria': ('fort', ("Fruit non amer : aliment courant.", "Non-bitter fruit: common food."), ("Fruit amer, même cuit : toxique (cucurbitacines), vomissements, saignements digestifs. Goût amer : recracher.", "Bitter fruit, even cooked: toxic (cucurbitacins), vomiting, digestive bleeding. If it tastes bitter, spit it out."), None, None, ['pubmed-calebasse', 'anses-courges']),
- 'Prunus amygdalus': ('fort', ("Amande douce : aliment courant.", "Sweet almond: common food."), ("Amande amère : très toxique (cyanure) ; quelques-unes peuvent tuer un enfant.", "Bitter almond: very toxic (cyanide); a few can kill a child."), None, None, ['jecfa', 'mpi-cyano']),
+ 'Prunus amygdalus': ('fort', ("Amande douce : aliment courant.", "Sweet almond: common food."), ("Amande amère : très toxique (cyanure) ; quelques-unes peuvent tuer un enfant.", "Bitter almond: very toxic (cyanide); a few can kill a child."), ("Allergie parfois grave (anaphylaxie) : l'amande fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): almond is a major food allergen."), None, ['jecfa', 'mpi-cyano', 'ue-allergenes', 'fda-allergies']),
  'Vicia faba': ('fort', ("Graines : aliment courant.", "Beans: common food."), ("Déficit en G6PD (favisme) : à éviter sous toutes les formes, anémie brutale parfois mortelle.", "G6PD deficiency (favism): avoid in any form, sudden and sometimes fatal anaemia."), None, None, ['anses-favisme']),
  'Momordica charantia': ('fort', ("Fruit cuisiné : aliment courant.", "Cooked fruit: common food."), ("Graines : toxiques (maux de tête, fièvre, coma). Grossesse : à éviter.", "Seeds: toxic (headache, fever, coma). Pregnancy: avoid."), None, None, ['msk-margose']),
 
@@ -148,7 +150,7 @@ R = {
  'Brassica oleracea': ('courant', ("Feuilles et fleurs, crues ou cuites : aliment courant.", "Leaves and flowers, raw or cooked: common food."), None, None, None, ['nc-brassica-oleracea']),
  'Ocimum basilicum': ('courant', ("Feuilles et fleurs, comme aromate : aliment courant.", "Leaves and flowers, as a herb: common food."), None, None, None, ['nc-ocimum-basilicum']),
  'Foeniculum vulgare': ('courant', ("Feuilles, fleurs et graines : aliment courant.", "Leaves, flowers and seeds: common food."), None, None, None, ['nc-foeniculum-vulgare']),
- 'Avena sativa': ('courant', ("Grain cuit : aliment courant.", "Cooked grain: common food."), None, None, None, ['nc-avena-sativa']),
+ 'Avena sativa': ('courant', ("Grain cuit : aliment courant.", "Cooked grain: common food."), None, ("Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.", "Contains gluten, one of the 14 allergens that must be declared in the European Union."), None, ['nc-avena-sativa', 'ue-allergenes']),
  'Salvia rosmarinus': ('courant', ("Feuilles et fleurs, comme aromate : aliment courant.", "Leaves and flowers, as a herb: common food."), None, None, None, ['nc-salvia-rosmarinus']),
  'Lathyrus oleraceus': ('courant', ("Grains, gousses et jeunes pousses : aliment courant.", "Peas, pods and young shoots: common food."), None, None, None, ['nc-lathyrus-oleraceus']),
  'Zingiber officinale': ('courant', ("Rhizome : aliment courant.", "Rhizome: common food."), None, None, None, ['nc-zingiber-officinale']),
@@ -160,12 +162,41 @@ R = {
  # Signal grave rapporté (poison de flèche) : l'alerte reste en tête, la partie mangée est précisée.
  'Musa × paradisiaca': ('general', ("Fruit, cru ou cuit : aliment courant.", "Fruit, raw or cooked: common food."), None, None, None, ['nc-musa-x-paradisiaca']),
 
+ # Allergènes majeurs sans alerte de toxicité : seule l'allergie est indiquée.
+ 'Juglans regia': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): walnut is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Corylus avellana': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Pistacia vera': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la pistache fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): pistachio is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Carya illinoinensis': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noix de pécan fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): pecan is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Bertholletia excelsa': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noix du Brésil fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): Brazil nut is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Macadamia integrifolia': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Macadamia tetraphylla': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Triticum turgidum': ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : le blé fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): wheat is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Macadamia ternifolia': ('general', None, None, ("Allergie parfois grave (anaphylaxie) : la noix de macadamia fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): macadamia nut is a major food allergen."), None, ['ue-allergenes', 'fda-allergies']),
+ 'Apium graveolens': ('courant', None, None, ("Allergie : le céleri fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: celery is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ 'Lupinus angustifolius': ('courant', None, None, ("Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ 'Lupinus mutabilis': ('courant', None, None, ("Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ 'Castanea sativa': ('courant', None, None, LATEX, None, ['manchester-latex']),
+ # Allergènes majeurs dont l'alerte générale reste.
+ 'Sinapis alba': ('general', None, None, ("Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ 'Mutarda nigra': ('general', None, None, ("Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ '× Brassarda juncea': ('general', None, None, ("Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ 'Secale cereale': ('general', None, None, ("Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.", "Contains gluten, one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+ 'Hordeum vulgare': ('general', None, None, ("Contient du gluten, l'un des 14 allergènes à signaler dans l'Union européenne.", "Contains gluten, one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
+
  # Signal humain rapporté sans partie connue, mais mise en garde sourcée pour les animaux.
  'Allium cepa': ('general', ("Bulbe et feuilles, crus ou cuits : aliment courant.", "Bulb and leaves, raw or cooked: common food."), None, None, ("Toxique pour les chats et les chiens.", "Toxic to cats and dogs."), ['aspca', 'nc-allium-cepa']),
  'Theobroma cacao': ('general', None, None, None, ("Cacao et chocolat toxiques pour les animaux de compagnie.", "Cocoa and chocolate are toxic to pets."), ['aspca']),
 }
 # Plantes liées à un aliment, mais dont l'alerte d'origine ne change pas du tout.
 INCHANGEES = {'Cannabis sativa', 'Papaver somniferum'}
+
+# Noms de sources en anglais : seuls le pays et l'organisme changent, le titre de la page reste dans sa langue.
+EN = [("Union européenne : règlement (UE) 1169/2011, annexe II", "European Union : Regulation (EU) 1169/2011, Annex II"), ("États-Unis", "United States"), ("Allemagne", "Germany"), ("Singapour", "Singapore"), ("FAO/OMS", "FAO/WHO"), ("OMS :", "WHO :"),
+      ("Agence canadienne d'inspection des aliments", "Canadian Food Inspection Agency"), ("Santé Canada", "Health Canada"),
+      ("Revue sur les ignames", "Review of yams"), (", revue (", ", review ("), (" : ", ": ")]
+def titre_en(t):
+    for a, b in EN: t = t.replace(a, b)
+    return t
 
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else '/tmp/db'
@@ -179,11 +210,11 @@ def main():
     for sp, (niv, mange, risque, al, an, src) in R.items():
         assert c.execute('SELECT 1 FROM k.species WHERE name = ?', (sp,)).fetchone(), f'nom non accepté : {sp}'
         assert all(s in S for s in src) and src, sp
-        assert (niv in ('general', 'courant')) == (risque is None) and (niv != 'courant' or mange), sp
+        assert (niv in ('general', 'courant')) == (risque is None) and (niv != 'courant' or mange or al), sp
         e = {'niveau': niv}
         for k, v in (('mange', mange), ('risque', risque), ('allergie', al), ('animaux', an)):
             if v: e[k] = {'fr': v[0], 'en': v[1]}
-        e['sources'] = [{'titre': S[s][0], 'url': S[s][1]} for s in src]
+        e['sources'] = [{'titre': S[s][0], 'titre_en': titre_en(S[s][0]), 'url': S[s][1]} for s in src]
         assert 'sans danger' not in json.dumps(e, ensure_ascii=False) and ' is safe' not in json.dumps([mange, risque])
         out[sp] = e
     touched = {s for s in signal if s in food}
@@ -191,6 +222,8 @@ def main():
     import re
     grave = re.compile('fatal|homicide|suicide|arrow|criminal|mortel', re.I)
     for sp, e in out.items():
+        assert e['niveau'] != 'general' or sp in signal, f'alerte ajoutée sans signal : {sp}'
+        assert not (e['niveau'] == 'courant' and sp in signal and 'mange' not in e), f'signal retiré sans source : {sp}'
         if e['niveau'] in ('partie', 'courant'): assert not any(grave.search(t) for t in signal.get(sp, ())), f'signal grave adouci : {sp}'
     os.makedirs(f'{root}/securite', exist_ok=True)
     with open(f'{root}/securite/parties.json', 'w') as f: json.dump(dict(sorted(out.items())), f, ensure_ascii=False, indent=1); f.write('\n')

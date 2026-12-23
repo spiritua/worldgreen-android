@@ -10,7 +10,11 @@ data class BiText(val fr: String, val en: String) {
 }
 
 @Serializable
-data class SafetySource(val titre: String, val url: String)
+data class SafetySource(val titre: String, val url: String, @SerialName("titre_en") val titreEn: String? = null) {
+    fun title(french: Boolean): String = if (french) titre else titreEn ?: titre
+    /** Organisme seul, sans le titre de la page. */
+    fun short(french: Boolean): String = title(french).substringBefore(if (french) " : " else ": ")
+}
 
 /**
  * Alerte d'une plante alimentaire (assets/securite/parties.json, écrit par scripts/securite/parties.py) :

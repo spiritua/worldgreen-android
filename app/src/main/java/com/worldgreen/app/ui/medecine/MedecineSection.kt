@@ -163,7 +163,7 @@ private fun Guards(guards: List<MedGuard>, fr: Boolean, food: com.worldgreen.app
                 if (food != null) {
                     food.eaten?.let { Text(it.of(fr), color = fg, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold) }
                     Text(stringResource(R.string.sfty_guard_note), color = fg, style = MaterialTheme.typography.bodySmall)
-                    if (food.common) food.sources.firstOrNull()?.let { Text(stringResource(R.string.sfty_source, it.titre), color = fg, style = MaterialTheme.typography.bodySmall) }
+                    if (food.common) food.sources.firstOrNull()?.let { Text(stringResource(R.string.sfty_source, it.title(fr)), color = fg, style = MaterialTheme.typography.bodySmall) }
                 }
                 // Signaux Duke : un libellé par ligne, avec pays et source.
                 list.forEach { g ->
