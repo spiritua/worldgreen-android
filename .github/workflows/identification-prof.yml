@@ -1,0 +1,67 @@
+name: Identification, étape A (BioCLIP 2, mesure)
+on:
+  push:
+    branches: [camera-ml]
+    paths: ['scripts/identification/prof.trigger']
+permissions:
+  contents: write
+env:
+  WG_ML_DIR: /tmp/wgml
+  WG_PROF: /tmp/prof
+  WG_MODELE: /tmp/modele
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - &src { uses: actions/checkout@v4 }
+      - &py { uses: actions/setup-python@v5, with: { python-version: '3.12' } }
+      - &prep
+        name: Préparer
+        run: |
+          pip install -q numpy pillow ai-edge-litert flatbuffers
+          mkdir -p /tmp/wgml /tmp/v2 /tmp/prof; U="https://github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b camera-ml-v2-modele-essai "$U" /tmp/modele
+          git clone -q --depth 1 -b camera-ml-out "$U" /tmp/o && cp /tmp/o/test.json /tmp/wgml/
+          cd scripts/identification && python -c "import backbone; backbone.cut()"
+      - run: |
+          U="https://github.com/${{ github.repository }}"
+          for l in plants old old2; do git clone -q --depth 1 -b camera-ml-vec-$l "$U" /tmp/p_$l && cp /tmp/p_$l/meta_*.json.gz /tmp/wgml/ && rm -rf /tmp/p_$l; done
+          for l in inat banc; do git clone -q --depth 1 -b camera-ml-v2-$l "$U" /tmp/q_$l && cp /tmp/q_$l/liste_*.json.gz /tmp/v2/ && rm -rf /tmp/q_$l; done
+          python -u scripts/identification/prof.py liste
+      - { uses: actions/upload-artifact@v4, with: { name: liste, path: /tmp/prof/liste.json.gz } }
+  vitesse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - *src
+      - *py
+      - *prep
+      - &torch { run: "pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch timm openvino" }
+      - run: python -u scripts/identification/prof.py vitesse
+      - run: python -u scripts/identification/prof.py textes
+      - { uses: actions/upload-artifact@v4, with: { name: textes, path: /tmp/prof/textes.* } }
+  lire:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+    steps:
+      - *src
+      - *py
+      - *prep
+      - *torch
+      - { uses: actions/download-artifact@v4, with: { name: liste, path: /tmp/prof } }
+      - run: python -u scripts/identification/prof.py lire ${{ matrix.i }} 10
+      - { uses: actions/upload-artifact@v4, with: { name: "lu-${{ matrix.i }}", path: /tmp/prof/lu_* } }
+  garder:
+    needs: [lire, vitesse]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - { uses: actions/download-artifact@v4, with: { path: /tmp/r, merge-multiple: true } }
+      - run: |
+          cd /tmp/r && ls -la && git init -q -b camera-ml-prof && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          if git fetch -q --depth 1 origin camera-ml-prof; then git reset -q --soft FETCH_HEAD; fi
+          git add -A && git commit -qm "Étape A : vecteurs" && git push -q origin HEAD:camera-ml-prof
