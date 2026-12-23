@@ -1,0 +1,72 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 58 s
+PLACE plantes-0 entier (870, 772, 1049, 951) libre
+PLACE plantes-1 entier (870, 1003, 1049, 1182) libre
+PLACE plantes-2 rangé (1046, 940, 1080, 1077) libre
+PLACE aliments-0 rangé (1046, 940, 1080, 1077) libre
+PLACE aliments-1 rangé (1046, 940, 1080, 1077) libre
+PLACE fiche-0 entier (870, 1024, 1049, 1203) libre
+PLACE fiche-1 entier (870, 919, 1049, 1098) libre
+PLACE fiche-2 pas de bouton
+PLACE fiche-3 pas de bouton
+PLACE moringa-0 entier (870, 877, 1049, 1056) libre
+PLACE moringa-1 entier (870, 982, 1049, 1161) libre
+PLACE moringa-2 entier (870, 919, 1049, 1098) libre
+PLACE moringa-3 entier (870, 919, 1049, 1098) libre
+PLACE moringa-4 entier (870, 1045, 1049, 1224) libre
+INTROUVABLE : ^Filtres 
+   écran : ['Plantes', 'Aliments', 'Aliments', 'Basculer le mode sombre', 'Filtres', 'Filtres', 'Toutes les espèces', 'Fiches complètes', 'Herbier', 'Arc', 'Tarot', 'Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante.', 'Iboga', 'Tabernanthe iboga', 'Bitter kola (petit cola)', 'Garcinia kola', 'Bitter kola (petit cola)', '365\u202f813 espèces · 10 fiches complètes', 'Fiches complètes', 'Bitter kola (petit cola)', 'Garcinia kola', 'Comestible', 'Médicinale', 'Rare', 'Iboga', 'Tabernanthe iboga', 'Médicinale', 'Toxique', 'Interdite (1 pays ou +)', 'Rechercher — glissez pour déplacer la loupe', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+PLACE filtres-0 entier (870, 772, 1049, 951) libre
+PLACE filtres-1 rangé (1046, 940, 1080, 1077) libre
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Plantes', 'Aliments', 'Aliments', 'Basculer le mode sombre', 'Filtres', 'Filtres', 'Toutes les espèces', 'Fiches complètes', 'Herbier', 'Arc', 'Tarot', 'Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante.', 'Iboga', 'Tabernanthe iboga', 'Bitter kola (petit cola)', 'Garcinia kola', 'Bitter kola (petit cola)', '365\u202f813 espèces · 10 fiches complètes', 'Fiches complètes', 'Bitter kola (petit cola)', 'Garcinia kola', 'Comestible', 'Médicinale', 'Rare', 'Iboga', 'Tabernanthe iboga', 'Médicinale', 'Toxique', 'Interdite (1 pays ou +)', 'Rechercher — glissez pour déplacer la loupe', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+INTROUVABLE : ^(Une\ plante,\ un\ fruit,\ un\ légume…|A\ plant,\ a\ fruit,\ a\ vegetable…)$ 
+   écran : ['Plantes', 'Aliments', 'Aliments', 'Basculer le mode sombre', 'Filtres', 'Filtres', 'Toutes les espèces', 'Fiches complètes', 'Herbier', 'Arc', 'Tarot', 'Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante.', 'Iboga', 'Tabernanthe iboga', 'Bitter kola (petit cola)', 'Garcinia kola', 'Bitter kola (petit cola)', '365\u202f813 espèces · 10 fiches complètes', 'Fiches complètes', 'Bitter kola (petit cola)', 'Iboga', 'Rechercher — glissez pour déplacer la loupe', 'developers.google.com/admob', 'AdMob Adaptive Banner', 'AdMob Adaptive Banner', "You've loaded a test ad from AdMob. Way to go! developers.google.com/ admob", "You've loaded a test ad from AdMob.", '\n', 'Way to go! developers.google.com/', '\n', 'admob', 'OPEN', 'OPEN', 'Annonce test', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+carte : introuvable zzz ['Plantes', 'Aliments', 'Aliments', 'Basculer le mode sombre', 'Filtres', 'Filtres', 'Toutes les espèces', 'Fiches complètes', 'Herbier', 'Arc', 'Tarot', 'Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante.', 'Iboga', 'Tabernanthe iboga', 'Bitter kola (petit cola)', 'Garcinia kola', 'Bitter kola (petit cola)', '365\u202f813 espèces · 10 fiches complètes', 'Fiches complètes', 'Bitter kola (petit cola)', 'Iboga', 'Rechercher — glissez pour déplacer la loupe', 'developers.google.com/admob', 'AdMob Adaptive Banner', 'AdMob Adaptive Banner', "You've loaded a test ad from AdMob. Way to go! developers.google.com/ admob", "You've loaded a test ad from AdMob.", '\n', 'Way to go! developers.google.com/', '\n']
+PLACE recherche-carte entier (870, 772, 1049, 951) libre
+BOUTON None
+sorti (959, 1008)
+rentré (959, 1008)
+INCIDENTS fin : 58
+   12-23 08:57:55.071  7221  7221 I Choreographer: Skipped 175 frames!  The application may be doing too much work on its main thread.
+   12-23 08:57:57.793  7221  7221 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   12-23 08:57:59.127  3745  3745 I Choreographer: Skipped 163 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:00.567  3947  3947 I Choreographer: Skipped 257 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:03.479  7221  7221 I Choreographer: Skipped 143 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:06.546  7221  7221 I Choreographer: Skipped 180 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:08.267  7221  7221 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:12.183  7221  7221 I Choreographer: Skipped 136 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:13.949  7221  7221 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:15.681  3745  3745 I Choreographer: Skipped 149 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:15.715  7221  7221 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:23.833  3745  3745 I Choreographer: Skipped 218 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:29.611  3745  3745 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:33.622  7221  7221 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 08:58:36.721  7221  7221 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+   12-23 09:00:50.290  4296  4296 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:04.234  3550  4385 I ActivityManager: Killing 7221:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9828
+   12-23 09:02:04.235  3550  4385 I am_kill : [0,7221,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9828]
+   12-23 09:02:08.796  3745  3804 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:08.873  3745  3745 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:09.489  9841  9841 I Choreographer: Skipped 131 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:13.483  9841  9841 I Choreographer: Skipped 142 frames!  The application may be doing too much work on its main thread.
+   12-23 09:02:26.689  9841  9841 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:46.423  3550  4107 I ActivityManager: Killing 9841:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10506
+   12-23 09:03:46.423  3550  4107 I am_kill : [0,9841,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10506]
+   12-23 09:03:50.268 10520 10520 I Choreographer: Skipped 127 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:55.126 10520 10520 I Choreographer: Skipped 161 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:58.018 10520 10520 I Choreographer: Skipped 158 frames!  The application may be doing too much work on its main thread.
+   12-23 09:03:59.709 10520 10520 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:02.851 10520 10520 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:04.724 10520 10520 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:17.263  3745  3745 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:17.275 10520 10520 I Choreographer: Skipped 183 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:22.962 10520 10520 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:52.438  3550  3578 I ActivityManager: Killing 10520:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10973
+   12-23 09:04:52.438  3550  3578 I am_kill : [0,10520,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10973]
+   12-23 09:04:55.655 10986 10986 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-23 09:04:57.758 10986 10986 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:01.801 10986 10986 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-23 09:05:03.548 10986 10986 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 3 · appli vivante : True
