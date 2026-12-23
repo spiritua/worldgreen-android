@@ -1,0 +1,33 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement hors ligne : 11 s
+== hors ligne 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365 813 espèces · 10 fiches complètes | Fiches complètes | Rechercher — glissez pour déplacer la loupe | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+== PAGE fiche 
+    Mangifera indica | Photo : (c) adolc004, some rights reserved (CC BY-NC) · iNaturalist | Retour | Mangue | Mangifera indica | L. | Anacardiaceae | Fiche de base | Fiche de base — pas encore de données de nutrition / chimie / médecine traditionnelle vérifiées pour cette espèce. | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer | Identité | Nom scientifique accepté | Auteur | Famille | Genre | Mangifera | Année de première publication | 1753 | Forme de vie (WCVP, en anglais) | tree | Climat (WCVP, en anglais) | seasonally dry tropical | Hors ligne : la fiche de base reste complète ; résumé et photo s'afficheront une fois en ligne. | Réessayer | Noms locaux | 145 noms dans 95 langues · 8 langues africaines | Français | mangue | manguier | Anglais | Mango · États-Unis | mangoso | mango tree | common mango | Indian mango | Common Indian Mango | Wolof | Afrique | Màngo | Akan | Afrique | Amango | Moré | Mangre | Swahili | Mwembe | Malgache | Manga (maniry)
+== PAGE molecule 
+    Retour | Molécule | Quercetin | C15H10O7 | Flavonoid | Toxique | Au moins une activité toxique est signalée pour ce composé (Dr Duke). Ces données décrivent la molécule isolée, pas la plante ni une dose consommée. | Structure | Structure indisponible (hors ligne ou absente de PubChem). | Chimie | Formule brute | Masse molaire | 302,23 g/mol | Classe (Dr Duke (USDA)) | PubChem CID | 5280343 | SMILES | C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O | Identité : Dr Duke (USDA) + LOTUS + PubChem | Ouvrir dans PubChem
+== carte hors ligne 
+    Carte | Basculer le mode sombre | © OpenStreetMap contributors · GBIF.org | Ajouter une plante ici | Autour de moi | Choisissez une plante | La carte montre d’où elle vient, où elle a été introduite et où elle a été observée. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Observations WorldGreen indisponibles. Pas de connexion Internet. | Accueil | Identifier | Carte | Profil
+== moringa hors ligne 
+    Carte | Basculer le mode sombre | © OpenStreetMap contributors · GBIF.org | Ajouter une plante ici | Autour de moi | Moringa | Moringa oleifera | Voir la fiche | Effacer | Zone d’origine | Introduite ou cultivée | 2 régions d’origine · 86 d’introduction | Hors ligne : les zones botaniques restent visibles, pas les observations. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Observations WorldGreen indisponibles. Pas de connexion Internet. | Accueil | Identifier | Carte | Profil
+== autour hors ligne 
+    Carte | Basculer le mode sombre | © OpenStreetMap contributors · GBIF.org | Ajouter une plante ici | Autour de moi | Autour de moi | Fermer | Hors ligne : les zones botaniques restent visibles, pas les observations. | Réessayer | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Observations WorldGreen indisponibles. Pas de connexion Internet. | Accueil | Identifier | Carte | Profil
+== ajout hors ligne 
+    Ajouter une plante | Étape 1 sur 4 | Retour | Tout | Plantes | Fruits | Légumes | Tapez un nom courant, local ou scientifique, ou choisissez une catégorie. | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+INTROUVABLE : ^(Identifier|Identify)$ 
+   écran : ['Ajouter une plante', 'Étape 1 sur 4', 'Retour', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Tapez un nom courant, local ou scientifique, ou choisissez une catégorie.', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+== identifier hors ligne 
+    Ajouter une plante | Étape 1 sur 4 | Retour | Tout | Plantes | Fruits | Légumes | Tapez un nom courant, local ou scientifique, ou choisissez une catégorie. | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+INTROUVABLE : ^(Prendre\ la\ photo|Take\ photo)$ 
+   écran : ['Ajouter une plante', 'Étape 1 sur 4', 'Retour', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Tapez un nom courant, local ou scientifique, ou choisissez une catégorie.', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Ajouter une plante', 'Étape 1 sur 4', 'Retour', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Tapez un nom courant, local ou scientifique, ou choisissez une catégorie.', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Ajouter une plante', 'Étape 1 sur 4', 'Retour', 'Tout', 'Plantes', 'Fruits', 'Légumes', 'Tapez un nom courant, local ou scientifique, ou choisissez une catégorie.', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+== réseau revenu 
+    Ajouter une plante | Étape 1 sur 4 | Retour | Tout | Plantes | Fruits | Légumes | Tapez un nom courant, local ou scientifique, ou choisissez une catégorie. | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+INCIDENTS fin : 1
+   12-23 04:35:24.316  7282  7282 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 4 · appli vivante : True
