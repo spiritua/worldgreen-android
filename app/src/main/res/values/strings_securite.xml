@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sfty_title_parts">Parties à éviter</string>
+    <string name="sfty_title_food">Attention : aliment à risque</string>
+    <string name="sfty_title_general">Signal de toxicité</string>
+    <string name="sfty_unknown_part">Plante alimentaire. Une source rapporte un signal de toxicité sans dire quelle partie ni quelle dose. Détail dans la rubrique santé de la fiche.</string>
+    <string name="sfty_unknown_short">partie non précisée</string>
+    <string name="sfty_animals">Animaux : %1$s</string>
+    <string name="sfty_source">Source : %1$s</string>
+    <string name="sfty_id_note">« Aliment courant » décrit l\'espèce, pas votre photo : l\'identification peut être fausse.</string>
+    <string name="sfty_guard_note">Plante alimentaire : la source rapporte ces usages sans préciser la partie de la plante ni la dose.</string>
+    <string name="sfty_title_plant">Attention : plante dangereuse</string>
+    <string name="sfty_see_health">Signaux rapportés par des sources, avec leur détail dans la rubrique santé de la fiche. En cas de doute, ne touchez pas et ne goûtez pas.</string>
+</resources>
