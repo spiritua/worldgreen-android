@@ -1,0 +1,22 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 10 s
+ALERTE manihot esculenta ['Attention : aliment à risque']
+ALERTE manihot esculenta 2 ['Attention : aliment à risque', 'Racine bien préparée et cuite : aliment courant.']
+ALERTE persea americana ['Parties à éviter']
+ALERTE persea americana 2 ['Parties à éviter', 'Chair mûre : aliment courant.']
+ALERTE blighia sapida ['Attention : aliment à risque']
+ALERTE blighia sapida 2 ['Attention : aliment à risque', "Arille mûr d'un fruit ouvert tout seul sur l'arbre : aliment courant."]
+ALERTE lactuca sativa ['Signal de toxicité']
+ALERTE lactuca sativa 2 ['Signal de toxicité']
+ALERTE conium maculatum []
+ALERTE conium maculatum 2 []
+ALERTE mangue ['Parties à éviter · Avocat : noyau, même moulu : consommation déconseillée (troubles digestifs, étouffement, innocuité non établie) ; Mangue : peau du fruit et sève : peuvent provoquer une réaction de la peau (eczéma de contact) ; ', 'Signal de toxicité']
+ALERTE mangue ouverte ['Parties à éviter', 'Chair mûre : aliment courant.']
+ALERTE aliment []
+ALERTE aliment 2 ['Parties à éviter', 'Chair mûre : aliment courant.']
+INCIDENTS fin : 2
+   12-23 13:32:01.660  3766  3766 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+   12-23 13:32:03.580  7573  7573 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
