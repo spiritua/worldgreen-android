@@ -263,7 +263,7 @@ private fun MotionPicker(current: MotionLevel, onPick: (MotionLevel) -> Unit) {
                 shape = SegmentedButtonDefaults.itemShape(index = i, count = options.size),
                 // Pas de coche : à trois choix, elle coupait « Signature » sur un petit écran. La couleur et TalkBack disent le choix.
                 icon = {},
-            ) { Text(stringResource(label), maxLines = 1) }
+            ) { Text(stringResource(label), maxLines = 1, softWrap = false, fontSize = 12.5.sp, letterSpacing = 0.sp) }
         }
     }
 }
