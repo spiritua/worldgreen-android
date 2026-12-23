@@ -1,0 +1,30 @@
+5 s devant True pid 3544 22.38 5.43 1.81 36/2497 3860
+10 s devant False pid  23.23 5.89 1.98 48/2440 4129
+15 s devant False pid  23.85 6.31 2.13 42/2654 4545
+20 s devant False pid  24.58 6.75 2.30 31/2788 4771
+25 s devant False pid  25.02 7.14 2.45 16/2809 4922
+30 s devant False pid  25.02 7.43 2.57 7/2794 4977
+35 s devant False pid  24.05 7.53 2.63 3/2811 5112
+40 s devant False pid  22.35 7.69 2.73 21/2888 5275
+45 s devant False pid  21.36 7.73 2.77 8/2836 5340
+50 s devant False pid  21.65 8.02 2.89 6/2885 5562
+55 s devant False pid  20.16 7.93 2.89 10/2867 5920
+60 s devant False pid  18.71 7.84 2.89 2/2843 6025
+== langue affichée 
+    Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+INCIDENTS premier : 6
+   12-23 03:34:46.938  3544  3544 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+   12-23 03:34:48.016  3544  3544 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3544 (.worldgreen.app), pid 3544 (.worldgreen.app)
+   12-23 03:34:49.471   517  3951 I am_crash: [517,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+   12-23 03:34:49.475   517  3951 W ActivityTaskManager:   Force finishing activity com.worldgreen.app/.MainActivity
+   12-23 03:34:49.617   517  1221 I ActivityManager: Process com.worldgreen.app (pid 3544) has died: prcp TOP 
+   12-23 03:34:49.617   517  1221 I am_proc_died: [0,3544,com.worldgreen.app,200,2]
+INCIDENTS fin : 6
+   12-23 03:34:46.938  3544  3544 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+   12-23 03:34:48.016  3544  3544 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3544 (.worldgreen.app), pid 3544 (.worldgreen.app)
+   12-23 03:34:49.471   517  3951 I am_crash: [517,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+   12-23 03:34:49.475   517  3951 W ActivityTaskManager:   Force finishing activity com.worldgreen.app/.MainActivity
+   12-23 03:34:49.617   517  1221 I ActivityManager: Process com.worldgreen.app (pid 3544) has died: prcp TOP 
+   12-23 03:34:49.617   517  1221 I am_proc_died: [0,3544,com.worldgreen.app,200,2]
+ÉTAPES MANQUÉES : 0 · appli vivante : False
