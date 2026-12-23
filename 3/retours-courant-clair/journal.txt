@@ -1,0 +1,26 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+premier lancement → catalogue prêt : 19 s
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE mangifera indica Mangifera indica
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE moringa oleifera Moringa oleifera
+== accueil 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INCIDENTS fin : 9
+   12-23 04:13:41.808  6857  6857 I Choreographer: Skipped 125 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:43.758  3760  3760 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:43.815  3760  3784 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:44.734  6857  6857 I Choreographer: Skipped 173 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:48.288  6857  6857 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-23 04:13:51.275  6857  6857 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+   12-23 04:14:04.827  3036  3752 I ActivityManager: Killing 6857:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 04:14:04.828  3036  3752 I am_kill : [0,6857,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 04:14:04.911  3036  5185 I am_proc_died: [0,6857,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 4 · appli vivante : False
