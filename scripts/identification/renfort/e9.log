@@ -1,0 +1,14 @@
+ViT-H + géo, réglage ((93.14, 98.22), 100, 0.1, 0.2)
+BioCLIP 2 (tête+noms+géo) + ViT-H noms, réglage ((94.19, 98.68), 6)
+idem + modèle actuel, réglage ((94.26, 98.75), 6)
+
+BANC (moitié, n=1768)
+BioCLIP 2 noms seuls       (85.52, 96.15)  1re place 85.5 [83.9 ; 87.1] | écart / F -4.9 [-6.1 ; -3.8]
+BioCLIP 2 tête+noms (B)    (89.42, 96.95)  1re place 89.4 [87.9 ; 90.8] | écart / F -1.0 [-1.7 ; -0.3]
+B + géo (F)                (90.44, 97.12)  1re place 90.4 [89.1 ; 91.8] | écart / F +0.0 [+0.0 ; +0.0]
+F + actuel (H)             (91.18, 97.34)  1re place 91.2 [89.9 ; 92.5] | écart / F +0.7 [+0.2 ; +1.3]
+ViT-H noms seuls           (90.72, 97.51)  1re place 90.7 [89.3 ; 92.0] | écart / F +0.3 [-1.0 ; +1.6]
+ViT-H noms + géo           (91.35, 97.74)  1re place 91.3 [89.9 ; 92.6] | écart / F +0.9 [-0.3 ; +2.0]
+F + ViT-H noms             (92.36, 98.3)  1re place 92.4 [91.1 ; 93.5] | écart / F +1.9 [+0.9 ; +3.0]
+H + ViT-H noms             (92.7, 98.25)  1re place 92.7 [91.4 ; 93.9] | écart / F +2.3 [+1.2 ; +3.3]
+H + ViT-H : 3 premières 97.1

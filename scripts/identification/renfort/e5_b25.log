@@ -1,0 +1,4 @@
+
+BioCLIP 2.5 ViT-H/14 : 3283 photos (banc 1768, réglage 1515)
+noms seuls                         reglage: 91.9/98.0 (n=1515) | écart / BioCLIP 2 noms seuls +4.9 [+3.3 ; +6.4] | écart / BioCLIP 2 + tête +1.0 [-0.5 ; +2.4]  banc: 90.7/97.5 (n=1768) | écart / BioCLIP 2 noms seuls +5.2 [+3.7 ; +6.9] | écart / BioCLIP 2 + tête +1.3 [+0.0 ; +2.6]
+
