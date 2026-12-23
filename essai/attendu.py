@@ -10,6 +10,7 @@ for _ in range(3):
 P = [l.rstrip('\n').split('\t') for l in open(A + 'plantes.tsv')]; F = [l.split('\t')[0] for l in open(A + 'aliments.tsv')]
 it = Interpreter(A + 'tronc.tflite'); it.allocate_tensors()
 ZO = {l.split('\t')[0]: l.rstrip('\n').split('\t')[1:] for l in open(A + 'zones.tsv')}; RE = dict(l.split() for l in open(A + 'regions.tsv')); PA = {l.split('\t')[0]: set(l.rstrip('\n').split('\t')[1].split()) for l in open(A + 'pays.tsv')}
+FI = np.frombuffer(open(A + 'filtre.bin', 'rb').read(), '<f4').reshape(3, 961)
 NOMS = [q[1] if len(q) > 1 and q[1] not in ('', '-') else q[0] for q in P]
 def facteur(n, lieu):
     if n not in ZO: return 1
@@ -31,4 +32,5 @@ def run(f, pays=None):
     if pays: p = p * np.array([facteur(n, PA[pays]) for n in NOMS] + [1]); p /= p.sum()
     for p, names in ((p, NOMS), (G, F)):
         o = np.argsort(-p)[:3]; out.append([(names[i] if i < len(names) else '∅', round(100*float(p[i]))) for i in o])
+    z = np.mean(V, 0); out.append(['filtre plante/autre/champignon', [round(100*float(x)) for x in sm(FI[:, :960] @ z + FI[:, 960])]])
     return out
