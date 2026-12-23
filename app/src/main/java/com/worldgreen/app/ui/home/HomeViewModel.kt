@@ -18,6 +18,7 @@ import com.worldgreen.app.domain.MatchVia
 import com.worldgreen.app.domain.PlantFilter
 import com.worldgreen.app.domain.has
 import com.worldgreen.app.domain.matchFood
+import com.worldgreen.app.domain.onePerFood
 import com.worldgreen.app.domain.matchPlant
 import com.worldgreen.app.data.catalogue.CatalogueHit
 import com.worldgreen.app.data.catalogue.CatalogueRepository
@@ -77,9 +78,13 @@ data class FoodUiState(
     val rows: List<FoodItem> = emptyList(),
     /** Le catalogue complet est encore en préparation (premier lancement). */
     val cataloguePreparing: Boolean = false,
-) {
-    val total: Int get() = all.size
-}
+    /** Nombre d'aliments, chacun compté une fois même s'il est dans plusieurs tables. */
+    val total: Int = 0,
+)
+
+private fun oneEach(foods: List<FoodItem>) = onePerFood(foods, { it.id }, { it.variants })
+
+private class AllFoods(val items: List<FoodItem>, val total: Int, val loading: Boolean, val preparing: Boolean)
 
 private val collator: Collator = Collator.getInstance(Locale.FRENCH).apply { strength = Collator.PRIMARY }
 
@@ -185,18 +190,20 @@ class HomeViewModel(
 
     /** Fiches enrichies (vérifiées) en tête, puis le catalogue complet, déjà trié par la base. */
     private val allFoods = combine(repo.observeFoods(), repo.ready, foodCatalogue.items) { foods, ready, cat ->
-        Triple(foods.sortedWith(compareBy(collator) { it.name }) + cat.orEmpty(), !ready && foods.isEmpty(), cat == null)
+        val all = foodCatalogue.withCatalogue(foods.sortedWith(compareBy(collator) { it.name }), cat.orEmpty())
+        AllFoods(all, oneEach(all).size, !ready && foods.isEmpty(), cat == null)
     }
 
     val foodState: StateFlow<FoodUiState> =
-        combine(allFoods, combine(foodQuery, foodCats, foodStates, catLabels) { q, c, st, l -> FoodFilters(q, c, st, l) }) { (all, loading, preparing), f ->
-            val nq = CatalogueRepository.normalize(f.q)
-            val rows = all.filter { item ->
+        combine(allFoods, combine(foodQuery, foodCats, foodStates, catLabels) { q, c, st, l -> FoodFilters(q, c, st, l) }) { a, f ->
+            val words = CatalogueRepository.normalize(f.q).split(' ')
+            // Une entrée par aliment, choisie après les filtres : on trouve la fiche par le nom français comme par le nom anglais.
+            val rows = oneEach(a.items.filter { item ->
                 (f.cats.isEmpty() || item.cat in f.cats) &&
                     (f.states.isEmpty() || item.state in f.states) &&
-                    (f.q.isBlank() || item.searchText?.contains(nq) ?: matchFood(item.aliment, f.labels[item.cat].orEmpty(), f.q))
-            }
-            FoodUiState(loading = loading, query = f.q, cats = f.cats, states = f.states, all = all, rows = rows, cataloguePreparing = preparing)
+                    (f.q.isBlank() || item.searchText?.let { t -> words.all { it in t } } ?: matchFood(item.aliment, f.labels[item.cat].orEmpty(), f.q))
+            })
+            FoodUiState(loading = a.loading, query = f.q, cats = f.cats, states = f.states, all = a.items, rows = rows, cataloguePreparing = a.preparing, total = a.total)
         }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FoodUiState())
 
     fun setQuery(q: String) { query.value = q }

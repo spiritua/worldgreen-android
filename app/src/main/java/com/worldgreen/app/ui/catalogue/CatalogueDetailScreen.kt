@@ -42,6 +42,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -49,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -65,6 +67,8 @@ import com.worldgreen.app.data.catalogue.CatalogueSpecies
 import com.worldgreen.app.data.catalogue.Enrichment
 import com.worldgreen.app.data.catalogue.OnlineEnrichment
 import com.worldgreen.app.data.catalogue.Region
+import com.worldgreen.app.data.chimie.ChimieRepository
+import com.worldgreen.app.data.medecine.MedecineRepository
 import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.KeyValues
 import com.worldgreen.app.ui.components.LeafArt
@@ -183,6 +187,15 @@ fun CatalogueDetailScreen(
     val uri = LocalUriHandler.current
     val fr = lang != "en"
     val data = (st.online as? OnlineState.Done)?.data
+    // « Fiche de base » seulement quand rien n'existe : ni nutrition, ni chimie, ni usages, ni noms, ni fiche complète, ni résumé en ligne.
+    val context = LocalContext.current
+    val hasData by produceState<Boolean?>(null, sp?.name) {
+        value = sp?.name?.let { n ->
+            container.localNames.names(n).isNotEmpty() || container.plantNutrition.foods(n).isNotEmpty() ||
+                MedecineRepository.get(context).fiche(n) != null || ChimieRepository.get(context).compoundsOf(n).isNotEmpty()
+        }
+    }
+    val basic = hasData == false && st.enrichedId == null && data == null && st.online != OnlineState.Loading
 
     // Signature 8 : ride au toucher sur toute la fiche.
     LazyColumn(Modifier.fillMaxSize().touchRipple(), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -281,20 +294,20 @@ fun CatalogueDetailScreen(
                 ) {
                     Pill(sp.family, cs.surfaceContainerHigh, cs.onSurfaceVariant, icon = WgIcons.Leaf,
                         modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { onOpenFamily(sp.familyId, sp.family) })
-                    Pill(stringResource(R.string.badge_basic), WgTheme.colors.warnBg, WgTheme.colors.warnFg, icon = WgIcons.Info)
+                    if (basic) Pill(stringResource(R.string.badge_basic), WgTheme.colors.warnBg, WgTheme.colors.warnFg, icon = WgIcons.Info)
                 }
             }
         }
-        item(key = "notice") {
+        if (basic || st.enrichedId != null) item(key = "notice") {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Section(null, null) {
-                    Row(verticalAlignment = Alignment.Top) {
+                    if (basic) Row(verticalAlignment = Alignment.Top) {
                         Icon(WgIcons.Info, null, Modifier.size(20.dp), tint = cs.primary)
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.cat_basic_notice), style = MaterialTheme.typography.bodyMedium)
                     }
                     st.enrichedId?.let { eid ->
-                        Button(onClick = { onOpenComplete(eid) }, modifier = Modifier.padding(top = 10.dp)) {
+                        Button(onClick = { onOpenComplete(eid) }) {
                             Icon(WgIcons.Book, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.cat_open_complete))
                         }

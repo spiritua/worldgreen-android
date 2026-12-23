@@ -101,6 +101,7 @@ import com.worldgreen.app.ui.components.FoodPhoto
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.components.Pill
 import com.worldgreen.app.ui.food.catLabel
+import com.worldgreen.app.ui.food.moreSources
 import com.worldgreen.app.ui.food.nutLabel
 import com.worldgreen.app.ui.food.nutShort
 import com.worldgreen.app.ui.food.stateLabel
@@ -433,7 +434,7 @@ private fun FoodResultRow(rank: Int, r: FoodRow, item: FoodItem, ui: FoodUi, mod
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text("${catLabel(r.food.cat)} · ${stateLabel(r.food.state)} · ${sourceLabel(r.food.source)}", fontSize = 12.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${catLabel(r.food.cat)} · ${stateLabel(r.food.state)} · ${sourceLabel(r.food.source)}${moreSources(item)}", fontSize = 12.sp, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (r.score != null) {
                     Spacer(Modifier.width(8.dp))

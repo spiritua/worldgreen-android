@@ -341,7 +341,7 @@ class CatalogueRepository(private val context: Context) {
         /** Même normalisation que scripts/build_catalogue.py (minuscules, sans accents, alphanumérique). */
         fun normalize(s: String): String {
             val d = Normalizer.normalize(s, Normalizer.Form.NFKD).replace(Regex("\\p{M}+"), "")
-            return d.replace('×', ' ').lowercase().replace(Regex("[^0-9a-z]+"), " ").trim().replace(Regex(" +"), " ")
+            return d.replace('×', ' ').lowercase().replace("œ", "oe").replace("æ", "ae").replace(Regex("[^0-9a-z]+"), " ").trim().replace(Regex(" +"), " ")
         }
     }
 }

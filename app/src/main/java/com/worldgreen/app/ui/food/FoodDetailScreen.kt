@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -132,6 +133,7 @@ internal fun creditNote(c: PhotoCredit?): String =
 /** Photo en ligne d'une fiche du catalogue (même recherche que la vignette ; cache partagé). */
 @Composable
 private fun webFoodPhoto(f: FoodItem): WebPhoto? {
+    if (f.photoAsset != null) return null
     f.photo?.let { return it }
     val repo = appContainer().photos
     val q = f.photoQuery.orEmpty()
@@ -154,7 +156,9 @@ fun FoodDetailScreen(id: String, onBack: () -> Unit, onOpenPlant: (String) -> Un
     val pro by vm.pro.collectAsStateWithLifecycle()
     var portion by rememberSaveable { mutableStateOf(false) }
     var compare by rememberSaveable { mutableStateOf(false) }
-    val f = state.food
+    // Table choisie quand l'aliment figure dans plusieurs sources : ses valeurs seulement, jamais un mélange.
+    var source by rememberSaveable(id) { mutableStateOf(id) }
+    val f = state.variants.firstOrNull { it.id == source } ?: state.food
     val cs = MaterialTheme.colorScheme
 
     Box(Modifier.fillMaxSize().background(cs.surface)) {
@@ -164,10 +168,10 @@ fun FoodDetailScreen(id: String, onBack: () -> Unit, onOpenPlant: (String) -> Un
                 if (!state.loading) item(key = "missing") { EmptyState(WgIcons.Eat, null, stringResource(R.string.food_missing)) }
                 return@LazyColumn
             }
-            item(key = "head") { FoodHead(f) }
+            item(key = "head") { FoodHead(f, state.variants) { source = it } }
             item(key = "body") {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)) {
-                    FoodBody(f, state.plant, portion, { portion = it }, pro, vm::setPro, onOpenPlant)
+                    FoodBody(f, state.variants, state.plant, portion, { portion = it }, pro, vm::setPro, onOpenPlant)
                 }
             }
         }
@@ -235,11 +239,14 @@ private fun FoodHero(id: String, f: FoodItem?, canCompare: Boolean, onBack: () -
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FoodHead(f: FoodItem) {
+private fun FoodHead(f: FoodItem, variants: List<FoodItem>, onSource: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
     val a = f.aliment
     Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp)) {
         Text(f.name, style = MaterialTheme.typography.headlineMedium)
+        f.originalName?.let {
+            Text(stringResource(R.string.food_original_name, it), fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        }
         val sci = a.plante?.nomScientifique?.trim().orEmpty()
         if (sci.isNotEmpty()) {
             Row(Modifier.padding(top = 4.dp)) {
@@ -273,6 +280,26 @@ private fun FoodHead(f: FoodItem) {
                     Text(it.trim(), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = cs.onSurfaceVariant)
                 }
             }
+        }
+        if (variants.size > 1) {
+            Text(
+                stringResource(R.string.food_pick_source), style = MaterialTheme.typography.labelLarge, color = cs.onSurface,
+                modifier = Modifier.padding(top = 14.dp),
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val seen = variants.groupingBy { it.origin }.eachCount()
+                variants.forEach { v ->
+                    val on = v.id == f.id
+                    // Deux fiches de la même table : le code les distingue.
+                    val code = if ((seen[v.origin] ?: 0) > 1) " · " + v.id.substringAfterLast('-') else ""
+                    FilterChip(
+                        selected = on, onClick = { onSource(v.id) }, label = { Text(originLabel(v.origin) + code) },
+                        leadingIcon = if (on) ({ Icon(WgIcons.Check, null, Modifier.size(18.dp)) }) else null,
+                        shape = RoundedCornerShape(8.dp),
+                    )
+                }
+            }
+            Muted(stringResource(R.string.food_pick_source_note), small = true)
         }
     }
 }
@@ -323,6 +350,7 @@ internal fun LinkCard(kicker: String, name: String, sub: String?, onClick: () ->
 @Composable
 private fun ColumnScope.FoodBody(
     f: FoodItem,
+    variants: List<FoodItem>,
     plant: PlantItem?,
     portion: Boolean,
     onPortion: (Boolean) -> Unit,
@@ -367,7 +395,7 @@ private fun ColumnScope.FoodBody(
     }
 
     // Carte de la plante d'où vient l'aliment (ou absence de localisation connue)
-    com.worldgreen.app.ui.map.FoodMapCard(f)
+    com.worldgreen.app.ui.map.FoodMapCard(f, variants)
 
     val grams = a.portionGrams()
     val usePortion = portion && grams != null

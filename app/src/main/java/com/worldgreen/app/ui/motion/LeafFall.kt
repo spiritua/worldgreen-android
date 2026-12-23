@@ -75,6 +75,7 @@ class IntroController(enabled: Boolean) {
         if (!active) return
         for (i in 0 until MAX_CARDS) reveal[i] = 1f
         active = false
+        com.worldgreen.app.Demarrage.etape("ouverture")
         frame.intValue++
     }
 }
@@ -195,9 +196,20 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
         intro.started = true
         var t = 0f
         var last = -1L
+        var first = -1L
+        var paced = -1L
+        var frames = 0
         var running = true
         while (running && intro.active) {
             running = withFrameNanos { now ->
+                if (first < 0L) first = now
+                val wall = (now - first) / 1_000_000_000f
+                frames++
+                // Téléphone trop lent pour cette ouverture (moins de 14 images par seconde, sans compter les deux premières, toujours
+                // longues) : on montre tout de suite l'Accueil.
+                if (frames == 3) paced = now
+                val since = if (paced < 0L) 0f else (now - paced) / 1_000_000_000f
+                val slow = since > .35f && since / (frames - 3) > .07f
                 val dt = if (last < 0L) 1f / 60f else ((now - last) / 1_000_000_000f).coerceIn(.001f, .05f)
                 last = now
                 t += dt
@@ -229,8 +241,9 @@ fun LeafFallOverlay(intro: IntroController, photos: suspend (Int) -> ImageBitmap
                     }
                 }
                 intro.frame.intValue++
-                // Plafond : jamais plus de 1,9 s, contenu lisible dès ~1 s (cartes posées).
-                busy && t < 1.9f
+                // Plafond : jamais plus de 1,9 s de temps réel, contenu lisible dès ~1 s (cartes posées). Compté sur t seul, qui
+                // avance de 50 ms au plus par image, il durait 8 s à 5 images par seconde.
+                busy && wall < 1.9f && !slow
             }
         }
         intro.finish()

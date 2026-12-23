@@ -25,7 +25,11 @@ internal fun scanBlocks(view: View, from: Float, to: Float, active: NudgeTarget?
             val touch = c.getOrNull(SemanticsActions.OnClick) != null || c.getOrNull(SemanticsActions.SetText) != null ||
                 c.getOrNull(SemanticsActions.OnLongClick) != null || c.getOrNull(SemanticsActions.SetProgress) != null
             // Le carrousel que le bouton pilote est lui-même une grande surface cliquable : le bouton a le droit d'être dessus.
-            if (touch && !(gallery != null && b.width > .8f * root.size.width && gallery.holds(b))) out += Block(b.left, b.top, b.right, b.bottom)
+            if (touch && !(gallery != null && b.width > .8f * root.size.width && gallery.holds(b))) {
+                // Zone de toucher réelle : au moins 48 dp, donc souvent plus grande que ce qui est dessiné (puces, croix).
+                val z = n.touchBoundsInRoot
+                out += Block(minOf(b.left, z.left), minOf(b.top, z.top), maxOf(b.right, z.right), maxOf(b.bottom, z.bottom))
+            }
             else if (!c.getOrNull(SemanticsProperties.Text).isNullOrEmpty()) lines(n, b, out)
         }
         n.children.forEach(::visit)

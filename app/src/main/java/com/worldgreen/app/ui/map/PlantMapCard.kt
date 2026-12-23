@@ -69,11 +69,12 @@ fun PlantMapCard(scientific: String?, synonyms: List<String> = emptyList()) {
 
 /** Accès à la carte depuis une fiche aliment : carte de la plante reliée, ou absence de localisation dite clairement. */
 @Composable
-fun FoodMapCard(food: FoodItem) {
+fun FoodMapCard(food: FoodItem, variants: List<FoodItem> = emptyList()) {
     val index = appContainer().mapIndex
     val open = LocalOpenPlantMap.current
-    val st by produceState<CardState>(CardState.Loading, food.id) {
-        val p = index.plantOf(food)
+    val st by produceState<CardState>(CardState.Loading, food.id, variants.size) {
+        // La plante est la même quelle que soit la table choisie : une autre fiche du même aliment peut porter le lien.
+        val p = index.plantOf(food) ?: variants.firstNotNullOfOrNull { index.plantOf(it) }
         value = when {
             p == null -> CardState.None
             LocationGuard.isForbidden(listOf(p.scientific, food.aliment.plante?.nomScientifique), index.guard()) -> CardState.Forbidden
