@@ -1,0 +1,50 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+premier lancement hors ligne : 17 s
+== hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE mangifera indica Mangifera indica
+INTROUVABLE : ^Rechercher —|^Recherche :|^Search 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^Fermer la recherche$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+FICHE INTROUVABLE quercetin (?i)^quercetin
+INTROUVABLE : ^(Aliments|Foods)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== carte hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Une\ plante,\ un\ fruit,\ un\ légume…|A\ plant,\ a\ fruit,\ a\ vegetable…)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+carte : introuvable moringa ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== autour hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+== ajout hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Identifier|Identify)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== identifier hors ligne 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INTROUVABLE : ^(Prendre\ la\ photo|Take\ photo)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+INTROUVABLE : ^(Carte|Map)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== réseau revenu 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INCIDENTS fin : 7
+   12-23 04:54:43.714  3524  3524 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:50.712  7078  7078 I Choreographer: Skipped 128 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:53.226  7078  7078 I Choreographer: Skipped 144 frames!  The application may be doing too much work on its main thread.
+   12-23 04:54:55.848  7078  7078 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+   12-23 04:55:12.719  3336  4852 I ActivityManager: Killing 7078:com.worldgreen.app/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+   12-23 04:55:12.719  3336  4852 I am_kill : [0,7078,com.worldgreen.app,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+   12-23 04:55:12.751  3336  4430 I am_proc_died: [0,7078,com.worldgreen.app,0,2]
+ÉTAPES MANQUÉES : 11 · appli vivante : False
