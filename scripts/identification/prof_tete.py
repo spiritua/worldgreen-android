@@ -12,17 +12,18 @@ if "libre" in sys.argv[5:]: s &= np.array([m["lic"] in FREE for m in Mt])
 X, y = nz(X[s]), y[s]; Q = nz(Fb); cn = np.bincount(y, minlength=K); print("photos apprises", len(X), "espèces", int((cn > 0).sum()), "médiane par espèce", int(np.median(cn[cn > 0])))
 rg = lambda P: (lambda r: (round(100 * float((r[R] == 0).mean()), 2), round(100 * float((r[R] < 5).mean()), 2)))(rank(P))
 P0 = np.zeros((K, 768), np.float32); np.add.at(P0, y, X); proto = nz(P0 + 1e-9); proto[cn == 0] = 0; pr = Q @ proto.T; pr[:, cn == 0] = -9; line("BioCLIP2 moyenne par espèce", pr)
-S = Q @ X.T; best_k = None
+ix20, v20 = [], []
+for q in np.array_split(Q, 30):
+    S = q @ X.T; i = np.argpartition(-S, 20, 1)[:, :20]; v = np.take_along_axis(S, i, 1); o = np.argsort(-v, 1); ix20.append(np.take_along_axis(i, o, 1)); v20.append(np.take_along_axis(v, o, 1)); del S
+ix20, v20 = np.concatenate(ix20), np.concatenate(v20); best_k = None
 for k in (5, 10, 20):
-    ix = np.argpartition(-S, k, 1)[:, :k]; v = np.take_along_axis(S, ix, 1)
     for tau in (.02, .05, .1):
-        P = np.zeros((len(Q), K), np.float32); w = np.exp((v - 1) / tau)
-        for j in range(k): P[np.arange(len(Q)), y[ix[:, j]]] += w[:, j]
-        a = rg(P + 1e-6 * pr); 
-        if best_k is None or a > best_k[0]: best_k = (a, k, tau, P + 1e-6 * pr)
-print("voisins réglage", best_k[:3]); line("BioCLIP2 plus proches voisins", best_k[3]); del S
-tx = ZS["moyenne"]; txt = np.zeros((K, 768), np.float32); zz = nz(z.mean(0))
-for j in np.where(ok & first)[0]: txt[rc[j]] = zz[j]
+        P = 1e-6 * pr; w = np.exp((v20[:, :k] - 1) / tau)
+        for j in range(k): P[np.arange(len(Q)), y[ix20[:, j]]] += w[:, j]
+        a = rg(P)
+        if best_k is None or a > best_k[0]: best_k = (a, k, tau, P)
+print("voisins réglage", best_k[:3]); line("BioCLIP2 plus proches voisins", best_k[3])
+tx = ZS["a photo of X"]
 def tete(lr, cw, ep, scale, noise=.0, seed=0):
     r = np.random.default_rng(seed); n = len(X); W = scale * proto.T.copy(); b = np.zeros(K, np.float32); w = (1 / np.maximum(cn, 1) ** cw)[y].astype(np.float32); m = [np.zeros_like(W), np.zeros_like(b)]; v = [np.zeros_like(W), np.zeros_like(b)]; t = 0; TT = ep * (n // 256 + 1)
     b[cn == 0] = -1e3
@@ -44,6 +45,6 @@ for wz in (0, .25, .5, 1):
         if be is None or a > be[0]: be = (a, wz, wp, P)
 print("mélange réglage", be[:3]); line("BioCLIP2 tête + noms + moyennes", be[3])
 line("(rappel) ACTUEL essai", mix(Fi[:, 0]))
-nm = np.array([m["name"] for m in M]); ra, rb, rz = rank(mix(Fi[:, 0])), rank(be[3]), rank(ZS["moyenne"])
+nm = np.array([m["name"] for m in M]); ra, rb, rz = rank(mix(Fi[:, 0])), rank(be[3]), rank(ZS["a photo of X"])
 for sp in PLANTS:
     q = (nm == sp) & A22; n = int(q.sum()); print(f"{sp:26s} n={n:3d}", *(f"{t} {100*(r[q]==0).mean():.0f}/{100*(r[q]<5).mean():.0f}" for t, r in (("actuel", ra), ("noms", rz), ("professeur", rb))) if n else "")
