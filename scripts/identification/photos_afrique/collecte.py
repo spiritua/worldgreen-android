@@ -13,7 +13,7 @@ def get(u, gap=1.0, tries=3, raw=False, accept=None):
     for k in range(tries):
         time.sleep(gap)
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **({"Accept": accept} if accept else {})}), timeout=60) as r: d = r.read()
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **({"Accept": accept} if accept else {})}), timeout=40) as r: d = r.read()
             if raw: return d
             d = json.loads(d)
             if isinstance(d, dict) and "error" in d and "commons" in u:   # maxlag : les serveurs demandent d'attendre
@@ -34,7 +34,18 @@ def lic_of(s):
     return "cc-" + re.sub(r"[ -]+", "-", m[1]).strip("-") if m else "autre"
 
 
-def add(**k): k["pris"] = time.strftime("%Y-%m-%d"); L.append(k)
+def garder():
+    vu, K = set(), []
+    for x in L:
+        i = (x["name"], x["src"], str(x["id"]))
+        if i not in vu: vu.add(i); K.append(x)
+    with gzip.open(os.path.join(OUT, f"cand_{SRC}.json.gz"), "wt") as f: json.dump(K, f, ensure_ascii=False)
+    return K
+
+
+def add(**k):
+    k["pris"] = time.strftime("%Y-%m-%d"); L.append(k)
+    if len(L) % 25 == 0: garder()   # une tâche coupée ne perd rien
 
 
 def commons_pages(d, key, q):
@@ -98,9 +109,11 @@ def s_openverse():
         if t.lower() in seen: continue
         seen.add(t.lower())
         for pg in range(1, 5):
+            if time.time() - T0 > 3600: print("arrêt au temps", key, t, dict(err)); return
             if left[0] <= 0: print("quota atteint avant", key, t); return
             left[0] -= 1
-            d = get("https://api.openverse.org/v1/images/?" + Q(dict(q=f'"{t}"', license="by,by-sa,cc0,pdm,by-nc,by-nc-sa", excluded_source="wikimedia,inaturalist", page_size=20, page=pg)), 3.5, 2)
+            d = get("https://api.openverse.org/v1/images/?" + Q(dict(q=f'"{t}"', license="by,by-sa,cc0,pdm,by-nc,by-nc-sa", excluded_source="wikimedia,inaturalist", page_size=20, page=pg)), 3.5, 1)
+            print(key, t, pg, (d or {}).get("result_count"), dict(err), round(time.time() - T0), flush=True)
             if not d: break
             for r in d.get("results", []):
                 add(name=key, url=r.get("url"), page=r.get("foreign_landing_url"), src="openverse/" + str(r.get("source")), id=r["id"], lic=lic_of(r["license"]), lic_brut=r.get("license_url"), by=(r.get("creator") or "?")[:80], date="", q=t, desc=(r.get("title") or "")[:200], cats=" ".join(x["name"] for x in (r.get("tags") or []))[:300], total=d.get("result_count"))
@@ -150,11 +163,12 @@ def s_pmc():
     B = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
     for sp, (syn, _) in list(SP.items()) + [("ndole", (["Vernonia amygdalina"], []))]:
         names = ([sp] if " " in sp else []) + syn; short = [n[0] + ". " + n.split()[1] for n in names]; seen = 0
-        r = get(B + "search?" + Q(dict(query="(" + " OR ".join(f'FIG:"{n}"' for n in names) + ") AND OPEN_ACCESS:y", format="json", pageSize=200, resultType="core")), 1) or {}
+        r = get(B + "search?" + Q(dict(query="(" + " OR ".join(f'FIG:"{n}"' for n in names) + ") AND OPEN_ACCESS:y", format="json", pageSize=100, resultType="core")), 1) or {}
         for a in (r.get("resultList") or {}).get("result", []):
             lic = lic_of((a.get("license") or "").replace("cc ", "cc-"))
             if not a.get("pmcid") or lic == "autre" or "nd" in lic: continue
-            x = get(B + a["pmcid"] + "/fullTextXML", .5, 2, raw=True)
+            if time.time() - T0 > 5400: print("arrêt au temps", sp, a["pmcid"]); return
+            x = get(B + a["pmcid"] + "/fullTextXML", .4, 1, raw=True)
             if not x: continue
             try: root = ET.fromstring(x)
             except Exception: continue
@@ -266,10 +280,6 @@ def s_tdm():
 
 globals()["s_" + SRC]()
 if L:
-    vu, K = set(), []
-    for x in L:
-        i = (x["name"], x["src"], str(x["id"]))
-        if i not in vu: vu.add(i); K.append(x)
-    with gzip.open(os.path.join(OUT, f"cand_{SRC}.json.gz"), "wt") as f: json.dump(K, f, ensure_ascii=False)
+    K = garder()
     n = collections.Counter(x["name"] for x in K); print(SRC, len(K), dict(n), collections.Counter(x["lic"] for x in K))
 print("erreurs", dict(err), round(time.time() - T0), "s")

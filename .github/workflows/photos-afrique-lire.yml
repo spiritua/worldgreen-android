@@ -10,13 +10,13 @@ jobs:
   lire:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { i: [0, 1, 2] } }
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { i: [0, 1, 2] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          pip install -q numpy pillow ai-edge-litert flatbuffers opencv-python-headless
+          pip install -q numpy pillow ai-edge-litert flatbuffers "opencv-python-headless<4.12"
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q open_clip_torch
           mkdir -p /tmp/wgml && cd scripts/identification && python -c "import backbone; backbone.cut()"
       - run: |

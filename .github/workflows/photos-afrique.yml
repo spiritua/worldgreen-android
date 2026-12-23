@@ -19,6 +19,7 @@ jobs:
       - run: |
           cd scripts/identification/photos_afrique && for s in $(cat collecte.trigger); do [ "$s" = "${{ matrix.source }}" ] && python3 -u collecte.py $s /tmp/o; done; ls -la /tmp/o || true
       - name: Garder les listes
+        if: always()
         run: |
           ls /tmp/o/* >/dev/null 2>&1 || exit 0
           mkdir -p scripts/identification/photos_afrique/listes && cp /tmp/o/* scripts/identification/photos_afrique/listes/
