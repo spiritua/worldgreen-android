@@ -112,6 +112,19 @@ def fiches2():
     if ouvre('epinard', '(?i)épinard'): pages('aliment-epinard', 14, .55)
 
 def bouton(): h = find('^Bouton de défilement'); return centre(h[0]) if h else None
+def soleil():
+    """Double tap propre, puis taps isolés à plusieurs endroits."""
+    depart(); b = bouton(); log('BOUTON', b)
+    for nom, c in (('suite', 'input tap {0} {1}; input tap {0} {1}'), ('parallele', '(input tap {0} {1} &) ; sleep 0.11; input tap {0} {1}')):
+        for cote, pts in (('gauche', ((.2, None), (.08, .06), (.05, .3))), ('droite', ((.8, None), (.7, .06), (.95, .13)))):
+            b = bouton()
+            if not b: log('pas de bouton'); lance(); break
+            sh(c.format(*b)); time.sleep(3); log(nom, cote, 'masqué :', bouton() is None)
+            for x, y in pts:
+                if y is None: libre(x)
+                else: tapxy(W*x, H*y)
+                time.sleep(2.5); b = bouton(); log('   tap', x, y, '→ bouton', b)
+                if b: shot(f'{nom}-{cote}'); break
 def libre(x):   # tap sur une zone sans action (ligne « n espèces »)
     h = find('espèces ·'); tapxy(W*x, centre(h[0])[1] if h else H*.5)
 def retours():
@@ -153,14 +166,13 @@ def defilement():
 def filtres():
     depart(); tap('^Filtres', nth=0); time.sleep(5); shot('plantes'); say('filtres plantes'); tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); say('filtres aliments')
     tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau'); say('panneau aliments')
-    tap(K('flt_add_nutrient'), must=False); time.sleep(2); shot('nutriment-choix'); say('choix nutriment'); ecrit('fer'); time.sleep(2); shot('nutriment-fer'); say('fer'); tap('^Fer', must=False); time.sleep(2); shot('fer'); say('fer choisi')
-    tap(K('flt_most'), must=False, wait=5)
-    tap(K('flt_add_nutrient'), must=False); time.sleep(1); ecrit('sucre'); time.sleep(2); say('sucres'); tap('[Ss]ucres$', must=False); time.sleep(2); h = find(K('flt_least'))
+    tap(K('flt_add_nutrient'), must=False); time.sleep(2); shot('nutriment-choix'); say('choix nutriment'); ecrit('fer'); time.sleep(2); shot('nutriment-fer'); say('fer'); h = find(K('flt_most')); h and tapxy(*centre(h[-1])); time.sleep(2); shot('fer'); say('fer choisi')
+    tap(K('flt_add_nutrient'), must=False); time.sleep(1); ecrit('sucre'); time.sleep(2); say('sucres'); h = find(K('flt_least'))
     if h: tapxy(*centre(h[-1])); time.sleep(2)
     shot('fer-sucres'); say('fer et sucres'); tap_bas(K('flt_form_fresh'), 8, must=False); shot('frais'); say('frais')
     pages('panneau-suite', 7); tap('^Voir .* aliment', must=False); time.sleep(3); shot('resultat'); say('RÉSULTAT fer+ sucres- frais'); bas(); shot('resultat-1')
     haut(); tap('^Modifier les filtres', must=False); time.sleep(2); tap_bas('^(Haut|Élevé) \\(70', 10, must=False); say('IG élevé'); tap('^Voir .* aliment', must=False); time.sleep(2); shot('vide'); say('état vide'); tap(K('flt_clear'), must=False); time.sleep(3); shot('efface'); say('tout effacé')
-    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('(?i)^afrique centrale .|^afrique.*centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
+    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('^Afrique centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
     pages('panneau-plantes', 8); tap('^Voir .* plante', must=False); time.sleep(4); shot('afrique-centrale'); say('RÉSULTAT Afrique centrale'); bas(); shot('afrique-centrale-1'); mem('filtres')
     haut(); tap(K('flt_clear'), must=False); time.sleep(3); shot('plantes-efface'); back(); shot('retour'); say('retour accueil')
 
@@ -170,7 +182,7 @@ def carte_cherche(q, nom):
     if h: tapxy(*centre(h[0])); time.sleep(10); return True
     log('carte : introuvable', q, texts()[:30]); return False
 def pince(cx=.5, cy=.45):   # zoom : double tap
-    x, y = int(W*cx), int(H*cy); sh(f'input tap {x} {y}; input tap {x} {y}'); time.sleep(3)
+    x, y = int(W*cx), int(H*cy); sh(f'(input tap {x} {y} &) ; sleep 0.11; input tap {x} {y}'); time.sleep(4)
 def position():   # Douala, répétée : le GPS simulé ne garde pas sa dernière position
     import threading
     def f():
@@ -190,6 +202,7 @@ def carte():
         tap(K('communaute_filter_gbif')); time.sleep(3); shot('sans-gbif'); say('sans GBIF'); tap(K('communaute_filter_gbif')); tap(K('communaute_filter_shared')); time.sleep(2); shot('sans-worldgreen'); tap(K('communaute_filter_shared'))
     tap(K('map_rules_title')); time.sleep(2); shot('regles'); back()
     tap(K('communaute_add_here')); time.sleep(5); shot('ajout'); say('ajout'); tap(K('communaute_my_position'), must=False); time.sleep(6); shot('ajout-position'); tap(K('communaute_next')); time.sleep(2); shot('ajout-details'); say('détails'); tap(K('communaute_next')); time.sleep(4); shot('ajout-relecture'); say('relecture')
+    tap_bas = lambda w, m=5: (lambda h: h and (tapxy(*centre(h[-1])), time.sleep(2)))(find(w) or (bas(.3), find(w))[1])
     # Arrêt à l'écran de connexion : sans compte, « Publier » garde seulement un brouillon sur l'émulateur.
     if '1.3' in CONF: bas()
     tap_bas(K('communaute_ack'), 5); tap_bas(K('communaute_publish'), 5); time.sleep(4); shot('ajout-resultat'); say('résultat'); tap(K('communaute_sign_in'), must=False); time.sleep(3); shot('connexion'); say('connexion'); back(); back(); mem('carte')
