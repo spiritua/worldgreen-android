@@ -315,6 +315,11 @@ fun CatalogueDetailScreen(
                 }
             }
         }
+        item(key = "securite") {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                com.worldgreen.app.ui.securite.SpeciesAlert(sp.name, Modifier.padding(top = 8.dp))
+            }
+        }
         item(key = "identity") {
             Column(Modifier.padding(horizontal = 16.dp)) {
                 Section(stringResource(R.string.cat_identity), WgIcons.Leaf) {

@@ -49,7 +49,8 @@ class AppContainer(context: Context) {
     val idHistory: com.worldgreen.app.data.identify.IdentificationHistory by lazy { com.worldgreen.app.data.identify.IdentificationHistory(app) }
     val idResolver: com.worldgreen.app.data.identify.CandidateResolver by lazy {
         com.worldgreen.app.data.identify.CandidateResolver(plants, catalogue, foodCatalogue, localNames,
-            com.worldgreen.app.data.medecine.MedecineRepository.get(app)) { com.worldgreen.app.data.identify.CandidateResolver.produceTable(app) }
+            com.worldgreen.app.data.medecine.MedecineRepository.get(app),
+            com.worldgreen.app.data.securite.FoodSafetyRepository.get(app)) { com.worldgreen.app.data.identify.CandidateResolver.produceTable(app) }
     }
     /** Observations partagées par les utilisateurs (Supabase), brouillons et compte. */
     val community: com.worldgreen.app.data.community.CommunityRepository by lazy { com.worldgreen.app.data.community.CommunityRepository(app) }
