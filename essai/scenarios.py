@@ -79,9 +79,10 @@ def fiches():
     if ouvre('mangifera indica', 'Mangifera indica'):
         shot('manguier-haut'); g = say('manguier'); pages('manguier', 34, .55); mem('fiche manguier'); back(); haut()
     if ouvre('moringa oleifera', 'Moringa oleifera'):
-        pages('moringa', 6); haut()
+        pages('moringa', 6)
         for k in ('tab_nutrition', 'tab_chemistry', 'tab_medicine', 'tab_legal', 'tab_sources'):
-            if tap(K(k), wait=6): time.sleep(1.5); pages(k, 9, .55); haut()
+            if tap(K(k), wait=6): time.sleep(1.5); pages(k, 9, .55)
+        back(); time.sleep(2); ouvre('moringa oleifera', 'Moringa oleifera')
         if tap(K('m3d_open'), wait=5, must=False): time.sleep(15); shot('3d'); say('3D'); swipe(.3, .4, .7, .4); time.sleep(2); shot('3d-tournee'); back()
         back(); haut()
 def fiches2():
@@ -101,6 +102,17 @@ def fiches2():
     if ouvre('epinard', '(?i)épinard'): pages('aliment-epinard', 14, .55)
 
 def bouton(): h = find('^Bouton de défilement'); return centre(h[0]) if h else None
+def libre(x):   # tap sur une zone sans action (ligne « n espèces »)
+    h = find('espèces ·'); tapxy(W*x, centre(h[0])[1] if h else H*.5)
+def retours():
+    """Doubles retours : flèche touchée deux fois, fiche tirée deux fois vers le bas, retour système répété."""
+    depart()
+    if ouvre('mangifera indica', 'Mangifera indica'):
+        x, y = centre(find('^Retour$')[0]); sh(f'input tap {x} {y} & input tap {x} {y}; wait'); time.sleep(3); shot('double-fleche'); log('double flèche :', say('après double flèche')[:120])
+    if ouvre('moringa oleifera', 'Moringa oleifera'):
+        for _ in range(3): swipe(.5, .3, .5, .85, 120)
+        time.sleep(3); shot('fiche-tiree'); log('fiche tirée :', say('après fiche tirée')[:120])
+    tap(K('tab_home')); time.sleep(2); shot('accueil'); say('accueil')
 def defilement():
     depart(); shot('accueil'); b = bouton(); log('BOUTON', b, 'LOUPE', [box(x) for x in find('^Rechercher —')])
     if not b: return
@@ -113,11 +125,11 @@ def defilement():
     video('maintien', 9, maintenir); shot('apres-maintien'); say('après maintien')
     def dbl(): x, y = b; sh(f'input tap {x} {y} & input tap {x} {y}; wait')
     def gouttes():
-        dbl(); time.sleep(3); log('après double tap, bouton :', bouton()); x, y = int(W*.12), int(H*.13); tapxy(x, y); time.sleep(3)
+        dbl(); time.sleep(3); log('après double tap, bouton :', bouton()); libre(.2); time.sleep(3)
     haut(); video('goutte-soleil-gauche', 14, gouttes); log('après tap à gauche :', bouton()); shot('soleil-gauche')
     b2 = bouton()
     if b2:
-        b = b2; dbl(); time.sleep(3); log('masqué de nouveau :', bouton() is None); shot('masque'); tapxy(W*.88, H*.13) ; time.sleep(3); log('après tap à droite :', bouton()); shot('soleil-droite')
+        b = b2; dbl(); time.sleep(3); log('masqué de nouveau :', bouton() is None); shot('masque'); libre(.8); time.sleep(3); log('après tap à droite :', bouton()); shot('soleil-droite')
     b = bouton() or b
     log('sur les autres écrans :')
     tap(K('home_tab_foods')); time.sleep(2); shot('aliments'); log(' aliments', bouton()); tap(K('home_tab_plants')); time.sleep(2)
@@ -129,7 +141,7 @@ def defilement():
     onglet('tab_map'); time.sleep(4); shot('carte'); log(' carte', bouton()); onglet('tab_identify'); time.sleep(3); shot('identifier'); log(' identifier', bouton()); onglet('tab_profile'); shot('profil'); log(' profil', bouton())
 
 def filtres():
-    depart(); tap('^Filtres'); time.sleep(5); shot('plantes'); say('filtres plantes'); tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); say('filtres aliments')
+    depart(); tap('^Filtres', nth=0); time.sleep(5); shot('plantes'); say('filtres plantes'); tap(K('home_tab_foods')); time.sleep(3); shot('aliments'); say('filtres aliments')
     tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau'); say('panneau aliments')
     tap(K('flt_add_nutrient'), must=False); time.sleep(2); shot('nutriment-choix'); say('choix nutriment'); ecrit('fer'); time.sleep(2); shot('nutriment-fer'); say('fer'); tap('^Fer', must=False); time.sleep(2); shot('fer'); say('fer choisi')
     tap(K('flt_most'), must=False, wait=5)
@@ -138,7 +150,7 @@ def filtres():
     shot('fer-sucres'); say('fer et sucres'); tap_bas(K('flt_form_fresh'), 8, must=False); shot('frais'); say('frais')
     pages('panneau-suite', 7); tap('^Voir .* aliment', must=False); time.sleep(3); shot('resultat'); say('RÉSULTAT fer+ sucres- frais'); bas(); shot('resultat-1')
     haut(); tap('^Modifier les filtres', must=False); time.sleep(2); tap_bas('^(Haut|Élevé) \\(70', 10, must=False); say('IG élevé'); tap('^Voir .* aliment', must=False); time.sleep(2); shot('vide'); say('état vide'); tap(K('flt_clear'), must=False); time.sleep(3); shot('efface'); say('tout effacé')
-    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('(?i)^afrique centrale(?!$)|(?i)^afrique.*centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
+    tap(K('home_tab_plants')); time.sleep(3); tap('^Modifier les filtres', must=False); time.sleep(2); shot('panneau-plantes'); say('panneau plantes'); tap(K('flt_add_zone'), must=False); time.sleep(2); ecrit('afrique centrale'); time.sleep(3); shot('zone'); say('zone'); tap('(?i)^afrique centrale .|^afrique.*centrale', nth=0, must=False); time.sleep(3); shot('zone-choisie'); say('zone choisie')
     pages('panneau-plantes', 8); tap('^Voir .* plante', must=False); time.sleep(4); shot('afrique-centrale'); say('RÉSULTAT Afrique centrale'); bas(); shot('afrique-centrale-1'); mem('filtres')
     haut(); tap(K('flt_clear'), must=False); time.sleep(3); shot('plantes-efface'); back(); shot('retour'); say('retour accueil')
 
@@ -148,13 +160,18 @@ def carte_cherche(q, nom):
     if h: tapxy(*centre(h[0])); time.sleep(10); return True
     log('carte : introuvable', q, texts()[:30]); return False
 def pince(cx=.5, cy=.45):   # zoom : double tap
-    x, y = int(W*cx), int(H*cy); sh(f'input tap {x} {y} & input tap {x} {y}; wait'); time.sleep(3)
+    x, y = int(W*cx), int(H*cy); sh(f'input tap {x} {y}; input tap {x} {y}'); time.sleep(3)
+def position():   # Douala, répétée : le GPS simulé ne garde pas sa dernière position
+    import threading
+    def f():
+        while True: subprocess.run(['adb', 'emu', 'geo', 'fix', '9.7085', '4.0483'], capture_output=True); time.sleep(2)
+    threading.Thread(target=f, daemon=True).start()
 def carte():
-    installe(); adb('emu', 'geo', 'fix', '9.7085', '4.0483'); lance(); pret(); time.sleep(15); onglet('tab_map'); time.sleep(8); shot('vide'); say('carte vide')
+    installe(); position(); lance(); pret(); time.sleep(15); onglet('tab_map'); time.sleep(8); shot('vide'); say('carte vide')
     if carte_cherche('moringa', 'Moringa oleifera'):
         shot('moringa-zones'); say('moringa'); [pince() for _ in range(2)]; time.sleep(5); shot('moringa-densite')
     if carte_cherche('mangue', '(?i)mangue|Mangifera'): shot('mangue'); say('mangue')
-    tap(K('carte_near'), must=False); time.sleep(3); shot('autour-demande'); tap(K('carte_continue'), must=False, wait=3); time.sleep(15); shot('autour'); say('Autour de moi Douala'); time.sleep(10); shot('autour-2'); tap(K('carte_near_expand'), must=False, wait=5); time.sleep(2); shot('autour-liste'); say('liste'); back(); time.sleep(3)
+    tap(K('carte_near'), must=False); time.sleep(3); shot('autour-demande'); tap(K('carte_continue'), must=False, wait=3); time.sleep(15); shot('autour'); say('Autour de moi Douala'); time.sleep(10); shot('autour-2'); tap(K('carte_near_expand'), must=False, wait=5); time.sleep(2); shot('autour-liste'); say('liste'); tap(K('carte_near_close'), must=False, wait=5) or tap(K('cd_close'), must=False, wait=3); time.sleep(3)
     if carte_cherche('mangue', '(?i)mangue|Mangifera'): time.sleep(6); shot('mangue-cameroun-0'); [pince() for _ in range(3)]; time.sleep(6); shot('mangue-zoom'); say('mangue zoom')
     if carte_cherche('prunus africana', 'Prunus africana'): shot('protegee'); say('protégée')
     if carte_cherche('cannabis sativa', 'Cannabis'): shot('interdite'); say('interdite')

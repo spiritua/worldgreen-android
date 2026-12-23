@@ -82,5 +82,9 @@
 {
 "quoi": "lang_mixte",
 "conf": "courant-clair"
+},
+{
+"quoi": "retours",
+"conf": "courant-clair"
 }
 ]
