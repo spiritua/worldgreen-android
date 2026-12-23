@@ -1,0 +1,1941 @@
+{
+ "jeu": {
+  "title": "Pl@ntNet observations",
+  "description": "<p>Pl&#64;ntNet is a participatory botanical observation platform allowing to identify plants from photos (using deep learning) and to share the observations with the community. The platform has three main front-ends: Pl&#64;ntNet androïd (http://bit.ly/1K4D1eU), Pl&#64;ntNet iOS (http://apple.co/2cMtWgu) and Pl&#64;ntNet web (https://identify.plantnet.org/). Pl&#64;ntNet was founded in 2010 by a consortium of four French research organisms (CIRAD, Inria, INRAE and IRD) and is now open to other members. More information about Pl&#64;ntNet project can be found at https://plantnet.org/.  \n\nThe observations in this collection are the ones for which the authors agree to share the associated pictures under a creative common licence and for which the species name is considered as valid.</p>",
+  "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+  "rights": null,
+  "intellectualRights": null,
+  "additionalInfo": null,
+  "purpose": null,
+  "samplingDescription": {
+   "studyExtent": "Entire world, Plantae.",
+   "sampling": "No sampling protocol, opportunistic observations by Pl@ntNet users.",
+   "qualityControl": "The validation is based on three main criteria:\n- the identification confidence score greater than a given threshold, the score being inferred from (i) the output of the automated identification algorithm (categorical probability) and (ii) the species names proposed by the members\n- the contributor has a reputation score higher than a given threshold\n- the species name matches the checklist considered as the most trusted one for the country where the observation was done",
+   "methodSteps": [
+    "This collection contains observations of plants shared by Pl@ntNet users using one the three Pl@ntNet applications (androïd, iOS, web, more information here: https://plantnet.org/). The following filters were applied:\n- image license cc-*\n- is geolocated\n- is valid (identification score > threshold)\n- from a user with an enabled account\n- with a known species name (valid or synonym) in Pl@ntNet\n- species name != Cannabis\n- date_observation > 0\n- must be in one of the WGSRPD polygon level 3 and the binomial species name (without author) must match a species of the corresponding Kew checklist"
+   ]
+  },
+  "doi": "10.15468/gtebaa"
+ },
+ "citation": "AFFOUARD A, JOLY A, LOMBARDO J, CHAMP J, GOEAU H, CHOUET M, GRESSE H, BONNET P (2025). Pl@ntNet observations. Version 1.9. Pl@ntNet. Occurrence dataset https://doi.org/10.15468/gtebaa accessed via GBIF.org on 2026-12-23.",
+ "contacts": [
+  {
+   "type": "ORIGINATOR",
+   "firstName": "Antoine",
+   "lastName": "AFFOUARD",
+   "organization": "Inria"
+  },
+  {
+   "type": "ORIGINATOR",
+   "firstName": "Alexis",
+   "lastName": "JOLY",
+   "organization": "Inria"
+  },
+  {
+   "type": "ORIGINATOR",
+   "firstName": "Jean-Christophe",
+   "lastName": "LOMBARDO",
+   "organization": "Inria"
+  },
+  {
+   "type": "ORIGINATOR",
+   "firstName": "Julien",
+   "lastName": "CHAMP",
+   "organization": "Inria"
+  }
+ ],
+ "https://bs.plantnet.org/robots.txt": [
+  404
+ ],
+ "https://bs.plantnet.org/.well-known/tdmrep.json": [
+  404
+ ],
+ "https://plantnet.org/robots.txt": [
+  200,
+  {
+   "X-Robots-Tag": "noindex, follow"
+  },
+  "# START YOAST BLOCK # --------------------------- User-agent: * Disallow: Sitemap: https://plantnet.org/sitemap_index.xml # --------------------------- # END YOAST BLOCK"
+ ],
+ "https://identify.plantnet.org/robots.txt": [
+  200,
+  {},
+  "# START nuxt-robots (indexable) User-agent: * Allow: / Allow: /ar Allow: /be Allow: /bg Allow: /bn Allow: /br Allow: /ca Allow: /cs Allow: /cy Allow: /da Allow: /de Allow: /de-at Allow: /el Allow: /en Allow: /en-au Allow: /eo Allow: /es Allow: /et Allow: /eu Allow: /fa Allow: /fi Allow: /fr Allow: /gcr Allow: /gl Allow: /he Allow: /hi Allow: /hr Allow: /hu Allow: /id Allow: /it Allow: /ja Allow: /ln Allow: /lt Allow: /mg Allow: /ml Allow: /ms Allow: /nb Allow: /nl Allow: /oc Allow: /pl Allow: /pt Allow: /pt-br Allow: /ro Allow: /ru Allow: /sat Allow: /sk Allow: /sl Allow: /sr Allow: /sv Allow: /sw Allow: /tr Allow: /uk Allow: /ur Allow: /zh Allow: /zh-hant Allow: /zh-tw Disallow: /account Disallow: /ar/account Disallow: /be/account Disallow: /bg/account Disallow: /bn/account Disallow: /br/account Disallow: /ca/account Disallow: /cs/account Disallow: /cy/account Disallow: /da/account Disallow: /de/account Disallow: /de-at/account Disallow: /el/account Disallow: /en/account Disallow: /en-au/account Disallow: /eo/account Disallow: /es/account Disallow: /et/account Disallow: /eu/account Disallow: /fa/account Disallow: /fi/account Disallow: /fr/account Disallow: /gcr/account Disallow: /gl/account Disallow: /he/account Disallow: /hi/account Disallow: /hr/account Disallow: /hu/account Disallow: /id/account Disallow: /it/account Disallow: /ja/account Disallow: /ln/account Disallow: /lt/account Disallow: /mg/account Disallow: /ml/account Disallow: /ms/account Disallow: /nb/account Disallow: /nl/account Disallow: /oc/account Disallow: /pl/account Disallow: /pt/account Disallow: /pt-br/account Disallow: /ro/account Disallow: /ru/account Disallow: /sat/account Disallow: /sk/account Disallow: /sl/account Disallow: /sr/account Disallow: /sv/account Disallow: /sw/account Disallow: /tr/account Disallow: /uk/account Disallow: /ur/account Disallow: /zh/account Disallow: /zh-hant/account Disallow: /zh-tw/account Disallow: /account/* Disallow: /ar/account/* Disallow: /be/account/* Disallow: /bg/account/* Disallow: /bn/account/* Disallow: /br/account/* Disallow: /ca/account/* Disallow: /cs/account/* Disallow: /cy/account/* Disallow: /da/account/* Disallow: /de/account/* Disallow: /de-at/account/* Disallow: /el/account/* Disallow: /en/account/* Disallow: /en-au/account/* Disallow: /eo/account/* Disallow: /es/account/* Disallow: /et/account/* Disallow: /eu/account/* Disallow: /fa/account/* Disallow: /fi/account/* Disallow: /fr/account/* Disallow: /gcr/account/* Disallow: /gl/account/* Disallow: /he/account/* Disallow: /hi/account/* Disallow: /hr/account/* Disallow: /hu/account/* Disallow: /id/account/* Disallow: /it/account/* Disallow: /ja/account/* Disallow: /ln/account/* Disallow: /lt/account/* Disallow: /mg/account/* Disallow: /ml/account/* Disallow: /ms/account/* Disallow: /nb/account/* Disallow: /nl/account/* Disallow: /oc/account/* Disallow: /pl/account/* Disallow: /pt/account/* Disallow: /pt-br/account/* Disallow: /ro/account/* Disallow: /ru/account/* Disallow: /sat/account/* Disallow: /sk/account/* Disallow: /sl/account/* Disallow: /sr/account/* Disallow: /sv/account/* Disallow: /sw/account/* Disallow: /tr/account/* Disallow: /uk/account/* Disallow: /ur/account/* Disallow: /zh/account/* Disallow: /zh-hant/account/* Disallow: /zh-tw/account/* Disallow: /tracking Disallow: /ar/tracking Disallow: /be/tracking Disallow: /bg/tracking Disallow: /bn/tracking Disallow: /br/tracking Disallow: /ca/tracking Disallow: /cs/tracking Disallow: /cy/tracking Disallow: /da/tracking Disallow: /de/tracking Disallow: /de-at/tracking Disallow: /el/tracking Disallow: /en/tracking Disallow: /en-au/tracking Disallow: /eo/tracking Disallow: /es/tracking Disallow: /et/tracking Disallow: /eu/tracking Disallow: /fa/tracking Disallow: /fi/tracking Disallow: /fr/tracking Disallow: /gcr/tracking Disallow: /gl/tracking Disallow: /he/tracking Disallow: /hi/tracking Disallow: /hr/tracking Disallow: /hu/tracking Disallow: /id/tracking Disallow: /it/tracking Disallow: /ja/tracking Disallow: /ln/tracking Disallow: /lt/tracking Disallow: /mg/tracking Disallow: /ml/tracking Disallow: /ms/tracking Disallow: /nb/tracking Disallow: /nl/tracking Disallow: /oc/tracking Disallow: /pl/tracking Disallow: /pt/tracking Disallow: /pt-br/tracking Disallow: /ro/tracking Disallow: /ru/tracking Disallow: /sat/tracking Disallow: /sk/tracking Disallow: /sl/tracking Disallow: /sr/tracking Disallow: /sv/tracking Disallow: /sw/tracking Disallow: /tr/tracking Disallow: /uk/tracking Disallow: /ur/tracking Disallow: /zh/tracking Disallow: /zh-hant/tracking Disallow: /zh-tw/tracking Disallow: /tracking/* Disallow: /ar/tracking/* Disallow: /be/tracking/* Disallow: /bg/tracking/* Disallow: /bn/tracking/* Disallow: /br/tracking/* Disallow: /ca/tracking/* Disallow: /cs/tracking/* Disallow: /cy/tracking/* Disallow: /da/tracking/* Disallow: /de/tracking/* Disallow: /de-at/tracking/* Disallow: /el/tracking/* Disallow: /en/tracking/* Disallow: /en-au/tracking/* Disallow: /eo/tracking/* Disallow: /es/tracking/* Disallow: /et/tracking/* Disallow: /eu/tracking/* Disallow: /fa/tracking/* Disallow: /fi/tracking/* Disallow: /fr/tracking/* Disallow: /gcr/tracking/* Disallow: /gl/tracking/* Disallow: /he/tracking/* Disallow: /hi/tracking/* Disallow: /hr/tracking/* Disallow: /hu/tracking/* Disallow: /id/tracking/* Disallow: /it/tracking/* Disallow: /ja/tracking/* Disallow: /ln/tracking/* Disallow: /lt/tracking/* Disallow: /mg/tracking/* Disallow: /ml/tracking/* Disallow: /ms/tracking/* Disallow: /nb/tracking/* Disallow: /nl/tracking/* Disallow: /oc/tracking/* Disallow: /pl/tracking/* Disallow: /pt/tracking/* Disallow: /pt-br/tracking/* Disallow: /ro/tracking/* Disallow: /ru/tracking/* Disallow: /sat/tracking/* Disallow: /sk/tracking/* Disallow: /sl/tracking/* Disallow: /sr/tracking/* Disallow: /sv/tracking/* Disallow: /sw/tracking/* Disallow: /tr/tracking/* Disallow: /uk/tracking/* Disallow: /ur/tracking/* Disallow: /zh/tracking/* Disallow: /zh-hant/tracking/* Disallow: /zh-tw/tracking/* Content-Usage: bots=y, train-ai=n Content-Signal: ai-train=no, search=yes # Block non helpful bots User-agent: Nuclei User-agent: WikiDo User-agent: Riddler User-agent: PetalBot User-agent: Zoominfobot User-agent: Go-http-client User-agent: Node/simplecrawler User-agent: CazoodleBot User-agent: dotbot/1.0 User-agent: Gigabot User-agent: Barkrowler User-agent: BLEXBot User-agent: magpie-crawler Disallow: / Disallow: /ar Disallow: /be Disallow: /bg Disallow: /bn Disallow: /br Disallow: /ca Disallow: /cs Disallow: /cy Disallow: /da Disallow: /de Disallow: /de-at Disallow: /el Disallow: /en Disallow: /en-au Disallow: /eo Disallow: /es Disallow: /et Disallow: /eu Disallow: /fa Disallow: /fi Disallow: /fr Disallow: /gcr Disallow: /gl Disallow: /he Disallow: /hi Disallow: /hr Disallow: /hu Disallow: /id Disallow: /it Disallow: /ja Disallow: /ln Disallow: /lt Disallow: /mg Disallow: /ml Disallow: /ms Disallow: /nb Disallow: /nl Disallow: /oc Disallow: /pl Disallow: /pt Disallow: /pt-br Disallow: /ro Disallow: /ru Disallow: /sat Disallow: /sk Disallow: /sl Disallow: /sr Disallow: /sv Disallow: /sw Disallow: /tr Disallow: /uk Disallow: /ur Disallow: /zh Disallow: /zh-hant Disallow: /zh-tw # END nuxt-robots"
+ ],
+ "https://identify.plantnet.org/terms-of-use": [
+  200,
+  {},
+  "Verifying your request | Friendly Guard Friendly Guard from Friendly Captcha Verifying your request... This should only take a moment. JavaScript is disabled This page is protected by Friendly Guard which requires JavaScript to verify your request. Please enable JavaScript and reload this page to continue. Try again What is this? Screening context ID: gs_DR_HRsTL7T-omhV5"
+ ],
+ "https://plantnet.org/en/terms-of-use/": [
+  404
+ ],
+ "https://plantnet.org/en/legal-notice/": [
+  404
+ ],
+ "verification": {
+  "2645761773": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "2974374541": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "3949515491": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109289161": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109327496": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109327497": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109327821": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109327831": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109329780": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109340502": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109340650": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109347843": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109348053": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109348055": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109350421": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109352369": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109352920": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353110": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353113": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353301": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353302": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353303": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353711": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109353968": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109354175": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109354177": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109354231": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109355376": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109355377": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109355703": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109355961": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109356100": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109356247": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360086": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360088": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360451": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360453": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360454": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360455": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109360456": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109361007": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109361008": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109361963": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109361964": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109361968": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109362063": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363436": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363437": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363469": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363535": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363536": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363589": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363714": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363747": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363749": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363812": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109363814": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109364128": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109369427": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109369455": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109369704": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370385": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370514": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370541": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370681": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370682": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370891": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109370893": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109371193": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109371425": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109371529": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109371965": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109374159": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109379324": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109379506": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109379595": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109379768": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109379800": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109379858": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109380133": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109380189": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109380190": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109380223": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109380225": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109385815": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109389468": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109391602": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109393274": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109394604": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109401382": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109401383": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109401702": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109402038": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109402039": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109412017": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109412105": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109415165": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109415375": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109416026": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109421442": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109423136": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109423137": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424311": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424391": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424479": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424595": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424596": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424662": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424664": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424764": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424793": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109424861": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109425211": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109425710": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109425901": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109425903": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109425904": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109426502": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109426503": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109426505": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109426849": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109427248": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109431376": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109431472": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109431985": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109433436": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109434038": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109434039": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109434204": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109437623": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109437626": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109437730": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109437791": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109437888": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109437975": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109438287": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109438601": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109438848": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109438949": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109442446": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109442709": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109442763": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443065": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443603": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443605": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443691": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443693": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443860": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443861": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109443884": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109444259": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109444298": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109448362": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109449345": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109449513": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109449515": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109449621": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109449622": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109449713": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109453331": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109455035": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109676126": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109708456": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109708628": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109781135": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5109946055": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110019532": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110029307": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110065654": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110068445": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110069854": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "SYNONYM"
+  },
+  "5110103119": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110103127": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110112718": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110155587": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110172217": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "SYNONYM"
+  },
+  "5110218547": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110274822": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110311152": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110317418": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110324960": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110335937": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110343816": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110346047": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110347922": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110351703": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110359586": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "SYNONYM"
+  },
+  "5110390324": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110395634": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "SYNONYM"
+  },
+  "5110402507": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110429330": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110432262": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110451414": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110451991": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110486229": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110489600": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110499461": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110499822": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110503570": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110503865": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110504024": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110506800": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110507061": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110507739": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110509144": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "SYNONYM"
+  },
+  "5110515803": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  },
+  "5110515804": {
+   "identificationVerificationStatus": null,
+   "identificationRemarks": null,
+   "identifiedBy": null,
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceRemarks": null,
+   "dateIdentified": null,
+   "taxonomicStatus": "ACCEPTED"
+  }
+ }
+}
