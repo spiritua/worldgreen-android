@@ -1,0 +1,11 @@
+https://www.westafricanplants.senckenberg.de/root/index.php
+https://africanplants.senckenberg.de/item/5
+https://tropical.theferns.info/
+https://www.zimbabweflora.co.zw/terms.php
+https://www.mozambiqueflora.com/terms.php
+https://smithsonian.figshare.com/
+https://repo.rbge.org.uk/
+https://zenodo.org/
+https://www.ebi.ac.uk/europepmc/webservices/rest/search
+https://commons.wikimedia.org/w/api.php
+https://eol.org/api/search/1.0.json
