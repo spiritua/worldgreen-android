@@ -1,0 +1,32 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+CATALOGUE PAS PRÊT
+premier lancement → catalogue prêt : 305 s
+== viseur 
+    Identifier | Basculer le mode sombre | Flash désactivé | Plante | Fruit ou légume | Historique | 1× | 2× | 4× | Cadrez une feuille, une fleur ou un fruit, net et bien éclairé | Choisir dans la galerie | Prendre la photo | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+== moringa 
+    Identifier | Basculer le mode sombre | Attention : plante dangereuse possible | Worm cure albizia · candidat à 3 % | Albizia anthelmintica | Mortel · Poison | Moringa · candidat à 68 % | Moringa oleifera | Abortif · Vésicant (provoque des cloques) | Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas. | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+== PAGE moringa 
+    Identifier | Basculer le mode sombre | Attention : plante dangereuse possible | Worm cure albizia · candidat à 3 % | Albizia anthelmintica | Mortel · Poison | Moringa · candidat à 68 % | Moringa oleifera | Abortif · Vésicant (provoque des cloques) | Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas. | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+== MANGUE 
+    Identifier | Basculer le mode sombre | Signal de toxicité | Avocat · candidat à 51 % | Persea americana | Poison · Mort-aux-rats · Poison de pêche · Abortif | Mangue · candidat à 15 % | Mangifera indica | Poison (veterinary) · Poison | Poire · candidat à 11 % | Pyrus communis | Poison | Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas. | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+== PAGE mangue 
+    Identifier | Basculer le mode sombre | Signal de toxicité | Avocat · candidat à 51 % | Persea americana | Poison · Mort-aux-rats · Poison de pêche · Abortif | Mangue · candidat à 15 % | Mangifera indica | Poison (veterinary) · Poison | Poire · candidat à 11 % | Pyrus communis | Poison | Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas. | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+== PAGE papaye 
+    Identifier | Basculer le mode sombre | Signal de toxicité | Papaye · candidat à 52 % | Carica papaya | Abortif | Noix de coco · candidat à 3 % | Cocos nucifera | Enivrant | Prune · candidat à 3 % | Prunus domestica | Cyanogène (libère du cyanure) · Poison | Signaux rapportés par les sources de la fiche. Ils peuvent concerner une seule partie de la plante, une dose ou un usage ancien. En cas de doute, ne touchez pas et ne goûtez pas. | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+MÉMOIRE identifier : TOTAL PSS 259058 Ko · Java 50860 · natif 138134 · graphique 0 · code 24296
+== historique 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | Rechercher — glissez pour déplacer la loupe | developers.google.com/admob | AdMob Adaptive Banner | AdMob Adaptive Banner | developers.google.com/admob | developers.google.com/admob | developers.google.com/admob | OPEN | OPEN | Annonce test | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+INTROUVABLE : ^(Prendre\ la\ photo|Take\ photo)$ 
+   écran : ['Mer. 23 déc.', 'Gmail', 'Photos', 'YouTube', 'Accueil', 'Téléphone', 'Messages', 'Chrome', 'WorldGreen', 'Rechercher', 'Appli\xa0Google', 'Recherche vocale', 'Google\xa0Lens']
+== déclencheur 
+    Mer. 23 déc. | Gmail | Photos | YouTube | Accueil | Téléphone | Messages | Chrome | WorldGreen | Rechercher | Appli Google | Recherche vocale | Google Lens
+INCIDENTS fin : 7
+   12-23 02:56:22.395  3923  3923 I Choreographer: Skipped 235 frames!  The application may be doing too much work on its main thread.
+   12-23 02:56:25.956  7326  7326 I Choreographer: Skipped 203 frames!  The application may be doing too much work on its main thread.
+   12-23 02:56:27.885  7326  7326 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-23 02:56:31.643  7326  7326 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+   12-23 02:56:34.515  7483  7483 E AndroidRuntime: FATAL EXCEPTION: main
+   12-23 03:02:27.313 11217 11217 I Choreographer: Skipped 115 frames!  The application may be doing too much work on its main thread.
+   12-23 03:02:36.884 11217 11217 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 1 · appli vivante : True
