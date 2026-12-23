@@ -26,38 +26,54 @@ def resultat(k, precis=True):
         if any(re.search(K('prc_line_precise') if precis else K('prc_line_quick'), x) for x in t): break
         time.sleep(.4)
     shot(k + ('-precis' if precis else '-seul')); say(f'RÉSULTAT {k}, rapide vu : {vu}')
-def scenario():
+import traceback
+A = {}
+def debut():
     adb('root'); time.sleep(4); adb('wait-for-device'); depart()
     log('MÉMOIRE TÉLÉPHONE', sh('grep MemTotal /proc/meminfo').strip(), '| place', sh('df -h /data | tail -1').strip())
     profil(); shot('profil-absent'); say('profil, absent')
+def etape1():
     # 1. Place : /data presque pleine
-    libre = int(sh("df -k /data | tail -1").split()[3]) // 1024; sh(f'fallocate -l {libre - 330}M /data/local/tmp/plein', t=120); log('place laissée', sh('df -m /data | tail -1').split()[3], 'Mo')
+    libre = int(sh("df -k /data | tail -1").split()[3]) // 1024; sh(f'fallocate -l {libre - 330}M /data/local/tmp/plein', t=120); log('place laissée', sh('df -k /data | tail -1').strip())
     tap_bas(rx('prc_install')); time.sleep(3); shot('place'); say('manque de place'); sh('rm /data/local/tmp/plein')
+def etape2():
     # 2. Données mobiles : accord demandé
     data(True); wifi(False); time.sleep(8); tap_bas(rx('prc_install')); time.sleep(2); shot('mobile'); say('sans Wi-Fi'); tap(K('prc_mobile_no')); time.sleep(3); log('reçu après refus :', recu())
+def etape3():
     # 3. Wi-Fi, puis perte du Wi-Fi en cours : arrêt sans toucher au forfait
     wifi(True); time.sleep(12); tap_bas(rx('prc_install')); end = time.time() + 90
     while recu() < 40e6 and time.time() < end: time.sleep(.5)
-    shot('telechargement'); wifi(False); time.sleep(20); a = recu(); shot('wifi-perdu'); say(f'Wi-Fi perdu à {a} octets'); time.sleep(4); log('toujours', recu())
+    shot('telechargement'); wifi(False); time.sleep(20); a = A['a'] = recu(); shot('wifi-perdu'); say(f'Wi-Fi perdu à {a} octets'); time.sleep(4); log('toujours', recu())
+def etape4():
     # 4. Coupure totale, appli tuée, reprise
     data(False); wifi(True); time.sleep(12); tap_bas(rx('prc_resume')); end = time.time() + 90
-    while recu() < a + 60e6 and time.time() < end: time.sleep(.5)
+    while recu() < A.get('a', 0) + 60e6 and time.time() < end: time.sleep(.5)
     wifi(False); time.sleep(3); b = recu(); say(f'coupure totale à {b} octets'); time.sleep(25); shot('coupure'); say('coupure, après les reprises automatiques')
     relance(); profil(); shot('apres-fermeture'); say('après fermeture'); log('gardé :', recu())
     wifi(True); data(True); time.sleep(12); tap_bas(rx('prc_resume')); end = time.time() + 240
     while time.time() < end and not find(K('prc_on')): time.sleep(2)
     shot('pret'); say('installé'); log('fichiers', sh(f'ls -l {DIR}; sha256sum {DIR}/*')); log(*journal(), sep='\n  ')
+def etape5():
     # 5. Analyse sans aucun réseau
     wifi(False); data(False); sh('cmd connectivity airplane-mode enable'); time.sleep(4); adb('logcat', '-c'); mem('avant analyse')
     for k in ('gloriosa', 'moringa'): pick(k); resultat(k)
     mem('modèle chargé'); pick('nerium'); resultat('nerium'); pick('champignon'); resultat('champignon'); [bas() for _ in range(4)]; shot('bas'); say('bas de page')
     time.sleep(50); mem('après repos'); log(*journal(), sep='\n  '); profil(); shot('profil-temps'); say('profil, temps')
+def etape6():
     # 6. Arrêt brutal simulé pendant un calcul : mode coupé, message, réactivation
     sh(f'am force-stop {P}'); sh(f"sed -i 's/<boolean name=\"running\" value=\"false\"/<boolean name=\"running\" value=\"true\"/' {PREFS}"); log(sh(f'cat {PREFS}')); lance(); time.sleep(12); pick('gloriosa'); resultat('gloriosa-coupe', precis=False); profil(); shot('arrete'); say('après arrêt brutal'); tap_bas(K('prc_off')); say('réactivé')
+def etape7():
     # 7. Modèle abîmé après l'installation : retour au résultat rapide
     sh(f'am force-stop {P}; cp {DIR}/tour.tflite /data/local/tmp/t; dd if=/dev/zero of={DIR}/tour.tflite bs=4096 count=1 conv=notrunc'); lance(); time.sleep(12); pick('gloriosa'); resultat('gloriosa-abime', precis=False); log(*journal()[-4:], sep='\n  ')
+def etape8():
     # 8. Anglais, suppression, relance
     sh(f'cmd locale set-app-locales {P} --locales en'); time.sleep(6); onglet('tab_profile'); cherche_bas(re.escape(S['prc_text'][1][:50])); shot('anglais'); sh(f'cmd locale set-app-locales {P} --locales fr'); time.sleep(6)
     profil(); tap_bas(rx('prc_delete')); shot('suppression'); tap(K('prc_delete_yes')); time.sleep(4); say('supprimé'); log('reste :', sh(f'ls -l {DIR} 2>&1')); relance(); pick('gloriosa'); resultat('gloriosa-supprime', precis=False); profil(); shot('fin'); say('relancé')
+
+def scenario():
+    debut()
+    for f in (etape1, etape2, etape3, etape4, etape5, etape6, etape7, etape8):
+        try: f()
+        except Exception: log('ERREUR', f.__name__, traceback.format_exc()[-600:]); shot('erreur')
 joue(scenario)
 sys.exit(1 if manques or any('FATAL' in x or 'Fatal signal' in x for x in incidents('bilan')) else 0)
