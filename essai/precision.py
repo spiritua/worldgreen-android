@@ -52,28 +52,41 @@ def etape4():
     relance(); profil(); shot('apres-fermeture'); say('après fermeture'); log('gardé :', recu())
     wifi(True); data(True); time.sleep(12); tap_bas(rx('prc_resume')); end = time.time() + 240
     while time.time() < end and not find(K('prc_on')): time.sleep(2)
-    shot('pret'); say('installé'); log('fichiers', sh(f'ls -l {DIR}; sha256sum {DIR}/*')); log(*journal(), sep='\n  ')
+    shot('pret'); say('installé'); log('fichiers', sh(f'ls -l {DIR}; sha256sum {DIR}/*')); log('\n  '.join(journal()))
 def etape5():
     # 5. Analyse sans aucun réseau
     wifi(False); data(False); sh('cmd connectivity airplane-mode enable'); time.sleep(4); adb('logcat', '-c'); mem('avant analyse')
     for k in ('gloriosa', 'moringa'): pick(k); resultat(k)
     mem('modèle chargé'); pick('nerium'); resultat('nerium'); pick('champignon'); resultat('champignon'); [bas() for _ in range(4)]; shot('bas'); say('bas de page')
-    time.sleep(50); mem('après repos'); log(*journal(), sep='\n  '); profil(); shot('profil-temps'); say('profil, temps')
+    time.sleep(50); mem('après repos'); log('\n  '.join(journal())); profil(); shot('profil-temps'); say('profil, temps')
 def etape6():
     # 6. Arrêt brutal simulé pendant un calcul : mode coupé, message, réactivation
     sh(f'am force-stop {P}'); sh(f"sed -i 's/<boolean name=\"running\" value=\"false\"/<boolean name=\"running\" value=\"true\"/' {PREFS}"); log(sh(f'cat {PREFS}')); lance(); time.sleep(12); pick('gloriosa'); resultat('gloriosa-coupe', precis=False); profil(); shot('arrete'); say('après arrêt brutal'); tap_bas(K('prc_off')); say('réactivé')
 def etape7():
     # 7. Modèle abîmé après l'installation : retour au résultat rapide
-    sh(f'am force-stop {P}; cp {DIR}/tour.tflite /data/local/tmp/t; dd if=/dev/zero of={DIR}/tour.tflite bs=4096 count=1 conv=notrunc'); lance(); time.sleep(12); pick('gloriosa'); resultat('gloriosa-abime', precis=False); log(*journal()[-4:], sep='\n  ')
+    sh(f'am force-stop {P}; cp {DIR}/tour.tflite /data/local/tmp/t; dd if=/dev/zero of={DIR}/tour.tflite bs=4096 count=1 conv=notrunc'); lance(); time.sleep(12); pick('gloriosa'); resultat('gloriosa-abime', precis=False); log('\n  '.join(journal()[-4:]))
 def etape8():
     # 8. Anglais, suppression, relance
     sh(f'cmd locale set-app-locales {P} --locales en'); time.sleep(6); onglet('tab_profile'); cherche_bas(re.escape(S['prc_text'][1][:50])); shot('anglais'); sh(f'cmd locale set-app-locales {P} --locales fr'); time.sleep(6)
     profil(); tap_bas(rx('prc_delete')); shot('suppression'); tap(K('prc_delete_yes')); time.sleep(4); say('supprimé'); log('reste :', sh(f'ls -l {DIR} 2>&1')); relance(); pick('gloriosa'); resultat('gloriosa-supprime', precis=False); profil(); shot('fin'); say('relancé')
 
+def vitesse():
+    """Pack posé directement ; même photo avec puis sans animations, et sans lecture d'écran pendant le calcul."""
+    adb('root'); time.sleep(4); adb('wait-for-device'); os.makedirs('/tmp/pack', exist_ok=True); sha = []
+    for l in open('app/src/main/assets/precision/pack.tsv'):
+        if l.count('\t') == 3: n_, _, h, u = l.strip().split('\t'); sha.append(h); subprocess.run(['curl', '-sfL', '-o', f'/tmp/pack/{n_}', u], check=True)
+    depart(); sh(f'am force-stop {P}; mkdir -p {DIR}'); [adb('push', f'/tmp/pack/{x}', DIR + '/', t=300) for x in os.listdir('/tmp/pack')]
+    open('/tmp/p.xml', 'w').write("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map><string name=\"verified\">" + ','.join(sha) + '</string></map>'); adb('push', '/tmp/p.xml', PREFS)
+    u = sh(f'stat -c %u /data/data/{P}').strip(); sh(f'chown -R {u}:{u} /data/data/{P}/no_backup /data/data/{P}/shared_prefs; restorecon -R /data/data/{P}'); log(sh('nproc; grep -m1 flags /proc/cpuinfo')[:900]); open('/tmp/hote', 'w').write(open('/proc/cpuinfo').read()[:1500]); log(open('/tmp/hote').read()[:400])
+    for anim in (1, 0):
+        sh(f'am force-stop {P}'); [sh(f'settings put global {x} {anim}') for x in ('animator_duration_scale', 'transition_animation_scale', 'window_animation_scale')]; lance(); time.sleep(15); adb('logcat', '-c')
+        for k in ('gloriosa', 'moringa', 'nerium'): pick(k); time.sleep(45); shot(f'vitesse-{anim}-{k}')
+        log(f'ANIMATIONS {anim}', '\n  '.join(journal())); log(sh('top -b -n 1 -m 6')[:900])
+    pick('nerium'); resultat('nerium'); [bas() for _ in range(3)]; shot('bas'); profil(); shot('profil-temps'); say('profil, temps')
 def scenario():
     debut()
     for f in (etape1, etape2, etape3, etape4, etape5, etape6, etape7, etape8):
         try: f()
         except Exception: log('ERREUR', f.__name__, traceback.format_exc()[-600:]); shot('erreur')
-joue(scenario)
+joue(vitesse if os.environ.get('QUOI') == 'vitesse' else scenario)
 sys.exit(1 if manques or any('FATAL' in x or 'Fatal signal' in x for x in incidents('bilan')) else 0)

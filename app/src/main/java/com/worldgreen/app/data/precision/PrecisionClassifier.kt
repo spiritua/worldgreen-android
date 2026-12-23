@@ -132,6 +132,7 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
     }
 
     private fun vector(m: Model, photo: File): FloatArray {
+        val t0 = SystemClock.elapsedRealtime()
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(photo.path, o)
         var sample = 1
@@ -142,7 +143,9 @@ class PrecisionClassifier(private val context: Context, private val store: Preci
         val x = PrecisionInput.of(px, n)
         val input = ByteBuffer.allocateDirect(x.size * 4).order(ByteOrder.nativeOrder()).also { it.asFloatBuffer().put(x) }
         val out = Array(1) { FloatArray(m.head.dim) }
+        val t1 = SystemClock.elapsedRealtime()
         m.net.run(input, out)
+        Log.i(TAG, "préparation ${t1 - t0} ms, modèle ${SystemClock.elapsedRealtime() - t1} ms, ${Runtime.getRuntime().availableProcessors()} cœurs")
         check(out[0].all { it.isFinite() }) { "réponse invalide" }
         return out[0]
     }
