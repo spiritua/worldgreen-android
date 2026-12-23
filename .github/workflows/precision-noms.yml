@@ -1,0 +1,25 @@
+name: Mode précision (vecteurs des noms du catalogue)
+on:
+  push:
+    branches: [precision]
+    paths: ['scripts/identification/precision/noms.trigger']
+permissions:
+  contents: read
+jobs:
+  noms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: { sorte: [a, c], i: [0, 1] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy pillow open_clip_torch
+      - run: python -u scripts/identification/precision/noms_catalogue.py ${{ matrix.sorte }} ${{ matrix.i }} 2
+      - uses: actions/upload-artifact@v4
+        with: { name: 'noms-${{ matrix.sorte }}-${{ matrix.i }}', path: /tmp/out, retention-days: 14, compression-level: 0 }
