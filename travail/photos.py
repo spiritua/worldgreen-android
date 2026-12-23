@@ -3,7 +3,7 @@ import json,os,sys,time,urllib.parse,urllib.request,urllib.error
 sys.path.insert(0,'scripts')
 from photo_complements import commons_license
 UA={'User-Agent':'WorldGreen/1.0 (github.com/spiritua/worldgreen-android)'}
-OUT=sys.argv[1]; os.makedirs(OUT+'/v',exist_ok=True); N=int(os.environ.get('PAR','6'))
+OUT=sys.argv[1]; os.makedirs(OUT+'/v',exist_ok=True); N=int(os.environ.get('PAR','4'))
 def get(u,data=None):
     w=5
     for i in range(6):
