@@ -72,7 +72,7 @@
     <string name="idn_method_local">Analysed on your phone, nothing was sent</string>
     <string name="idn_method_plantnet">Analysed online by Pl@ntNet</string>
     <string name="idn_credit_plantnet">The image-based plant identification service used is based on the Pl@ntNet recognition API</string>
-    <string name="idn_credit_local_plant">Model: Iris 9 (Bruno Paiva, CC BY 4.0), extended by WorldGreen with openly licensed iNaturalist and GBIF photos.</string>
+    <string name="idn_credit_local_plant">Trial model: Iris 9 (Bruno Paiva, CC BY 4.0), extended by WorldGreen with Creative Commons photos from iNaturalist, GBIF and Wikimedia Commons, some of them for non-commercial use only.</string>
     <string name="idn_credit_local_produce">Model: Iris 9 (Bruno Paiva, CC BY 4.0) with classes trained by WorldGreen on open photos from Open Images and Wikimedia Commons.</string>
     <string name="idn_history">History</string>
     <string name="idn_history_note">Kept on this phone only, without location.</string>
@@ -83,5 +83,5 @@
     <string name="idn_history_clear">Delete all</string>
     <string name="idn_history_clear_title">Delete the whole history?</string>
     <string name="idn_history_clear_text">Saved photos and results will be erased from this phone. This cannot be undone.</string>
-    <string name="idn_fragile">Less reliable: the model learned this species from few photos</string>
+    <string name="idn_fragile">Less reliable: recognition of this species is weak or little tested</string>
 </resources>
