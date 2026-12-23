@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix: { source: [commons, openverse, gbif, inat, pmc, wikis, sites, robots, ferns, tdm] }
+      matrix: { source: [commons, openverse, gbif, inat, pmc, wikis, sites, robots, ferns, tdm, plantnet] }
     steps:
       - uses: actions/checkout@v4
       - run: |

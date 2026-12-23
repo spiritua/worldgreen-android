@@ -277,6 +277,25 @@ def s_tdm():
     json.dump(dict(pages=J, hotes={h: {k: v for k, v in e.items() if k != "rp"} for h, e in hotes.items()}), open(os.path.join(OUT, "journal_tdm.json"), "w"), ensure_ascii=False, indent=1)
 
 
+def s_plantnet():
+    """Conditions du jeu « Pl@ntNet observations » de GBIF et de l'hébergeur d'images : journal seulement (la liste vient de cand_gbif)."""
+    K = "7a3679ef-5582-4aaa-81f0-8c2545cafc81"; J = {}
+    d = get(f"https://api.gbif.org/v1/dataset/{K}") or {}; J["jeu"] = {k: d.get(k) for k in ("title", "description", "license", "rights", "intellectualRights", "additionalInfo", "purpose", "samplingDescription", "doi")}; J["citation"] = (d.get("citation") or {}).get("text")
+    J["contacts"] = [{k: c.get(k) for k in ("type", "firstName", "lastName", "organization")} for c in d.get("contacts") or []][:4]
+    for u in ("https://bs.plantnet.org/robots.txt", "https://bs.plantnet.org/.well-known/tdmrep.json", "https://plantnet.org/robots.txt", "https://identify.plantnet.org/robots.txt", "https://identify.plantnet.org/terms-of-use", "https://plantnet.org/en/terms-of-use/", "https://plantnet.org/en/legal-notice/"):
+        time.sleep(2)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=40) as r: t = r.read(600_000).decode("utf-8", "replace"); J[u] = (r.status, {k: v for k, v in r.headers.items() if re.search("robots|tdm", k, re.I)}, strip(re.sub(r"<(script|style).*?</\1>", " ", t, flags=re.S))[:9000])
+        except urllib.error.HTTPError as e: J[u] = (e.code,)
+        except Exception as e: J[u] = (repr(e)[:80],)
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "listes", "cand_gbif.json.gz"); N = collections.Counter()
+    ks = sorted({x["obs"] for x in json.load(gzip.open(f, "rt")) if "plantnet" in x["url"]}); V = {}
+    for i in ks:
+        o = get(f"https://api.gbif.org/v1/occurrence/{i}", .25) or {}; V[i] = {k: o.get(k) for k in ("identificationVerificationStatus", "identificationRemarks", "identifiedBy", "basisOfRecord", "occurrenceRemarks", "dateIdentified", "taxonomicStatus")}; N[str(V[i]["identificationVerificationStatus"]) + "|" + str(V[i]["identificationRemarks"])[:60]] += 1
+    J["verification"] = V; print(json.dumps({k: v for k, v in J.items() if k != "verification"}, ensure_ascii=False, indent=1)[:14000]); print(N)
+    json.dump(J, open(os.path.join(OUT, "journal_plantnet.json"), "w"), ensure_ascii=False, indent=1)
+
+
 globals()["s_" + SRC]()
 if L:
     K = garder()
