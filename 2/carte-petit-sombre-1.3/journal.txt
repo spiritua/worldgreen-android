@@ -1,0 +1,41 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+== carte vide 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Choisissez une plante | La carte montre d’où elle vient, où elle a été introduite et où elle a été observée. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== moringa 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Moringa | Moringa oleifera | Voir la fiche | Effacer | Zone d’origine | Introduite ou cultivée | Observée | 2 régions d’origine · 86 d’introduction | Zoomez pour voir les observations une à une. | Espèce sans menace connue : les observations sont affichées telles que publiées. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== mangue 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Mangue | Mangifera indica | Voir la fiche | Effacer | Zone d’origine | Introduite ou cultivée | Observée | 5 régions d’origine · 96 d’introduction | Zoomez pour voir les observations une à une. | Espèce sans menace connue : les observations sont affichées telles que publiées. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== Autour de moi Douala 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Autour de moi | Fermer | Recherche de votre position… | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== liste 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Autour de moi | Fermer | Position introuvable. Vérifiez que la localisation est activée, ou cherchez autour du centre de la carte. | Autour du centre de la carte | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== mangue zoom 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Mangue | Mangifera indica | Voir la fiche | Effacer | Zone d’origine | Introduite ou cultivée | Observée | 5 régions d’origine · 96 d’introduction | Zoomez pour voir les observations une à une. | Espèce sans menace connue : les observations sont affichées telles que publiées. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== protégée 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Prunier d'Afrique (pygeum) | Prunus africana | Voir la fiche | Effacer | Zone d’origine | Observée | 23 régions d’origine · 0 d’introduction | Zoomez pour voir les observations une à une. | Statut UICN VU : position floutée sur plusieurs kilomètres. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== interdite 
+    Carte | Basculer le mode sombre | © OpenStreetMap contributors · GBIF.org | Autour de moi | Cette plante n’est jamais localisée | Elle est interdite ou contrôlée dans au moins un pays. WorldGreen n’affiche ni zone, ni observation, ni itinéraire. | Effacer | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== iboga 
+    Carte | Basculer le mode sombre | © OpenStreetMap contributors · GBIF.org | Autour de moi | Cette plante n’est jamais localisée | Elle est interdite ou contrôlée dans au moins un pays. WorldGreen n’affiche ni zone, ni observation, ni itinéraire. | Effacer | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== sans GBIF 
+    Carte | Basculer le mode sombre | Ajouter une plante ici | © OpenStreetMap contributors · GBIF.org | Autour de moi | Moringa | Moringa oleifera | Voir la fiche | Effacer | Zone d’origine | Introduite ou cultivée | Observée | 2 régions d’origine · 86 d’introduction | Zoomez pour voir les observations une à une. | Espèce sans menace connue : les observations sont affichées telles que publiées. | Rechercher sur la carte | Une plante, un fruit, un légume… | Règles d'affichage | Observations affichées sur la carte | WorldGreen | GBIF | Accueil | Identifier | Carte | Profil
+== ajout 
+    Retour | Ajouter une plante | Étape 2 sur 4 | © OpenStreetMap contributors | Néverdié | Moringa oleifera | Touchez la carte ou faites glisser le repère. | Ma position | Position approximative | Environ 1 km : le point exact ne quitte pas votre téléphone. | Ne publiez pas depuis un domicile ou un terrain privé. | Suivant
+== détails 
+    Retour | Ajouter une plante | Étape 3 sur 4 | Néverdié | Moringa oleifera | Cultivée | Sauvage | Vue le 23 décembre 2026 | Seuls le mois et l’année seront publics. | Changer | Prendre une photo | Choisir une photo | Facultative. Cadrez la plante, sans personne ni adresse. Le lieu, la date et le modèle de téléphone sont retirés du fichier. | Note (facultative) | 0 / 280
+INTROUVABLE : ^(Suivant|Next)$ 
+   écran : ['Retour', 'Ajouter une plante', 'Étape 3 sur 4', 'Néverdié', 'Moringa oleifera', 'Cultivée', 'Sauvage', 'Vue le 23 décembre 2026', 'Seuls le mois et l’année seront publics.', 'Changer', 'Prendre une photo', 'Choisir une photo', 'Facultative. Cadrez la plante, sans personne ni adresse. Le lieu, la date et le modèle de téléphone sont retirés du fichier.', 'Note (facultative)', '0 / 280']
+== relecture 
+    Retour | Ajouter une plante | Étape 3 sur 4 | Néverdié | Moringa oleifera | Cultivée | Sauvage | Vue le 23 décembre 2026 | Seuls le mois et l’année seront publics. | Changer | Prendre une photo | Choisir une photo | Facultative. Cadrez la plante, sans personne ni adresse. Le lieu, la date et le modèle de téléphone sont retirés du fichier. | Note (facultative) | 0 / 280
+INTROUVABLE en défilant : ^(Ce\ n’est\ ni\ un\ domicile\ ni\ un\ terrain\ privé,\ et\ j’accepte\ que\ tout\ le\ mond
+INTROUVABLE en défilant : ^(Publier|Publish)$
+== résultat 
+    Retour | Ajouter une plante | Étape 3 sur 4 | Cultivée | Sauvage | Vue le 23 décembre 2026 | Seuls le mois et l’année seront publics. | Changer | Prendre une photo | Choisir une photo | Facultative. Cadrez la plante, sans personne ni adresse. Le lieu, la date et le modèle de téléphone sont retirés du fichier. | Note (facultative) | 0 / 280 | Suivant
+== connexion 
+    Retour | Ajouter une plante | Étape 3 sur 4 | Cultivée | Sauvage | Vue le 23 décembre 2026 | Seuls le mois et l’année seront publics. | Changer | Prendre une photo | Choisir une photo | Facultative. Cadrez la plante, sans personne ni adresse. Le lieu, la date et le modèle de téléphone sont retirés du fichier. | Note (facultative) | 0 / 280 | Suivant
+MÉMOIRE carte : TOTAL PSS 188741 Ko · Java 31384 · natif 91681 · graphique 0 · code 20676
+INCIDENTS fin : 1
+   12-23 03:17:12.020  7565  7565 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 3 · appli vivante : True
