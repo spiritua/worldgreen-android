@@ -34,7 +34,7 @@ def tete(lr, cw, ep, scale, noise=.0, seed=0):
                 m[q] = .9 * m[q] + .1 * G; v[q] = .999 * v[q] + .001 * G * G; P -= l * m[q] / (1 - .9 ** t) / (np.sqrt(v[q] / (1 - .999 ** t)) + 1e-8)
     return W, b
 bt = None
-for lr, cw, ep, sc, no in ((.02, .5, 6, 30, 0), (.02, .5, 6, 30, .5), (.01, .5, 6, 30, .5), (.05, .5, 6, 30, .5), (.02, .75, 6, 30, .5), (.02, .5, 12, 30, .5)):
+for lr, cw, ep, sc, no in ((.02, .5, 6, 30, .5), (.05, .5, 6, 30, .5), (.02, .75, 6, 30, .5)):
     W, b = tete(lr, cw, ep, sc, no); Pt = sm(Q @ W + b); a = rg(Pt); print("  tête réglage", (lr, cw, ep, sc, no), a, flush=True)
     if bt is None or a > bt[0]: bt = (a, (lr, cw, ep, sc, no), Pt)
 line("BioCLIP2 + tête", bt[2])
@@ -48,3 +48,7 @@ line("(rappel) ACTUEL essai", mix(Fi[:, 0]))
 nm = np.array([m["name"] for m in M]); ra, rb, rz = rank(mix(Fi[:, 0])), rank(be[3]), rank(ZS["a photo of X"])
 for sp in PLANTS:
     q = (nm == sp) & A22; n = int(q.sum()); print(f"{sp:26s} n={n:3d}", *(f"{t} {100*(r[q]==0).mean():.0f}/{100*(r[q]<5).mean():.0f}" for t, r in (("actuel", ra), ("noms", rz), ("professeur", rb))) if n else "")
+rng = np.random.default_rng(1); by = np.array([m["by"] for m in M])
+for s_, q in SETS.items():
+    d = (rb[q] == 0).astype(float) - (ra[q] == 0); u, iv = np.unique(by[q], return_inverse=True); a_, n_ = np.bincount(iv, d), np.bincount(iv); b_ = [(lambda j: a_[j].sum() / n_[j].sum())(rng.integers(0, len(u), len(u))) for _ in range(1000)]
+    print(f"écart professeur / actuel, {s_}: {100*d.mean():+.1f} [{100*np.quantile(b_,.025):+.1f} ; {100*np.quantile(b_,.975):+.1f}]")

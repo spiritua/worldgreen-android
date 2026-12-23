@@ -1,0 +1,47 @@
+{'reglage': 3029, 'banc': 3535, 'banc_afrique': 616, 'banc_courantes': 1042, 'banc_tirage': 1877, 'afr22': 389, 'v2_recentes': 1577} hors modèle 0
+ACTUEL (essai, 1 cadrage)          reglage:61.8/81.6(3029) banc:62.3/81.4(3535) banc_afrique:63.3/81.2(616) banc_courantes:56.0/77.8(1042) banc_tirage:65.5/83.5(1877) afr22:54.8/76.9(389) v2_recentes:52.7/70.6(1577)
+BioCLIP2 noms, a photo of X        reglage:86.9/96.2(3029) banc:85.1/96.4(3535) banc_afrique:86.7/97.7(616) banc_courantes:82.2/95.5(1042) banc_tirage:86.3/96.4(1877) afr22:50.4/75.6(389) v2_recentes:60.6/82.6(1577)
+BioCLIP2 noms, X                   reglage:46.9/69.0(3029) banc:45.4/68.0(3535) banc_afrique:33.8/46.6(616) banc_courantes:34.1/64.6(1042) banc_tirage:55.5/76.9(1877) afr22:22.9/43.4(389) v2_recentes:24.5/45.7(1577)
+BioCLIP2 noms, famille X           reglage:85.8/95.9(3029) banc:84.7/95.9(3535) banc_afrique:85.2/97.1(616) banc_courantes:82.6/95.1(1042) banc_tirage:85.6/96.0(1877) afr22:48.8/71.7(389) v2_recentes:57.9/80.3(1577)
+BioCLIP2 noms, moyenne             reglage:81.9/95.0(3029) banc:80.0/94.4(3535) banc_afrique:80.8/94.0(616) banc_courantes:76.3/93.5(1042) banc_tirage:81.7/95.0(1877) afr22:44.0/64.3(389) v2_recentes:55.9/77.6(1577)
+BioCLIP2 nom accepté seul          reglage:85.6/95.7(3029) banc:83.8/94.9(3535) banc_afrique:83.8/93.5(616) banc_courantes:80.9/94.2(1042) banc_tirage:85.5/95.7(1877) afr22:48.8/69.7(389) v2_recentes:61.8/80.8(1577)
+photos apprises 54106 espèces 2408 médiane par espèce 24
+BioCLIP2 moyenne par espèce        reglage:83.1/94.0(3029) banc:83.1/94.2(3535) banc_afrique:85.9/94.6(616) banc_courantes:81.1/94.0(1042) banc_tirage:83.3/94.1(1877) afr22:36.2/65.0(389) v2_recentes:56.1/75.6(1577)
+voisins réglage ((84.15, 94.39), 10, 0.05)
+BioCLIP2 plus proches voisins      reglage:84.2/94.4(3029) banc:83.2/93.9(3535) banc_afrique:85.1/95.0(616) banc_courantes:80.5/93.3(1042) banc_tirage:84.0/94.0(1877) afr22:59.4/75.8(389) v2_recentes:57.6/76.2(1577)
+  tête réglage (0.02, 0.5, 6, 30, 0.5) (87.36, 96.2)
+  tête réglage (0.05, 0.5, 6, 30, 0.5) (87.49, 96.24)
+  tête réglage (0.02, 0.75, 6, 30, 0.5) (87.26, 96.1)
+BioCLIP2 + tête                    reglage:87.5/96.2(3029) banc:86.8/95.8(3535) banc_afrique:88.5/96.1(616) banc_courantes:84.2/95.4(1042) banc_tirage:87.7/95.8(1877) afr22:62.2/78.9(389) v2_recentes:61.3/79.2(1577)
+mélange réglage ((89.44, 96.9), 1, 0)
+BioCLIP2 tête + noms + moyennes    reglage:89.4/96.9(3029) banc:88.6/96.6(3535) banc_afrique:90.7/97.1(616) banc_courantes:86.6/96.3(1042) banc_tirage:89.0/96.7(1877) afr22:61.7/82.3(389) v2_recentes:64.7/82.4(1577)
+(rappel) ACTUEL essai              reglage:61.8/81.6(3029) banc:62.3/81.4(3535) banc_afrique:63.3/81.2(616) banc_courantes:56.0/77.8(1042) banc_tirage:65.5/83.5(1877) afr22:54.8/76.9(389) v2_recentes:52.7/70.6(1577)
+Garcinia kola              n=  0
+Cola acuminata             n=  4 actuel 0/0 noms 0/25 professeur 0/75
+Cola nitida                n=  3 actuel 33/100 noms 33/100 professeur 100/100
+Gnetum africanum           n=  0
+Pachylobus edulis          n=  7 actuel 71/86 noms 14/71 professeur 86/86
+Prunus africana            n= 42 actuel 14/48 noms 10/19 professeur 21/50
+Ricinodendron heudelotii   n=  0
+Tabernanthe iboga          n=  5 actuel 0/0 noms 0/100 professeur 20/100
+Combretum micranthum       n= 19 actuel 42/84 noms 37/74 professeur 5/21
+Vitellaria paradoxa        n= 63 actuel 63/81 noms 87/94 professeur 86/98
+Parkia biglobosa           n= 50 actuel 70/88 noms 54/84 professeur 70/92
+Irvingia gabonensis        n=  2 actuel 0/0 noms 0/0 professeur 0/0
+Xylopia aethiopica         n=  8 actuel 50/88 noms 62/75 professeur 75/100
+Monodora myristica         n=  7 actuel 71/100 noms 57/71 professeur 71/100
+Aframomum melegueta        n=  0
+Alstonia boonei            n=  3 actuel 0/67 noms 0/100 professeur 0/67
+Milicia excelsa            n= 19 actuel 26/53 noms 32/47 professeur 0/26
+Newbouldia laevis          n=  9 actuel 56/67 noms 56/89 professeur 89/100
+Rauvolfia vomitoria        n=  6 actuel 83/100 noms 100/100 professeur 100/100
+Strophanthus gratus        n= 50 actuel 70/76 noms 64/82 professeur 86/90
+Solanum aethiopicum        n= 62 actuel 58/89 noms 31/84 professeur 63/95
+Solanum macrocarpon        n= 30 actuel 77/93 noms 80/90 professeur 80/97
+écart professeur / actuel, reglage: +27.7 [+26.0 ; +29.3]
+écart professeur / actuel, banc: +26.2 [+24.5 ; +27.9]
+écart professeur / actuel, banc_afrique: +27.4 [+23.6 ; +31.2]
+écart professeur / actuel, banc_courantes: +30.5 [+27.6 ; +33.8]
+écart professeur / actuel, banc_tirage: +23.4 [+21.3 ; +25.6]
+écart professeur / actuel, afr22: +6.9 [+1.8 ; +12.3]
+écart professeur / actuel, v2_recentes: +12.0 [+8.6 ; +15.5]

@@ -11,3 +11,10 @@ Réglages choisis sur « reglage » (2025 - sept. 2026, autres auteurs) ; le ban
 
 Licences : poids BioCLIP 2 MIT ; images d'entraînement de CC0 à CC BY-NC-SA, FathomNet en CC BY-NC-ND.
 iNaturalist, conditions d'utilisation, article 7 : pas d'entraînement de modèle à des fins commerciales avec ses données. Concerne aussi le modèle « libre » : à clarifier avant le Play Store.
+
+Résultats (détail : `prof_mesure.txt`, `prof_tete_essai.txt`, `prof_tete_libre.txt`)
+- A : banc 62,3/81,4 (actuel) ; 85,1/96,4 (BioCLIP 2, noms seuls) ; 88,5/96,5 (tête apprise + noms, « essai »), 10 lots d'apprentissage sur 12 (57 719 photos ; lots 3 et 7 encore en cours à la mesure).
+- C (banc) : 4 cadrages 66,6 ; géographie 0,1/0,4 66,7 ; les deux 70,9 ; 2 photos au lieu d'une 60,8 -> 66,5 (1 178 observations).
+- Élève sur tronc Iris gelé (`prof_eleve_gele.py`, 5 lots) : +2,7 points au mieux. Il faut donc réapprendre un tronc pour l'étape B.
+- Vitesse : 0,5 à 0,7 s/photo pour le professeur ; MobileNetV4 medium 22,8 photos/s à l'apprentissage, small 81,6 (calcul seul, une machine Actions).
+Suite proposée : livrer C dans l'appli ; B seulement après accord, par paliers.
