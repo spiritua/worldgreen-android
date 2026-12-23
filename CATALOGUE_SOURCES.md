@@ -149,8 +149,7 @@ espèces du catalogue : seules les fiches enrichies (vérifiées) en contiennent
 
 - Iris 9 (Bruno Paiva, CC BY 4.0) complété par WorldGreen ; photos d'apprentissage : iNaturalist, GBIF, Wikimedia Commons, Flickr, Open Images.
   Source, identifiant, licence et auteur de chaque photo : `scripts/identification/attributions.tsv.gz`. Aucune photo n'est embarquée ni publiée ici.
-- **Modèle d'essai, à ne pas publier** : 101 239 des 123 544 photos apprises viennent d'iNaturalist, dont 12 260 en CC BY-NC ou CC BY-NC-SA, et Iris 9 a
+- **Modèle d'essai, non commercial : ne pas publier (Play Store, publicité) sans l'accord d'iNaturalist ou un avis juridique** : 101 239 des 123 544 photos apprises viennent d'iNaturalist, dont 12 260 en CC BY-NC ou CC BY-NC-SA, et Iris 9 a
   lui-même appris sur iNaturalist. Les conditions d'iNaturalist (https://www.inaturalist.org/terms, article 7) interdisent d'entraîner une IA à des fins
-  commerciales avec ses données. Le modèle « libre » (sans photo NC) est concerné de la même façon. La version du Play Store devra
-  reposer sur un modèle appris sans photo iNaturalist. Détail : `scripts/identification/README.md`.
+  commerciales avec ses données. Le modèle « libre » (sans photo NC) est concerné de la même façon. Détail : `scripts/identification/README.md`.
 - Lieu facultatif : répartition WCVP (Kew, CC BY 4.0) et contours WGSRPD (TDWG, https://github.com/tdwg/wgsrpd ; licence non précisée dans ce dépôt).

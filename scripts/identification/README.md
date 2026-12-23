@@ -2,11 +2,10 @@
 
 Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/identification/` (≈ 10 Mo) + moteur LiteRT 1.4.1 (≈ 6,9 Mo pour les deux ABI ARM).
 
-> **Ne pas publier ce modèle, ni « libre ».** Les [conditions d'iNaturalist](https://www.inaturalist.org/terms) (article 7) interdisent d'entraîner une IA à des
+> **Modèles d'essai, non commerciaux, « libre » compris : ne pas publier (Play Store, publicité) sans l'accord d'iNaturalist ou un avis juridique.** Les [conditions d'iNaturalist](https://www.inaturalist.org/terms) (article 7) interdisent d'entraîner une IA à des
 > fins commerciales avec ses données ; leur articulation avec les licences CC des photos n'y est pas précisée. 101 239 des 123 544 photos apprises viennent
 > d'iNaturalist, et Iris 9 lui-même a appris sur iNaturalist, GBIF et Wikimedia Commons (sa fiche). Le modèle embarqué (« essai ») a en plus appris sur
 > 12 260 photos CC BY-NC et CC BY-NC-SA. « Libre » (branche `camera-ml-v2-modele-libre`) n'a pas de photo NC, mais il est concerné de la même façon.
-> Décision du 23 décembre 2026 : la version publiée sur le Play Store reposera sur un modèle appris **sans aucune photo iNaturalist**.
 
 | Fichier | Contenu |
 |---|---|
