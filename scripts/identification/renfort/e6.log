@@ -1,0 +1,6 @@
+photos 700 | cosinus avec les vecteurs d'origine de l'agent (fp32) : 1.0000
+fp32      tête+noms 1re 89.3 / 5 premières 96.6 | noms seuls 84.6 | écart / fp32 +0.00 [+0.00 ; +0.00] | même 1re réponse que fp32 : 100.0 % | cosinus 1.0
+fp16      tête+noms 1re 89.3 / 5 premières 96.6 | noms seuls 84.6 | écart / fp32 +0.00 [+0.00 ; +0.00] | même 1re réponse que fp32 : 100.0 % | cosinus 1.0
+int8_sim  tête+noms 1re 89.1 / 5 premières 96.6 | noms seuls 84.7 | écart / fp32 -0.14 [-0.70 ; +0.29] | même 1re réponse que fp32 : 99.4 % | cosinus 0.99983
+int8_ort  tête+noms 1re 88.1 / 5 premières 96.7 | noms seuls 82.7 | écart / fp32 -1.14 [-2.59 ; +0.43] | même 1re réponse que fp32 : 93.0 % | cosinus 0.98692
+int4_sim  tête+noms 1re 82.3 / 5 premières 94.0 | noms seuls 76.4 | écart / fp32 -7.00 [-9.21 ; -5.01] | même 1re réponse que fp32 : 87.3 % | cosinus 0.94745
