@@ -23,6 +23,7 @@ import com.worldgreen.app.domain.filters.applyFoodFilter
 import com.worldgreen.app.domain.filters.foodRelaxations
 import com.worldgreen.app.domain.filters.parts
 import com.worldgreen.app.domain.filters.without
+import com.worldgreen.app.domain.onePerFood
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -91,13 +92,15 @@ class FiltersViewModel(
     val foodFilter: StateFlow<FoodFilter> = store.foods
     val plantQuery: StateFlow<PlantQuery> = store.plants
 
-    private val pool = combine(plants.observeFoods(), foodCatalogue.items.filterNotNull()) { a, b -> a + b }
+    private val pool = combine(plants.observeFoods(), foodCatalogue.items.filterNotNull()) { a, b -> foodCatalogue.withCatalogue(a, b) }
         .mapLatest { items ->
             val col = Collator.getInstance(if (lang == "en") Locale.ENGLISH else Locale.FRENCH).apply { strength = Collator.PRIMARY }
             val facts = store.facts(items) { catLabels[it.cat].orEmpty() }.sortedWith(compareBy(col) { it.name })
             FoodPool(
                 facts, items.associateBy { it.id },
-                known = FOOD_NUTRIENTS.associate { n -> n.key to facts.count { n.key in it.amounts } },
+                known = FOOD_NUTRIENTS.associate { n ->
+                    n.key to onePerFood(facts.filter { n.key in it.amounts }, { it.id }, { it.variants }).size
+                },
                 allergens = facts.flatMap { it.allergens }.distinct().sorted(),
                 withGi = facts.count { it.gi != null }, withPortion = facts.count { it.portionG != null },
             )

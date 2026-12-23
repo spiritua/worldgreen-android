@@ -1,0 +1,49 @@
+# Photos réutilisées pour des aliments sans photo : début du nom français = source de la photo.
+# « fiche:id » : photo embarquée d'une fiche vérifiée ; sinon nom de fichier Wikimedia déjà utilisé par le même aliment (crédits recopiés).
+# « ! » en tête : exception, jamais de photo réutilisée. Le début le plus long l'emporte.
+Igname, = fiche:igname
+Banane plantain, crue = fiche:banane-plantain
+Banane plantain, mûre, crue = fiche:banane-plantain
+Banane plantain, très mûre, crue = fiche:banane-plantain
+Banane plantain jaune (mûre), crue = fiche:banane-plantain
+Feuille de moringa, crue = fiche:feuilles-de-moringa
+Haricot rouge, = fiche:haricot-rouge
+Haricot rouge (rognon), = fiche:haricot-rouge
+Haricot rognon rouge = fiche:haricot-rouge
+Haricot rognon, tous types = fiche:haricot-rouge
+Haricot noir, = Black_beans_%281126927794%29.jpg
+Compote de pomme = Applesauce.jpg
+Purée de pommes, type "compote = Applesauce.jpg
+Pois mange-tout ou pois gourmand = Snow_Pea_on_Plant.JPG
+Pois chiche, = Bengal_gram%2C_chickpea_%28_%E0%A6%9B%E0%A7%8B%E0%A6%B2%E0%A6%BE%E0%A6%B0_%E0%A6%A1%E0%A6%BE%E0%A6%B2%29.JPG
+Farine de blé type 00 = Wheat_flour.jpg
+Farine de blé, tout usage = Wheat_flour.jpg
+Farine de blé panifiable = Wheat_flour.jpg
+Farine de blé à pâtisserie = Wheat_flour.jpg
+Jus de grenade, à base de concentré = Pomegranate_Juice_%282019%29.jpg
+Jus de griotte = Cherry_juice_259A7261.jpg
+Jus de pruneau = Prune_juice_bottles.jpg
+Mandarine, sans pépins = TangerineFruit.jpg
+Tomate, purée, appertisée = Tomato_passata.jpg
+Sauce tomate, appertisée, aux champignons = Fresh_Tomato_Sauce_%28Unsplash%29.jpg
+Feuille de taro, crue = Colocasia_esculenta_-_amantedarmanin_-_32648831.jpeg
+Blé tendre = USDA_wheat.jpg
+Sorgho, grain = Sorghum_bicolor03.jpg
+Boisson au soja SILK, nature = 004-soymilk.jpg
+Boisson au soja SILK, non sucrée = 004-soymilk.jpg
+Boisson au soja SILK, vanille = 004-soymilk.jpg
+Boisson au soja SILK, très vanillée = 004-soymilk.jpg
+Boisson au soja SILK allégée, nature = 004-soymilk.jpg
+Boisson au soja SILK allégée, vanille = 004-soymilk.jpg
+Boisson au soja SILK Plus = 004-soymilk.jpg
+Boisson au soja VITASOY = 004-soymilk.jpg
+Tofu MORI-NU, soyeux = Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG
+Tofu soyeux = Japanese_SilkyTofu_%28Kinugoshi_Tofu%29.JPG
+!Farine de soja
+!Farine de pomme de terre
+!Laitue à feuilles vertes
+!Lupin
+!Oignon, déshydraté
+!Topinambour
+!Poivre
+!Piment rouge ou de Cayenne

@@ -43,6 +43,7 @@ import com.worldgreen.app.data.nutrition.PlantFood
 import com.worldgreen.app.data.nutrition.PlantNutritionRepository
 import com.worldgreen.app.data.nutrition.RichPlant
 import com.worldgreen.app.domain.FOOD_NUTRIENTS
+import com.worldgreen.app.domain.onePerFood
 import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.components.Pill
@@ -94,7 +95,12 @@ private val MAIN = listOf("energie_kcal", "proteines_g", "glucides_g", "lipides_
 fun PlantNutritionSection(scientific: String, fr: Boolean, onOpenFood: (String) -> Unit) {
     val container = appContainer()
     val repo = container.plantNutrition
-    val foods by produceState<List<PlantFood>?>(null, scientific) { value = repo.foods(scientific) }
+    val foods by produceState<List<PlantFood>?>(null, scientific) {
+        val all = repo.foods(scientific)
+        container.foodCatalogue.load(if (fr) "fr" else "en")
+        // Même aliment dans plusieurs tables : une ligne (lien vérifié d'abord) ; les autres sources sont sur la fiche aliment.
+        value = onePerFood(all, { it.id }, { container.foodCatalogue.variantsOf(it.id) }) { it.verified }
+    }
     val list = foods ?: return
     if (list.isEmpty()) return
     val cs = MaterialTheme.colorScheme

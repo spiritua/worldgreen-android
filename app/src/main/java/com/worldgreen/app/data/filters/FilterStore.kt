@@ -87,7 +87,8 @@ class FilterStore(private val context: Context) {
                     portionG = a.portionGrams(),
                     allergens = a.allergenes.toSet(),
                     gi = a.indexGlycemique?.valeur,
-                    dryMatter = f.origin == FoodOrigin.USDA_FOUNDATION && f.name.contains("0% moisture", ignoreCase = true),
+                    dryMatter = f.origin == FoodOrigin.USDA_FOUNDATION && (f.originalName ?: f.name).contains("0% moisture", ignoreCase = true),
+                    variants = f.variants,
                 )
             }
         }

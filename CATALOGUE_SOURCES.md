@@ -94,7 +94,7 @@ dans `app/src/main/assets/aliments_catalogue/` (`aliments.db.gz` + `aliments.pro
   *Nut and Seed Products*, *Legumes and Legume Products*, *Cereal Grains and Pasta*, *Spices and Herbs* ;
   préparations contenant un ingrédient animal (lait, beurre, fromage, œuf, viande, poisson, miel…) exclues ;
   champignons à part (catégorie « Champignons »), tubercules (pomme de terre, patate douce, igname,
-  manioc, taro…) séparés des légumes, algues dans « Autres ». Libellé anglais officiel (pas de traduction).
+  manioc, taro…) séparés des légumes, algues dans « Autres ». Libellé anglais officiel gardé ; nom français : voir ci-dessous.
 - Nutriments : énergie (Energy kcal ; à défaut Atwater spécifique puis général pour les Foundation Foods),
   eau, protéines, glucides (by difference ; à défaut by summation), sucres totaux, fibres, lipides, AG saturés,
   mono- et polyinsaturés, Ca, Fe, Mg, P, K, Na, Zn, vitamine C, vitamine A (RAE, µg), B1, B2, B3, B6,
@@ -126,6 +126,13 @@ dans `app/src/main/assets/aliments_catalogue/` (`aliments.db.gz` + `aliments.pro
 - Source, code aliment et licence sont gardés pour chaque fiche (table `food` : `src`, `code`, `ndb` ;
   table `source` : titre, URL, licence, version, citation).
 - Recherche sans accents : colonne `norm` (noms FR + EN normalisés), index `food_norm`.
+- **Noms français des aliments USDA** (`scripts/aliments_finition.py`, glossaire relu dans `scripts/aliments_fr/`) : traduction
+  WorldGreen, non officielle, dans le style de Ciqual. Le libellé USDA reste dans `name_en`, sur la fiche et dans la recherche.
+  Contrôles : tout est traduit, pas de mot anglais oublié, pas deux aliments différents sous le même nom, valeurs inchangées.
+- **Même aliment dans plusieurs tables** : regroupé à l'affichage (table `food_group`, liste `scripts/aliments_fr/regroupements.txt`,
+  choisie à la main, même état seulement). Aucune valeur supprimée ni moyennée : la source se choisit sur la fiche, et les
+  classements prennent les valeurs d'une seule table, indiquée sous le nom.
+- **Photos réutilisées** (`scripts/aliments_fr/photos.txt`, colonne `photo_from`) : seulement entre fiches du même aliment, crédits gardés.
 - Les 12 fiches enrichies (rédigées et vérifiées pour l'appli) restent en tête de la vue Aliments.
 
 Aucune donnée de nutrition, de chimie ou de médecine traditionnelle n'est déduite ni inventée pour les

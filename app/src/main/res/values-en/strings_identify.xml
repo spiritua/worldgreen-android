@@ -25,7 +25,6 @@
     <string name="idn_add_photo">Add a photo</string>
     <string name="idn_add_photo_count">Add a photo (%1$d of %2$d)</string>
     <string name="idn_likely">Likely identification</string>
-    <string name="idn_likely_text">Compare with the catalogue photo before concluding.</string>
     <string name="idn_possible">Possible identification</string>
     <string name="idn_possible_text">Several species look alike. A photo of another part helps decide.</string>
     <string name="idn_possible_text_produce">Several fruits or vegetables look alike. Retake the photo up close, with a single whole fruit or vegetable, in daylight.</string>
@@ -104,4 +103,12 @@
     <string name="idn_place_no_country">No country by that name</string>
     <string name="idn_outside">Outside its known range</string>
     <string name="idn_outside_cultivated">Outside its known range, but often grown elsewhere</string>
+    <string name="idn_likely_known">Holds if the plant is one of the species the app knows: a related species missing from the app can look the same. Compare with the catalogue photo before concluding.</string>
+    <string name="idn_maybe_absent">This plant may be missing from the app, which knows only a small part of wild plants.</string>
+    <string name="idn_mushroom">This looks like a mushroom</string>
+    <string name="idn_mushroom_text">The app does not identify any mushroom: ignore the plants suggested and do not eat it.</string>
+    <plurals name="idn_more">
+        <item quantity="one">Show %1$d other possible plant</item>
+        <item quantity="other">Show %1$d other possible plants</item>
+    </plurals>
 </resources>

@@ -64,13 +64,15 @@ jobs:
             --sr /tmp/src/sr.zip --foundation /tmp/src/foundation.zip --ciqual /tmp/src/ciqual.zip \
             --foundation-version "$FND_VERSION" --thumbs \
             --out app/src/main/assets/aliments_catalogue --work /tmp/alwork
+          # Noms français, regroupement des doublons, photos réutilisées et contrôles.
+          python3 scripts/aliments_finition.py
           ls -la app/src/main/assets/aliments_catalogue
           cat app/src/main/assets/aliments_catalogue/aliments.properties
       - name: Commit et push du catalogue
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -A app/src/main/assets/aliments_catalogue
+          git add -A app/src/main/assets/aliments_catalogue app/src/main/assets/nutrition
           if git diff --cached --quiet; then
             echo "Catalogue des aliments inchangé"; exit 0
           fi

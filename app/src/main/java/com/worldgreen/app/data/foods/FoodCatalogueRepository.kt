@@ -40,6 +40,8 @@ private class FoodRow(
     val norm: String,
     val values: Map<String, Double>,
     val photo: WebPhoto? = null,
+    /** « fiche:id » (photo embarquée) ou fiche du même aliment d'où vient la photo ; null = photo propre. */
+    val photoFrom: String? = null,
 )
 
 private class SourceInfo(val title: String, val url: String, val license: String, val licenseUrl: String, val version: String, val citation: String)
@@ -49,11 +51,18 @@ private class SourceInfo(val title: String, val url: String, val license: String
  * construit par scripts/build_aliments.py (workflow aliments.yml) : base SQLite compressée dans
  * assets/aliments_catalogue, décompressée une fois par version, puis entièrement chargée en mémoire
  * (quelques milliers de fiches) pour la recherche, les filtres, le classement et le comparateur.
+ *
+ * Noms français des aliments USDA, regroupement du même aliment entre tables et photos réutilisées :
+ * scripts/aliments_finition.py. Les valeurs restent celles de chaque table.
  */
 class FoodCatalogueRepository(private val context: Context) {
     private val lock = Mutex()
     private var rows: List<FoodRow>? = null
     private var sources: Map<String, SourceInfo> = emptyMap()
+    /** Fiche -> fiches du même aliment dans le même état, de la préférée à la moins préférée. */
+    @Volatile private var groups: Map<String, List<String>> = emptyMap()
+    /** Fiche -> titre Wikipédia de sa photo (note des photos réutilisées). */
+    private var wikiOf: Map<String, String?> = emptyMap()
     private var cacheLang: String? = null
     private var cacheItems: List<FoodItem> = emptyList()
 
@@ -77,6 +86,15 @@ class FoodCatalogueRepository(private val context: Context) {
             _items.value = cacheItems
             cacheItems
         }
+    }
+
+    fun variantsOf(id: String): List<String> = groups[id].orEmpty()
+
+    /** Fiches vérifiées [enriched] en tête, puis catalogue [cat], reliées entre elles (même aliment, photo embarquée et son crédit). */
+    fun withCatalogue(enriched: List<FoodItem>, cat: List<FoodItem>): List<FoodItem> {
+        val byId = enriched.associateBy { it.id }
+        return enriched.map { it.copy(variants = variantsOf(it.id)) } +
+            cat.map { f -> f.photoAsset?.let { f.copy(credit = byId[it]?.credit) } ?: f }
     }
 
     private fun readRows(): List<FoodRow> {
@@ -114,14 +132,19 @@ class FoodCatalogueRepository(private val context: Context) {
             val keys = FOOD_NUTRIENTS.map { it.key }
             val out = ArrayList<FoodRow>(6000)
             // Vignette précalculée (Wikipédia / Commons, scripts/build_aliments.py --thumbs), si la base l'a.
-            val hasPhoto = d.rawQuery("PRAGMA table_info(food)", null).use { c ->
-                var found = false
-                while (c.moveToNext()) if (c.getString(1) == "photo_thumb") found = true
-                found
-            }
+            val cols = d.rawQuery("PRAGMA table_info(food)", null).use { c -> buildSet { while (c.moveToNext()) add(c.getString(1)) } }
+            val hasPhoto = "photo_thumb" in cols
+            val fromCol = if ("photo_from" in cols) "photo_from" else "NULL"
+            runCatching {
+                val g = HashMap<Int, MutableList<String>>()
+                d.rawQuery("SELECT grp, item FROM food_group ORDER BY grp, rang", null).use { c ->
+                    while (c.moveToNext()) g.getOrPut(c.getInt(0)) { ArrayList(4) }.add(c.getString(1))
+                }
+                groups = HashMap<String, List<String>>().apply { g.values.forEach { ids -> ids.forEach { put(it, ids) } } }
+            }.onFailure { Log.w(TAG, "regroupements indisponibles", it) }
             val photoCols = if (hasPhoto) "photo_thumb, photo_url, photo_author, photo_license, photo_page"
                 else "NULL, NULL, NULL, NULL, NULL"
-            d.rawQuery("SELECT src, code, ndb, name_fr, name_en, cat, etat, wiki, norm, $photoCols, ${keys.joinToString()} FROM food", null).use { c ->
+            d.rawQuery("SELECT src, code, ndb, name_fr, name_en, cat, etat, wiki, norm, $photoCols, ${keys.joinToString()}, $fromCol FROM food", null).use { c ->
                 while (c.moveToNext()) {
                     val values = HashMap<String, Double>(keys.size)
                     keys.forEachIndexed { i, k -> if (!c.isNull(14 + i)) values[k] = c.getDouble(14 + i) }
@@ -137,10 +160,11 @@ class FoodCatalogueRepository(private val context: Context) {
                         src = c.getString(0), code = c.getString(1), ndb = c.getString(2)?.takeIf { it.isNotBlank() },
                         nameFr = c.getString(3)?.takeIf { it.isNotBlank() }, nameEn = c.getString(4)?.takeIf { it.isNotBlank() },
                         cat = c.getString(5), etat = c.getString(6), wiki = c.getString(7)?.takeIf { it.isNotBlank() },
-                        norm = c.getString(8).orEmpty(), values = values, photo = photo,
+                        norm = c.getString(8).orEmpty(), values = values, photo = photo, photoFrom = str(14 + keys.size),
                     )
                 }
             }
+            wikiOf = out.associate { "${it.src}-${it.code}" to it.wiki }
             return out
         }
     }
@@ -156,11 +180,19 @@ class FoodCatalogueRepository(private val context: Context) {
         val fr = lang != "en"
         val name = if (fr) r.nameFr ?: r.nameEn else r.nameEn ?: r.nameFr
         val usda = origin != FoodOrigin.CIQUAL
+        val id = "${r.src}-${r.code}"
+        val original = if (fr && usda && r.nameFr != null) r.nameEn else null
         val pageUrl = if (usda) "https://fdc.nal.usda.gov/food-details/${r.code}/nutrients" else "https://ciqual.anses.fr/"
         val code = if (usda) "FDC ${r.code}" + (r.ndb?.let { " · NDB $it" } ?: "") else "Ciqual ${r.code}"
         val notes = buildList {
             if (usda) {
-                add(if (fr) "Libellé officiel en anglais (USDA) : aucune traduction n'est ajoutée." else "Official USDA description.")
+                add(
+                    when {
+                        !fr -> "Official USDA description."
+                        original != null -> "Nom français traduit par WorldGreen (traduction non officielle). Le libellé de l'USDA, en anglais, reste la référence."
+                        else -> "Libellé officiel en anglais (USDA) : pas encore traduit."
+                    },
+                )
                 add(if (fr) "Vitamine A exprimée en équivalents d'activité rétinol (RAE) ; vitamine K : phylloquinone (K1) ; vitamine E : alpha-tocophérol."
                     else "Vitamin A as retinol activity equivalents (RAE); vitamin K: phylloquinone (K1); vitamin E: alpha-tocopherol.")
             } else {
@@ -170,7 +202,7 @@ class FoodCatalogueRepository(private val context: Context) {
             add(if (fr) "État indiqué d'après le libellé de la table source." else "State taken from the source table description.")
         }
         val a = Aliment(
-            id = "${r.src}-${r.code}",
+            id = id,
             nom = name,
             categorie = r.cat,
             etat = stateLabel(state, fr),
@@ -187,13 +219,16 @@ class FoodCatalogueRepository(private val context: Context) {
         )
         return FoodItem(
             aliment = a, cat = foodCatOf(r.cat), hasPhoto = false, credit = null, origin = origin, state = state,
-            photoQuery = r.wiki, photo = r.photo, searchText = r.norm + " " + CatalogueRepository.normalize(stateLabel(state, true) + " " + stateLabel(state, false)),
+            photoQuery = r.photoFrom?.let { wikiOf[it] } ?: r.wiki, photo = r.photo,
+            variants = variantsOf(id), originalName = original, photoAsset = r.photoFrom?.takeIf { it.startsWith(ASSET_PHOTO) }?.removePrefix(ASSET_PHOTO),
+            searchText = r.norm + " " + CatalogueRepository.normalize(stateLabel(state, true) + " " + stateLabel(state, false)),
         )
     }
 
     companion object {
         private const val TAG = "FoodCatalogue"
         private const val ASSET_DIR = "aliments_catalogue"
+        private const val ASSET_PHOTO = "fiche:"
 
         fun stateLabel(s: FoodState, fr: Boolean): String = when (s) {
             FoodState.CRU -> if (fr) "cru" else "raw"

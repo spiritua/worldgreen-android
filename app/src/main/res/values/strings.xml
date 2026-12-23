@@ -224,7 +224,16 @@
     <string name="food_empty_title">Aucun aliment pour l\'instant</string>
     <string name="food_empty_msg">Les fiches aliments sont en cours de rédaction. Elles apparaîtront ici automatiquement.</string>
     <string name="food_no_match">Aucun aliment ne correspond à cette recherche.</string>
-    <string name="food_count_note">Valeurs pour 100 g, dans l\'état indiqué sur chaque fiche · fiches vérifiées en tête, puis tables USDA FoodData Central et ANSES-CIQUAL</string>
+    <string name="food_count_note">Valeurs pour 100 g, dans l\'état indiqué sur chaque fiche · fiches vérifiées en tête, puis tables USDA FoodData Central et ANSES-CIQUAL · un aliment présent dans plusieurs tables n\'apparaît qu\'une fois</string>
+    <string name="food_src_checked">Fiche vérifiée</string>
+    <plurals name="food_more_sources">
+        <item quantity="one">(+%1$d source)</item>
+        <item quantity="many">(+%1$d sources)</item>
+        <item quantity="other">(+%1$d sources)</item>
+    </plurals>
+    <string name="food_original_name">Nom d\'origine (USDA) : «\u00a0%1$s\u00a0» · nom traduit par WorldGreen</string>
+    <string name="food_pick_source">Source des valeurs affichées</string>
+    <string name="food_pick_source_note">Le même aliment figure dans plusieurs tables. Les valeurs affichées viennent de la seule table choisie, sans moyenne.</string>
     <string name="food_tool_compare">Comparer</string>
     <string name="food_tool_compare_sub">2 aliments côte à côte</string>
     <string name="food_tool_rank">Les plus riches en…</string>
@@ -496,7 +505,7 @@
     <string name="badge_complete">Fiche complète</string>
     <string name="badge_basic">Fiche de base</string>
     <string name="cat_photo_credit">Photo : %1$s</string>
-    <string name="cat_basic_notice">Fiche de base — pas encore de données de nutrition / chimie / médecine traditionnelle vérifiées pour cette espèce.</string>
+    <string name="cat_basic_notice">Fiche de base : nos sources n\'ont encore ni nom local, ni nutrition, ni chimie, ni usage traditionnel pour cette espèce.</string>
     <string name="cat_open_complete">Ouvrir la fiche complète</string>
     <string name="cat_identity">Identité</string>
     <string name="cat_sci_name">Nom scientifique accepté</string>

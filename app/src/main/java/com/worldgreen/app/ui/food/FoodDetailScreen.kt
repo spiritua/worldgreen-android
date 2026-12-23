@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -132,6 +133,7 @@ internal fun creditNote(c: PhotoCredit?): String =
 /** Photo en ligne d'une fiche du catalogue (même recherche que la vignette ; cache partagé). */
 @Composable
 private fun webFoodPhoto(f: FoodItem): WebPhoto? {
+    if (f.photoAsset != null) return null
     f.photo?.let { return it }
     val repo = appContainer().photos
     val q = f.photoQuery.orEmpty()
@@ -154,7 +156,9 @@ fun FoodDetailScreen(id: String, onBack: () -> Unit, onOpenPlant: (String) -> Un
     val pro by vm.pro.collectAsStateWithLifecycle()
     var portion by rememberSaveable { mutableStateOf(false) }
     var compare by rememberSaveable { mutableStateOf(false) }
-    val f = state.food
+    // Table choisie quand l'aliment figure dans plusieurs sources : ses valeurs seulement, jamais un mélange.
+    var source by rememberSaveable(id) { mutableStateOf(id) }
+    val f = state.variants.firstOrNull { it.id == source } ?: state.food
     val cs = MaterialTheme.colorScheme
 
     Box(Modifier.fillMaxSize().background(cs.surface)) {
@@ -164,10 +168,10 @@ fun FoodDetailScreen(id: String, onBack: () -> Unit, onOpenPlant: (String) -> Un
                 if (!state.loading) item(key = "missing") { EmptyState(WgIcons.Eat, null, stringResource(R.string.food_missing)) }
                 return@LazyColumn
             }
-            item(key = "head") { FoodHead(f) }
+            item(key = "head") { FoodHead(f, state.variants) { source = it } }
             item(key = "body") {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 32.dp)) {
-                    FoodBody(f, state.plant, portion, { portion = it }, pro, vm::setPro, onOpenPlant)
+                    FoodBody(f, state.variants, state.plant, portion, { portion = it }, pro, vm::setPro, onOpenPlant)
                 }
             }
         }
@@ -235,11 +239,14 @@ private fun FoodHero(id: String, f: FoodItem?, canCompare: Boolean, onBack: () -
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FoodHead(f: FoodItem) {
+private fun FoodHead(f: FoodItem, variants: List<FoodItem>, onSource: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
     val a = f.aliment
     Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp)) {
         Text(f.name, style = MaterialTheme.typography.headlineMedium)
+        f.originalName?.let {
+            Text(stringResource(R.string.food_original_name, it), fontSize = 13.sp, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        }
         val sci = a.plante?.nomScientifique?.trim().orEmpty()
         if (sci.isNotEmpty()) {
             Row(Modifier.padding(top = 4.dp)) {
@@ -273,6 +280,26 @@ private fun FoodHead(f: FoodItem) {
                     Text(it.trim(), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = cs.onSurfaceVariant)
                 }
             }
+        }
+        if (variants.size > 1) {
+            Text(
+                stringResource(R.string.food_pick_source), style = MaterialTheme.typography.labelLarge, color = cs.onSurface,
+                modifier = Modifier.padding(top = 14.dp),
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val seen = variants.groupingBy { it.origin }.eachCount()
+                variants.forEach { v ->
+                    val on = v.id == f.id
+                    // Deux fiches de la même table : le code les distingue.
+                    val code = if ((seen[v.origin] ?: 0) > 1) " · " + v.id.substringAfterLast('-') else ""
+                    FilterChip(
+                        selected = on, onClick = { onSource(v.id) }, label = { Text(originLabel(v.origin) + code) },
+                        leadingIcon = if (on) ({ Icon(WgIcons.Check, null, Modifier.size(18.dp)) }) else null,
+                        shape = RoundedCornerShape(8.dp),
+                    )
+                }
+            }
+            Muted(stringResource(R.string.food_pick_source_note), small = true)
         }
     }
 }
@@ -323,6 +350,7 @@ internal fun LinkCard(kicker: String, name: String, sub: String?, onClick: () ->
 @Composable
 private fun ColumnScope.FoodBody(
     f: FoodItem,
+    variants: List<FoodItem>,
     plant: PlantItem?,
     portion: Boolean,
     onPortion: (Boolean) -> Unit,
@@ -367,7 +395,7 @@ private fun ColumnScope.FoodBody(
     }
 
     // Carte de la plante d'où vient l'aliment (ou absence de localisation connue)
-    com.worldgreen.app.ui.map.FoodMapCard(f)
+    com.worldgreen.app.ui.map.FoodMapCard(f, variants)
 
     val grams = a.portionGrams()
     val usePortion = portion && grams != null
@@ -537,6 +565,7 @@ private fun MacroSection(f: FoodItem, k: Double, basis: String) {
     val energy = a.value("energie_kcal")
     val cs = MaterialTheme.colorScheme
     val legend = parts.joinToString(", ") { (i, _, kc) -> names[i] + " " + formatPercent(if (tot > 0) (kc / tot * 100).roundToInt() else 0) }
+    val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
     Section(stringResource(R.string.food_macro_title), WgIcons.Eat) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(128.dp).semantics { contentDescription = legend }, contentAlignment = Alignment.Center) {
@@ -579,11 +608,15 @@ private fun MacroSection(f: FoodItem, k: Double, basis: String) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(10.dp).background(colors[i], RoundedCornerShape(3.dp)))
                         Spacer(Modifier.width(8.dp))
-                        Text(names[i], fontSize = 13.5.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(
-                            if (v != null) "${formatFood(v * k)} g" else stringResource(R.string.food_na),
-                            fontSize = 12.5.sp, color = cs.onSurfaceVariant,
-                        )
+                        val grams = if (v != null) "${formatFood(v * k)} g" else stringResource(R.string.food_na)
+                        // Grande police : la teneur passe sous le nom, qui n'est plus coupé.
+                        if (bigText) Column(Modifier.weight(1f)) {
+                            Text(names[i], fontSize = 13.5.sp, lineHeight = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(grams, fontSize = 12.5.sp, lineHeight = 16.sp, color = cs.onSurfaceVariant)
+                        } else {
+                            Text(names[i], fontSize = 13.5.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(grams, fontSize = 12.5.sp, color = cs.onSurfaceVariant)
+                        }
                         Text(
                             if (tot > 0 && v != null) formatPercent((kc / tot * 100).roundToInt()) else "",
                             fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End,
@@ -605,13 +638,16 @@ private val GROUPS = listOf(NutGroup.MACRO, NutGroup.FATTY_ACIDS, NutGroup.MINER
 private fun NutritionTable(f: FoodItem, k: Double, basis: String) {
     val a = f.aliment
     val cs = MaterialTheme.colorScheme
+    // Grande police : barres plus courtes, pour que « alimentaires » ou « riboflavine » tiennent sans être coupés.
+    val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
+    val riWidth = if (bigText) 74.dp else 108.dp
     Section(stringResource(R.string.food_table_title, basis), WgIcons.Eat) {
         var missing = 0
         var barIndex = 0
         Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
-            Text(stringResource(R.string.nut_col_nutrient), Modifier.weight(1.3f), fontSize = 12.sp, color = cs.onSurfaceVariant)
+            Text(stringResource(R.string.nut_col_nutrient), Modifier.weight(if (bigText) 1.6f else 1.3f), fontSize = 12.sp, color = cs.onSurfaceVariant)
             Text(stringResource(R.string.nut_col_amount), Modifier.weight(1f).padding(end = 10.dp), fontSize = 12.sp, color = cs.onSurfaceVariant, textAlign = TextAlign.End)
-            Text(stringResource(R.string.food_col_ri), Modifier.width(108.dp), fontSize = 12.sp, color = cs.onSurfaceVariant)
+            Text(stringResource(R.string.food_col_ri), Modifier.width(riWidth), fontSize = 12.sp, color = cs.onSurfaceVariant)
         }
         GROUPS.forEach { g ->
             val rows = FOOD_NUTRIENTS.filter { it.group == g }
@@ -626,17 +662,17 @@ private fun NutritionTable(f: FoodItem, k: Double, basis: String) {
                 val v = a.value(n.key)!! * k
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        nutLabel(n.key), Modifier.weight(1.3f).padding(start = if (n.sub) 14.dp else 0.dp), fontSize = 14.sp,
+                        nutLabel(n.key), Modifier.weight(if (bigText) 1.6f else 1.3f).padding(start = if (n.sub) 14.dp else 0.dp), fontSize = 14.sp, lineHeight = 19.sp,
                         color = if (n.sub) cs.onSurfaceVariant else cs.onSurface,
                     )
                     Text(
                         "${formatFood(v)} ${n.unit}", Modifier.weight(1f).padding(end = 10.dp),
                         fontSize = 14.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End,
                     )
-                    Row(Modifier.width(108.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.width(riWidth), verticalAlignment = Alignment.CenterVertically) {
                         val ri = n.ri
                         if (ri != null) {
-                            RiBar((v / ri).toFloat().coerceIn(.02f, 1f), barIndex++, Modifier.width(64.dp))
+                            RiBar((v / ri).toFloat().coerceIn(.02f, 1f), barIndex++, Modifier.width(if (bigText) 28.dp else 64.dp))
                             Text(formatRi(v, ri), fontSize = 12.sp, color = cs.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
                         }
                     }

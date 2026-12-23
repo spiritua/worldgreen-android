@@ -12,6 +12,7 @@ Reconnaissance **sur le téléphone, sans réseau** : `app/src/main/assets/ident
 | `tronc.tflite` | tronc d'**Iris 9** (MobileNetV3-Large, float16, 960 valeurs en sortie), sans sa dernière couche |
 | `tetes.bin` | trois têtes linéaires sur 8 bits : Iris d'origine (1 569 sorties) ; toutes les espèces + « pas une plante » ; fruits et légumes + « autre » |
 | `plantes.tsv` | classe → nom accepté WCVP ; « ? » en 3e colonne = espèce « peu sûre », jamais annoncée « probable » |
+| `filtre.bin` | filtre « plante / animal ou autre / champignon » : trois sorties linéaires en réels |
 | `aliments.tsv` | produit → espèce et fiche aliment (vide = pas de fiche fidèle) |
 | `modele.properties` | version, nombre d'espèces, présence de photos non commerciales |
 
@@ -54,6 +55,31 @@ Fruits et légumes, deux cadrages : 54,3 → 56,1 (798 photos de contrôle).
   Les auteurs ne figurent pas dans les métadonnées d'Open Images utilisées : retrouvables par identifiant.
 - LiteRT : Apache 2.0.
 
+## Fiabilité (lot final lu une seule fois, réglages figés avant : commit `4b6d0ec` de `camera-ml`)
+
+20 799 photos iNaturalist depuis 2025, d'auteurs absents de tout apprentissage et de tout réglage ; lot de calage séparé (20 733 photos). Détail : `fiabilite.txt`.
+« Tout-venant » : plantes tirées au hasard sur six continents, espèces inconnues du modèle comprises. « Basse » : borne basse de l'intervalle à 95 %.
+
+« Probable » = score ≥ 0,98, espèce non « peu sûre », photo non écartée par le filtre. Jamais pour les fruits et légumes, Pl@ntNet ou le premier résultat : trop peu mesurés.
+
+| Photos | Lieu | 1re / 5 premières | Dites « probable » | Justes (basse) |
+|---|---|---|---|---|
+| Espèces connues du modèle (11 761) | non | 71,0 / 87,2 | 15,7 % | 99,46 % (99,00) |
+| | position | 74,9 / 90,2 | 19,6 % | 99,35 % (98,93) |
+| dont propres à l'Afrique (1 634) | non | 70,3 / 85,6 | 12,6 % | 206 sur 206 (98,23) |
+| | position | 72,8 / 88,3 | 16,8 % | 275 sur 275 (98,67) |
+| **Tout-venant (7 205)** | non | **19,7 / 23,3** | 5,4 % | **84,3 % (80,3)** |
+| | position | 21,2 / 24,3 | 6,8 % | 83,7 % (80,2) |
+
+**Les 99 % ne valent donc que pour les espèces connues.** 73 % des plantes sauvages tirées au hasard sont absentes du modèle, et une espèce voisine absente peut recevoir un score très
+élevé. L'écran le dit. Sur le tout-venant, un score < 0,5 vient d'une espèce absente 85 fois sur 100 ; il repère 75 % des absentes et alerte à tort pour 37 % des connues (sans lieu).
+
+Liste : 12 noms au plus, jusqu'à 91 % de masse. Elle contient la bonne espèce connue 90,6 fois sur 100 (longueur médiane 4), 92,5 avec la position (médiane 3). Une liste à 99 % est trop
+longue pour servir : sur le lot de calage, médiane 41 noms pour les espèces d'Iris et 251 pour les espèces ajoutées (26 et 124 avec la position) ; à 95 %, 6 et 41 (5 et 16).
+
+Filtre `filtre.bin` (`filtre.py`) : animaux écartés 83,2 %, champignons 86,3 %, plantes écartées à tort 1,0 %. L'ancien critère n'écartait que 5 % des photos sans plante et aucun champignon,
+sur le lot de calage. Appris sur 1 961 photos d'animaux et de champignons du lot de calage. **Environ un champignon sur sept n'est pas repéré.**
+
 ## Mesure finale de la version 2 (une seule, réglages figés avant ; 1 cadrage, sans lieu)
 
 3 535 photos iNaturalist publiées depuis le 1er octobre 2026, d'auteurs absents de l'apprentissage et des réglages (presque toutes CC BY-NC, utilisées pour mesurer seulement).
@@ -76,9 +102,7 @@ Autres mesures (`mesures.json`, `mesures_libre.json`) :
 - fruits et légumes (734 photos) : 55,3 / 78,2 % ; sur les seuls produits déjà connus (512) : 56,1 / 80,1 % contre 54,3 / 78,9 % ;
 - photos sans plante (600) : reconnues comme telles 65,5 fois sur 100 (version 1 : 77 sur un autre lot) ; 5 % reçoivent un score ≥ 0,8.
 
-Seuils, choisis sur le lot de réglage avec 4 cadrages : ≥ 0,80 → « probable » (97,8 % de bonnes réponses sur le banc, 33 % des photos ; avec le lieu 97,9 % et 42 %) ; ≥ 0,50 → « possible »
-(90,7 % ; 56,5 %). Premier résultat (un cadrage) : ≥ 0,90. En dessous de 0,50 « Identification incertaine ».
-Une plante absente du modèle peut recevoir un score élevé : non mesuré.
+Seuils : voir « Fiabilité ». 
 
 « Peu sûres » : moins de 25 photos d'apprentissage, ou moins de 5 photos de contrôle, ou moins de 25 % de bonnes premières réponses (`prudence.py`). Les deux derniers critères ont été
 ajoutés après lecture des mesures ; ils ne changent ni les scores ni le classement.
@@ -117,7 +141,8 @@ manioc (racine), taro, navet.
 
 ## Refaire le modèle
 
-`v2.py` (comptes, listes, vecteurs, licences) → `train2.py libre|essai` (têtes, mesures) → `export2.py` (fichiers de l'appli) → `prudence.py` (espèces peu sûres) → `zones.py` (lieu). `produce_filter.py` : tri des photos de produits.
+`v2.py` (comptes, listes, vecteurs, licences) → `train2.py libre|essai` (têtes, mesures) → `export2.py` (fichiers de l'appli) → `prudence.py` (espèces peu sûres) → `zones.py` (lieu).
+`fiable.py` (lots de calage et final) → `filtre.py` → `fiable_final.py` (fiabilité). `produce_filter.py` : tri des photos de produits.
 Exécuté dans GitHub Actions sur la branche `camera-ml` ; vecteurs sur `camera-ml-vec-*` et `camera-ml-v2-*`, modèles sur `camera-ml-v2-modele-essai` et `camera-ml-v2-modele-libre`.
 Version 1 (comparaison des modèles publics, `evaluate.py`, `features.py`, `produits.py`, `train.py`, `export.py`) : voir l'historique de ce fichier.
 `plantnet_check.py` : essai ponctuel de la clé (workflow manuel).

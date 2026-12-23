@@ -1,8 +1,11 @@
 package com.worldgreen.app.ui.food
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.worldgreen.app.R
+import com.worldgreen.app.data.FoodItem
+import com.worldgreen.app.data.FoodOrigin
 import com.worldgreen.app.domain.FoodCat
 import com.worldgreen.app.domain.FoodState
 import com.worldgreen.app.domain.NutGroup
@@ -116,6 +119,24 @@ fun stateLabel(s: FoodState): String = stringResource(
         FoodState.AUTRE -> R.string.fstate_other
     },
 )
+
+/** Table d'où viennent les valeurs affichées. */
+@Composable
+fun originLabel(o: FoodOrigin): String = stringResource(
+    when (o) {
+        FoodOrigin.ENRICHED -> R.string.food_src_checked
+        FoodOrigin.USDA_SR -> R.string.flt_src_sr
+        FoodOrigin.USDA_FOUNDATION -> R.string.flt_src_foundation
+        FoodOrigin.CIQUAL -> R.string.flt_src_ciqual
+    },
+)
+
+/** « (+2 sources) » quand le même aliment figure aussi dans d'autres tables. */
+@Composable
+fun moreSources(f: FoodItem): String {
+    val n = f.variants.size - 1
+    return if (n < 1) "" else " " + pluralStringResource(R.plurals.food_more_sources, n, n)
+}
 
 private fun isEnglish(): Boolean = Locale.getDefault().language == "en"
 

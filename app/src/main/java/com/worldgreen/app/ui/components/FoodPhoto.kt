@@ -51,7 +51,9 @@ fun FoodCat.accent(): Color = Color(color)
 fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = false, contentDescription: String? = null) {
     // Fiches du catalogue (USDA / Ciqual) : vignette précalculée chargée directement (pas d'API dans les listes) ;
     // sans photo précalculée, la grande photo de la fiche tente encore une recherche Wikipédia en dernier recours.
-    if (food.isCatalogue) {
+    // Fiche vérifiée, ou fiche du catalogue illustrée par la photo embarquée du même aliment.
+    val asset = if (food.isCatalogue) food.photoAsset else food.id.takeIf { food.hasPhoto }
+    if (food.isCatalogue && asset == null) {
         val p = food.photo
         if (p != null) {
             Box(modifier) {
@@ -66,8 +68,8 @@ fun FoodPhoto(food: FoodItem, modifier: Modifier = Modifier, big: Boolean = fals
         return
     }
     val context = LocalContext.current
-    val photo by produceState<ImageBitmap?>(initialValue = null, food.id, food.hasPhoto, big) {
-        value = if (food.hasPhoto) loadAssetPhoto(context, "photos_aliments", food.id, if (big) 1080 else 420) else null
+    val photo by produceState<ImageBitmap?>(initialValue = null, asset, big) {
+        value = asset?.let { loadAssetPhoto(context, "photos_aliments", it, if (big) 1080 else 420) }
     }
     Box(modifier) {
         Crossfade(targetState = photo, animationSpec = tween(220), label = "foodPhoto") { img ->

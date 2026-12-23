@@ -307,6 +307,8 @@ private fun createMoleculeWebView(context: Context, onMessage: (String) -> Unit)
         })
         .build()
     return WebView(context).apply {
+        // Sans MATCH_PARENT, la page se croit haute de 0 px (« height:100% ») : le cadre de la structure restait vide.
+        layoutParams = android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
         setBackgroundColor(android.graphics.Color.TRANSPARENT)
         settings.apply {
             javaScriptEnabled = true
