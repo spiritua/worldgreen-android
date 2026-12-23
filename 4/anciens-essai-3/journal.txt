@@ -1,0 +1,28 @@
+5 s devant True pid 3431 16.69 3.77 1.24 36/2530 3722
+10 s devant False pid  20.00 4.67 1.54 40/2630 4020
+15 s devant False pid  23.28 5.87 1.97 40/2820 4496
+20 s devant False pid  22.45 5.99 2.03 21/2832 4677
+25 s devant False pid  21.06 5.97 2.04 4/2837 4765
+30 s devant False pid  20.89 6.19 2.13 26/2898 4918
+35 s devant False pid  20.82 6.42 2.23 28/2994 5096
+40 s devant False pid  20.19 6.52 2.29 14/3012 5266
+45 s devant False pid  19.06 6.52 2.31 18/3008 5319
+50 s devant False pid  18.97 6.71 2.39 2/2926 5644
+55 s devant False pid  17.53 6.61 2.39 2/2838 5754
+60 s devant False pid  16.21 6.52 2.38 5/2818 5822
+== langue affichée 
+    Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+Wed, Dec 23 | Gmail | Photos | YouTube | Home | Phone | Messages | Chrome | WorldGreen | Search | Google app | Voice search | Google Lens
+INCIDENTS premier : 5
+   12-23 03:35:42.593  3431  3431 I Choreographer: Skipped 171 frames!  The application may be doing too much work on its main thread.
+   12-23 03:35:43.181  3431  3431 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3431 (.worldgreen.app), pid 3431 (.worldgreen.app)
+   12-23 03:35:44.606   518   598 I ActivityManager: Process com.worldgreen.app (pid 3431) has died: fg  TOP 
+   12-23 03:35:44.606   518   598 I am_proc_died: [0,3431,com.worldgreen.app,0,2]
+   12-23 03:35:44.635   518  3842 I am_crash: [518,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+INCIDENTS fin : 5
+   12-23 03:35:42.593  3431  3431 I Choreographer: Skipped 171 frames!  The application may be doing too much work on its main thread.
+   12-23 03:35:43.181  3431  3431 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 3431 (.worldgreen.app), pid 3431 (.worldgreen.app)
+   12-23 03:35:44.606   518   598 I ActivityManager: Process com.worldgreen.app (pid 3431) has died: fg  TOP 
+   12-23 03:35:44.606   518   598 I am_proc_died: [0,3431,com.worldgreen.app,0,2]
+   12-23 03:35:44.635   518  3842 I am_crash: [518,0,com.worldgreen.app,550026820,Native crash,Trap,unknown,0,0]
+ÉTAPES MANQUÉES : 0 · appli vivante : False
