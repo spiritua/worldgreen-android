@@ -1,0 +1,275 @@
+{
+ "https://www.westafricanplants.senckenberg.de/root/index.php": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: *\nDisallow:\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": true,
+   "Google-Extended": false,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://africanplants.senckenberg.de/item/5": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: *\nDisallow:\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": true,
+   "Google-Extended": false,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://tropical.theferns.info/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: *\nDisallow:\n\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://www.zimbabweflora.co.zw/terms.php": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: *\r\nDisallow:\r\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://www.mozambiqueflora.com/terms.php": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: *\r\nDisallow:\r\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://smithsonian.figshare.com/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: *\nDisallow: /search\nSitemap: https://smithsonian.figshare.com/sitemap/siteindex.xml\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://repo.rbge.org.uk/": {
+  "date": "2026-12-23",
+  "robots_code": "URLError(TimeoutError('timed out'))",
+  "robots": "",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   "URLError(TimeoutError('timed out'))",
+   ""
+  ],
+  "page_code": "URLError(TimeoutError('timed out'))",
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://zenodo.org/": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "User-agent: *\nDisallow: /search\nDisallow: /api\nDisallow: /administration\nDisallow: /account\nDisallow: /uploads\nDisallow: /me\nDisallow: /login\nDisallow: /logout\nDisallow: /records/*/preview\nAllow: /api/records/*/files\nDisallow: /api/records/*/files-archive\nCrawl-delay: 10\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {
+   "x-ratelimit-remaining": "9"
+  },
+  "balises": [],
+  "mots": [
+   "machine learning"
+  ]
+ },
+ "https://www.ebi.ac.uk/europepmc/webservices/rest/search": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# Robots exclusion file for http://www.ebi.ac.uk/\n# See https://gitlab.ebi.ac.uk/ebiwd/ebi.ac.uk-root-assets\n# Any questions/comments to www-dev@ebi.ac.uk\n\nUser-agent: Sogou\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /chebi\n\nUser-agent: MJ12bot\nDisallow: /\n\nUser-agent: naverbot\nDisallow: /\n\nUser-agent: SemrushBot\nDisallow: /biomodels\n\nUser-agent: SemrushBot-SA\nDisallow: /biomodels\n\nUser-agent: Twiceler\nDisallow: /\n\nUser-agent: discobot\nDisallow: /\n\n#User-agent: msnbot\n#Disallow: /\n\nUser-agent: EBISearch\nCrawl-Delay: 0\n\nUser-agent: *\nCrawl-Delay: 10\nDisallow: /*private*\nDisallow: /~\nDisallow: /3D\nDisallow: /abc\nDisallow: /awstats\nDisallow: /beta/\nDisallow: /bioinformatics\nDisallow: /biosamples/beta\nDisallow: /biomodels/papers\nDisallow: /cgi-bin/printable\nDisallow: /cgi-bin/webservices\nDisallow: /cgi-bin/*?\nDisallow: /cgi_files\nDisallow: /citexplore\nDisallow: /Compass\nDisallow: /contrib\nDisallow: /cpg\nDisallow: /Databases/Genome_MOT/\nDisallow: /dbases\nDisallow: /dbest\nDisallow: /disease\nDisallow: /downloads\nDisallow: /dx.doi.org\nDisallow: /ebibbs\nDisallow: /ebi_docs\nDisallow: /ega/dev\nDisallow: /embnet.news\nDisallow: /ena/data/warehouse\nDisallow: /ena/data/view\nDisallow: /ensembl/biomart\nDisallow: /EnsMart\nDisallow: /epo\nDisallow: /epo-dev\nDisallow: /errors\nDisallow: /es/doku\nDisallow: /euro2004\nDisallow: /eurocarb\nDisallow: /euprojects\nDisallow: /fiv97\nDisallow: /flybase\nDisallow: /fssp\nDisallow: /Genome_MOT\nDisallow: /genomes/mot/\nDisallow: /Groups/images\nDisallow: /Groups/include\nDisallow: /hinxton\nDisallow: /images\nDisallow: /include\nDisallow: /industry/private\nDisallow: /industry_SME\nDisallow: /info\nDisallow: /Information/images\nDisallow: /Information/include\nDisallow: /Information/local\nDisallow: /Information/Seminars/EU1998/\nDisallow: /intact/graph2MIF\nDisallow: /intact/hierarchView\nDisallow: /intact/mine/\nDisallow: /intact/search\nDisallow: /intact/statisticView\nDisallow: /integr8\nDisallow: /interpro/internal-tools\nDisallow: /interpro/internal-tools/\nDisallow: /interpro/ISpy\nDisallow: /interpro/RI*\nDisallow: /ismb97\nDisallow: /local\nDisallow: /login\nDisallow: /metabolights/MTBLS*/files/*\nDisallow: /metagenomics/beta\nDisallow: /miamexpress/devhelp\nDisallow: /microarray/ArrayExpress\nDisallow: /microarray-as/atlas/qr\nDisallow: /microarray/ExpressionProfiler\nDisallow: /microarray/General/Internal\nDisallow: /microarray/MIAMExpress\nDisallow: /microarray/interfaces\nDisallow: /_mm\nDisallow: /msd.old/\nDisallow: /msd-srv/ssm/cgi-bin/\nDisallow: /newt\nDisallow: /oib97\nDisallow: /oib98\nDisallow: /parasites\nDisallow: /pdbe-srv/view/search\nDisallow: /powerpoint\nDisallow: /profiles\nDisallow: /proteincol\nDisallow: /protein_profiles\nDisallow: /proteomeApplications\nDisallow: /PSD\nDisallow: /pub\nDisallow: /research/cgg\nDisallow: /RHdb\nDisallow: /scripts\nDisallow: /searches/netsearch.html\nDisallow: /services.html\nDisallow: /services/images\nDisallow: /services/include\nDisallow: /sift\nDisallow: /site_indexer\nDisallow: /sites/ebi.ac.uk/files/person/image/Emanuele_Alpi.jpeg\nDisallow: /sites/ebi.ac.uk/files/styles/medium/public/person/image/Emanuele_Alpi.jpeg\nDisallow: /soaplab\nDisallow: /software\nDisallow: /SSC\nDisallow: /subs\nDisallow: /sw\nDisallow: /Systems\nDisallow: /tc-test\nDisallow: /Templates\nDisallow: /test\nDisallow: /text\nDisallow: /textonly\nDisallow: /thornton-srv/databases/enzymes\nDisallow: /thornton-srv/databases/practicals\nDisallow: /thornton-srv/databases/targets\nDisallow: /tops\nDisallow: /wc2002\nDisallow: /webservices/documentation/\nDisallow: /xs\n#Drupal site\n# Directories\nDisallow: /includes/\nDisallow: /misc/\nDisallow: /modules/\nDisallow: /profiles/\nDisallow: /scripts/\nDisallow: /themes/\n# Files\nDisallow: /CHANGELOG.txt\nDisallow: /cron.php\nDisallow: /INSTALL.mysql.txt\nDisallow: /INSTALL.pgsql.txt\nDisallow: /INSTALL.sqlite.txt\nDisallow: /install.php\nDisallow: /INSTALL.txt\nDisallow: /LICENSE.txt\nDisallow: /MAINTAINERS.txt\nDisallow: /update.php\nDisallow: /UPGRADE.txt\nDisallow: /xmlrpc.php\n# Paths (clean URLs)\nDisallow: /admin\nDisallow: /comment/reply\nDisallow: /filter/tips\nDisallow: /node/add\nDisallow: /search\nDisallow: /user/register\nDisallow: /user/password\nDisallow: /user/login\nDisallow: /user/logout\nDisallow: /ega/user/register\nDisallow: /ega/user/password\nDisallow: /ega/user/login\nDisallow: /ega/user/logout\n# Taxonomies\nDisallow: /taxonomy\n# Nodes\nDisallow: /training/Studentships\nDisallow: /training/studentships/howtoapply\nDisallow: /training/studentships/phdprojects\nDisallow: /training/online/print\nDisallow: /training/online/printpdf\n#Block robots for RDF services, RT#19945\n#NB only Google and Yahoo understand wildcards\nDisallow: /rdf/services/*/sparql\nDisallow: /interpro/*export=fasta\nDisallow: /interpro/*export=ids\nDisallow: /interpro/*export=tsv\nDisallow: /interpro/condensed\nDisallow: /interpro/*/proteins-matched\nDisallow: /panda/jira/\n\n# Block robots for EBI internal seminars & internal events\nDisallow: /about/events/seminars/\nDisallow: /about/events/events/internal-seminar/\nDisallow: /about/events/internal-events/\nDisallow: /about/events/events/internal-event/\n\n# INC0060214 - Block EMDB search\nDisallow: /emdb/search\n\nUser-agent: Googlebot\nDisallow: /ebisearch/summary/api/identificationsearchboxs4/*\n\n# Disable confluence/jira\nDisallow: /seqdb/confluence\nDisallow: /panda/jira\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": true,
+   "CCBot": true,
+   "Google-Extended": true,
+   "ClaudeBot": true,
+   "anthropic-ai": true,
+   "Bytespider": true,
+   "Applebot-Extended": true
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 400,
+  "entetes": {},
+  "balises": [],
+  "mots": []
+ },
+ "https://commons.wikimedia.org/w/api.php": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "﻿# robots.txt for http://www.wikipedia.org/ and friends\n#\n# Please note: There are a lot of pages on this site, and there are\n# some misbehaved spiders out there that go _way_ too fast. If you're\n# irresponsible, your access to the site may be blocked.\n#\n\n# Observed spamming large amounts of https://en.wikipedia.org/?curid=NNNNNN\n# and ignoring 429 ratelimit responses, claims to respect robots:\n# http://mj12bot.com/\nUser-agent: MJ12bot\nDisallow: /\n\n# advertising-related bots:\nUser-agent: Mediapartners-Google*\nDisallow: /\n\n# Wikipedia work bots:\nUser-agent: IsraBot\nDisallow:\n\nUser-agent: Orthogaffe\nDisallow:\n\n# Crawlers that are kind enough to obey, but which we'd rather not have\n# unless they're feeding search engines.\nUser-agent: UbiCrawler\nDisallow: /\n\nUser-agent: DOC\nDisallow: /\n\nUser-agent: Zao\nDisallow: /\n\n# Some bots are known to be trouble, particularly those designed to copy\n# entire sites. Please obey robots.txt.\nUser-agent: sitecheck.internetseer.com\nDisallow: /\n\nUser-agent: Zealbot\nDisallow: /\n\nUser-agent: MSIECrawler\nDisallow: /\n\nUser-agent: SiteSnagger\nDisallow: /\n\nUser-agent: WebStripper\nDisallow: /\n\nUser-agent: WebCopier\nDisallow: /\n\nUser-agent: Fetch\nDisallow: /\n\nUser-agent: Offline Explorer\nDisallow: /\n\nUser-agent: Teleport\nDisallow: /\n\nUser-agent: TeleportPro\nDisallow: /\n\nUser-agent: WebZIP\nDisallow: /\n\nUser-agent: linko\nDisallow: /\n\nUser-agent: HTTrack\nDisallow: /\n\nUser-agent: Microsoft.URL.Control\nDisallow: /\n\nUser-agent: Xenu\nDisallow: /\n\nUser-agent: larbin\nDisallow: /\n\nUser-agent: libwww\nDisallow: /\n\nUser-agent: ZyBORG\nDisallow: /\n\nUser-agent: Download Ninja\nDisallow: /\n\n# Misbehaving, requests much too fast\nUser-agent: fast\nDisallow: /\n\n# Sorry, wget in its recursive mode is a frequent problem.\n# Please read the man page and use it properly; there is a\n# --wait option you can use to set the delay between hits,\n# for instance.\nUser-agent: wget\nDisallow: /\n\n# The 'grub' distributed client has been *very* poorly behaved.\nUser-agent: grub-client\nDisallow: /\n\n# Doesn't follow robots.txt anyway, but...\nUser-agent: k2spider\nDisallow: /\n\n# Hits many times per second, not acceptable\n# http://www.nameprotect.com/botinfo.html\nUser-agent: NPBot\nDisallow: /\n\n# A capture bot, downloads gazillions of pages with no public benefit\n# http://www.webreaper.net/\nUser-agent: WebReaper\nDisallow: /\n\n# Per their statement, semrushbot respects crawl-delay directives\n# We want them to overall stay within reasonable request rates to\n# the backend (20 rps); keeping in mind that the crawl-delay will\n# be applied by site and not globally by the bot, 5 seconds seem\n# like a reasonable approximation\nUser-agent: SemrushBot\nCrawl-delay: 5\n\n#\n# Friendly, low-speed bots are welcome viewing article pages, but not\n# dynamically-generated pages please.\n#\n# Inktomi's \"Slurp\" can read a minimum delay between hits; if your\n# bot supports such a thing using the 'Crawl-delay' or another\n# instruction, please let us know.\n#\n# Exempt REST API documentation, located at /api/rest_v1/?doc.\n#\n# Exempt Special:Redirect/page for SEO, used by media link sharing (T428296).\n#\nUser-agent: *\nAllow: /w/load.php?\nAllow: /api/rest_v1/?doc\nAllow: /w/rest.php/site/v1/sitemap\nAllow: /wiki/Special:Redirect/page/\nDisallow: /w/\nDisallow: /api/\nDisallow: /trap/\nDisallow: /wiki/Special:\nDisallow: /wiki/Spezial:\nDisallow: /wiki/Spesial:\nDisallow: /wiki/Special%3A\nDisallow: /wiki/Spezial%3A\nDisallow: /wiki/Spesial%3A\n#\n# ar:\nDisallow: /wiki/%D8%AE%D8%A7%D8%B5:Search\nDisallow: /wiki/%D8%AE%D8%A7%D8%B5%3ASearch\n#\n# dewiki:\n# T6937\n# sensible deletion and meta user discussion pages:\nDisallow: /wiki/Wikipedia:L%C3%B6schkandidaten/\nDisallow: /wiki/Wikipedia:Löschkandidaten/\nDisallow: /wiki/Wikipedia:Vandalensperrung/\nDisallow: /wiki/Wikipedia:Benutzersperrung/\nDisallow: /wiki/Wikipedia:Vermittlungsausschuss/\nDisallow: /wiki/Wikipedia:Administratoren/Probleme/\nDisallow: /wiki/Wikipedia:Adminkandidaturen/\nDisallow: /wiki/Wikipedia:Qualitätssicherung/\nDisallow: /wiki/Wikipedia:Qualit%C3%A4tssicherung/\n# 4937#5\nDisallow: /wiki/Wikipedia:Vandalismusmeldung/\nDisallow: /wiki/Wikipedia:Gesperrte_Lemmata/\nDisallow: /wiki/Wikipedia:Löschprüfung/\nDisallow: /wiki/Wikipedia:L%C3%B6schprüfung/\nDisallow: /wiki/Wikipedia:Administratoren/Notizen/\nDisallow: /wiki/Wikipedia:Schiedsgericht/Anfragen/\nDisallow: /wiki/Wikipedia:L%C3%B6schpr%C3%BCfung/\n# T14111\nDisallow: /wiki/Wikipedia:Checkuser/\nDisallow: /wiki/Wikipedia_Diskussion:Checkuser/\nDisallow: /wiki/Wikipedia_Diskussion:Adminkandidaturen/\n# T15961\nDisallow: /wiki/Wikipedia:Spam-Blacklist-Log\nDisallow: /wiki/Wikipedia%3ASpam-Blacklist-Log\nDisallow: /wiki/Wikipedia_Diskussion:Spam-Blacklist-Log\nDisallow: /wiki/Wikipedia_Diskussion%3ASpam-Blacklist-Log\n#\n# enwiki:\n# Folks get annoyed when VfD discussions end up the number 1 google hit for\n# their name. See T6776\nDisallow: /wiki/Wikipedia:Articles_for_deletion/\nDisallow: /wiki/Wikipedia%3AArticles_for_deletion/\nDisallow: /wiki/Wikipedia:Votes_for_deletion/\nDisallow: /wiki/Wikipedia%3AVotes_for_deletion/\nDisallow: /wiki/Wikipedia:Pages_for_deletion/\nDisallow: /wiki/Wikipedia%3APages_for_deletion/\nDisallow: /wiki/Wikipedia:Miscellany_for_deletion/\nDisallow: /wiki/Wikipedia%3AMiscellany_for_deletion/\nDisallow: /wiki/Wikipedia:Miscellaneous_deletion/\nDisallow: /wiki/Wikipedia%3AMiscellaneous_deletion/\nDisallow: /wiki/Wikipedia:Copyright_problems\nDisallow: /wiki/Wikipedia%3ACopyright_problems\nDisallow: /wiki/Wikipedia:Protected_titles/\nDisallow: /wiki/Wikipedia%3AProtected_titles/\n# T15398\nDisallow: /wiki/Wikipedia:WikiProject_Spam/\nDisallow: /wiki/Wikipedia%3AWikiProject_Spam/\n# T16075\nDisallow: /wiki/MediaWiki:Spam-blacklist\nDisallow: /wiki/MediaWiki%3ASpam-blacklist\nDisallow: /wiki/MediaWiki_talk:Spam-blacklist\nDisallow: /wiki/MediaWiki_talk%3ASpam-blacklist\n# T13261\nDisallow: /wiki/Wikipedia:Requests_for_arbitration/\nDisallow: /wiki/Wikipedia%3ARequests_for_arbitration/\nDisallow: /wiki/Wikipedia:Requests_for_comment/\nDisallow: /wiki/Wikipedia%3ARequests_for",
+  "permis": {
+   "WorldGreen": false,
+   "*": false,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": false,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   404,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {},
+  "balises": [
+   "<meta name=\"robots\" content=\"noindex,nofollow,max-image-preview:standard\">"
+  ],
+  "mots": []
+ },
+ "https://eol.org/api/search/1.0.json": {
+  "date": "2026-12-23",
+  "robots_code": 200,
+  "robots": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\n",
+  "permis": {
+   "WorldGreen": true,
+   "*": true,
+   "GPTBot": false,
+   "CCBot": false,
+   "Google-Extended": false,
+   "ClaudeBot": false,
+   "anthropic-ai": false,
+   "Bytespider": false,
+   "Applebot-Extended": false
+  },
+  "tdmrep": [
+   403,
+   ""
+  ],
+  "page_code": 200,
+  "entetes": {
+   "x-permitted-cross-domain-policies": "none",
+   "x-robots-tag": "noindex"
+  },
+  "balises": [],
+  "mots": []
+ }
+}
