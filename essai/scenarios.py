@@ -114,7 +114,7 @@ def fiches2():
 def bouton(): h = find('^Bouton de défilement'); return centre(h[0]) if h else None
 def soleil():
     """Double tap propre, puis taps isolés à plusieurs endroits."""
-    depart(); b = bouton(); log('BOUTON', b)
+    depart(); time.sleep(15); b = bouton(); shot('depart'); log('BOUTON', b)
     for nom, c in (('suite', 'input tap {0} {1}; input tap {0} {1}'), ('parallele', '(input tap {0} {1} &) ; sleep 0.11; input tap {0} {1}')):
         for cote, pts in (('gauche', ((.2, None), (.08, .06), (.05, .3))), ('droite', ((.8, None), (.7, .06), (.95, .13)))):
             b = bouton()
@@ -123,7 +123,7 @@ def soleil():
             for x, y in pts:
                 if y is None: libre(x)
                 else: tapxy(W*x, H*y)
-                time.sleep(2.5); b = bouton(); log('   tap', x, y, '→ bouton', b)
+                time.sleep(2.5); b = bouton(); log('   tap', x, y, '→ bouton', b); b or shot(f'sans-{x}')
                 if b: shot(f'{nom}-{cote}'); break
 def libre(x):   # tap sur une zone sans action (ligne « n espèces »)
     h = find('espèces ·'); tapxy(W*x, centre(h[0])[1] if h else H*.5)
@@ -217,7 +217,7 @@ def camera():
     depart(); onglet('tab_identify'); time.sleep(5); shot('viseur'); say('viseur')
     galerie('moringa'); shot('moringa'); say('moringa'); pages('moringa', 5); back(); time.sleep(2)
     tap(K('idn_mode_produce')); shot('mode-fruit'); galerie('mangue'); shot('mangue'); say('MANGUE'); pages('mangue', 5); back(); time.sleep(2); galerie('papaye'); pages('papaye', 4); mem('identifier')
-    tap(K('idn_open_food'), must=False, wait=4); time.sleep(4); shot('fiche-depuis-id'); back(); back(); tap(K('idn_history'), must=False); time.sleep(2); shot('historique'); say('historique'); back(); tap(K('idn_shutter')); time.sleep(9); shot('declencheur'); say('déclencheur')
+    tap(K('idn_open_food'), must=False, wait=4); time.sleep(4); shot('fiche-depuis-id'); onglet('tab_identify'); time.sleep(2); tap(K('idn_history'), must=False); time.sleep(2); shot('historique'); say('historique'); back(); tap(K('idn_shutter')); time.sleep(9); shot('declencheur'); say('déclencheur')
 
 def tourne(v): sh(f'settings put system accelerometer_rotation 0; settings put system user_rotation {v}'); time.sleep(5)
 def profil():

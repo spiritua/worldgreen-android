@@ -1,42 +1,42 @@
 [
 {
-"quoi": "anciens",
+"quoi": "lang_mixte",
 "conf": "sansfr-1"
 },
 {
-"quoi": "anciens",
+"quoi": "lang_mixte",
 "conf": "sansfr-2"
 },
 {
-"quoi": "anciens",
-"conf": "sansfr-3"
+"quoi": "lang_mixte",
+"conf": "avec-1"
 },
 {
-"quoi": "anciens",
-"conf": "sansfr-4"
+"quoi": "carte",
+"conf": "petit-sombre-1.3"
 },
 {
-"quoi": "anciens",
-"conf": "sansfr-5"
+"quoi": "profil",
+"conf": "courant-clair"
 },
 {
-"quoi": "anciens",
-"conf": "anglais-1"
+"quoi": "avion",
+"conf": "petit-sombre-1.3"
 },
 {
-"quoi": "anciens",
-"conf": "anglais-2"
+"quoi": "fiches",
+"conf": "courant-clair"
 },
 {
-"quoi": "anciens",
-"conf": "anglais-3"
+"quoi": "fiches2",
+"conf": "courant-clair"
 },
 {
-"quoi": "anciens",
-"conf": "sansfr-anglais-1"
+"quoi": "soleil",
+"conf": "petit-clair"
 },
 {
-"quoi": "anciens",
-"conf": "sansfr-anglais-2"
+"quoi": "camera",
+"conf": "courant-clair"
 }
 ]
