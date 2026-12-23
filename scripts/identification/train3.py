@@ -4,6 +4,7 @@ usage : train3.py dossier_modele_v2 dossier_photos_afrique sortie [plantes] [pro
 env : WG_ML_DIR (feat_*, meta_*), WG_V2_DIR (vec_*, vmeta_*), WG_SANS=0 pour écarter les photos sans licence libre."""
 import collections, gzip, json, os, re, shutil, subprocess, sys
 import numpy as np
+from garde_usage import applique, verifie, ECARTEES
 MO, AF, OUT = sys.argv[1:4]; PARTS = sys.argv[4:] or ["plantes", "produits"]; W, V2 = os.environ["WG_ML_DIR"], os.environ["WG_V2_DIR"]; os.makedirs(OUT, exist_ok=True); J = lambda f: json.load(gzip.open(f, "rt")); HERE = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(f"{MO}/classes.json")); acc, new = C["accepted"], C["new"]; NO = len(acc); K = NO + len(new) + 1; NONE = K - 1; col = {}
 for i, a in enumerate(acc):
@@ -12,10 +13,10 @@ for i, n in enumerate(new): col[n] = NO + i
 ids = collections.defaultdict(set)
 for l in gzip.open(f"{MO}/attributions.tsv.gz", "rt"): n, s, i, *_ = l.rstrip("\n").split("\t"); ids[n].add((s, i))
 clean = lambda x: re.sub(r"\s+", " ", str(x))
-excl = {(l.split("\t")[0], l.split("\t")[1], clean(l.split("\t")[2])) for l in open(f"{AF}/exclusions_deja_utilisees.tsv")}
+excl = {(l.split("\t")[0], l.split("\t")[1], clean(l.split("\t")[2])) for l in open(f"{AF}/exclusions_deja_utilisees.tsv")} | ECARTEES
 def afr(nom):
     f = f"{AF}/jeu/v{{}}_{nom}"; m = f"{AF}/jeu/vmeta_{nom}.json.gz"; return (np.load(f"{AF}/jeu/vec_{nom}.npz")["f"].astype(np.float32), J(m)) if os.path.exists(m) else (np.zeros((0, 4, 960), np.float32), [])
-FA, MA = afr("afrique"); FS, MS = afr("afrique_sanslicence") if os.environ.get("WG_SANS", "1") == "1" else (np.zeros((0, 4, 960), np.float32), []); FP, MP = afr("afrique_produits")
+FA, MA = afr("afrique"); FS, MS = afr("afrique_sanslicence") if os.environ.get("WG_SANS", "1") == "1" else (np.zeros((0, 4, 960), np.float32), []); FP, MP = afr("afrique_produits"); [applique(M) for M in (MA, MS, MP)]
 res = {(m["name"], m["by"]) for m in MA + MP if m["usage"] == "controle"}; stat = collections.Counter(); attr = []
 def garde(m):
     k = (m["src"], clean(m["id"]))
@@ -53,6 +54,7 @@ if "plantes" in PARTS:
             return q
         n.append(lot(np.load(f"{V2}/vec_{k}.npz")["f"], J(f"{V2}/vmeta_{k}.json.gz"), ok2))
     for F, M in ((FA, MA), (FS, MS)): n.append(lot(F, M, lambda m: m["usage"] == "apprendre" and m["name"] in col)); neuf.update(m["name"] for m in M if m["usage"] == "apprendre" and m["name"] in col)
+    verifie(attr, MA + MS, "plantes")
     X, y = np.concatenate(X), np.concatenate(y); print("lots", n, "exemples", len(X), dict(stat), "ajoutées", dict(neuf), flush=True); cn = np.bincount(y, minlength=K).astype(np.float32)
     P = [np.zeros((960, K), np.float32), np.full(K, -3, np.float32)]; P[0][:, :NO] = (old["w0"] * sd).T; P[1][:NO] = old["b0"] + old["w0"] @ mu; Fo = np.load(f"{W}/feat_old.npz")["f"][:4000].astype(np.float32); P[1][:NO] -= float(np.median((S(Fo) @ P[0][:, :NO] + P[1][:NO]).max(1)))
     out["wj"], out["bj"] = adam(X, y, (1 / np.maximum(cn, 1) ** .75)[y].astype(np.float32), P, 14, 1e-3, .3); del X
@@ -66,7 +68,7 @@ if "produits" in PARTS:
         for v, m in zip(np.load(f"{V2}/vec_{k}.npz")["f"], J(f"{V2}/vmeta_{k}.json.gz")):
             if m["name"] not in keys or m["id"] in seen or (m["src"] != "openimages" and BAD.search(str(m["id"]) if m["src"] == "commons" else "")) or not gd(m): continue
             seen.add(m["id"]); (te if FE.h(m["by"]) % 4 == 0 else tr).append((v, m))
-    aj = [(v, m) for v, m in zip(FP, MP) if m["name"] in keys]; tr += [q for q in aj if q[1]["usage"] == "apprendre"]; te += [q for q in aj if q[1]["usage"] == "controle"]; cnt = collections.Counter(m["name"] for _, m in tr); F0 = np.load(f"{W}/feat_old.npz")["f"]; r = np.random.default_rng(0).permutation(len(F0))[:2500]
+    aj = [(v, m) for v, m in zip(FP, MP) if m["name"] in keys]; tr += [q for q in aj if q[1]["usage"] == "apprendre"]; te += [q for q in aj if q[1]["usage"] == "controle"]; verifie([m for _, m in tr], MP, "produits"); cnt = collections.Counter(m["name"] for _, m in tr); F0 = np.load(f"{W}/feat_old.npz")["f"]; r = np.random.default_rng(0).permutation(len(F0))[:2500]
     Ra = [i for i, m in enumerate(Mr) if m["name"] == "autre" and m["split"] == "train"]
     def tete(drop):
         ku = [k for k in keys if cnt[k] >= 15 and k not in drop]; kc = {k: i for i, k in enumerate(ku)}; a = [(v, m) for v, m in tr if m["name"] in kc]; X = np.concatenate([S(v.astype(np.float32)) for v, _ in a] + [S(Fr[Ra].astype(np.float32)), S(F0[r].astype(np.float32))]); y = np.r_[np.concatenate([np.full(len(v), kc[m["name"]]) for v, m in a]), np.full(len(Ra) + len(r), len(ku))].astype(int); c = np.bincount(y); w = (1 / np.sqrt(c))[y] * np.where(y == len(ku), 4, 1)

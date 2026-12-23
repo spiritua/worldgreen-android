@@ -8,8 +8,11 @@ from niveaux import Espace, basse
 E = Espace(_a[2], _a[6]); col, NONE, NO, FEW = A["col"], A["NONE"], A["NO"], A["FEW"]; J = A["J"]; f = lambda k, n: f"{k}/{n} ({100 * basse(int(k), int(n)):.0f})"
 def lire(g, F): return np.mean([np.concatenate([g["heads"](F[a:a + 300, j].astype(np.float32))[0] for a in range(0, len(F), 300)]) for j in range(F.shape[1])], 0)
 def rang(P, t): return (P[:, :NONE] > P[np.arange(len(t)), t][:, None]).sum(1)
-F, M = np.load(f"{AF}/jeu/vec_afrique.npz")["f"], J(f"{AF}/jeu/vmeta_afrique.json.gz"); app = collections.Counter(m["name"] for m in M if m["usage"] == "apprendre")
-for us in ("controle", "mesure"):
+from garde_usage import applique; F, M = np.load(f"{AF}/jeu/vec_afrique.npz")["f"], J(f"{AF}/jeu/vmeta_afrique.json.gz"); u0 = [m["usage"] for m in M]; applique(M)
+for m, u in zip(M, u0):
+    if m["usage"] == "controle" and u == "apprendre": m["usage"] = "auteurs mis de côté"     # comptés à part : le contrôle d'origine reste le même
+app = collections.Counter(m["name"] for m in M if m["usage"] == "apprendre")
+for us in ("controle", "mesure", "auteurs mis de côté"):
     ix = [i for i, m in enumerate(M) if m["usage"] == us and m["name"] in col]; t = np.array([col[M[i]["name"]] for i in ix]); n = np.array([M[i]["name"] for i in ix]); ra, rb = (rang(lire(g, F[ix]), t) for g in (A, B)); print(f"== {us} : plante | photos ajoutées | avant 1re, 5 premières | après 1re, 5 premières (borne basse)")
     for s in sorted(set(n)) + [None]: q = n == s if s else n == n; k = int(q.sum()); print(f"{s or 'TOUTES':28s} {app[s] if s else sum(app.values()):4d} | {f((ra[q] < 1).sum(), k)} {f((ra[q] < 5).sum(), k)} | {f((rb[q] < 1).sum(), k)} {f((rb[q] < 5).sum(), k)}")
 if "cal" in _a:

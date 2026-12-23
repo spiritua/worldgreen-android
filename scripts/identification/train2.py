@@ -9,11 +9,13 @@ import numpy as np
 from common import W, Names
 import features
 from v2 import PLANTS, PRODUCE, FREE, NC
+from garde_usage import applique, lot_africain, verifie
 
 KIND = sys.argv[1]; FINAL = "banc" in sys.argv[2:]; OK = FREE | (NC if KIND == "essai" else set())
 LAMBDA, GAMMA, LR, EPOCHS, NOISE, CW = .6, .3, 1e-3, 14, .3, .75        # figés le 23 déc. 2026, avant toute lecture du banc final
 MIN_PHOTOS, MIN_AUTHORS, SURE = 8, 3, 25                      # moins de SURE photos d'apprentissage : espèce « peu sûre »
-V2 = os.environ.get("WG_V2_DIR", os.path.join(W, "v2")); OUT = os.path.join(os.environ.get("WG_ML_OUT", W), KIND); os.makedirs(OUT, exist_ok=True)
+V2 = os.environ.get("WG_V2_DIR", os.path.join(W, "v2")); AFRIQUE = lot_africain(os.environ["WG_AFRIQUE"]) if os.environ.get("WG_AFRIQUE") else []   # dossier photos_afrique : obligatoire dès qu'un lot porte une colonne usage
+OUT = os.path.join(os.environ.get("WG_ML_OUT", W), KIND); os.makedirs(OUT, exist_ok=True)
 
 
 def lot(n):
@@ -23,7 +25,9 @@ def lot(n):
 def lot2(n):
     f = os.path.join(V2, f"vec_{n}.npz")
     if not os.path.exists(f): print("lot absent", n); return np.zeros((0, 4, 960), np.float32), []
-    return np.load(f)["f"].astype(np.float32), json.load(gzip.open(os.path.join(V2, f"vmeta_{n}.json.gz"), "rt"))
+    M = json.load(gzip.open(os.path.join(V2, f"vmeta_{n}.json.gz"), "rt")); u = [m for m in M if "usage" in m]
+    if u: assert AFRIQUE, "lot avec colonne usage : indiquer WG_AFRIQUE"; applique(u)
+    return np.load(f)["f"].astype(np.float32), M
 
 
 names = Names()
@@ -49,9 +53,10 @@ X4 = np.stack(X4); by = collections.defaultdict(list)
 for i, x in enumerate(M4): by[x["name"]].append(i)
 rare, few = [], set()
 for sp, ix in sorted(by.items()):
-    tr = [i for i in ix if features.h(M4[i]["by"]) % 4]; te = [i for i in ix if i not in set(tr)]
+    usage = lambda i: M4[i].get("usage"); libre = [i for i in ix if usage(i) in (None, "apprendre")]      # la colonne usage l'emporte sur le partage par auteur
+    tr = [i for i in libre if usage(i) == "apprendre" or features.h(M4[i]["by"]) % 4]; te = [i for i in ix if i not in set(tr) and usage(i) != "ecartee"]
     allowed = [i for i in ix if M4[i]["lic"] in OK]
-    if len(allowed) < 14: tr, te = ix, []                      # trop peu de photos : tout sert à apprendre, espèce « non mesurée »
+    if len(allowed) < 14: tr, te = libre, [i for i in ix if usage(i) in ("controle", "mesure")]                      # trop peu de photos : tout sert à apprendre, espèce « non mesurée »
     tr = [i for i in tr if M4[i]["lic"] in OK]
     if len(tr) < MIN_PHOTOS or len({M4[i]["by"] for i in tr}) < MIN_AUTHORS: continue
     rare.append(sp)
@@ -85,6 +90,7 @@ def adam(X, y, w, P, epochs, lr, noise, wd=0., B=256, seed=0):
 # ------------------------------------------------ plantes
 ty, oy, cy, ry = ys(Mp, "train"), ys(Mo, "train"), ys(Mr, "train", none), ys(M4, "train")
 a, b_, c, d = (np.where(q >= 0)[0] for q in (ty, oy, cy, ry))
+verifie([m for M in (Mp, Mo, M4) for m in M if m.get("split") == "train"], AFRIQUE, "plantes")
 X = np.concatenate([S(Fp[a]), S(Fo[b_]), S(Fr[c]), S(X4[d].reshape(-1, 960))]); y = np.concatenate([ty[a], oy[b_], cy[c], np.repeat(ry[d], 4)])
 print(KIND, "| espèces Iris", len({x for x in acc if x}), "v1", len(v1), "v2", len(rare), "peu sûres", len(few), "| photos", len(a), len(b_), len(c), len(d), flush=True)
 P = [np.zeros((960, K), np.float32), np.full(K, -3, np.float32)]; P[0][:, :NO] = (W0 * sd).T; P[1][:NO] = b0 + W0 @ mu
@@ -101,7 +107,7 @@ for n in ("produits", "flickr", "oiflickr"):
     f, m = lot2(n)
     for v, x in zip(f, m):
         if x["name"] not in keys or x["id"] in seen or x["lic"] not in OK or (x["src"] != "openimages" and BAD.search(str(x["id"]) if x["src"] == "commons" else "")): continue
-        seen.add(x["id"]); Y4.append(v); N4.append(dict(x, split="final" if features.h(x["by"]) % 4 == 0 else "train"))
+        seen.add(x["id"]); Y4.append(v); N4.append(dict(x, split={"apprendre": "train", "controle": "final", "mesure": "final", "ecartee": "x"}.get(x.get("usage")) or ("final" if features.h(x["by"]) % 4 == 0 else "train")))
 good = [not (m["src"] == "commons" and (m["name"] in FEW or m["name"] in PRODUCE) and BAD.search(str(m["id"]))) for m in Mr]
 Y4 = np.stack(Y4); cnt = collections.Counter(m["name"] for g, m in zip(good, Mr) if g and m["split"] == "train") + collections.Counter(m["name"] for m in N4 if m["split"] == "train")
 
@@ -115,6 +121,7 @@ def produce(drop=()):
     wf, bf = adam(X, y, w.astype(np.float32), [np.zeros((960, len(ku) + 1), np.float32), np.zeros(len(ku) + 1, np.float32)], 25, 1e-3, .3, wd=5.); return ku, kc, wf, bf
 
 
+verifie([m for g, m in zip(good, Mr) if g and m["split"] == "train"] + [m for m in N4 if m["split"] == "train"], AFRIQUE, "produits")
 ku, kc, wf, bf = produce()
 # règle fixée d'avance : un produit ajouté en v2 n'est gardé que s'il a au moins 5 photos de contrôle et une bonne réponse sur deux parmi les 5 premières
 te = [(i, m) for i, m in enumerate(N4) if m["split"] == "final"]
