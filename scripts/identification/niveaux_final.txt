@@ -1,0 +1,15 @@
+photos 25686 écartées (auteurs déjà vus) 4254 Counter({('connu', True): 15523, ('venant', False): 5992, ('venant', True): 2346, ('sans', False): 1659, ('afr22', True): 166}) espèces connues 1942
+=== lieu non pris en compte
+espèces connues          n=15523 | 1re 71.4 5 premières 87.8 genre 77.0 | espèce affirmée 6.7 % : 1034/1039 = 99.52 % (basse 98.9) | genre 21.4 % : 3303/3318 = 99.55 % (basse 99.3) | en tout 28.1 % : 4337/4357 = 99.54 % (basse 99.3)
+22 plantes africaines    n=166 | 1re 63.9 5 premières 84.9 genre 65.1 | espèce affirmée 1.2 % : 2/2 = 100.00 % (basse 15.8) | genre 6.0 % : 9/10 = 90.00 % (basse 55.5) | en tout 7.2 % : 11/12 = 91.67 % (basse 61.5)
+tout-venant              n=8338 | 1re 20.3 5 premières 24.7 genre 31.3 | espèce affirmée 2.4 % : 179/198 = 90.40 % (basse 85.4) | genre 7.2 % : 553/604 = 91.56 % (basse 89.0) | en tout 9.6 % : 732/802 = 91.27 % (basse 89.1)
+  tout-venant, connues   n=2346 | 1re 72.0 5 premières 87.9 genre 77.0 | espèce affirmée 7.6 % : 179/179 = 100.00 % (basse 98.0) | genre 18.6 % : 434/436 = 99.54 % (basse 98.4) | en tout 26.2 % : 613/615 = 99.67 % (basse 98.8)
+  tout-venant, Afrique   n=486 | 1re 18.9 5 premières 23.0 genre 32.1 | espèce affirmée 3.9 % : 16/19 = 84.21 % (basse 60.4) | genre 5.8 % : 23/28 = 82.14 % (basse 63.1) | en tout 9.7 % : 39/47 = 82.98 % (basse 69.2)
+sans plante : affirmées 1 sur 1659 ; écartées par le filtre 1371/1659 = 82.64 % (basse 80.7) ; plantes écartées à tort 206/24027 = 0.86 % (basse 0.7)
+=== lieu position
+espèces connues          n=15523 | 1re 75.4 5 premières 90.6 genre 80.6 | espèce affirmée 10.3 % : 1598/1606 = 99.50 % (basse 99.0) | genre 24.4 % : 3766/3783 = 99.55 % (basse 99.3) | en tout 34.7 % : 5364/5389 = 99.54 % (basse 99.3)
+22 plantes africaines    n=166 | 1re 68.7 5 premières 88.0 genre 69.9 | espèce affirmée 3.6 % : 6/6 = 100.00 % (basse 54.1) | genre 10.8 % : 17/18 = 94.44 % (basse 72.7) | en tout 14.5 % : 23/24 = 95.83 % (basse 78.9)
+tout-venant              n=8338 | 1re 21.9 5 premières 25.5 genre 32.5 | espèce affirmée 3.9 % : 306/325 = 94.15 % (basse 91.0) | genre 8.0 % : 606/666 = 90.99 % (basse 88.6) | en tout 11.9 % : 912/991 = 92.03 % (basse 90.2)
+  tout-venant, connues   n=2346 | 1re 77.7 5 premières 90.7 genre 81.2 | espèce affirmée 13.0 % : 306/306 = 100.00 % (basse 98.8) | genre 19.3 % : 451/453 = 99.56 % (basse 98.4) | en tout 32.4 % : 757/759 = 99.74 % (basse 99.1)
+  tout-venant, Afrique   n=486 | 1re 20.2 5 premières 24.1 genre 34.4 | espèce affirmée 5.1 % : 22/25 = 88.00 % (basse 68.8) | genre 7.0 % : 28/34 = 82.35 % (basse 65.5) | en tout 12.1 % : 50/59 = 84.75 % (basse 73.0)
+sans plante : affirmées 2 sur 1659 ; écartées par le filtre 1371/1659 = 82.64 % (basse 80.7) ; plantes écartées à tort 206/24027 = 0.86 % (basse 0.7)

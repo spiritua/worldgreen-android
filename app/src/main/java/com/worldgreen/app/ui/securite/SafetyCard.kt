@@ -64,20 +64,20 @@ fun SafetyCard(rule: PartRule?, modifier: Modifier = Modifier, general: Boolean 
             Icon(WgIcons.Warn, null, Modifier.size(20.dp), tint = fg)
             Spacer(Modifier.width(8.dp))
             Text(
-                stringResource(if (rule.strong) R.string.sec_title_food else if (rule.known) R.string.sec_title_parts else R.string.sec_title_general),
+                stringResource(if (rule.strong) R.string.sfty_title_food else if (rule.known) R.string.sfty_title_parts else R.string.sfty_title_general),
                 color = fg, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() },
             )
         }
         val body = MaterialTheme.typography.bodyMedium
         rule.risk?.let { Text(it.of(fr), color = fg, style = body, fontWeight = FontWeight.SemiBold) }
-        if (!rule.known && general) Text(stringResource(R.string.sec_unknown_part), color = fg, style = body)
+        if (!rule.known && general) Text(stringResource(R.string.sfty_unknown_part), color = fg, style = body)
         rule.eaten?.let { Text(it.of(fr), color = fg, style = body) }
         rule.allergy?.let { Text(it.of(fr), color = fg, style = body) }
-        rule.animals?.let { Text(stringResource(R.string.sec_animals, it.of(fr)), color = fg, style = body) }
+        rule.animals?.let { Text(stringResource(R.string.sfty_animals, it.of(fr)), color = fg, style = body) }
         rule.sources.forEach { s ->
             val u = safeUrl(s.url)
             Text(
-                stringResource(R.string.sec_source, s.titre), color = fg, style = MaterialTheme.typography.bodySmall, textDecoration = if (u != null) TextDecoration.Underline else null,
+                stringResource(R.string.sfty_source, s.titre), color = fg, style = MaterialTheme.typography.bodySmall, textDecoration = if (u != null) TextDecoration.Underline else null,
                 modifier = if (u != null) Modifier.clickable { runCatching { uri.openUri(u) } }.padding(vertical = 4.dp) else Modifier,
             )
         }

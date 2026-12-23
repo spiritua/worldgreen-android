@@ -509,7 +509,7 @@ private fun PlantResults(
                 Column {
                     CatalogueListRow(hit, complete = false) { onOpen(hit.id) }
                     if (hit.id in ui.toxic && rules[hit.name]?.known == true && rules[hit.name]?.strong == false) Pill(
-                        stringResource(R.string.sec_title_parts), com.worldgreen.app.ui.theme.WgTheme.colors.warnBg, com.worldgreen.app.ui.theme.WgTheme.colors.warnFg,
+                        stringResource(R.string.sfty_title_parts), com.worldgreen.app.ui.theme.WgTheme.colors.warnBg, com.worldgreen.app.ui.theme.WgTheme.colors.warnFg,
                         Modifier.padding(start = 8.dp, top = 4.dp), icon = WgIcons.Warn, small = true,
                     ) else if (hit.id in ui.toxic) Pill(
                         stringResource(R.string.flt_toxicity), MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer,

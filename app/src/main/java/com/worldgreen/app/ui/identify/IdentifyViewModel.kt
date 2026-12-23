@@ -17,10 +17,12 @@ import com.worldgreen.app.data.identify.SavedIdentification
 import com.worldgreen.app.data.identify.ViewFrame
 import com.worldgreen.app.data.remote.PlantNetClient
 import com.worldgreen.app.data.remote.PlantNetReply
+import com.worldgreen.app.domain.AnswerLevel
 import com.worldgreen.app.domain.Certainty
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
 import com.worldgreen.app.domain.IdRules
+import com.worldgreen.app.domain.PhotoFlaw
 import com.worldgreen.app.domain.PlantNetError
 import com.worldgreen.app.domain.PlantOrgan
 import com.worldgreen.app.domain.ToxRules
@@ -60,6 +62,10 @@ data class IdOutcome(
     val run: Long = 0,
     /** La photo ressemble plutôt à un champignon. */
     val mushroom: Boolean = false,
+    /** Genre dominant, nommé quand [certainty] vaut GENUS. */
+    val genus: String? = null,
+    /** Photo inexploitable : aucune proposition. */
+    val flaw: PhotoFlaw? = null,
 )
 
 enum class IdFailure { CAPTURE, READ, ENGINE }
@@ -153,7 +159,7 @@ class IdentifyViewModel(
                 .map { it.copy(lookalike = true) }
         } else resolver.plants(r.setAside.filter { it.second >= SET_ASIDE }.map { it.first.key to it.second }, lang).map { it.copy(lookalike = true) }
         val nothing = if (s.mode == IdMode.PLANT) r.notPlant >= IdRules.NOT_PLANT else r.notProduce >= .5f && r.notProduce > (list.firstOrNull()?.score ?: 0f)
-        show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing, refining = r.partial, where = where, mushroom = nothing && s.mode == IdMode.PLANT && r.mushroom)
+        show(list, lookalikes, IdMethod.ON_DEVICE, nothingSeen = nothing, refining = r.partial, where = where, mushroom = nothing && s.mode == IdMode.PLANT && r.mushroom, level = r.level, genus = r.genus, flaw = r.flaw)
     }
 
     /** Lieu changé : le résultat du téléphone affiché est recalculé (les photos, elles, ne sont pas relues). */
@@ -166,16 +172,21 @@ class IdentifyViewModel(
         job = viewModelScope.launch { analyse() }
     }
 
-    private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean, refining: Boolean = false, where: PlaceUse? = null, mushroom: Boolean = false) {
+    private suspend fun show(list: List<ResolvedCandidate>, lookalikes: List<ResolvedCandidate>, method: IdMethod, nothingSeen: Boolean, refining: Boolean = false, where: PlaceUse? = null, mushroom: Boolean = false,
+        level: AnswerLevel = AnswerLevel.UNSURE, genus: String? = null, flaw: PhotoFlaw? = null) {
         val s = _ui.value
-        val cert = if (nothingSeen) Certainty.NONE else
-            IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true, if (refining || method != IdMethod.ON_DEVICE || s.mode != IdMode.PLANT) IdRules.NEVER_LIKELY else IdRules.LIKELY)
-        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN } + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable(), refining = refining, place = where, run = run, mushroom = mushroom)
+        val cert = when {
+            nothingSeen || flaw != null -> Certainty.NONE
+            level == AnswerLevel.SPECIES -> Certainty.LIKELY
+            level == AnswerLevel.GENUS -> Certainty.GENUS
+            else -> IdRules.unsure(list.firstOrNull()?.score)
+        }
+        val out = IdOutcome(s.mode, method, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN } + lookalikes, { it.tox }, { it.score }), cert, nothingSeen, !resolver.toxicityAvailable(), refining = refining, place = where, run = run, mushroom = mushroom, genus = genus, flaw = flaw)
         val photo = s.photos.first().file
         val res = IdPhase.Results(out, photo)
         // L'utilisateur a pu repasser à l'appareil photo pendant l'affinage : il n'en est pas chassé.
         _ui.update { it.copy(phase = if (it.phase == IdPhase.Camera) it.phase else res, previous = res) }
-        if (list.isNotEmpty() && !refining) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }, nothingSeen), photo)
+        if (list.isNotEmpty() && !refining) history.save(SavedIdentification(session, s.mode.name, method.name, list.map { it.saved }, nothingSeen, level, genus), photo)
     }
 
     fun setOrgan(index: Int, organ: PlantOrgan) =
@@ -217,9 +228,13 @@ class IdentifyViewModel(
         job?.cancel()
         job = viewModelScope.launch {
             val list = resolver.saved(item.candidates, lang)
-            val c = if (item.nothingSeen) Certainty.NONE else IdRules.certainty(list.getOrNull(0)?.score, list.getOrNull(1)?.score, list.getOrNull(0)?.fragile == true,
-                if (item.idMethod != IdMethod.ON_DEVICE || item.idMode != IdMode.PLANT) IdRules.NEVER_LIKELY else IdRules.LIKELY)
-            val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN }, { it.tox }, { it.score }), c, item.nothingSeen, !resolver.toxicityAvailable(), fromHistory = true)
+            val c = when {
+                item.nothingSeen -> Certainty.NONE
+                item.level == AnswerLevel.SPECIES -> Certainty.LIKELY
+                item.level == AnswerLevel.GENUS -> Certainty.GENUS
+                else -> IdRules.unsure(list.firstOrNull()?.score)
+            }
+            val out = IdOutcome(item.idMode, item.idMethod, list, ToxRules.alerts(list.filter { it.score >= IdRules.MIN_SHOWN }, { it.tox }, { it.score }), c, item.nothingSeen, !resolver.toxicityAvailable(), fromHistory = true, genus = item.genus)
             _ui.value = IdentifyUi(mode = item.idMode, phase = IdPhase.Results(out, history.photo(item.id)))
         }
     }

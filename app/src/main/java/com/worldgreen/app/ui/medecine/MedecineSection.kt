@@ -160,7 +160,7 @@ private fun Guards(guards: List<MedGuard>, fr: Boolean, food: Boolean) {
             Text(stringResource(guardTitle(kind)), color = fg, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
             if (kind == 1) {
                 Text(stringResource(R.string.mt_guard_tox_note), color = fg.copy(alpha = .8f), style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic)
-                if (food) Text(stringResource(R.string.sec_guard_note), color = fg, style = MaterialTheme.typography.bodySmall)
+                if (food) Text(stringResource(R.string.sfty_guard_note), color = fg, style = MaterialTheme.typography.bodySmall)
                 // Signaux Duke : un libellé par ligne, avec pays et source.
                 list.forEach { g ->
                     val label = if (fr) g.textFr ?: g.text else g.text
