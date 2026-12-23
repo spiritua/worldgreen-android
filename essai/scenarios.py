@@ -83,10 +83,10 @@ def controle():
     onglet('tab_identify'); time.sleep(4); tap(K('idn_mode_produce')); galerie('mangue'); time.sleep(12); shot('en-mangue'); bilan('EN mangue')
     tap('^Parts to avoid', must=False, wait=3); time.sleep(2); shot('en-mangue-ouverte'); bilan('EN mangue ouverte')
 def allergie():
-    depart()
-    if ouvre('arachis hypogaea', 'Arachis hypogaea'): bas(.3); time.sleep(2); shot('fiche-arachide'); log('ALLERGIE', [x[:200] for x in texts() if 'llerg' in x]); back(); time.sleep(3)
-    onglet('tab_identify'); time.sleep(4); tap(K('idn_mode_produce')); galerie('mangue'); time.sleep(12); shot('identifier'); bas(.35); time.sleep(1); shot('identifier-2'); log('ALLERGIE', [x[:200] for x in texts() if 'llerg' in x])
-    sh(f'cmd locale set-app-locales {P} --locales en'); time.sleep(12); shot('en'); log('EN', [x[:200] for x in texts() if 'llerg' in x or 'Source' in x])
+    depart(); sh(f'cmd locale set-app-locales {P} --locales en'); time.sleep(12)
+    onglet('tab_identify'); time.sleep(4); tap(K('idn_mode_produce')); galerie('mangue'); time.sleep(20)
+    for i in range(5):
+        shot(f'en-{i}'); log('EN', i, [x[:200] for x in texts() if 'llerg' in x or 'Source' in x]); bas(.35); time.sleep(1)
 def temps():
     return dict(re.findall(r'WgDemarrage: (\w+) (\d+) ms', adb('logcat', '-d', '-s', 'WgDemarrage')))
 def vitesse():
