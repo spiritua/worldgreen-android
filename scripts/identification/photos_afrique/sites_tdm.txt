@@ -18,3 +18,7 @@ https://forestcenter.iita.org/
 https://observation.org/
 https://api.openverse.org/v1/
 https://www.flickr.com/
+https://live.staticflickr.com/
+https://upload.wikimedia.org/
+https://images.floraoftheworld.org/
+https://inaturalist-open-data.s3.amazonaws.com/

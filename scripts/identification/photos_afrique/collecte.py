@@ -62,11 +62,16 @@ def s_commons():
         for t in terms: commons(f'"{t}"', p, 200)
 
 
+def qid(sp):
+    d = get("https://www.wikidata.org/w/api.php?" + Q(dict(action="wbsearchentities", format="json", search=sp, language="en", type="item", limit=5))) or {}
+    return [h["id"] for h in d.get("search", []) if h.get("label", "").lower() == sp.lower()][:2]
+
+
 def s_wikis():
     """Images des articles Wikipédia de toutes les langues : seules celles hébergées par Commons sont gardées (licence vérifiable)."""
     for sp in SP:
-        d = get("https://www.wikidata.org/w/api.php?" + Q(dict(action="query", format="json", list="search", srsearch=f'haswbstatement:P225="{sp}"', srlimit=2))); files = set()
-        for h in ((d or {}).get("query") or {}).get("search", []):
+        files = set()
+        for h in [dict(title=x) for x in qid(sp)]:
             e = get("https://www.wikidata.org/w/api.php?" + Q(dict(action="wbgetentities", format="json", ids=h["title"], props="sitelinks")))
             for s, v in ((e or {}).get("entities", {}).get(h["title"], {}).get("sitelinks") or {}).items():
                 m = re.fullmatch(r"([a-z_]+)wiki", s)
@@ -178,16 +183,22 @@ def s_robots():
 
 
 def s_sites():
-    """Sites botaniques sous licence CC affichée : Flora of the World (BY-NC-SA par photo), Korup (Scratchpad, BY), Annonaceae (Scratchpad, BY)."""
+    """Flora of the World : licence CC BY-NC-SA affichée sous chaque photo. (Scratchpads Korup et Annonaceae, CC BY : le site refuse les robots et réserve l'apprentissage ; non lus.)"""
     page = lambda u, g=1.5: (get(u, g, 2, raw=True) or b"").decode("utf-8", "replace")
-    F = {"Garcinia": "Clusiaceae", "Gnetum": "Gnetaceae", "Ricinodendron": "Euphorbiaceae", "Irvingia": "Irvingiaceae", "Tabernanthe": "Apocynaceae", "Prunus": "Rosaceae", "Cola": "Malvaceae", "Aframomum": "Zingiberaceae", "Alstonia": "Apocynaceae", "Milicia": "Moraceae", "Combretum": "Combretaceae", "Xylopia": "Annonaceae", "Dacryodes": "Burseraceae", "Pachylobus": "Burseraceae"}
+    F = {"Garcinia": "Clusiaceae", "Gnetum": "Gnetaceae", "Ricinodendron": "Euphorbiaceae", "Irvingia": "Irvingiaceae", "Tabernanthe": "Apocynaceae", "Prunus": "Rosaceae", "Cola": "Malvaceae", "Aframomum": "Zingiberaceae", "Alstonia": "Apocynaceae", "Milicia": "Moraceae", "Combretum": "Combretaceae", "Xylopia": "Annonaceae", "Dacryodes": "Burseraceae", "Pachylobus": "Burseraceae", "Gymnanthemum": "Asteraceae", "Vernonia": "Asteraceae"}
     H = "https://floraoftheworld.org"
-    for sp, (syn, _) in SP.items():
-        for n in [sp] + syn:
+    for sp, (syn, _) in list(SP.items()) + [("ndole", (["Gymnanthemum amygdalinum", "Vernonia amygdalina"], []))]:
+        for n in ([sp] if " " in sp else []) + syn:
             g, e = n.split()
             if g not in F: continue
-            t = page(f"{H}/families/{F[g]}/genera/{g}"); tax = set(re.findall(r'/taxons/([0-9a-f-]{36})"[^>]*>(?:(?!</a>).)*?' + e, t, re.S)); occ = set()
-            for i in tax: occ |= set(re.findall(r"/occurrences/([0-9a-f-]{36})", page(f"{H}/taxons/{i}")))
+            def pages(u):   # listes de 12 en 12
+                o = ""
+                for p in range(1, 12):
+                    t = page(f"{u}?page={p}"); o += t; m = re.search(r"Showing\D*\d+\D+(\d+)\D+of\D*(\d+)", re.sub(r"<!--.*?-->", "", t))
+                    if not m or int(m[1]) >= int(m[2]): break
+                return o
+            t = pages(f"{H}/families/{F[g]}/genera/{g}"); tax = set(re.findall(r'/taxons/([0-9a-f-]{36})"[^>]*>(?:(?!</a>).)*?' + e, t, re.S)); occ = set()
+            for i in tax: occ |= set(re.findall(r"/occurrences/([0-9a-f-]{36})", pages(f"{H}/taxons/{i}")))
             print("FOTW", n, len(t), "taxons", len(tax), "obs", len(occ), flush=True)
             for o in sorted(occ):
                 t = page(f"{H}/occurrences/{o}")
@@ -196,20 +207,6 @@ def s_sites():
                 for m in re.finditer(r'<img[^>]+alt="([^"]*photo \d+)"[^>]*>', t):
                     u = re.search(r'src="([^"]+)"', m[0])
                     if u and li: add(name=sp, url=urllib.parse.urljoin(H, html.unescape(u[1])), page=f"{H}/occurrences/{o}", src="floraoftheworld", id=f"{o}/{m[1][-8:]}", lic="cc-" + li[0], by=strip(by[0]) if by else "Flora of the World", obs=o, date="", q="photo de terrain", desc=html.unescape(m[1]))
-    noms = {n: sp for sp, (syn, _) in SP.items() for n in [sp] + syn}
-    H = "https://korupplants.myspecies.info"
-    for i in range(35, 420):
-        t = page(f"{H}/taxonomy/term/{i}", 1.2); ti = strip(re.search(r"<title>(.*?)</title>", t, re.S)[1]) if "<title>" in t else ""
-        sp = next((s for n, s in noms.items() if ti.startswith(n)), None)
-        if not sp: continue
-        ok = "creativecommons.org/licen" in t and "/by/" in t; fs = set(re.findall(r'href="(/sites/korupplants\.myspecies\.info/files/[^"]+\.(?:jpe?g|png))"', t, re.I)); print("Korup", ti, len(fs), ok, flush=True)
-        t2 = page(f"{H}/taxonomy/term/{i}/media", 1.2); fs |= set(re.findall(r'href="(/sites/korupplants\.myspecies\.info/files/[^"]+\.(?:jpe?g|png))"', t2, re.I))
-        for f in sorted(fs) if ok else []: add(name=sp, url=H + urllib.parse.quote(urllib.parse.unquote(f)), page=f"{H}/taxonomy/term/{i}", src="korup", id=f.split("/")[-1], lic="cc-by", by="Vascular Plants of Korup National Park", obs=f, date="", q=ti, desc=f.split("/")[-1])
-    H = "https://annonaceae.myspecies.info"
-    for i in (4020, 4021, 4022, 78, 82, 486, 487, 488):   # page « Xylopia aethiopica », 8 images
-        t = page(f"{H}/file/{i}"); li = re.search(r"creativecommons\.org/licen[sc]es/([a-z-]+)", t); im = re.search(r'src="([^"]+/(?:files|assets)/[^"]+\.(?:jpe?g|png)[^"]*)"', t, re.I)
-        if li and im: add(name="Xylopia aethiopica", url=urllib.parse.urljoin(H, html.unescape(im[1])), page=f"{H}/file/{i}", src="annonaceae", id=str(i), lic="cc-" + li[1], by="African Annonaceae (T. Couvreur et al.)", obs=str(i), date="", q="Scratchpad Annonaceae", desc=strip(re.search(r"<title>(.*?)</title>", t, re.S)[1]))
-        else: print("Annonaceae", i, bool(li), bool(im), len(t))
 
 
 globals()["s_" + SRC]()
