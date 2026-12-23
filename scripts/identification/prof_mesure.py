@@ -99,3 +99,16 @@ def seuils(tag, P, s=.8):
     c = P[:, :NONE].max(1); h = P.argmax(1) == T
     print(tag, {k: (f">={s}", round(100 * float((c[q] >= s).mean()), 1), round(100 * float(h[q & (c >= s)].mean()), 1)) for k, q in SETS.items() if q.any()})
 for tag, P in (("actuel", base), ("cadrages", tta), ("géo", Gp), ("cadrages+géo", geop(tta, d3, d2))): seuils(tag, P); seuils(tag, P, .5)
+
+# ---------------- variantes retenues pour l'appli : a priori plus doux, mauvaise position, quatre cadrages
+c4 = best[4]; t4 = np.mean([p[j] for j in c4], 0)
+for d3, d2 in ((.3, 1.), (.2, .8), (.1, .4), (.05, .2)):
+    Gp = geop(base, d3, d2); line(f"géographie {d3}/{d2}", Gp); line("  bonne espèce hors zone", Gp, bad); G4 = geop(t4, d3, d2); line("  avec 4 cadrages", G4); seuils("  avec 4 cadrages", G4)
+    s3, s2 = A3, A2; r = np.random.default_rng(5).permutation(len(T)); A3, A2 = s3[r], s2[r]; line("  position fausse (tirée au sort)", geop(base, d3, d2)); A3, A2 = s3, s2
+s = na >= 1; m2 = [mix(Fa[:, j]) for j in range(1)]; line("2 photos + géographie 0.1/0.4", geop((base + m2[0]) / 2, .1, .4), s)
+rng = np.random.default_rng(1)
+def ecart(tag, P, Q, q):   # intervalle à 95 % sur la différence de 1re place (tirage par auteur)
+    by = np.array([m["by"] for m in M])[q]; d = (rank(P)[q] == 0).astype(float) - (rank(Q)[q] == 0); u, iv = np.unique(by, return_inverse=True); sd_, n_ = np.bincount(iv, d), np.bincount(iv); b = [(lambda j: sd_[j].sum() / n_[j].sum())(rng.integers(0, len(u), len(u))) for _ in range(1000)]
+    print(f"écart {tag}: {100*d.mean():+.1f} [{100*np.quantile(b,.025):+.1f} ; {100*np.quantile(b,.975):+.1f}]")
+for s, q in SETS.items():
+    ecart("4 cadrages / actuel, " + s, t4, base, q); ecart("géo 0.1/0.4 / actuel, " + s, geop(base, .1, .4), base, q); ecart("4 cadrages + géo / actuel, " + s, geop(t4, .1, .4), base, q); ecart("BioCLIP2 noms / actuel, " + s, ZS["a photo of X"], base, q)

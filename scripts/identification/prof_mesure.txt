@@ -1,0 +1,104 @@
+{'reglage': 3029, 'banc': 3535, 'banc_afrique': 616, 'banc_courantes': 1042, 'banc_tirage': 1877, 'afr22': 389, 'v2_recentes': 1577} hors modèle 0
+ACTUEL (essai, 1 cadrage)          reglage:61.8/81.6(3029) banc:62.3/81.4(3535) banc_afrique:63.3/81.2(616) banc_courantes:56.0/77.8(1042) banc_tirage:65.5/83.5(1877) afr22:54.8/76.9(389) v2_recentes:52.7/70.6(1577)
+BioCLIP2 noms, a photo of X        reglage:86.9/96.2(3029) banc:85.1/96.4(3535) banc_afrique:86.7/97.7(616) banc_courantes:82.2/95.5(1042) banc_tirage:86.3/96.4(1877) afr22:50.4/75.6(389) v2_recentes:60.6/82.6(1577)
+BioCLIP2 noms, X                   reglage:46.9/69.0(3029) banc:45.4/68.0(3535) banc_afrique:33.8/46.6(616) banc_courantes:34.1/64.6(1042) banc_tirage:55.5/76.9(1877) afr22:22.9/43.4(389) v2_recentes:24.5/45.7(1577)
+BioCLIP2 noms, famille X           reglage:85.8/95.9(3029) banc:84.7/95.9(3535) banc_afrique:85.2/97.1(616) banc_courantes:82.6/95.1(1042) banc_tirage:85.6/96.0(1877) afr22:48.8/71.7(389) v2_recentes:57.9/80.3(1577)
+BioCLIP2 noms, moyenne             reglage:81.9/95.0(3029) banc:80.0/94.4(3535) banc_afrique:80.8/94.0(616) banc_courantes:76.3/93.5(1042) banc_tirage:81.7/95.0(1877) afr22:44.0/64.3(389) v2_recentes:55.9/77.6(1577)
+BioCLIP2 nom accepté seul          reglage:85.6/95.7(3029) banc:83.8/94.9(3535) banc_afrique:83.8/93.5(616) banc_courantes:80.9/94.2(1042) banc_tirage:85.5/95.7(1877) afr22:48.8/69.7(389) v2_recentes:61.8/80.8(1577)
+cadrage centre                     reglage:61.8/81.6(3029) banc:62.3/81.4(3535) banc_afrique:63.3/81.2(616) banc_courantes:56.0/77.8(1042) banc_tirage:65.5/83.5(1877) afr22:54.8/76.9(389) v2_recentes:52.7/70.6(1577)
+cadrage miroir                     reglage:62.0/81.6(3029) banc:61.7/81.2(3535) banc_afrique:62.5/81.5(616) banc_courantes:54.5/77.4(1042) banc_tirage:65.4/83.2(1877) afr22:52.4/75.6(389) v2_recentes:51.8/71.3(1577)
+cadrage zoom76                     reglage:61.4/80.6(3029) banc:61.6/81.5(3535) banc_afrique:64.1/80.7(616) banc_courantes:54.2/78.0(1042) banc_tirage:64.9/83.8(1877) afr22:55.8/75.1(389) v2_recentes:53.6/72.0(1577)
+cadrage zoom50                     reglage:51.6/71.9(3029) banc:54.1/75.6(3535) banc_afrique:54.2/73.4(616) banc_courantes:49.0/73.2(1042) banc_tirage:56.8/77.7(1877) afr22:51.2/71.7(389) v2_recentes:50.2/67.5(1577)
+cadrage bord1                      reglage:57.9/78.3(3029) banc:58.3/78.2(3535) banc_afrique:58.3/77.1(616) banc_courantes:52.1/73.6(1042) banc_tirage:61.7/81.1(1877) afr22:52.4/71.7(389) v2_recentes:49.3/67.3(1577)
+cadrage bord2                      reglage:57.4/77.8(3029) banc:56.4/76.2(3535) banc_afrique:54.9/75.5(616) banc_courantes:49.6/73.1(1042) banc_tirage:60.7/78.1(1877) afr22:55.3/70.4(389) v2_recentes:49.3/67.3(1577)
+cadrage entiere                    reglage:43.2/66.4(3029) banc:44.0/66.4(3535) banc_afrique:47.7/68.3(616) banc_courantes:38.7/62.3(1042) banc_tirage:45.7/68.0(1877) afr22:53.7/74.8(389) v2_recentes:44.3/62.6(1577)
+  réglage (66.59, 84.15) ['centre', 'zoom76', 'zoom50', 'bord1', 'bord2']
+  réglage (66.42, 83.96) ['centre', 'miroir', 'zoom76', 'zoom50', 'bord1']
+  réglage (66.29, 83.53) ['centre', 'miroir', 'zoom76', 'zoom50', 'entiere']
+  réglage (66.13, 83.82) ['centre', 'zoom76', 'zoom50', 'bord1']
+  réglage (66.06, 83.56) ['centre', 'zoom76', 'zoom50', 'bord1', 'entiere']
+  réglage (66.0, 83.23) ['centre', 'zoom76', 'zoom50', 'bord2', 'entiere']
+cadrages centre+zoom76             reglage:64.2/83.3(3029) banc:64.2/82.8(3535) banc_afrique:65.7/83.3(616) banc_courantes:57.8/79.1(1042) banc_tirage:67.2/84.7(1877) afr22:57.1/75.8(389) v2_recentes:55.7/73.4(1577)
+cadrages centre+zoom76+bord2       reglage:65.4/82.9(3029) banc:64.7/83.0(3535) banc_afrique:67.5/83.8(616) banc_courantes:57.1/80.1(1042) banc_tirage:68.0/84.4(1877) afr22:58.9/76.3(389) v2_recentes:55.7/73.6(1577)
+cadrages centre+zoom76+zoom50+bord1 reglage:66.1/83.8(3029) banc:66.6/84.3(3535) banc_afrique:67.7/85.1(616) banc_courantes:60.1/81.3(1042) banc_tirage:69.9/85.8(1877) afr22:60.2/78.7(389) v2_recentes:58.6/75.2(1577)
+obs. à 2+ photos : 1 photo         reglage:64.3/83.0(1014) banc:60.8/79.7(1178) banc_afrique:62.9/78.2(197) banc_courantes:56.8/76.2(303) banc_tirage:61.9/81.7(678) afr22:52.4/75.5(229) v2_recentes:51.0/69.0(1156)
+obs. à 2+ photos : 2 photos        reglage:72.7/88.5(1014) banc:66.5/83.6(1178) banc_afrique:72.1/87.8(197) banc_courantes:61.4/80.9(303) banc_tirage:67.1/83.6(678) afr22:62.0/82.5(229) v2_recentes:64.1/79.3(1156)
+obs. à 3+ photos : 1 photo         reglage:63.0/82.9(516) banc:57.2/78.4(621) banc_afrique:61.5/76.1(117) banc_courantes:53.2/75.9(141) banc_tirage:57.3/80.2(363) afr22:50.3/71.3(167) v2_recentes:49.6/66.6(787)
+obs. à 3+ photos : 3 photos        reglage:69.8/87.8(516) banc:65.9/83.4(621) banc_afrique:66.7/84.6(117) banc_courantes:63.1/81.6(141) banc_tirage:66.7/83.7(363) afr22:61.1/78.4(167) v2_recentes:63.5/81.6(787)
+obs. à 4+ photos : 1 photo         reglage:61.5/80.8(239) banc:57.4/76.8(272) banc_afrique:64.5/77.4(62) banc_courantes:49.1/72.7(55) banc_tirage:57.4/78.1(155) afr22:48.5/71.2(66) v2_recentes:47.7/65.9(396)
+obs. à 4+ photos : 4 photos        reglage:74.1/87.9(239) banc:68.4/83.5(272) banc_afrique:67.7/80.6(62) banc_courantes:60.0/78.2(55) banc_tirage:71.6/86.5(155) afr22:59.1/75.8(66) v2_recentes:61.1/82.6(396)
+sans répartition 0 zone inconnue 98
+  bonne espèce connue de la zone reglage 83.6 | zone ou région voisine 91.3
+  bonne espèce connue de la zone banc 77.2 | zone ou région voisine 88.1
+  bonne espèce connue de la zone banc_afrique 76.1 | zone ou région voisine 88.5
+  bonne espèce connue de la zone banc_courantes 75.0 | zone ou région voisine 89.7
+  bonne espèce connue de la zone banc_tirage 78.8 | zone ou région voisine 87.0
+  bonne espèce connue de la zone afr22 63.8 | zone ou région voisine 70.7
+  bonne espèce connue de la zone v2_recentes 85.5 | zone ou région voisine 88.9
+  réglage (68.27, 85.9, 0.02, 0.08)
+  réglage (68.11, 85.64, 0.05, 0.2)
+  réglage (68.08, 85.67, 0.05, 0.1)
+  réglage (67.75, 85.74, 0.02, 0.04)
+  réglage (67.71, 85.61, 0.05, 0.05)
+  réglage (67.68, 85.51, 0.02, 0.02)
+géographie 0.02/0.08               reglage:68.3/85.9(3029) banc:66.9/84.4(3535) banc_afrique:67.5/84.7(616) banc_courantes:60.6/80.8(1042) banc_tirage:70.2/86.3(1877) afr22:55.8/80.5(389) v2_recentes:56.8/76.7(1577)
+  bonne espèce hors zone : sans géo reglage:61.5/80.6(496) banc:62.4/82.2(805) banc_afrique:51.7/72.1(147) banc_courantes:59.6/81.5(260) banc_tirage:68.1/86.4(398) afr22:57.4/74.5(141) v2_recentes:50.0/70.2(228)
+  bonne espèce hors zone : avec géo reglage:53.2/73.2(496) banc:50.7/76.5(805) banc_afrique:38.8/67.3(147) banc_courantes:48.8/73.5(260) banc_tirage:56.3/81.9(398) afr22:46.8/70.9(141) v2_recentes:37.7/64.9(228)
+cadrages + géographie              reglage:69.9/87.4(3029) banc:67.9/85.9(3535) banc_afrique:70.5/86.0(616) banc_courantes:61.5/82.9(1042) banc_tirage:70.6/87.4(1877) afr22:56.0/80.5(389) v2_recentes:59.8/78.7(1577)
+actuel {'reglage': ('>=0.8', 44.4, 91.9), 'banc': ('>=0.8', 43.7, 93.7), 'banc_afrique': ('>=0.8', 42.7, 93.9), 'banc_courantes': ('>=0.8', 36.9, 90.9), 'banc_tirage': ('>=0.8', 47.8, 94.9), 'afr22': ('>=0.8', 40.9, 86.8), 'v2_recentes': ('>=0.8', 36.8, 88.6)}
+actuel {'reglage': ('>=0.5', 67.6, 79.6), 'banc': ('>=0.5', 65.9, 82.1), 'banc_afrique': ('>=0.5', 66.2, 83.1), 'banc_courantes': ('>=0.5', 62.6, 76.4), 'banc_tirage': ('>=0.5', 67.7, 84.6), 'afr22': ('>=0.5', 59.9, 75.1), 'v2_recentes': ('>=0.5', 59.0, 75.6)}
+cadrages {'reglage': ('>=0.8', 36.4, 95.0), 'banc': ('>=0.8', 36.2, 97.0), 'banc_afrique': ('>=0.8', 35.2, 96.8), 'banc_courantes': ('>=0.8', 29.6, 95.1), 'banc_tirage': ('>=0.8', 40.2, 97.9), 'afr22': ('>=0.8', 35.0, 93.4), 'v2_recentes': ('>=0.8', 31.2, 93.1)}
+cadrages {'reglage': ('>=0.5', 60.4, 86.2), 'banc': ('>=0.5', 59.7, 88.6), 'banc_afrique': ('>=0.5', 58.0, 90.2), 'banc_courantes': ('>=0.5', 55.9, 83.3), 'banc_tirage': ('>=0.5', 62.4, 90.8), 'afr22': ('>=0.5', 55.0, 85.0), 'v2_recentes': ('>=0.5', 52.0, 83.4)}
+géo {'reglage': ('>=0.8', 54.6, 91.0), 'banc': ('>=0.8', 53.8, 91.8), 'banc_afrique': ('>=0.8', 55.4, 91.8), 'banc_courantes': ('>=0.8', 45.5, 90.5), 'banc_tirage': ('>=0.8', 58.0, 92.4), 'afr22': ('>=0.8', 42.2, 82.9), 'v2_recentes': ('>=0.8', 46.1, 85.4)}
+géo {'reglage': ('>=0.5', 76.5, 80.6), 'banc': ('>=0.5', 77.4, 79.2), 'banc_afrique': ('>=0.5', 76.0, 81.4), 'banc_courantes': ('>=0.5', 75.0, 74.0), 'banc_tirage': ('>=0.5', 79.2, 81.3), 'afr22': ('>=0.5', 66.6, 71.8), 'v2_recentes': ('>=0.5', 68.2, 75.5)}
+cadrages+géo {'reglage': ('>=0.8', 48.9, 94.1), 'banc': ('>=0.8', 48.8, 94.1), 'banc_afrique': ('>=0.8', 51.8, 94.7), 'banc_courantes': ('>=0.8', 40.7, 92.9), 'banc_tirage': ('>=0.8', 52.4, 94.5), 'afr22': ('>=0.8', 35.7, 88.5), 'v2_recentes': ('>=0.8', 40.8, 91.1)}
+cadrages+géo {'reglage': ('>=0.5', 74.7, 83.7), 'banc': ('>=0.5', 72.9, 83.0), 'banc_afrique': ('>=0.5', 74.5, 83.4), 'banc_courantes': ('>=0.5', 68.1, 79.2), 'banc_tirage': ('>=0.5', 75.0, 84.9), 'afr22': ('>=0.5', 62.7, 74.6), 'v2_recentes': ('>=0.5', 65.5, 79.5)}
+géographie 0.3/1.0                 reglage:65.2/83.8(3029) banc:65.1/83.2(3535) banc_afrique:65.9/82.6(616) banc_courantes:58.3/80.3(1042) banc_tirage:68.5/85.0(1877) afr22:55.5/78.9(389) v2_recentes:54.4/73.1(1577)
+  bonne espèce hors zone           reglage:61.5/80.4(496) banc:62.4/82.2(805) banc_afrique:49.7/72.1(147) banc_courantes:61.5/81.5(260) banc_tirage:67.6/86.4(398) afr22:54.6/74.5(141) v2_recentes:47.8/68.9(228)
+  avec 4 cadrages                  reglage:69.8/86.2(3029) banc:69.7/86.2(3535) banc_afrique:70.9/86.0(616) banc_courantes:64.0/83.7(1042) banc_tirage:72.5/87.7(1877) afr22:63.0/80.7(389) v2_recentes:61.5/77.6(1577)
+  avec 4 cadrages {'reglage': ('>=0.8', 37.0, 98.2), 'banc': ('>=0.8', 38.6, 97.9), 'banc_afrique': ('>=0.8', 39.0, 97.1), 'banc_courantes': ('>=0.8', 31.2, 98.2), 'banc_tirage': ('>=0.8', 42.7, 98.0), 'afr22': ('>=0.8', 32.9, 93.0), 'v2_recentes': ('>=0.8', 32.3, 95.7)}
+  position fausse (tirée au sort)  reglage:61.7/81.5(3029) banc:62.2/81.2(3535) banc_afrique:64.8/82.5(616) banc_courantes:57.0/77.9(1042) banc_tirage:64.2/82.7(1877) afr22:51.7/74.3(389) v2_recentes:50.5/68.5(1577)
+géographie 0.2/0.8                 reglage:66.0/84.5(3029) banc:65.7/83.8(3535) banc_afrique:66.6/84.1(616) banc_courantes:59.0/80.8(1042) banc_tirage:69.2/85.3(1877) afr22:55.8/79.2(389) v2_recentes:55.0/73.4(1577)
+  bonne espèce hors zone           reglage:60.9/80.0(496) banc:61.4/82.2(805) banc_afrique:49.0/72.8(147) banc_courantes:59.2/81.2(260) banc_tirage:67.3/86.4(398) afr22:53.9/73.8(141) v2_recentes:47.4/68.0(228)
+  avec 4 cadrages                  reglage:70.4/86.7(3029) banc:70.2/86.8(3535) banc_afrique:71.1/86.5(616) banc_courantes:64.4/84.3(1042) banc_tirage:73.0/88.3(1877) afr22:62.7/81.2(389) v2_recentes:62.1/78.1(1577)
+  avec 4 cadrages {'reglage': ('>=0.8', 38.8, 98.2), 'banc': ('>=0.8', 39.9, 97.9), 'banc_afrique': ('>=0.8', 40.1, 97.2), 'banc_courantes': ('>=0.8', 32.3, 97.9), 'banc_tirage': ('>=0.8', 44.0, 98.1), 'afr22': ('>=0.8', 33.7, 93.1), 'v2_recentes': ('>=0.8', 34.0, 95.7)}
+  position fausse (tirée au sort)  reglage:61.1/81.1(3029) banc:61.8/81.0(3535) banc_afrique:64.1/82.1(616) banc_courantes:57.1/78.0(1042) banc_tirage:63.6/82.3(1877) afr22:50.4/72.5(389) v2_recentes:48.8/67.5(1577)
+géographie 0.1/0.4                 reglage:67.3/85.2(3029) banc:66.7/84.2(3535) banc_afrique:67.5/84.7(616) banc_courantes:60.4/80.8(1042) banc_tirage:70.0/86.0(1877) afr22:57.1/79.2(389) v2_recentes:56.2/74.6(1577)
+  bonne espèce hors zone           reglage:58.7/78.0(496) banc:58.3/80.4(805) banc_afrique:47.6/70.1(147) banc_courantes:56.2/78.5(260) banc_tirage:63.6/85.4(398) afr22:53.9/70.9(141) v2_recentes:45.6/66.2(228)
+  avec 4 cadrages                  reglage:70.5/87.4(3029) banc:70.9/87.4(3535) banc_afrique:72.4/87.0(616) banc_courantes:64.5/85.1(1042) banc_tirage:74.0/88.8(1877) afr22:62.7/82.8(389) v2_recentes:62.6/79.8(1577)
+  avec 4 cadrages {'reglage': ('>=0.8', 42.2, 97.7), 'banc': ('>=0.8', 42.8, 97.6), 'banc_afrique': ('>=0.8', 44.2, 98.2), 'banc_courantes': ('>=0.8', 35.3, 97.3), 'banc_tirage': ('>=0.8', 46.6, 97.6), 'afr22': ('>=0.8', 32.4, 92.9), 'v2_recentes': ('>=0.8', 36.0, 95.2)}
+  position fausse (tirée au sort)  reglage:60.0/80.4(3029) banc:60.5/80.7(3535) banc_afrique:62.0/80.7(616) banc_courantes:56.3/78.2(1042) banc_tirage:62.2/82.0(1877) afr22:49.1/71.5(389) v2_recentes:46.7/66.3(1577)
+géographie 0.05/0.2                reglage:68.1/85.6(3029) banc:67.3/84.5(3535) banc_afrique:68.0/85.1(616) banc_courantes:61.3/80.8(1042) banc_tirage:70.4/86.4(1877) afr22:56.3/79.9(389) v2_recentes:56.6/75.6(1577)
+  bonne espèce hors zone           reglage:56.7/75.4(496) banc:55.2/79.1(805) banc_afrique:44.2/69.4(147) banc_courantes:53.8/76.2(260) banc_tirage:60.1/84.7(398) afr22:50.4/70.9(141) v2_recentes:41.7/65.8(228)
+  avec 4 cadrages                  reglage:70.4/87.9(3029) banc:70.2/87.4(3535) banc_afrique:71.6/87.0(616) banc_courantes:63.8/85.0(1042) banc_tirage:73.3/88.8(1877) afr22:60.9/82.3(389) v2_recentes:62.9/80.2(1577)
+  avec 4 cadrages {'reglage': ('>=0.8', 44.0, 97.1), 'banc': ('>=0.8', 44.6, 96.8), 'banc_afrique': ('>=0.8', 45.5, 98.2), 'banc_courantes': ('>=0.8', 36.9, 95.6), 'banc_tirage': ('>=0.8', 48.6, 96.8), 'afr22': ('>=0.8', 32.9, 90.6), 'v2_recentes': ('>=0.8', 37.9, 94.5)}
+  position fausse (tirée au sort)  reglage:58.2/79.4(3029) banc:59.3/79.9(3535) banc_afrique:60.1/80.0(616) banc_courantes:55.8/77.4(1042) banc_tirage:61.1/81.2(1877) afr22:48.3/69.2(389) v2_recentes:44.8/65.0(1577)
+2 photos + géographie 0.1/0.4      reglage:76.6/91.0(1014) banc:69.9/87.7(1178) banc_afrique:73.6/91.4(197) banc_courantes:65.0/85.1(303) banc_tirage:71.1/87.8(678) afr22:63.8/86.0(229) v2_recentes:67.2/82.7(1156)
+écart 4 cadrages / actuel, reglage: +4.4 [+3.2 ; +5.5]
+écart géo 0.1/0.4 / actuel, reglage: +5.5 [+4.6 ; +6.4]
+écart 4 cadrages + géo / actuel, reglage: +8.7 [+7.4 ; +10.1]
+écart BioCLIP2 noms / actuel, reglage: +25.1 [+23.4 ; +27.0]
+écart 4 cadrages / actuel, banc: +4.3 [+3.4 ; +5.2]
+écart géo 0.1/0.4 / actuel, banc: +4.4 [+3.5 ; +5.3]
+écart 4 cadrages + géo / actuel, banc: +8.6 [+7.3 ; +9.7]
+écart BioCLIP2 noms / actuel, banc: +22.8 [+21.0 ; +24.5]
+écart 4 cadrages / actuel, banc_afrique: +4.4 [+1.8 ; +6.8]
+écart géo 0.1/0.4 / actuel, banc_afrique: +4.2 [+2.2 ; +6.1]
+écart 4 cadrages + géo / actuel, banc_afrique: +9.1 [+6.0 ; +12.1]
+écart BioCLIP2 noms / actuel, banc_afrique: +23.4 [+19.7 ; +27.1]
+écart 4 cadrages / actuel, banc_courantes: +4.0 [+2.3 ; +5.7]
+écart géo 0.1/0.4 / actuel, banc_courantes: +4.3 [+2.7 ; +6.1]
+écart 4 cadrages + géo / actuel, banc_courantes: +8.4 [+6.0 ; +10.7]
+écart BioCLIP2 noms / actuel, banc_courantes: +26.2 [+22.9 ; +29.4]
+écart 4 cadrages / actuel, banc_tirage: +4.4 [+3.2 ; +5.7]
+écart géo 0.1/0.4 / actuel, banc_tirage: +4.5 [+3.4 ; +5.7]
+écart 4 cadrages + géo / actuel, banc_tirage: +8.5 [+6.9 ; +10.1]
+écart BioCLIP2 noms / actuel, banc_tirage: +20.7 [+18.4 ; +23.0]
+écart 4 cadrages / actuel, afr22: +5.4 [+2.6 ; +8.6]
+écart géo 0.1/0.4 / actuel, afr22: +2.3 [+0.2 ; +4.6]
+écart 4 cadrages + géo / actuel, afr22: +8.0 [+4.2 ; +11.8]
+écart BioCLIP2 noms / actuel, afr22: -4.4 [-10.1 ; +0.7]
+écart 4 cadrages / actuel, v2_recentes: +5.9 [+4.3 ; +7.6]
+écart géo 0.1/0.4 / actuel, v2_recentes: +3.6 [+2.4 ; +4.9]
+écart 4 cadrages + géo / actuel, v2_recentes: +9.9 [+8.0 ; +11.8]
+écart BioCLIP2 noms / actuel, v2_recentes: +7.9 [+4.3 ; +11.4]
