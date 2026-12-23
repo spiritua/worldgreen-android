@@ -213,6 +213,57 @@ def s_sites():
                     if u and li: add(name=sp, url=urllib.parse.urljoin(H, html.unescape(u[1])), page=f"{H}/occurrences/{o}", src="floraoftheworld", id=f"{o}/{m[1][-8:]}", lic="cc-" + li[0], by=strip(by[0]) if by else "Flora of the World", obs=o, date="", q="photo de terrain", desc=html.unescape(m[1]))
 
 
+def s_ferns():
+    """Useful Tropical Plants : robots.txt ouvert, licence affichée PAR photo ; seules celles qui en ont une sont gardées."""
+    H = "https://tropical.theferns.info/"
+    for sp, (syn, _) in list(SP.items()) + [("ndole", (["Vernonia amygdalina", "Gymnanthemum amygdalinum"], []))]:
+        for n in ([sp] if " " in sp else []) + syn:
+            t = (get(H + "image.php?" + Q(dict(id=n)), 2, 2, raw=True) or b"").decode("utf-8", "replace"); k0 = len(L)
+            bl = re.split(r"(?=<img[^>]+plantimages/)", t)[1:]
+            for b in bl:
+                u = re.search(r'src="([^"]*plantimages/[^"]+)"', b); li = re.search(r"creativecommons\.org/(licenses/[a-z-]+|publicdomain)", b); who = re.search(r"(?:Photograph by:?|©)(.{3,120}?)(?:<br|</p|</div|</td)", b, re.S | re.I)
+                if u: add(name=sp, url=urllib.parse.urljoin(H, html.unescape(u[1])), page=H + "image.php?" + Q(dict(id=n)), src="theferns", id=u[1].split("/")[-1], lic=lic_of(li[1]) if li else "autre", by=(strip(who[1]) if who else "?")[:80], obs=u[1], date="", q="Useful Tropical Plants", desc=strip(b)[:200])
+            print("ferns", n, len(t), len(bl), len(L) - k0, flush=True)
+
+
+def s_tdm():
+    """Lot « sans licence libre » (exception de fouille de textes et de données, art. L122-5-3 CPI) : pages d'instituts, une par une.
+    Une page n'est lue que si robots.txt n'écarte ni nous ni AUCUN robot d'IA, sans tdmrep.json, en-tête ni balise contraire."""
+    import urllib.robotparser as RP
+    J = {}; hotes = {}
+    def brut(u):
+        time.sleep(2)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=50) as r: return r.status, dict(r.headers), r.read(3_000_000).decode("utf-8", "replace"), r.geturl()
+        except urllib.error.HTTPError as e: return e.code, dict(e.headers), "", u
+        except Exception as e: return repr(e)[:80], {}, "", u
+    IA = ("WorldGreen", "GPTBot", "CCBot", "Google-Extended", "ClaudeBot", "anthropic-ai", "Bytespider", "Applebot-Extended", "img2dataset", "ImagesiftBot", "Amazonbot", "meta-externalagent", "cohere-ai", "Diffbot")
+    OPP = re.compile(r"ai-train\s*=\s*no|noai|noimageai|tdm-reservation|text and data mining|data mining|machine learning|artificial intelligence|fouille de (?:textes|donn)|automated (?:means|access|collection)|\bscrap(?:e|ing)\b", re.I)
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages_tdm.tsv")):
+        if not l.strip() or l[0] == "#": continue
+        sp, u, motif = (l.rstrip("\n").split("\t") + [""])[:3]; h = "/".join(u.split("/")[:3])
+        if h not in hotes:
+            c, _, t, _ = brut(h + "/robots.txt"); t = "" if "<html" in t.lower() else t; rp = RP.RobotFileParser(); rp.parse(t.splitlines()); c2, _, t2, _ = brut(h + "/.well-known/tdmrep.json")
+            hotes[h] = dict(robots_code=c, robots=t[:3000], ferme=[a for a in IA if not rp.can_fetch(a, u)] + ([OPP.search(t)[0]] if OPP.search(t) else []), tdmrep=c2 if "<html" not in t2.lower() else 404, rp=rp)
+        e = hotes[h]; motifs = list(e["ferme"]) + (["tdmrep.json"] if e["tdmrep"] == 200 else []) + ([f"robots.txt illisible ({e['robots_code']})"] if e["robots_code"] not in (200, 404) else [])
+        n = 0
+        if not motifs:
+            c, hd, t, fin = brut(u)
+            if c != 200: motifs.append(f"page {c}")
+            if any(OPP.search(f"{k}: {v}") for k, v in hd.items()): motifs.append("en-tête")
+            if re.search(r"<meta[^>]*(?:noai|noimageai|tdm)", t, re.I) or OPP.search(strip(re.sub(r"<script.*?</script>", " ", t, flags=re.S))): motifs.append("mention dans la page")
+            if not motifs:
+                for m in re.finditer(r"<img[^>]+>|<a[^>]+href=[\"'][^\"']+\.(?:jpe?g|png)[\"'][^>]*>", t, re.I):
+                    v = re.search(r"(?:data-src|src|href)=[\"']([^\"']+?\.(?:jpe?g|png|webp)[^\"']*)", m[0], re.I)
+                    if not v or re.search(r"logo|icon|banner|avatar|sprite|header|footer", v[1], re.I): continue
+                    x = urllib.parse.urljoin(fin, html.unescape(v[1])); x = urllib.parse.quote(x, safe=":/?&=%+,;@()~!*'")
+                    if motif and not re.search(motif, m[0], re.I): continue
+                    if not e["rp"].can_fetch("WorldGreen", x): continue
+                    add(name=sp, url=x, page=u, src="tdm/" + h.split("//")[1], id=x[-90:], lic="sans-licence-libre", by=h.split("//")[1], obs=u, date="", q="exception TDM", desc=strip(" ".join(re.findall(r'(?:alt|title)="([^"]*)"', m[0])))[:200], preuve=f"robots.txt {e['robots_code']} sans exclusion de robot d'IA ; tdmrep.json {e['tdmrep']} ; ni en-tête, ni balise, ni mention contraire"); n += 1
+        J[u] = dict(espece=sp, date=time.strftime("%Y-%m-%d"), refus=motifs, images=n); print(sp, u, motifs, n, flush=True)
+    json.dump(dict(pages=J, hotes={h: {k: v for k, v in e.items() if k != "rp"} for h, e in hotes.items()}), open(os.path.join(OUT, "journal_tdm.json"), "w"), ensure_ascii=False, indent=1)
+
+
 globals()["s_" + SRC]()
 if L:
     vu, K = set(), []
