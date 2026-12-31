@@ -80,12 +80,12 @@ class ReportViewModel(private val c: AppContainer, private val lang: String, rou
     }
     fun pickSpecies(h: CatalogueHit) { searchJob?.cancel(); draft { it.copy(species = h.name) }; _ui.update { it.copy(suggestions = emptyList()) } }
 
-    fun pin(lat: Double, lon: Double) = draft { it.copy(lat = lat, lon = lon, accuracyM = 50) }
+    fun pin(lat: Double, lon: Double) = draft { it.copy(lat = lat, lon = lon, accuracyM = null) }
     fun gps(lat: Double, lon: Double, accuracy: Float) {
         draft { it.copy(lat = lat, lon = lon, accuracyM = ceil(accuracy).toInt().coerceIn(1, 5000)) }
         _ui.update { it.copy(focus = Focus(lat, lon, 16.0, it.focus.n + 1)) }
     }
-    fun unpin() = draft { it.copy(lat = null, lon = null, accuracyM = 50) }
+    fun unpin() = draft { it.copy(lat = null, lon = null, accuracyM = null) }
 
     fun photo(uri: Uri) {
         _ui.update { it.copy(preparingPhoto = true, photoFailed = false) }
