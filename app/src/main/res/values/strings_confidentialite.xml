@@ -12,4 +12,9 @@
     <string name="confid_google">Google transmet au serveur de WorldGreen votre e-mail, votre nom, l’adresse de votre photo de profil et l’identifiant de votre compte. L’appli n’utilise ni le nom ni la photo.</string>
     <string name="confid_plantnet">Pl\@ntNet verra aussi l’adresse IP de votre connexion. Vérifiez qu’aucune personne ni adresse n’est visible sur les photos.</string>
     <string name="confid_plantnet_terms">Conditions de Pl\@ntNet</string>
+    <string name="confid_ads">Choix publicitaires</string>
+    <string name="confid_ads_d">En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici.</string>
+    <string name="confid_ads_done">Votre choix est enregistré.</string>
+    <string name="confid_ads_nothing">Google ne propose aucun choix sur ce téléphone pour le moment. En Europe, aucune annonce n’est alors chargée.</string>
+    <string name="confid_ads_failed">Le formulaire de Google n’a pas pu s’ouvrir. Réessayez plus tard.</string>
 </resources>

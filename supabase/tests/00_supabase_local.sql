@@ -17,6 +17,10 @@ create function auth.uid() returns uuid language sql stable as $$ select nullif(
 grant select, insert, update, delete, references on auth.users to admin_projet;
 create table auth.audit_log_entries (id uuid primary key, payload json, created_at timestamptz default now(), ip_address text not null default '');
 grant select, insert, delete on auth.audit_log_entries to admin_projet;
+create table auth.identities (id uuid primary key default gen_random_uuid(), provider text not null, provider_id text not null, user_id uuid not null references auth.users on delete cascade,
+  identity_data jsonb not null, last_sign_in_at timestamptz, email text generated always as (lower(identity_data ->> 'email')) stored, unique (provider_id, provider));
+grant select, insert, update, delete, trigger on auth.identities to admin_projet; grant trigger on auth.users to admin_projet;
+grant select, insert, update on auth.users, auth.identities to service_role; -- joue le service de connexion, sans droit sur « wg »
 
 create schema storage; grant usage on schema storage to public;
 create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);

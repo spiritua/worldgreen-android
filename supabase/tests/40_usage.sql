@@ -92,7 +92,7 @@ do $$ declare p text := ''; l text; begin
 end $$;
 
 -- Export et suppression du compte.
-select t.vrai(e -> 'compte' ->> 'email' = 'ana@gmail.com' and jsonb_array_length(e -> 'observations') = 3 and e -> 'compte' -> 'recu_a_la_connexion' ->> 'full_name' is not null, 'export complet de ses données') from (select t.par('ana', 'select public.wg_exporter()')::jsonb e) x;
+select t.vrai(e -> 'compte' ->> 'email' = 'ana@gmail.com' and jsonb_array_length(e -> 'observations') = 3 and e -> 'compte' -> 'recu_a_la_connexion' ->> 'email' = 'ana@gmail.com' and e::text not like '%Vrai Nom%', 'export complet de ses données') from (select t.par('ana', 'select public.wg_exporter()')::jsonb e) x;
 select t.refuse('ana', 'select public.wg_supprimer_compte()', 'WG_PHOTOS_RESTANTES');
 select t.vrai(t.par('ana', 'select public.wg_mes_photos()')::jsonb = '["11111111-1111-1111-1111-111111111111.jpg"]', 'photos à effacer listées');
 select t.par('ana', 'with d as (delete from storage.objects returning 1) select count(*) from d');

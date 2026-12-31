@@ -143,7 +143,7 @@ dependencies {
     implementation(libs.rive.android)
 
     implementation(libs.play.services.ads)
-    implementation(libs.ump) // TODO consentement RGPD : voir ads/AdsConsent.kt
+    implementation(libs.ump) // accord avant toute annonce : ads/AdsConsent.kt
 
     testImplementation(libs.junit)
 }

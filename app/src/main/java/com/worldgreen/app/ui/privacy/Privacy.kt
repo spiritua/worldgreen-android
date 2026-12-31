@@ -7,6 +7,7 @@ import android.net.Uri
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,6 +33,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.worldgreen.app.R
+import com.worldgreen.app.ads.AdChoice
+import com.worldgreen.app.ads.Ads
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.icons.WgIcons
 
@@ -60,7 +64,26 @@ fun PrivacyLinks() {
     Column(Modifier.fillMaxWidth()) {
         Muted(stringResource(R.string.confid_intro))
         PrivacyPage.entries.forEach { PrivacyLink(it) }
+        AdChoices()
     }
+}
+
+/** Donner, changer ou retirer l'accord publicitaire. */
+@Composable
+private fun AdChoices() {
+    val activity = LocalActivity.current ?: return
+    var busy by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<AdChoice?>(null) }
+    TextButton(enabled = !busy, onClick = { busy = true; result = null; Ads.choices(activity) { result = it; busy = false } }) { Text(stringResource(R.string.confid_ads)) }
+    Muted(
+        stringResource(when (result) {
+            null -> R.string.confid_ads_d
+            AdChoice.SHOWN -> R.string.confid_ads_done
+            AdChoice.NOTHING -> R.string.confid_ads_nothing
+            AdChoice.FAILED -> R.string.confid_ads_failed
+        }),
+        small = true,
+    )
 }
 
 @Composable

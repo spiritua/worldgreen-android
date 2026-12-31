@@ -11,4 +11,9 @@
     <string name="confid_google">Google sends the WorldGreen server your email, your name, the address of your profile picture and your account identifier. The app uses neither the name nor the picture.</string>
     <string name="confid_plantnet">Pl\@ntNet will also see the IP address of your connection. Check that no person or address is visible in the photos.</string>
     <string name="confid_plantnet_terms">Pl\@ntNet terms</string>
+    <string name="confid_ads">Ad choices</string>
+    <string name="confid_ads_d">In Europe, no ad is loaded without your consent. You can give or withdraw it here.</string>
+    <string name="confid_ads_done">Your choice has been saved.</string>
+    <string name="confid_ads_nothing">Google offers no choice on this phone at the moment. In Europe, no ad is loaded in that case.</string>
+    <string name="confid_ads_failed">Google’s form could not open. Try again later.</string>
 </resources>

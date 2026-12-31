@@ -6,5 +6,7 @@
     <exclude domain="sharedpref" path="worldgreen_identify.xml" />
     <exclude domain="sharedpref" path="worldgreen_precision.xml" />
     <exclude domain="sharedpref" path="osmdroid.xml" />
+    <exclude domain="sharedpref" path="com.worldgreen.app_preferences.xml" />
+    <exclude domain="sharedpref" path="__GOOGLE_FUNDING_CHOICE_SDK_INTERNAL__.xml" />
     <exclude domain="external" path="." />
 </full-backup-content>

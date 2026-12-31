@@ -12,6 +12,7 @@ import com.worldgreen.app.domain.community.Draft
 import com.worldgreen.app.domain.community.DraftState
 import com.worldgreen.app.domain.community.Login
 import com.worldgreen.app.domain.community.MyObservation
+import com.worldgreen.app.domain.community.PhotoServer
 import com.worldgreen.app.domain.community.ReportReason
 import com.worldgreen.app.domain.community.SendOutcome
 import com.worldgreen.app.domain.community.ServerRule
@@ -19,6 +20,7 @@ import com.worldgreen.app.domain.community.SharedObservation
 import com.worldgreen.app.domain.community.SharedPage
 import com.worldgreen.app.domain.community.Trouble
 import com.worldgreen.app.domain.community.after
+import com.worldgreen.app.domain.community.cleanPhotos
 import com.worldgreen.app.domain.community.guardShared
 import com.worldgreen.app.domain.community.placeToSend
 import kotlinx.coroutines.CoroutineScope
@@ -94,6 +96,8 @@ class CommunityRepository(private val context: Context) {
     private val tokenLock = Mutex()
     private var tokens: Tokens? = null
     private val sendLock = Mutex()
+    /** Tenu pendant tout changement qui attache ou détache une photo, pour que le ménage ne passe pas au milieu. */
+    private val photoLock = Mutex()
 
     init {
         scope.launch {
@@ -104,11 +108,12 @@ class CommunityRepository(private val context: Context) {
             }
             if (tokens != null) refreshProfile()
             sync()
+            sweepPhotos()
         }
         // Reprise dès que le réseau revient, tant que l'appli est ouverte ; sinon à la prochaine ouverture de la carte.
         runCatching {
             context.getSystemService(ConnectivityManager::class.java)?.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
-                override fun onAvailable(network: Network) { scope.launch { sync() } }
+                override fun onAvailable(network: Network) { scope.launch { sync(); sweepPhotos() } }
             })
         }
     }
@@ -256,8 +261,10 @@ class CommunityRepository(private val context: Context) {
     }
 
     suspend fun dropDraft(d: Draft) {
+        // Même nom sur le téléphone et sur le serveur : une photo déposée juste avant une coupure est retrouvée aussi.
+        (d.photoUploaded ?: d.photoFile)?.let { queuePhotos(listOf(it)) }
         store.delete(d.id)
-        d.photoUploaded?.let { deletePhotos(listOf(it)) }
+        scope.launch { sweepPhotos() }
         sync()
     }
 
@@ -281,7 +288,8 @@ class CommunityRepository(private val context: Context) {
             if (outcome is SendOutcome.Sent) _published.update { it + (d.id to outcome.public) }
             // Refus définitif : la photo déjà déposée ne servira pas, elle est retirée du serveur et sera redéposée au besoin.
             if (d.after(outcome)?.state == DraftState.REFUSED) store.drafts.value.firstOrNull { it.id == d.id }?.photoUploaded?.let { p ->
-                deletePhotos(listOf(p)); store.update(d.id) { it.copy(photoUploaded = null) }
+                queuePhotos(listOf(p)); store.update(d.id) { it.copy(photoUploaded = null) }
+                scope.launch { sweepPhotos() }
             }
             if (d.after(outcome) == null) { store.delete(d.id); bumped() } else store.update(d.id) { it.after(outcome) }
             if (r is Reply.Failed && d.after(outcome)?.state == DraftState.WAITING) { _waiting.value = r.trouble; break }
@@ -290,6 +298,7 @@ class CommunityRepository(private val context: Context) {
 
     private suspend fun sendOne(d: Draft): Reply<SharedObservation> {
         val photo = d.photoUploaded ?: d.photoFile?.let { f ->
+            photoLock.withLock { unqueuePhotos(setOf(f)) } // un envoi corrigé réutilise le même nom
             when (val u = upload(f)) { is Reply.Ok -> { store.update(d.id) { it.copy(photoUploaded = f) }; f }; is Reply.Failed -> return u }
         }
         val (lat, lon) = placeToSend(d.approximate, d.lat, d.lon)
@@ -313,15 +322,21 @@ class CommunityRepository(private val context: Context) {
 
     /** Modification immédiate (pas de brouillon). [newPhoto] : fichier local à déposer ; [keepPhoto] : garder l'ancienne. */
     suspend fun edit(o: MyObservation, d: Draft, newPhoto: String?, keepPhoto: Boolean): Reply<SharedObservation> {
-        if (newPhoto != null) upload(newPhoto).let { if (it is Reply.Failed) return it }
         val photo = newPhoto ?: o.photo.takeIf { keepPhoto }
+        // Notées avant l'envoi : quelle que soit l'issue, celle qui ne sert pas sera effacée, l'autre gardée (cleanPhotos).
+        val r = photoLock.withLock { queuePhotos(listOfNotNull(newPhoto, o.photo.takeIf { it != photo })); editNow(o, d, newPhoto, photo) }
+        scope.launch { sweepPhotos() }
+        return r
+    }
+
+    private suspend fun editNow(o: MyObservation, d: Draft, newPhoto: String?, photo: String?): Reply<SharedObservation> {
+        if (newPhoto != null) upload(newPhoto).let { if (it is Reply.Failed) return it }
         val (lat, lon) = placeToSend(d.approximate, d.lat, d.lon)
         val r = call("wg_modifier") {
             put("p_id", o.id); put("p_lat", lat); put("p_lon", lon); put("p_precision_m", d.accuracyM); put("p_approximative", d.approximate)
             put("p_jour", d.day); put("p_genre", d.kindCode); put("p_note", d.note); put("p_photo", photo)
         }.then { t -> CommunityParsing.shared(t)?.let { Reply.Ok(it) } ?: Reply.Failed(Trouble.Unavailable) }
         if (r is Reply.Ok) {
-            if (o.photo != null && o.photo != photo) deletePhotos(listOf(o.photo))
             newPhoto?.let { store.photo(it).delete() }
             bumped()
         }
@@ -329,8 +344,9 @@ class CommunityRepository(private val context: Context) {
     }
 
     suspend fun delete(id: String, photo: String?): Reply<Unit> {
-        val r = call("wg_supprimer") { put("p_id", id) }.then(::ok)
-        if (r is Reply.Ok) { photo?.let { deletePhotos(listOf(it)) }; bumped() }
+        val r = photoLock.withLock { queuePhotos(listOfNotNull(photo)); call("wg_supprimer") { put("p_id", id) }.then(::ok) }
+        if (r is Reply.Ok) bumped()
+        scope.launch { sweepPhotos() }
         return r
     }
 
@@ -343,6 +359,29 @@ class CommunityRepository(private val context: Context) {
     suspend fun block(id: String): Reply<Unit> = call("wg_bloquer") { put("p_id", id) }.then(::ok).also { if (it is Reply.Ok) bumped() }
     suspend fun unblock(pseudonym: String): Reply<Unit> = call("wg_debloquer") { put("p_pseudonyme", pseudonym) }.then(::ok).also { if (it is Reply.Ok) bumped() }
 
+    /* ---------------------------------------------------------------- photos à effacer */
+
+    /** « compte/photo », enregistré avant d'agir : l'effacement reprend après une panne, une coupure ou la fermeture de l'appli. */
+    @Synchronized private fun changeQueue(change: (Set<String>) -> Set<String>) {
+        val old = context.prefs().getStringSet(K_PHOTOS, null).orEmpty().toSet()
+        val new = change(old)
+        if (new != old) context.prefs().edit().putStringSet(K_PHOTOS, new).commit()
+    }
+    private fun queuePhotos(names: List<String>) { _account.value?.id?.let { a -> changeQueue { q -> q + names.map { "$a/$it" } } } }
+    private fun unqueuePhotos(names: Set<String>) { _account.value?.id?.let { a -> changeQueue { q -> q - names.map { "$a/$it" }.toSet() } } }
+
+    /** Efface du serveur les photos devenues inutiles. Relancé à l'ouverture de l'appli et au retour du réseau. */
+    private suspend fun sweepPhotos() = photoLock.withLock {
+        val a = _account.value?.id ?: return@withLock
+        val waiting = context.prefs().getStringSet(K_PHOTOS, null).orEmpty().filter { it.startsWith("$a/") }.map { it.substringAfter('/') }.toSet()
+        val left = cleanPhotos(waiting, object : PhotoServer {
+            override suspend fun stored() = (call("wg_mes_photos").then { decode(ListSerializer(String.serializer()), it) } as? Reply.Ok)?.value?.toSet()
+            override suspend fun used() = (mine() as? Reply.Ok)?.value?.mapNotNull { it.photo }?.toSet()
+            override suspend fun delete(names: List<String>) { deletePhotos(names) }
+        })
+        unqueuePhotos(waiting - left)
+    }
+
     private suspend fun deletePhotos(names: List<String>): Reply<Unit> = signed { t ->
         api.send("DELETE", "/storage/v1/object/${SupabaseApi.BUCKET}", t,
             JsonObject(mapOf("prefixes" to JsonArray(names.map { JsonPrimitive(it) }))).toString().toRequestBody(SupabaseApi.JSON))
@@ -354,7 +393,7 @@ class CommunityRepository(private val context: Context) {
         .then { call("wg_supprimer_compte") }.then(::ok)
         .also {
             if (it is Reply.Ok) {
-                _account.value?.let { a -> context.prefs().edit().remove(K_PSEUDO + a.id).apply() }
+                _account.value?.let { a -> context.prefs().edit().remove(K_PSEUDO + a.id).apply(); changeQueue { q -> q.filterNot { it.startsWith("${a.id}/") }.toSet() } }
                 tokenLock.withLock { withContext(Dispatchers.IO) { forget() } }
                 bumped()
             }
@@ -366,5 +405,6 @@ class CommunityRepository(private val context: Context) {
         private const val K_TOKENS = "jetons"
         private const val K_PENDING = "connexion"
         private const val K_PSEUDO = "pseudonyme_"
+        private const val K_PHOTOS = "photos_a_effacer"
     }
 }
