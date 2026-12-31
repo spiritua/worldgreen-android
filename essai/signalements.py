@@ -12,9 +12,9 @@ def pub():   # la section ne doit contenir ni publicité, ni bouton flottant par
 def vue(nom): time.sleep(1.2); shot(nom); say(nom); pub()
 def saisir(champ, texte):
     tap_bas(champ, 6); time.sleep(1); ecrit(texte); time.sleep(1); sh('input keyevent 111'); time.sleep(1)
-def mes(): onglet('tab_profile'); time.sleep(1); haut(); tap_bas(K('sig_mine'), 8); time.sleep(4)
+def mes(): onglet('tab_profile'); time.sleep(1); haut(); tap_bas(K('sig_mine_d'), 8); time.sleep(4)
 def connecte(mail):
-    onglet('tab_profile'); haut(); tap_bas(K('communaute_mine'), 8); time.sleep(3)
+    onglet('tab_profile'); haut(); tap_bas(K('communaute_mine_d'), 8); time.sleep(3)
     if find(K('communaute_sign_out')) or cherche_bas(K('communaute_sign_out'), 4): tap(K('communaute_sign_out')); time.sleep(3)
     tap_bas(K('communaute_sign_in'), 6); time.sleep(3); tap(K('communaute_email_instead')); time.sleep(1); tap(K('communaute_email')); ecrit(mail); time.sleep(1); sh('input keyevent 111'); time.sleep(1)
     tap_bas(K('communaute_send_code'), 4); time.sleep(3); tap(K('communaute_code')); ecrit('123456'); time.sleep(1); sh('input keyevent 111'); time.sleep(1); tap_bas(K('communaute_verify'), 4); time.sleep(4); shot('connecte'); back(); time.sleep(1); back(); time.sleep(2)
@@ -25,7 +25,7 @@ def photo_exif():
     im.save('/tmp/arbre.jpg', exif=e, quality=92); log('photo d\'origine : EXIF', b'Exif' in open('/tmp/arbre.jpg', 'rb').read())
     adb('push', '/tmp/arbre.jpg', '/sdcard/Pictures/arbre.jpg'); sh('touch /sdcard/Pictures/arbre.jpg; content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
 def remplir(photo=True):
-    vue('1-faits'); tap_bas(K('sig_kind_destruction'), 5); saisir(K('sig_species'), 'prunus africana'); time.sleep(3); bas(.25); vue('1-faits-suggestions'); tap_bas('Prunus africana.*Kalkman|^Prunus africana \\(', 4, must=False); time.sleep(1); shot('1-faits-choisie')
+    vue('1-faits'); tap_bas(K('sig_kind_destruction'), 5); saisir(K('sig_species'), 'prunus africana'); time.sleep(3); bas(.25); vue('1-faits-suggestions'); tap_bas('^Prunus africana', 4, must=False); time.sleep(1); shot('1-faits-choisie')
     tap(K('communaute_next')); time.sleep(5); vue('2-lieu-carte'); tapxy(W * .5, H * .4); time.sleep(3); vue('2-lieu-repere'); tap(K('sig_place_words')); time.sleep(1); saisir(K('sig_place_label'), 'Foret au nord du village, bord de piste'); vue('2-lieu-mots')
     tap(K('communaute_next')); time.sleep(2); vue('3-details'); saisir(K('sig_description'), 'Trois grands arbres abattus et ecorces, vus le 12/12/2026')
     if photo:

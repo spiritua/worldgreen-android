@@ -39,6 +39,8 @@ def box(x): return tuple(map(int, re.findall(r'\d+', x['bounds'])))
 def find(what, ns=None):
     r = [x for x in (ns if ns is not None else nodes()) if re.search(what, x.get('text') or '') or re.search(what, x.get('content-desc') or '')]
     return [x for x in r if box(x)[2] > box(x)[0] and box(x)[3] > box(x)[1]]
+def stop():
+    if manques >= 5: raise RuntimeError('trop d\'étapes manquées')
 def tapxy(x, y): sh(f'input tap {int(x)} {int(y)}')
 def centre(x): a, b, c, d = box(x); return (a+c)//2, (b+d)//2
 def tap(what, wait=20, nth=0, must=True, pause=2):
@@ -49,7 +51,7 @@ def tap(what, wait=20, nth=0, must=True, pause=2):
         if len(h) > nth: tapxy(*centre(h[nth])); time.sleep(pause); return True
         if time.time() > end: break
         time.sleep(1)
-    if must: manques += 1; log('INTROUVABLE :', what[:90], '\n   écran :', texts()[:40]); shot('introuvable')
+    if must: manques += 1; log('INTROUVABLE :', what[:90], '\n   écran :', texts()[:40]); shot('introuvable'); stop()
     return False
 def attend(what, wait=60):
     end = time.time() + wait
@@ -70,7 +72,7 @@ def tap_bas(what, m=25, must=True):
     global manques
     h = cherche_bas(what, m)
     if h: tapxy(*centre(h)); time.sleep(2); return True
-    if must: manques += 1; log('INTROUVABLE en défilant :', what[:90]); shot('introuvable')
+    if must: manques += 1; log('INTROUVABLE en défilant :', what[:90]); shot('introuvable'); stop()
     return False
 def pages(name, m=12, k=.5):
     """Capture tout l'écran en défilant, jusqu'au bas."""
