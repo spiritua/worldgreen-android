@@ -1,6 +1,6 @@
 # Mode précision (à l'essai, facultatif)
 
-Grand modèle téléchargé une fois (383 Mo, release `precision-1`), puis utilisé sans réseau. Il donne un second avis après le résultat rapide.
+Grand modèle téléchargé une fois (383 Mo, releases `precision-1` et `precision-2`), puis utilisé sans réseau. Qui a déjà la version 1 ne reçoit que `tete-2.bin` (2 Mo). Il donne un second avis après le résultat rapide.
 
 > **Modèle d'essai, non commercial : ne pas publier (Play Store, publicité)**, pour les mêmes raisons que le modèle embarqué (`../README.md`).
 
@@ -8,9 +8,10 @@ Grand modèle téléchargé une fois (383 Mo, release `precision-1`), puis utili
 |---|---|
 | `tour.tflite` (308 Mo) | tour image de BioCLIP 2 (ViT-L/14, MIT), poids sur 8 bits, une échelle par ligne ; vecteur de 768 valeurs |
 | `noms.bin` (73 Mo) | 166 563 noms d'espèces (les 2 436 apprises et toutes celles qui ont une photo iNaturalist au catalogue), 384 axes sur 8 bits, zones WCVP, règle de partage |
-| `tete.bin` (1,9 Mo) | tête linéaire des 2 436 espèces (`prof_tete_v3` + 60 × vecteur du nom), part du modèle embarqué (0,3), température, seuils, filtre plante / animal / champignon |
+| `tete-2.bin` (2,0 Mo) | tête linéaire des 2 436 espèces (apprise sans les 10 photos sans licence libre, + 60 × vecteur du nom), part du modèle embarqué (0,3), température, seuils, filtre plante / animal / champignon ; tête de 88 fruits, légumes et racines |
 
-Empreintes et adresses : `app/src/main/assets/precision/pack.tsv`. Un fichier différent est refusé. Licence, crédits : `LICENCE_BIOCLIP2.txt`, `CREDITS.txt`.
+Empreintes et adresses : `app/src/main/assets/precision/pack.tsv` (version voulue) et `pack-1.tsv` (version précédente, qui sert tant que la nouvelle n'est pas complète et contrôlée). Un fichier différent est refusé.
+Un fichier qui change prend un nouveau nom (`tete-3.bin`…) ; une release publiée n'est jamais modifiée. Licence, crédits : `LICENCE_BIOCLIP2.txt`, `CREDITS.txt`.
 
 ## Calcul
 
@@ -34,9 +35,41 @@ Bonne réponse en 1re place / parmi les 5 premières, en % ; intervalle à 95 % 
 
 Réponses affirmées (position) : espèces connues, espèce 31,5 % des photos (juste 99,78 %), genre 50,9 % (99,35 %) ; plantes au hasard, espèce 11,5 % (99,40 %), genre 38,2 % (98,36 %).
 Avec ce seuil du pack (0,9701), le genre affirmé sur des plantes au hasard reste sous 99 %. L'appli applique donc 0,9925 (`Precision.kt`), choisi sur le calage : 99,4 à 99,6 % de genres justes
-sur les plantes au hasard (21 à 25 % des photos), 99,9 % sur les connues (40 à 41 %). Ce nouveau seuil n'a pas été vérifié sur un lot jamais vu.
+sur les plantes au hasard (21 à 25 % des photos), 99,9 % sur les connues (40 à 41 %). Vérifié ensuite sur un lot neuf : voir « Version 2 ».
+Ces mesures sont celles de la tête de la version 1.
 Photos sans plante : animaux écartés 96,9 %, champignons 96,8 % ; plantes écartées à tort 0,35 %.
 Les 22 plantes africaines ajoutées ne figurent pas dans ce lot (leurs photos ont servi ailleurs).
+
+## Version 2 (31 déc. 2026) : produits du marché
+
+Fruits, légumes et racines, photos de contrôle (jamais apprises, une seule photo par essai). Modèle embarqué : cadrage du centre seulement, alors que l'appli en moyenne plusieurs. En nombres de photos :
+
+| Produit | Photos | Embarqué, 1re | Précision, 1re | Embarqué, 5 prem. | Précision, 5 prem. |
+|---|---|---|---|---|---|
+| manioc (nouveau) | 18 | 0 | 11 | 0 | 17 |
+| igname | 21 | 17 | 17 | 18 | 19 |
+| safou (nouveau) | 3 | 0 | 3 | 0 | 3 |
+| plantain | 10 | 4 | 8 | 9 | 9 |
+| taro (nouveau) | 11 | 0 | 4 | 0 | 11 |
+| gombo | 40 | 23 | 36 | 37 | 37 |
+| noix de kola (nouveau) | 12 | 0 | 6 | 0 | 10 |
+| navet (nouveau) | 16 | 0 | 8 | 0 | 10 |
+| tous | 2 975 | 1 720 | 2 270 | 2 356 | 2 713 |
+
+Photos africaines seules (30) : 11 → 20 en 1re place, 12 → 30 parmi les 5. En baisse : brocoli 26 → 24 sur 40, clémentine 12 → 11 sur 27. « Autre chose » reconnu : 150 → 168 sur 200.
+Effectifs trop petits pour conclure produit par produit, surtout safou. L'appli n'affirme jamais un fruit ou un légume (jamais « probable »). Pas de classe pour l'okok, le njansang, l'amande de mangue sauvage ni le bitter kola : trop peu de photos.
+Réglages choisis par validation croisée par auteur sur les photos à apprendre. Le contrôle a été lu deux fois : la première lecture a montré que « autre chose » n'était jamais répondu (0 sur 200), défaut corrigé d'après les photos à apprendre.
+Photos écartées après lecture des titres ou vérification à l'œil : `produits/ecartees.tsv`.
+
+Plantes, lot neuf `banc3` (auteurs jamais vus ni à l'apprentissage ni au calage ; vecteurs de la tour d'origine, pas de la tour 8 bits), version 1 → version 2, avec position :
+
+| Photos | 1re place | 5 premières | Espèce affirmée, juste | Genre affirmé (0,9925), juste |
+|---|---|---|---|---|
+| Espèces connues (15 534) | 14 398 → 14 401 | 15 298 → 15 302 | 5 204/5 213 → 5 184/5 193 (99,83 %) | 6 342/6 355 → 6 351/6 362 (99,83 %) |
+| Plantes au hasard (8 337) | 5 909 → 5 918 | 7 385 → 7 382 | 1 021/1 032 → 1 020/1 031 (98,93 %) | 1 926/1 940 → 1 917/1 930 (99,33 %) |
+| dont Afrique (486) | 312 → 312 | 426 → 426 | 56/56 → 57/57 | 89/91 → 89/91 (97,8 %) |
+
+Sans lieu, plantes au hasard : espèce 905/912 (99,23 %), genre 1 705/1 718 (99,24 %). Le seuil 0,9925 tient donc sur un lot neuf, sauf peut-être pour l'Afrique, où les réponses affirmées sont trop peu nombreuses pour trancher.
 
 ## BioCLIP 2 a-t-il vu ces photos ?
 
@@ -59,5 +92,6 @@ l'appli affiche son propre temps par photo. Mémoire de l'appli : 121 Mo avant, 
 
 ## Refaire
 
-Branche `precision` (workflows `precision-*.yml`) : `exporter.py` (tour), `lire.py` (vecteurs des lots), `noms_catalogue.py` (vecteurs des noms), `tete.py regler`, `noms_bin.py construire` puis `final`.
+Branche `precision` (workflows `precision-*.yml`) : `exporter.py` (tour), `lire.py` (vecteurs des lots), `noms_catalogue.py` (vecteurs des noms), `tete.py regler`, `noms_bin.py construire` puis `final` ; `banc3.py` (lot neuf).
+Produits : `produits/lire.py` (vecteurs), `produits/tete.py regler`, `final`, puis `assembler`.
 Changer `tetes.bin` (têtes « plantes ») ou la tête du mode précision oblige à refaire le calage et le pack.
