@@ -1,0 +1,16 @@
+127.0.0.1 - - [31/Dec/2026 14:30:23] "GET /auth/v1/settings HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:30:23] "POST /rest/v1/rpc/wg_sig_etat HTTP/1.1" 404 -
+127.0.0.1 - - [31/Dec/2026 14:34:12] "POST /auth/v1/otp HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:34:24] "POST /auth/v1/verify HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:34:25] "POST /rest/v1/rpc/wg_profil HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:34:51] "POST /rest/v1/rpc/wg_sig_etat HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:34:51] "POST /rest/v1/rpc/wg_sig_miens HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:34:52] "POST /rest/v1/rpc/wg_sig_role HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:35:04] "POST /rest/v1/rpc/wg_sig_admin_liste HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:35:18] "POST /rest/v1/rpc/wg_sig_admin_detail HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:35:18] "POST /rest/v1/rpc/wg_sig_admin_photo HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:37:17] "POST /rest/v1/rpc/wg_sig_admin_decider HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:37:32] "POST /rest/v1/rpc/wg_sig_admin_liste HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:37:41] "POST /rest/v1/rpc/wg_sig_etat HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:37:42] "POST /rest/v1/rpc/wg_sig_miens HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 14:37:42] "POST /rest/v1/rpc/wg_sig_role HTTP/1.1" 200 -
