@@ -43,4 +43,8 @@
     <string name="prc_failed_engine">Le mode précision n\'a pas pu répondre. Si cela se répète, supprimez-le et installez-le de nouveau.</string>
     <string name="prc_credit">Modèle d\'essai, non commercial\u00A0: BioCLIP\u00A02 (Imageomics Institute, licence MIT), complété par WorldGreen avec des photos Creative Commons, dont certaines réservées à un usage non commercial.</string>
     <string name="prc_line_stopped">Le mode précision est coupé.</string>
+    <string name="prc_update_title">Mise à jour disponible</string>
+    <string name="prc_update_text">Le mode précision apprend les produits du marché : manioc, igname, plantain, safou, taro, gombo, noix de kola, navet… En attendant, la version installée continue de fonctionner.</string>
+    <string name="prc_update_start">Mettre à jour (%1$s)</string>
+    <string name="prc_line_update">Une mise à jour apprend les produits du marché au mode précision.</string>
 </resources>

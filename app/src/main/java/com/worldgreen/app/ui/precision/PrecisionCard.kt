@@ -1,5 +1,6 @@
 package com.worldgreen.app.ui.precision
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -69,11 +70,49 @@ private fun mega(bytes: Long): String = stringResource(R.string.prc_mb, ceil(byt
 @Composable
 private fun seconds(ms: Long): String = String.format(LocalConfiguration.current.locales[0] ?: Locale.getDefault(), "%.1f", ms / 1000.0)
 
+@Composable
+private fun Problem(s: PackState.Absent) {
+    val e = s.error ?: return
+    Text(
+        when (e) {
+            PackError.NETWORK -> stringResource(R.string.prc_err_network)
+            PackError.MOBILE_DATA -> stringResource(R.string.prc_err_mobile)
+            PackError.SPACE -> stringResource(R.string.prc_err_space, mega(s.missing))
+            PackError.CORRUPT -> stringResource(R.string.prc_err_corrupt)
+            PackError.SERVER -> stringResource(R.string.prc_err_server)
+        },
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
+}
+
+/** Mise à jour partielle : seuls les fichiers changés, pendant que le pack en service continue de répondre. */
+@Composable
+private fun UpdatePanel(u: PackState, remaining: Long, onStart: () -> Unit, onPause: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().background(cs.secondaryContainer, RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.prc_update_title), style = MaterialTheme.typography.titleSmall, color = cs.onSecondaryContainer)
+        when (u) {
+            is PackState.Absent -> {
+                Text(stringResource(R.string.prc_update_text), style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer)
+                Problem(u)
+                Button(onClick = onStart) { Text(stringResource(R.string.prc_update_start, mega(remaining))) }
+            }
+            is PackState.Downloading -> {
+                Text(stringResource(R.string.prc_downloading, mega(u.done), mega(u.total)), style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer)
+                LinearProgressIndicator(progress = { if (u.total > 0) u.done.toFloat() / u.total else 0f }, modifier = Modifier.fillMaxWidth())
+                TextButton(onClick = onPause) { Text(stringResource(R.string.prc_pause)) }
+            }
+            else -> Text(stringResource(R.string.prc_verifying), style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer)
+        }
+    }
+}
+
 /** Mode précision : installer, suivre, mettre en pause, activer, supprimer. Affiché dans Profil et depuis Identifier. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PrecisionCard(store: PrecisionStore, classifier: ClassifieurPrecision) {
     val state by store.state.collectAsStateWithLifecycle()
+    val update by store.update.collectAsStateWithLifecycle()
     val enabled by store.enabled.collectAsStateWithLifecycle()
     val stopped by store.stopped.collectAsStateWithLifecycle()
     val timing by store.timing.collectAsStateWithLifecycle()
@@ -93,18 +132,7 @@ fun PrecisionCard(store: PrecisionStore, classifier: ClassifieurPrecision) {
         }
         when (val s = state) {
             is PackState.Absent -> {
-                s.error?.let { e ->
-                    Text(
-                        when (e) {
-                            PackError.NETWORK -> stringResource(R.string.prc_err_network)
-                            PackError.MOBILE_DATA -> stringResource(R.string.prc_err_mobile)
-                            PackError.SPACE -> stringResource(R.string.prc_err_space, mega(s.missing))
-                            PackError.CORRUPT -> stringResource(R.string.prc_err_corrupt)
-                            PackError.SERVER -> stringResource(R.string.prc_err_server)
-                        },
-                        style = body, color = cs.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                }
+                Problem(s)
                 Muted(stringResource(R.string.prc_size, mega(store.manifest.bytes)), small = true)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = start) {
@@ -121,6 +149,7 @@ fun PrecisionCard(store: PrecisionStore, classifier: ClassifieurPrecision) {
             }
             PackState.Checking -> { Text(stringResource(R.string.prc_verifying), style = body); LinearProgressIndicator(Modifier.fillMaxWidth()) }
             PackState.Ready -> {
+                update?.let { UpdatePanel(it, store.remaining, start, store::pause) }
                 val on = enabled && !stopped
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
@@ -135,7 +164,7 @@ fun PrecisionCard(store: PrecisionStore, classifier: ClassifieurPrecision) {
                     Text(stringResource(R.string.prc_timing, seconds(t.photoMs)), style = body)
                     Muted(stringResource(R.string.prc_timing_load, seconds(t.loadMs)), small = true)
                 } ?: Muted(stringResource(R.string.prc_timing_none), small = true)
-                TextButton(onClick = { delete = true }) { Text(stringResource(R.string.prc_delete, mega(store.manifest.bytes))) }
+                TextButton(onClick = { delete = true }) { Text(stringResource(R.string.prc_delete, mega(store.installed?.bytes ?: store.manifest.bytes))) }
             }
         }
         Muted(stringResource(R.string.prc_credit), small = true)
@@ -143,7 +172,7 @@ fun PrecisionCard(store: PrecisionStore, classifier: ClassifieurPrecision) {
     if (mobile) AlertDialog(
         onDismissRequest = { mobile = false },
         title = { Text(stringResource(R.string.prc_mobile_title)) },
-        text = { Text(stringResource(R.string.prc_mobile_text, mega(store.manifest.bytes - ((state as? PackState.Absent)?.partial ?: 0)))) },
+        text = { Text(stringResource(R.string.prc_mobile_text, mega(store.remaining))) },
         confirmButton = { TextButton(onClick = { mobile = false; store.download(mobileData = true) }) { Text(stringResource(R.string.prc_mobile_yes)) } },
         dismissButton = { TextButton(onClick = { mobile = false }) { Text(stringResource(R.string.prc_mobile_no)) } },
     )
@@ -161,7 +190,8 @@ fun PrecisionCard(store: PrecisionStore, classifier: ClassifieurPrecision) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PrecisionLine(o: IdOutcome, store: PrecisionStore) {
-    if (o.mode != IdMode.PLANT || o.method != IdMethod.ON_DEVICE || o.checking) return
+    // Fruits et légumes : la première version du pack ne les connaît pas, rien à proposer.
+    if ((o.mode != IdMode.PLANT && o.precise == null && o.preciseFailure == null && store.update.value == null) || o.method != IdMethod.ON_DEVICE || o.checking) return
     val c = appContainer()
     val cs = MaterialTheme.colorScheme
     var open by remember { mutableStateOf(false) }
@@ -170,7 +200,7 @@ internal fun PrecisionLine(o: IdOutcome, store: PrecisionStore) {
         by != null -> stringResource(R.string.prc_line_precise) to by.photoMs?.takeIf { it > 0 }?.let { stringResource(R.string.prc_timing, seconds(it)) }
         o.preciseFailure != null -> stringResource(R.string.prc_line_quick) to stringResource(if (o.preciseFailure == PrecisionFailure.MEMORY) R.string.prc_failed_memory else R.string.prc_failed_engine)
         o.refining -> return
-        else -> stringResource(R.string.prc_line_quick) to if (o.fromHistory || store.limit != null || store.usable) null else stringResource(if (store.stopped.value) R.string.prc_line_stopped else R.string.prc_line_offer)
+        else -> stringResource(R.string.prc_line_quick) to if (o.mode != IdMode.PLANT && store.usable) stringResource(R.string.prc_line_update) else if (o.fromHistory || store.limit != null || store.usable) null else stringResource(if (store.stopped.value) R.string.prc_line_stopped else R.string.prc_line_offer)
     }
     Row(
         Modifier.fillMaxWidth().padding(bottom = 8.dp).clip(RoundedCornerShape(12.dp))

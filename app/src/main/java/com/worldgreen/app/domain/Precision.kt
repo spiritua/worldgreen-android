@@ -11,8 +11,20 @@ data class PackFile(val name: String, val url: String, val bytes: Long, val sha2
 
 data class PackManifest(val version: String, val files: List<PackFile>) {
     val bytes: Long get() = files.sumOf { it.bytes }
+    /** Empreintes du pack : c'est ce qui est mémorisé quand tout a été contrôlé. */
+    val stamp: String get() = files.joinToString(",") { it.sha256 }
+
+    /** Fichier d'un rôle donné (« tour », « noms », « tete ») : son nom change à chaque nouvelle version de ce fichier. */
+    fun file(role: String): PackFile = files.first { it.name.substringBefore('.').substringBefore('-') == role }
+
+    /** Fichiers à télécharger, d'après la taille de ceux déjà en place. */
+    fun missing(sizeOf: (String) -> Long): List<PackFile> = files.filter { sizeOf(it.name) != it.bytes }
 
     companion object {
+        /** Pack en service parmi les versions connues (la plus récente d'abord) : contrôlé en entier et toujours en place. */
+        fun installed(known: List<PackManifest>, verified: String?, sizeOf: (String) -> Long): PackManifest? =
+            known.firstOrNull { it.stamp == verified && it.missing(sizeOf).isEmpty() }
+
         /** Lignes « version ⇥ … » puis « nom ⇥ octets ⇥ sha256 ⇥ adresse ». */
         fun parse(lines: Sequence<String>): PackManifest {
             val l = lines.filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }.toList()
@@ -35,6 +47,9 @@ object PrecisionRules {
     const val NEEDED_MEMORY = 750 * MIB
     /** Place gardée libre sur le téléphone après le téléchargement. */
     const val SPACE_MARGIN = 200 * MIB
+    /** Même garde pour une petite mise à jour. */
+    const val SMALL_MARGIN = 20 * MIB
+    private const val SMALL = 50 * MIB
 
     fun limit(is64Bit: Boolean, totalMemory: Long): PrecisionLimit? = when {
         !is64Bit -> PrecisionLimit.ABI
@@ -45,7 +60,9 @@ object PrecisionRules {
     fun memoryOk(available: Long, threshold: Long): Boolean = available - threshold >= NEEDED_MEMORY
 
     /** Octets qui manquent pour finir le téléchargement ; 0 : assez de place. */
-    fun missingSpace(total: Long, done: Long, free: Long): Long = ((total - done).coerceAtLeast(0) + SPACE_MARGIN - free).coerceAtLeast(0)
+    fun missingSpace(total: Long, done: Long, free: Long): Long = (total - done).coerceAtLeast(0).let { left ->
+        (left + (if (total <= SMALL) SMALL_MARGIN else SPACE_MARGIN) - free).coerceAtLeast(0)
+    }
 
     /** Reprise : position de départ acceptée d'après la réponse du serveur, ou null si elle ne correspond pas à la demande. */
     fun resumeAt(code: Int, contentRange: String?, asked: Long, total: Long): Long? = when {
@@ -67,6 +84,8 @@ class PrecisionHead private constructor(
     /** Seuils « espèce » et « genre » propres à ce modèle, choisis sur son lot de calage. */
     val levels: LevelThresholds,
     private val filter: Array<FloatArray>,
+    /** Fruits, légumes et racines (null : pack de la première version). */
+    val produce: ProduceHead?,
 ) {
     /** Probabilités par classe ; [quick] : réponse du modèle embarqué pour la même photo. */
     fun probabilities(z: FloatArray, quick: FloatArray): FloatArray {
@@ -98,15 +117,37 @@ class PrecisionHead private constructor(
         /** Format écrit par scripts/identification/precision/tete.py. */
         fun parse(bytes: ByteArray): PrecisionHead {
             val b = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
-            check(String(ByteArray(4) { b.get() }, Charsets.US_ASCII) == "WGP2") { "format de tête inconnu" }
+            val format = String(ByteArray(4) { b.get() }, Charsets.US_ASCII)
+            check(format == "WGP2" || format == "WGP3") { "format de tête inconnu" }
             val n = b.int; val d = b.int
             val share = b.float; val t = b.float; val levels = LevelThresholds(species = b.float, genus = maxOf(b.float, MIN_GENUS), risk = b.float)
             check(n in 2..100_000 && d in 1..4096 && t > 0) { "tête invalide" }
             val scale = FloatArray(n) { b.float }; val bias = FloatArray(n) { b.float }
             val w = ByteArray(n * d).also { b.get(it) }
             val filter = Array(3) { FloatArray(d + 1) { b.float } }
+            val produce = if (format == "WGP3") ProduceHead.read(b, d) else null
             check(!b.hasRemaining()) { "tête trop longue" }
-            return PrecisionHead(n, d, scale, bias, w, share, t, levels, filter)
+            return PrecisionHead(n, d, scale, bias, w, share, t, levels, filter, produce)
+        }
+    }
+}
+
+/** Tête « fruits et légumes » : [keys] dans l'ordre des sorties ; la dernière sortie, sans clé, veut dire « autre chose ». */
+class ProduceHead private constructor(val keys: List<String>, private val dim: Int, private val scale: FloatArray, private val bias: FloatArray, private val weights: ByteArray, private val temperature: Float) {
+    fun probabilities(z: FloatArray): FloatArray = IdRules.softmax(FloatArray(scale.size) { c ->
+        var s = 0f; val o = c * dim
+        for (i in 0 until dim) s += weights[o + i] * z[i]
+        s * scale[c] + bias[c]
+    }, temperature)
+
+    companion object {
+        fun read(b: ByteBuffer, dim: Int): ProduceHead {
+            val n = b.int; val t = b.float; val len = b.int
+            check(n in 2..5_000 && t > 0 && len in 1..b.remaining()) { "tête des produits invalide" }
+            val keys = String(ByteArray(len).also { b.get(it) }, Charsets.UTF_8).split('\n')
+            check(keys.size == n - 1) { "classes des produits incohérentes" }
+            val scale = FloatArray(n) { b.float }; val bias = FloatArray(n) { b.float }
+            return ProduceHead(keys, dim, scale, bias, ByteArray(n * dim).also { b.get(it) }, t)
         }
     }
 }

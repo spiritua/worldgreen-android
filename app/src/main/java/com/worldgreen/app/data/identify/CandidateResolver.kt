@@ -132,6 +132,7 @@ class CandidateResolver(
         private const val TOXICITY = 1
 
         fun produceTable(context: android.content.Context): List<ProduceClass> =
-            runCatching { context.assets.open("identification/aliments.tsv").bufferedReader().useLines { ClassTables.produce(it) } }.getOrDefault(emptyList())
+            listOf("identification/aliments.tsv", "precision/produits.tsv")  // le second : produits que seul le mode précision reconnaît
+                .flatMap { f -> runCatching { context.assets.open(f).bufferedReader().useLines { ClassTables.produce(it) } }.getOrDefault(emptyList()) }.distinctBy { it.key }
     }
 }

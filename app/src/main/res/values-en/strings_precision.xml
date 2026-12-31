@@ -43,4 +43,8 @@
     <string name="prc_failed_engine">Precision mode could not answer. If this keeps happening, delete it and install it again.</string>
     <string name="prc_credit">Trial model, non-commercial: BioCLIP\u00A02 (Imageomics Institute, MIT licence), completed by WorldGreen with Creative Commons photos, some of them for non-commercial use only.</string>
     <string name="prc_line_stopped">Precision mode is off.</string>
+    <string name="prc_update_title">Update available</string>
+    <string name="prc_update_text">Precision mode learns market produce: cassava, yam, plantain, African plum, taro, okra, kola nut, turnip… Until then, the installed version keeps working.</string>
+    <string name="prc_update_start">Update (%1$s)</string>
+    <string name="prc_line_update">An update teaches market produce to precision mode.</string>
 </resources>
