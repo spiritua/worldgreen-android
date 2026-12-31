@@ -1,0 +1,30 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+== connexion 
+    Fermer la feuille | Poignée de déplacement | Partager avec WorldGreen | Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés. | Continuer avec Google | Recevoir un code par e-mail | Google transmet au serveur de WorldGreen votre e-mail, votre nom, l’adresse de votre photo de profil et l’identifiant de votre compte. L’appli n’utilise ni le nom ni la photo. | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+== connexion-bas 
+    Fermer la feuille | Poignée de déplacement | Partager avec WorldGreen | Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés. | Continuer avec Google | Recevoir un code par e-mail | Google transmet au serveur de WorldGreen votre e-mail, votre nom, l’adresse de votre photo de profil et l’identifiant de votre compte. L’appli n’utilise ni le nom ni la photo. | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+INTROUVABLE : ^(Envoyer\ le\ code|Send\ code)$ 
+   écran : ['Poignée de déplacement', 'Partager avec WorldGreen', 'Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés.', 'Continuer avec Google', 'ana@exemple.org', 'Adresse e-mail']
+INTROUVABLE : ^(Code\ reçu|Code\ received)$ 
+   écran : ['Poignée de déplacement', 'Partager avec WorldGreen', 'Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés.', 'Continuer avec Google', 'ana@exemple.org', 'Adresse e-mail']
+INTROUVABLE : ^(Valider|Confirm)$ 
+   écran : ['Poignée de déplacement', 'Partager avec WorldGreen', 'Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés.', 'Continuer avec Google', 'ana@exemple.org123456', 'Adresse e-mail']
+== mes-observations 
+    Poignée de déplacement | Partager avec WorldGreen | Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés. | Continuer avec Google | ana@exemple.org123456 | Adresse e-mail
+PSEUDONYME ABSENT après connexion
+catalogue prêt
+== mes-observations-2 
+    Retour | Mes observations | Ajouter une plante | Partagées | Vous n’avez encore rien partagé. | Compte | Aucun compte connecté sur ce téléphone. | Se connecter | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+PSEUDONYME après réouverture : False
+photos avant : 11111111-1111-1111-1111-111111111111.jpg 22222222-2222-2222-2222-222222222222.jpg
+INTROUVABLE en défilant : ^(Supprimer|Delete)$
+== supprimer 
+    Retour | Mes observations | Ajouter une plante | Partagées | Vous n’avez encore rien partagé. | Compte | Aucun compte connecté sur ce téléphone. | Se connecter | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+ERREUR photos IndexError('list index out of range')
+SERVEUR 0 []
+INCIDENTS fin : 2
+   12-31 15:50:09.558  2688  4607 I ActivityManager: Killing 6660:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8786
+   12-31 15:50:09.558  2688  4607 I am_kill : [0,6660,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8786]
+ÉTAPES MANQUÉES : 5 · appli vivante : True
