@@ -144,15 +144,3 @@ fun isProtected(p: Plante): Boolean =
     p.conservation?.planteRare == true ||
         p.conservation?.statutUicn?.trim()?.uppercase() in PROTECTED_UICN ||
         p.statutLegal.any { CITES.containsMatchIn(listOf(it.statut, it.detail, it.pays).joinToString(" ") { s -> s.orEmpty() }) }
-
-/** Pays de signalement par défaut (prototype openAtteinte) : France ou Cameroun d'après le statut légal, sinon Cameroun. */
-enum class HarmCountry { CM, FR, OTHER }
-
-fun defaultHarmCountry(p: Plante): HarmCountry {
-    for (l in p.statutLegal) {
-        val n = norm(l.pays)
-        if (n.startsWith("france")) return HarmCountry.FR
-        if (n.contains("cameroun") || n.contains("cameroon")) return HarmCountry.CM
-    }
-    return HarmCountry.CM
-}

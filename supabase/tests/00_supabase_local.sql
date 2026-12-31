@@ -11,7 +11,8 @@ alter default privileges for role admin_projet in schema public grant all on tab
 alter default privileges for role admin_projet in schema public grant all on functions to anon, authenticated, service_role;
 
 create schema auth; grant usage on schema auth to public;
-create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb not null default '{}', created_at timestamptz default now());
+create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb not null default '{}',
+  raw_app_meta_data jsonb default '{"provider": "google", "providers": ["google"]}', created_at timestamptz default now());
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;
 grant select, insert, update, delete, references on auth.users to admin_projet;

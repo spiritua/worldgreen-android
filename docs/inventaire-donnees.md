@@ -89,12 +89,11 @@ connexion peut encore les contenir ; il est chiffré et expire.
 `INTERNET`, `ACCESS_NETWORK_STATE`, `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`. Pas de position en arrière-plan. Le SDK
 publicitaire ajoute ses propres autorisations au manifeste final, dont l'identifiant publicitaire.
 
-## Signalements (en préparation, pas dans `main`)
+## Signalements
 
-Dans `main`, « Signaler une atteinte », « Signaler aux autorités » et « Signaler une nouvelle plante » sont des démonstrations :
-rien n'est envoyé. La version réelle est décrite dans `docs/donnees-signalements.md` de la branche `signalements`, et sa migration
-n'est pas appliquée. Résumé : type, plante, lieu, jour, description, photo, e-mail Google ; accord avant chaque envoi ; consultation
-de l'e-mail motivée et inscrite au journal ; 365 jours, 90 si rejeté, 30 après une demande de suppression ; journal 730 jours.
+Le détail est dans `docs/donnees-signalements.md`. Le formulaire est réel, mais le service reste fermé tant que la migration
+`20261231120000` n'est pas appliquée et qu'aucun administrateur n'est nommé. D'ici là, seul un brouillon sur le téléphone est
+possible. « Signaler une nouvelle plante » reste une démonstration.
 
 ## Écarts
 

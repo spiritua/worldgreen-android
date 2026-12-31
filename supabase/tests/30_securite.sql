@@ -1,12 +1,12 @@
 -- Qui peut lire quoi. Le but : la position exacte d'une espèce protégée ne sort par aucun chemin.
 begin;
-select t.vrai((select bool_and(relrowsecurity) and count(*) = 15 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'wg' and relkind = 'r'), 'RLS activée sur les 15 tables');
+select t.vrai((select bool_and(relrowsecurity) and count(*) = 21 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'wg' and relkind = 'r'), 'RLS activée sur les 21 tables');
 select t.vrai(not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('wg', 'public') and relkind in ('v', 'm')), 'aucune vue');
 select t.vrai(not exists (select 1 from pg_tables where schemaname = 'public'), 'aucune table dans le schéma exposé');
 select t.vrai(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where (n.nspname = 'wg' or p.proname like 'wg\_%') and (proconfig is null or not 'search_path=""' = any (proconfig))), 'search_path fixé sur toutes les fonctions');
 select t.vrai(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'wg' and p.prosecdef), 'aucune fonction interne privilégiée');
 select t.vrai(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace, unnest(array['anon', 'authenticated']) r where n.nspname = 'wg' and has_function_privilege(r, p.oid, 'execute')), 'fonctions internes inappelables');
-select t.vrai((select string_agg(proname, ',' order by proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and proname like 'wg\_%' and has_function_privilege('anon', p.oid, 'execute')) = 'wg_carte,wg_photo_visible,wg_regle', 'visiteur : 3 fonctions de lecture seulement');
+select t.vrai((select string_agg(proname, ',' order by proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and proname like 'wg\_%' and has_function_privilege('anon', p.oid, 'execute')) = 'wg_carte,wg_photo_visible,wg_regle,wg_sig_etat', 'visiteur : 4 fonctions de lecture seulement');
 
 -- Pseudonyme : choisi, jamais repris de Google.
 select t.refuse('ana', 'select public.wg_mes_observations()', 'WG_PSEUDONYME');

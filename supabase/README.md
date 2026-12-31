@@ -28,8 +28,9 @@ fonctions `public.wg_*`. Un visiteur sans compte ne peut appeler que `wg_carte`,
 | 1 | `migrations/20261222180000_communaute.sql` | tables, règles, fonctions, droits, photos |
 | 2 | `migrations/20261222180100_regles.sql` | plantes interdites et sensibles (**généré**) |
 | 3 | `migrations/20261222180200_catalogue.sql` | empreintes du catalogue, chargement, tâche de fond (**généré**) |
-| après les signalements | `migrations/20261231130000_suppression_compte.sql` | suppression sur demande, journaux (**proposée, pas appliquée**) |
-| ensuite | `migrations/20261231140000_google_minimal.sql` | nom et photo Google jamais enregistrés (**proposée, pas appliquée**). Après application, se connecter puis se reconnecter avec un compte réel |
+| 4 | `migrations/20261231120000_signalements.sql` | signalements d'une plante interdite ou d'une espèce protégée détruite (voir plus bas) |
+| 5 | `migrations/20261231130000_suppression_compte.sql` | suppression sur demande, journaux (**proposée, pas appliquée**) |
+| 6 | `migrations/20261231140000_google_minimal.sql` | nom et photo Google jamais enregistrés (**proposée, pas appliquée**). Après application, se connecter puis se reconnecter avec un compte réel |
 | – | `catalogue/lot-NN.txt` | 365 806 noms WCVP (CC BY 4.0), environ 9 Mo une fois en base |
 
 La migration 3 fait télécharger les lots par la base depuis la branche `main` de ce dépôt public, et refuse tout fichier dont
@@ -65,6 +66,37 @@ Examiner et décider dans l'éditeur SQL. `wg_moderation_file` et `wg_moderer` e
 
     select o.id, o.nom, s.motif, s.detail from wg.observations o join wg.signalements s on s.observation = o.id where o.statut = 'masquee' and s.traite_le is null;
     select wg.appliquer_moderation('<id>', 'retablir');            -- ou 'retirer', avec un motif en 3e valeur
+
+## Signalements (plante interdite, espèce protégée)
+
+Rien n'est public et **aucune autorité n'est prévenue** par le serveur. Données, durées et destinataires :
+[`docs/donnees-signalements.md`](../docs/donnees-signalements.md).
+
+**Ouvrir le service.** Avant la migration, puis tant qu'aucun administrateur n'est nommé, l'appli affiche « service pas encore
+ouvert » et garde les brouillons sur le téléphone. La personne se connecte d'abord une fois dans l'appli avec Google, puis, dans
+l'éditeur SQL seulement :
+
+    insert into wg.sig_admins (compte) select id from auth.users where lower(email) = lower('ADRESSE@EXEMPLE');  -- « INSERT 0 1 » attendu
+    delete from wg.sig_admins where compte = (select id from auth.users where lower(email) = lower('ADRESSE@EXEMPLE'));  -- retirer
+
+Aucune fonction n'écrit dans cette table : le rôle ne peut pas être obtenu depuis l'appli. L'espace « Vérifier les
+signalements » n'apparaît que si `wg_sig_role()` répond vrai ; chaque fonction d'administration revérifie le rôle.
+
+**Coordonnées.** Dans `wg.sig_contacts` (e-mail seulement), lues uniquement par `wg_sig_admin_contact`, qui exige une raison
+(demande d'une autorité, abus avéré) et écrit au journal dans la même transaction. Le journal ne se modifie pas. L'éditeur SQL,
+lui, donne un accès direct qui n'est pas inscrit au journal : ne pas y lire cette table.
+
+    select j.le, a.email as administrateur, j.dossier, j.action, j.raison, j.precision from wg.sig_journal j left join auth.users a on a.id = j.admin order by j.le desc;
+
+**Réglages** (l'appli affiche les valeurs du serveur) :
+
+    update wg.sig_reglages set jours_verifie = 180, max_jour = 3;   -- voir les colonnes et leurs bornes dans la migration
+    update wg.sig_reglages set ouvert = false;                      -- fermer les envois, sans rien effacer
+
+Une durée raccourcie s'applique aussi aux signalements déjà reçus, dès la purge suivante (chaque nuit, et à chaque envoi).
+
+Photos dans la base (400 Ko au plus) et non dans Storage : la purge les efface vraiment, sans clé secrète, et le serveur refuse un
+JPEG qui contient des métadonnées. À surveiller sur un projet gratuit : `select pg_size_pretty(pg_total_relation_size('wg.sig_photos'));`
 
 ## Limites connues
 

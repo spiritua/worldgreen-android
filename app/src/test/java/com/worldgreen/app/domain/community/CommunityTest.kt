@@ -110,7 +110,7 @@ class CommunityTest {
         assertEquals(Trouble.SignedOut, t(400, """{"code":"P0001","message":"WG_CONNEXION"}"""))
         assertEquals(Trouble.SignedOut, t(401, """{"code":"PGRST303","message":"JWT expired"}"""))
         assertEquals(Trouble.Paused, t(540, "")); assertEquals(Trouble.Unavailable, t(503, "<html>")); assertEquals(Trouble.Unavailable, t(400, """{"message":"WG_INDISPONIBLE"}"""))
-        assertEquals("base pas encore installée", Trouble.Unavailable, t(404, """{"code":"PGRST202","message":"Could not find the function"}"""))
+        assertEquals("base pas encore installée", Trouble.NotInstalled, t(404, """{"code":"PGRST202","message":"Could not find the function"}"""))
         assertEquals(Trouble.Refused("email_address_not_authorized"), t(400, """{"code":400,"error_code":"email_address_not_authorized","msg":"Email address not authorized"}"""))
         assertEquals(Trouble.Refused("over_email_send_rate_limit"), t(429, """{"code":429,"error_code":"over_email_send_rate_limit","msg":"x"}"""))
         assertEquals(Trouble.Refused("duplicate"), t(400, """{"statusCode":"409","error":"Duplicate","message":"The resource already exists"}"""))

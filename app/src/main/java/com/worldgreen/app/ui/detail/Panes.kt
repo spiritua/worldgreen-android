@@ -397,13 +397,13 @@ private fun buildScience(label: String, text: String) = androidx.compose.ui.text
 /* ----------------------------- Légal ----------------------------- */
 
 @Composable
-fun PaneLegal(item: PlantItem, onReport: (Int) -> Unit) {
-    val laws = item.plante.statutLegal.withIndex().filter { !it.value.pays.isNullOrBlank() }
+fun PaneLegal(item: PlantItem, onReport: () -> Unit) {
+    val laws = item.plante.statutLegal.filter { !it.pays.isNullOrBlank() }
     if (laws.isEmpty()) { EmptyState(WgIcons.Gavel, stringResource(R.string.law_none_title), stringResource(R.string.law_none_msg)); return }
     val cs = MaterialTheme.colorScheme; val wg = WgTheme.colors
     val uri = LocalUriHandler.current
     Muted(stringResource(R.string.law_intro), Modifier.padding(bottom = 12.dp))
-    laws.forEach { (i, l) ->
+    laws.forEach { l ->
         val cls = lawClass(l.statut)
         val (bg, fg) = when (cls) {
             LawClass.BAN -> cs.errorContainer to cs.onErrorContainer
@@ -427,7 +427,7 @@ fun PaneLegal(item: PlantItem, onReport: (Int) -> Unit) {
                     safeUrl(l.source)?.let { url -> LinkRow(stringResource(R.string.law_reference)) { uri.openUri(url) } }
                     if (cls == LawClass.BAN) {
                         Button(
-                            onClick = { onReport(i) },
+                            onClick = onReport,
                             colors = ButtonDefaults.buttonColors(containerColor = cs.error, contentColor = cs.onError),
                             modifier = Modifier.padding(top = 10.dp),
                         ) {

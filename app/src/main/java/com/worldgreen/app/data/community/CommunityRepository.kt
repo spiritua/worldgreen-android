@@ -159,10 +159,10 @@ class CommunityRepository(private val context: Context) {
         return if (first is Reply.Failed && first.trouble == Trouble.SignedOut && tokens != null) token(renew = true).then { block(it) } else first
     }
 
-    private suspend fun call(name: String, args: JsonObjectBuilder.() -> Unit = {}): Reply<String> = signed { api.rpc(name, it, buildJsonObject(args)) }
+    internal suspend fun call(name: String, args: JsonObjectBuilder.() -> Unit = {}): Reply<String> = signed { api.rpc(name, it, buildJsonObject(args)) }
 
     /** Lecture ouverte à tous ; avec le compte s'il y en a un, pour les auteurs bloqués et « à moi ». */
-    private suspend fun anyone(name: String, args: JsonObjectBuilder.() -> Unit): Reply<String> {
+    internal suspend fun anyone(name: String, args: JsonObjectBuilder.() -> Unit): Reply<String> {
         if (tokens != null) call(name, args).let { if (it is Reply.Ok || it is Reply.Failed && it.trouble != Trouble.SignedOut) return it }
         return api.rpc(name, null, buildJsonObject(args))
     }

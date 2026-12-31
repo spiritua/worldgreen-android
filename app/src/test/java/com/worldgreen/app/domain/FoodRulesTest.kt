@@ -52,8 +52,6 @@ class FoodRulesTest {
         assertTrue(isProtected(Plante(id = "b", conservation = Conservation(planteRare = true))))
         assertTrue(isProtected(Plante(id = "c", statutLegal = listOf(StatutLegal(pays = "Monde", detail = "Annexe II de la CITES")))))
         assertFalse(isProtected(Plante(id = "d", conservation = Conservation(statutUicn = "LC"))))
-        assertEquals(HarmCountry.FR, defaultHarmCountry(Plante(id = "e", statutLegal = listOf(StatutLegal(pays = "France")))))
-        assertEquals(HarmCountry.CM, defaultHarmCountry(Plante(id = "f")))
     }
 
     @Test fun scientificNameWithoutParenthesis() {

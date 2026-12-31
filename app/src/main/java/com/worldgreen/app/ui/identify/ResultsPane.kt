@@ -61,10 +61,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.worldgreen.app.R
-import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.data.identify.ResolvedCandidate
 import com.worldgreen.app.data.model.Plante
-import com.worldgreen.app.data.model.StatutLegal
 import com.worldgreen.app.domain.Certainty
 import com.worldgreen.app.domain.IdMethod
 import com.worldgreen.app.domain.IdMode
@@ -73,13 +71,11 @@ import com.worldgreen.app.domain.PhotoFlaw
 import com.worldgreen.app.domain.PlantNetError
 import com.worldgreen.app.domain.PlantOrgan
 import com.worldgreen.app.domain.ToxLevel
-import com.worldgreen.app.domain.flagsOf
 import com.worldgreen.app.ui.components.FoodPhoto
 import com.worldgreen.app.ui.components.LeafArt
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.components.PlantPhoto
 import com.worldgreen.app.ui.components.WebImage
-import com.worldgreen.app.ui.detail.ReportSheet
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.motion.rememberSpringPop
@@ -106,14 +102,13 @@ internal fun ResultsPane(
     onOpenCatalogue: (Long) -> Unit,
     onOpenFood: (String) -> Unit,
     onNewPlant: () -> Unit,
-    onReported: () -> Unit,
 ) {
     val o = phase.outcome
     val canAdd = !o.fromHistory && ui.photos.size < IdRules.MAX_PHOTOS
     val open: (ResolvedCandidate) -> Unit = { c ->
         when { c.plant != null -> onOpen(c.plant.id); c.hit != null -> onOpenCatalogue(c.hit.id) }
     }
-    var report by remember { mutableStateOf<ResolvedCandidate?>(null) }
+    val openReport = com.worldgreen.app.ui.signalement.LocalOpenReport.current
     var expanded by remember(o.run) { mutableIntStateOf(0) }
     var more by remember(o.run) { mutableStateOf(false) }
     var place by remember { mutableStateOf(false) }
@@ -125,7 +120,7 @@ internal fun ResultsPane(
         // Rien de reconnu, champignon, photo sans plante : le message complet reste avant les candidats.
         val split = compact && o.certainty != Certainty.NONE
         if (o.alerts.isNotEmpty()) ToxicPanel(o.alerts, compact, open)
-        o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { report = c } }
+        o.candidates.filter { it.controlled }.forEach { c -> BannedPanel(c) { openReport(com.worldgreen.app.domain.signalement.ReportKind.FORBIDDEN, c.scientific) } }
 
         if (o.refining) RefiningNote(o.checking)
         if (!split) PrecisionLine(o, vm.precision)
@@ -165,13 +160,6 @@ internal fun ResultsPane(
         MethodNote(o)
     }
     if (place) PlaceSheet(vm) { place = false }
-    val r = report
-    if (r != null) {
-        // Espèce sans fiche complète : le parcours de signalement ne reçoit que son nom.
-        val plant = r.plant ?: Plante(id = "identification", nomCourant = r.title, nomScientifique = r.scientific).let { PlantItem(it, flagsOf(it), null, false, null) }
-        val law = r.ban ?: StatutLegal(pays = stringResource(R.string.idn_ban_countries), statut = stringResource(R.string.idn_ban_status))
-        ReportSheet(plant = plant, law = law, onDismiss = { report = null }, onSent = { report = null; onReported() })
-    }
 }
 
 /* ------------------------------------------------------------------ dangers */
