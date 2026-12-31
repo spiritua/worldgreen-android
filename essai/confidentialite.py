@@ -18,7 +18,9 @@ def bouton(refus):
     m = REFUS if refus else ACCORD
     h = [x for x in find(m.replace('^', '^\\s*').replace('$', '\\s*$'))]
     if h: log('bouton trouvé', label(h[0]), h[0]['bounds']); tapxy(*centre(h[0]))
-    else: log('bouton pris à sa place'); tapxy(W * .5, H * (.75 if refus else .69))
+    else:
+        swipe(.5, .6, .5, .3); time.sleep(1); h = [x for x in nodes() if label(x).strip() == ('Do not consent' if refus else 'Consent')]
+        log('bouton cherché en défilant', [x['bounds'] for x in h]); tapxy(*(centre(h[-1]) if h and box(h[-1])[2] > 0 else (W * .5, H * (.75 if refus else .69))))
     time.sleep(6)
 def ouvert(): return any(x.get('class') == 'android.webkit.WebView' and box(x)[3] - box(x)[1] > H * .5 for x in nodes())
 def accord():
@@ -33,7 +35,7 @@ def pages_info():
     for k in ('confid_policy', 'confid_delete', 'confid_about'):
         profil(); tap_bas(K(k), 25); time.sleep(4); t = vue('page-' + k); log('PAGE', k, 'texte affiché :', len(t)); bas(); shot('page-' + k + '-bas'); tap(K('cd_back'), 5); time.sleep(1)
 def photos():
-    profil(); tap_bas(K('communaute_mine'), 8); time.sleep(3); tap_bas(K('communaute_sign_in'), 6); time.sleep(3); vue('connexion'); bas(.2); vue('connexion-bas')
+    profil(); tap_bas('(?i)' + K('communaute_mine'), 12); time.sleep(3); tap_bas(K('communaute_sign_in'), 6); time.sleep(3); vue('connexion'); bas(.2); vue('connexion-bas')
     tap(K('communaute_email_instead')); tap(K('communaute_email')); ecrit('ana@exemple.org'); time.sleep(1); sh('input keyevent 111'); time.sleep(1); tap_bas(K('communaute_send_code'), 4); time.sleep(3)
     tap(K('communaute_code')); ecrit('123456'); time.sleep(1); sh('input keyevent 111'); time.sleep(1); tap_bas(K('communaute_verify'), 4); time.sleep(6); haut(); vue('mes-observations')
     log('photos avant :', sql('select string_agg(name, \' \' order by name) from storage.objects'))
@@ -41,9 +43,9 @@ def photos():
     log('après suppression, premier effacement en panne : observations', sql('select count(*) from wg.observations'), '· photos', sql('select string_agg(name, \' \') from storage.objects'))
     sh('am force-stop ' + P); time.sleep(2); lance(); time.sleep(20)
     log('après réouverture : observations', sql('select count(*) from wg.observations'), '· photos', sql('select string_agg(name, \' \') from storage.objects'))
-    pret(); profil(); tap_bas(K('communaute_mine'), 8); time.sleep(4); cherche_bas(K('confid_policy'), 8); vue('compte-politique'); back()
+    pret(); profil(); tap_bas('(?i)' + K('communaute_mine'), 12); time.sleep(4); cherche_bas(K('confid_policy'), 8); vue('compte-politique'); back()
 def plantnet():
-    im = Image.new('RGB', (1600, 1200), (60, 130, 60)); im.save('/tmp/feuille.jpg'); adb('push', '/tmp/feuille.jpg', '/sdcard/Pictures/feuille.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
+    im = Image.open('app/src/main/assets/photos/iboga.jpg').convert('RGB'); im.save('/tmp/feuille.jpg', quality=95); adb('push', '/tmp/feuille.jpg', '/sdcard/Pictures/feuille.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
     onglet('tab_identify'); time.sleep(4); tap(K('idn_gallery')); time.sleep(5); tap(r'^Photo (taken|prise)|^Photo'); time.sleep(25); cherche_bas(K('idn_pn_title'), 8); bas(.2); vue('plantnet')
 def tout():
     installe(); sh('setprop persist.sys.timezone Europe/Paris') or adb('root'); sh('setprop persist.sys.timezone Europe/Paris; cmd alarm set-timezone Europe/Paris'); time.sleep(2)
