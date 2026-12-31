@@ -122,6 +122,11 @@ jobs:
       - name: Tailles des APK
         run: ls -l app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk
 
+      - name: Pages de confidentialité présentes dans l'APK
+        run: |
+          unzip -Z1 app/build/outputs/apk/release/*.apk > /tmp/contenu.txt
+          (cd docs/site && find . -type f | sed 's|^\./|assets/site/|') | while read -r f; do grep -qxF "$f" /tmp/contenu.txt || { echo "absent de l'APK : $f"; exit 1; }; done
+
       - uses: actions/upload-artifact@v4
         if: success()
         with:
