@@ -1,0 +1,50 @@
+SQL notify pgrst, 'reload schema' → NOTIFY
+SQL insert into wg.sig_admins (compte) select id from auth.users where email = 'eve@exemple.org' → INSERT 0 1
+envoi 0 
+envoi 0 
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+langue Locales for com.worldgreen.app for user 0 are [en]
+== admin-entree 
+    Back | My reports | Make a report | ADMINISTRATOR | Check reports | Sent | You have not sent any reports. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-liste 
+    Back | Check reports | To check · 2 | Verified · 0 | Rejected · 0 | Deletion requested · 0 | Destruction of a protected species | Prunus africana · December 21, 2026 | Exact position · Photo · Sent on Dec 31, 2026 | Plant banned by law | Cannabis sativa · December 20, 2026 | Lisière du bois, route de Villebrune · Sent on Dec 31, 2026
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail 
+    Back | Report | Destruction of a protected species | Received | Plant | Prunus africana | Date | December 21, 2026 | Received on | Dec 31, 2026, 3:05 PM | Description | Trois grands arbres abattus et écorcés le long de la piste, souches fraîches. | Scheduled erasure | Dec 31, 2027 | Other reports by the same author | 1, of which 0 rejected | Place | © OpenStreetMap contributors | 5.43217, 10.12346 (within 10 m) | Photo | Photo
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail-2 
+    Back | Report | Other reports by the same author | 1, of which 0 rejected | Place | © OpenStreetMap contributors | 5.43217, 10.12346 (within 10 m) | Photo | Photo | Reject | Verify | Author’s contact details | Hidden. View them only if an authority asks for them or in case of proven abuse.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail-3 
+    Back | Report | © OpenStreetMap contributors | 5.43217, 10.12346 (within 10 m) | Photo | Photo | Reject | Verify | Author’s contact details | Hidden. View them only if an authority asks for them or in case of proven abuse. | Keep longer | View contact details | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-coordonnees-demande 
+    View contact details | Your account, the date and the reason will be recorded in the log and cannot be changed. | Request from an authority | Proven abuse | Details | At least 10 characters: request reference, nature of the abuse. | View and record | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select count(*) from wg.sig_journal → 0
+journal avant : 0
+== admin-coordonnees 
+    Back | Report | © OpenStreetMap contributors | 5.43217, 10.12346 (within 10 m) | Photo | Photo | Reject | Verify | Author’s contact details | ana@exemple.org | This access has been recorded in the log. | Hide | Log | Contact details viewed · Request from an authority | Dec 31, 2026, 3:10 PM · Courrier du parquet n 12 | No authority is notified
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select action, raison, precision from wg.sig_journal → coordonnees|demande_autorite|Courrier du parquet n 12
+== admin-journal 
+    Back | Report | Photo | Photo | Reject | Verify | Author’s contact details | ana@exemple.org | This access has been recorded in the log. | Hide | Log | Contact details viewed · Request from an authority | Dec 31, 2026, 3:10 PM · Courrier du parquet n 12 | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-rejet 
+    Reject this report | The author will see the reason and your message. | Not enough information | Not about a banned plant or a protected species | Already reported | Wrong facts or wrong plant | Other reason | Message to the author (optional) | 0 / 280 | Reject | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-validation 
+    Verify this report? | The author will see “Verified”. No authority will be notified. | Message to the author (optional) | 0 / 280 | Verify | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-valide 
+    Back | Report | Destruction of a protected species | Verified | Plant | Prunus africana | Date | December 21, 2026 | Received on | Dec 31, 2026, 3:05 PM | Description | Trois grands arbres abattus et écorcés le long de la piste, souches fraîches. | Scheduled erasure | Dec 31, 2027 | Other reports by the same author | 1, of which 0 rejected | Place | © OpenStreetMap contributors | 5.43217, 10.12346 (within 10 m) | Photo | Photo
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-liste-apres 
+    Back | Check reports | To check · 1 | Verified · 1 | Rejected · 0 | Deletion requested · 0 | Plant banned by law | Cannabis sativa · December 20, 2026 | Lisière du bois, route de Villebrune · Sent on Dec 31, 2026
+CONTRÔLE bouton flottant : absent · publicité : 0
+INCIDENTS fin : 2
+   12-31 15:06:35.476  6817  6817 I Choreographer: Skipped 143 frames!  The application may be doing too much work on its main thread.
+   12-31 15:06:40.166  6817  6817 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
