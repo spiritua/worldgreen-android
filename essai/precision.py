@@ -105,18 +105,19 @@ def maj():
         tap(K('idn_mode_plant')); pick(k)
     droits(); lance(); time.sleep(12); etat('pack 1 posé'); profil(); shot('maj-proposee'); say('mise à jour proposée'); log('BOUTON', bouton())
     plante('gloriosa'); resultat('gloriosa-pack1'); produit('manioc'); resultat('manioc-pack1', precis=False)
-    log('RÉSEAU coupé avant'); wifi(False); data(False); time.sleep(5); profil(); tap_bas(r'^(Mettre à jour|Update) \('); time.sleep(25); shot('maj-sans-reseau'); say('mise à jour sans réseau'); etat('sans réseau')
-    # Coupure au milieu : le pare-feu ne laisse passer que 900 Ko, puis tout s'arrête.
-    log(sh('iptables -I INPUT 1 -p tcp --sport 443 -j DROP; iptables -I INPUT 1 -p tcp --sport 443 -m quota --quota 900000 -j ACCEPT; ip6tables -I INPUT 1 -p tcp --sport 443 -j DROP; iptables -L INPUT -n | head -4')); wifi(True); time.sleep(12); tap_bas(r'^(Mettre à jour|Update) \('); time.sleep(12); shot('maj-coupee'); say('coupure pendant'); etat('coupure'); wifi(False)
-    plante('moringa'); resultat('moringa-pendant-coupure'); relance(); profil(); say('après fermeture'); etat('après fermeture'); shot('maj-apres-fermeture'); log('BOUTON', bouton())
-    # Fichier abîmé : bon nombre d'octets, un bloc faux.
-    sh('iptables -D INPUT 1; iptables -D INPUT 1; ip6tables -D INPUT 1'); d = bytearray(open('/tmp/tete-2.bin', 'rb').read()); d[1000000:1004096] = bytes(4096); open('/tmp/abime', 'wb').write(d[:taille - 200000]); sh(f'am force-stop {P}'); adb('push', '/tmp/abime', part); droits(); lance(); time.sleep(12); wifi(True); data(True); time.sleep(12); etat('début abîmé posé'); profil(); tap_bas(r'^(Mettre à jour|Update) \('); time.sleep(15); shot('maj-abimee'); say('fichier abîmé'); etat('fichier refusé')
-    plante('gloriosa'); resultat('gloriosa-apres-refus')
+    if os.environ.get('COURT') != '1':
+        log('RÉSEAU coupé avant'); wifi(False); data(False); time.sleep(5); profil(); tap_bas(r'^(Mettre à jour|Update) \('); time.sleep(25); shot('maj-sans-reseau'); say('mise à jour sans réseau'); etat('sans réseau')
+        # Coupure au milieu : le pare-feu ne laisse passer que 900 Ko, puis tout s'arrête.
+        log(sh('iptables -I INPUT 1 -p tcp --sport 443 -j DROP; iptables -I INPUT 1 -p tcp --sport 443 -m quota --quota 900000 -j ACCEPT; ip6tables -I INPUT 1 -p tcp --sport 443 -j DROP; iptables -L INPUT -n | head -4')); wifi(True); time.sleep(12); tap_bas(r'^(Mettre à jour|Update) \('); time.sleep(12); shot('maj-coupee'); say('coupure pendant'); etat('coupure'); wifi(False)
+        plante('moringa'); resultat('moringa-pendant-coupure'); relance(); profil(); say('après fermeture'); etat('après fermeture'); shot('maj-apres-fermeture'); log('BOUTON', bouton())
+        # Fichier abîmé : bon nombre d'octets, un bloc faux.
+        sh('iptables -D INPUT 1; iptables -D INPUT 1; ip6tables -D INPUT 1'); d = bytearray(open('/tmp/tete-2.bin', 'rb').read()); d[1000000:1004096] = bytes(4096); open('/tmp/abime', 'wb').write(d[:taille - 200000]); sh(f'am force-stop {P}'); adb('push', '/tmp/abime', part); droits(); lance(); time.sleep(12); wifi(True); data(True); time.sleep(12); etat('début abîmé posé'); profil(); tap_bas(r'^(Mettre à jour|Update) \('); time.sleep(15); shot('maj-abimee'); say('fichier abîmé'); etat('fichier refusé')
+        plante('gloriosa'); resultat('gloriosa-apres-refus')
     profil(); tap_bas(r'^(Mettre à jour|Update) \('); end = time.time() + 90
     while time.time() < end and 'tete-2.bin\n' not in sh(f'ls {DIR}') + '\n': time.sleep(1)
     time.sleep(4); shot('maj-finie'); say('mise à jour finie'); etat('finie'); log('BOUTON', bouton()); log(sh(f'sha256sum {DIR}/tete-2.bin'))
     wifi(False); data(False); adb('logcat', '-c')
-    for k in ('manioc', 'kola', 'safou'): produit(k); resultat(k + '-pack2')
+    for k in ('manioc',) if os.environ.get('COURT') == '1' else ('manioc', 'kola', 'safou'): produit(k); resultat(k + '-pack2')
     [bas() for _ in range(3)]; shot('bas'); plante('gloriosa'); resultat('gloriosa-pack2'); relance(); etat('relance'); profil(); shot('maj-relance'); say('relancé'); produit('manioc'); resultat('manioc-relance'); log('\n  '.join(journal()))
 def scenario():
     debut()
