@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { conf: [courant-clair, petit-sombre-1.3, courant-clair-anglais], quoi: [tout, admin] }
+      matrix: { conf: [courant-clair, petit-sombre-1.3, courant-clair-anglais], quoi: [tout, admin], exclude: [{ conf: courant-clair, quoi: admin }], include: [{ conf: courant-clair, quoi: entrees }] }
     env: { CONF: "${{ matrix.conf }}", SORTIE: essai/out }
     steps:
       - uses: actions/checkout@v4
