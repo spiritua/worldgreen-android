@@ -56,6 +56,9 @@ import androidx.compose.ui.unit.dp
 import com.worldgreen.app.R
 import com.worldgreen.app.data.community.Reply
 import com.worldgreen.app.data.signalement.ReportRepository
+import com.worldgreen.app.domain.Precision
+import com.worldgreen.app.domain.community.PlaceReason
+import com.worldgreen.app.domain.community.PublicPlace
 import com.worldgreen.app.domain.community.Trouble
 import com.worldgreen.app.domain.signalement.AccessReason
 import com.worldgreen.app.domain.signalement.Queue
@@ -199,7 +202,7 @@ private fun AdminDetail(repo: ReportRepository, id: String, dark: Boolean, onBac
                     stringResource(R.string.communaute_f_plant) to d.species,
                     stringResource(R.string.sig_f_date) to dayText(d.day),
                     stringResource(R.string.sig_f_sent) to instantText(d.sentAt, time = true),
-                    stringResource(R.string.sig_description) to d.description,
+                    stringResource(R.string.sig_f_description) to d.description,
                     stringResource(R.string.sig_f_reason) to if (d.state == ReportState.REJECTED) stringResource(rejectText(RejectReason.of(d.reason))) else null,
                     stringResource(R.string.sig_f_note) to d.note,
                     stringResource(R.string.sig_f_erase) to instantText(d.erasedAt),
@@ -210,15 +213,15 @@ private fun AdminDetail(repo: ReportRepository, id: String, dark: Boolean, onBac
                 d.place?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp)) }
                 val la = d.lat; val lo = d.lon
                 if (la != null && lo != null) {
-                    val m = d.accuracyM ?: 50
+                    val m = d.accuracyM
                     Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(14.dp))) {
-                        PickerMap(dark, la to lo, null, Focus(la, lo, zoomFor(m.coerceAtLeast(150).toDouble(), la)), Modifier.fillMaxSize())
+                        PickerMap(dark, null, PublicPlace(la, lo, (m ?: 0).toDouble(), Precision.EXACT, PlaceReason.EXACT), Focus(la, lo, zoomFor((m ?: 150).coerceAtLeast(150).toDouble(), la)), Modifier.fillMaxSize())
                         OsmCredit(Modifier.align(Alignment.BottomStart))
                     }
                     SelectionContainer { Muted(pinText(la, lo, m), Modifier.padding(top = 6.dp), small = true) }
                 }
             }
-            if (d.hasPhoto) Section(stringResource(R.string.sig_photo), WgIcons.Camera) { AdminPhoto(repo, d.id) }
+            if (d.hasPhoto) Section(stringResource(R.string.sig_has_photo), WgIcons.Camera) { AdminPhoto(repo, d.id) }
 
             if (busy) Busy(stringResource(R.string.communaute_loading), Modifier.padding(bottom = 12.dp))
             if (d.state != ReportState.WITHDRAWN) FlowRow(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
@@ -277,7 +280,7 @@ private fun AdminPhoto(repo: ReportRepository, id: String) {
         failed = value == null
     }
     val i = img
-    if (i != null) Image(i, stringResource(R.string.sig_photo), Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.FillWidth)
+    if (i != null) Image(i, stringResource(R.string.sig_has_photo), Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.FillWidth)
     else if (failed) Muted(stringResource(R.string.sig_photo_failed)) else Busy(stringResource(R.string.communaute_loading))
 }
 

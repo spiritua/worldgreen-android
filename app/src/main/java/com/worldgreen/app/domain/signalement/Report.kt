@@ -33,7 +33,8 @@ data class ReportDraft(
     val species: String = "",
     val lat: Double? = null,
     val lon: Double? = null,
-    val accuracyM: Int = 50,
+    /** Précision du GPS ; null : repère posé à la main. */
+    val accuracyM: Int? = null,
     val place: String = "",
     val day: String,
     val description: String = "",

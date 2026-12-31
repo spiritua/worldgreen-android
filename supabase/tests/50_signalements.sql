@@ -111,7 +111,7 @@ select t.vrai(count(*) = 2, 'décisions au journal') from wg.sig_journal where a
 
 ------------------------------------------------ contrôle du contenu
 select t.refuse('chloe', t.env(r), m) from (values
-  ('', 'WG_LIEU'), (', p_lieu => ''ab''', 'WG_LIEU'), (', p_lieu => ''voir www.exemple.fr''', 'WG_LIEU'), (', p_lat => 5.1', 'WG_POSITION'), (', p_lat => 0, p_lon => 0, p_precision_m => 5', 'WG_POSITION'),
+  ('', 'WG_LIEU'), (', p_lieu => ''ab''', 'WG_LIEU'), (', p_lieu => ''voir www.exemple.fr''', 'WG_LIEU'), (', p_lat => 5.1', 'WG_POSITION'), (', p_lat => 0, p_lon => 0, p_precision_m => 5', 'WG_POSITION'), (', p_lat => 1, p_lon => 2, p_precision_m => 9999', 'WG_POSITION'), (', p_lieu => ''Forêt'', p_precision_m => 5', 'WG_POSITION'),
   (', p_lat => ''NaN'', p_lon => 2, p_precision_m => 5', 'WG_POSITION'), (', p_lieu => ''Forêt'', p_espece => repeat(''a'', 121)', 'WG_ESPECE'),
   (', p_lieu => ''Forêt'', p_photo => ''pas du base64 !''', 'WG_PHOTO'), (', p_lieu => ''Forêt'', p_photo => encode(''GIF89a''::bytea, ''base64'')', 'WG_PHOTO'),
   (', p_lieu => ''Forêt'', p_photo => ''' || t.jpeg('\xffe1000a457869660000abcd') || '''', 'WG_PHOTO'), (', p_lieu => ''Forêt'', p_photo => ''' || t.jpeg('\xffed0006abcdabcd') || '''', 'WG_PHOTO'),
@@ -131,7 +131,7 @@ select t.vrai(true, 'compte sans Google refusé');
 create temp table k as select gen_random_uuid() as c; grant select on k to public;
 select t.vrai(t.envoi('chloe', ', p_lat => 1.23456, p_lon => 2.34567, p_precision_m => 9', c) = t.envoi('chloe', ', p_lat => 1.23456, p_lon => 2.34567, p_precision_m => 9', c), 'envoi répété : même signalement') from k;
 select t.refuse('chloe', t.env(', p_lat => 1.23461, p_lon => 2.34571, p_precision_m => 30'), 'WG_SIG_DOUBLON');
-select t.vrai(t.envoi('dan', ', p_lat => 1.23456, p_lon => 2.34567, p_precision_m => 9', c) is not null, 'même lieu signalé par une autre personne : accepté') from k;
+select t.vrai(t.envoi('dan', ', p_lat => 1.23456, p_lon => 2.34567', c) is not null, 'même lieu signalé par une autre personne : accepté') from k;
 select t.vrai(count(*) = 1, 'aucun doublon') from wg.sig_dossiers x join t.comptes c on c.id = x.compte where c.nom = 'chloe';
 create function t.combien(p_nom text) returns int language plpgsql as $$
 declare n int := 0; begin loop begin perform t.envoi(p_nom, format(', p_lieu => ''Lieu %s''', chr(65 + n) || 'bis')); exception when others then reset role; if sqlerrm <> 'WG_LIMITE' then raise; end if; exit; end; n := n + 1; exit when n > 20; end loop; return n; end $$;

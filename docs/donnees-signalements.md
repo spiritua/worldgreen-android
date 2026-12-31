@@ -15,7 +15,7 @@ brouillon reste jusqu'à l'envoi ou jusqu'à son effacement par l'utilisateur.
 |---|---|---|---|
 | Type : plante interdite ou espèce protégée détruite | oui | l'auteur, l'administrateur | celle du signalement |
 | Nom de la plante (120 caractères) | non | idem | idem |
-| Lieu : position précise et sa précision (GPS avec accord, ou point posé sur la carte) **ou** description (200 caractères) | l'un des deux | idem | idem |
+| Lieu : position précise (GPS avec accord et sa précision, ou repère posé sur la carte) **ou** description (200 caractères) | l'un des deux | idem | idem |
 | Date des faits (jour) | oui | idem | idem |
 | Description (20 à 1 000 caractères) | oui | idem | idem |
 | Photo JPEG (400 Ko au plus, 1 280 px, sans EXIF ni position) | non | l'administrateur ; l'auteur par l'export | idem |

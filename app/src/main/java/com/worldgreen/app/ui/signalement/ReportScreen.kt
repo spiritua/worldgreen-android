@@ -241,7 +241,7 @@ private fun PlaceStep(ui: ReportUi, vm: ReportViewModel, dark: Boolean) {
             }
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Muted(stringResource(R.string.communaute_place_d), Modifier.weight(1f))
+                    Muted(stringResource(R.string.sig_place_d), Modifier.weight(1f).padding(end = 12.dp))
                     FilledTonalButton(enabled = !locating, onClick = {
                         if (hasAnyLocation(context)) gps() else ask.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
                     }) { Icon(WgIcons.Gps, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.communaute_my_position)) }
@@ -274,7 +274,10 @@ fun OsmCredit(modifier: Modifier) = Text("© OpenStreetMap contributors", fontSi
     modifier = modifier.padding(8.dp).background(Color.White.copy(alpha = .82f), RoundedCornerShape(5.dp)).padding(horizontal = 6.dp, vertical = 2.dp))
 
 @Composable
-fun pinText(lat: Double, lon: Double, accuracyM: Int): String = stringResource(R.string.sig_pin, "%.5f".format(java.util.Locale.ROOT, lat), "%.5f".format(java.util.Locale.ROOT, lon), formatDistance(accuracyM.toDouble()))
+fun pinText(lat: Double, lon: Double, accuracyM: Int?): String {
+    val la = "%.5f".format(java.util.Locale.ROOT, lat); val lo = "%.5f".format(java.util.Locale.ROOT, lon)
+    return if (accuracyM == null) stringResource(R.string.sig_pin_hand, la, lo) else stringResource(R.string.sig_pin, la, lo, formatDistance(accuracyM.toDouble()))
+}
 
 /* ------------------------------------------------------------------ 3. description et photo */
 
@@ -356,7 +359,7 @@ private fun ReviewStep(ui: ReportUi, vm: ReportViewModel, back: () -> Unit) {
             stringResource(R.string.communaute_f_plant) to d.species,
             stringResource(R.string.sig_f_date) to dayText(d.day),
             stringResource(R.string.sig_f_place) to listOfNotNull(if (d.hasPin) pinText(d.lat!!, d.lon!!, d.accuracyM) else null, d.place.ifBlank { null }).joinToString("\n"),
-            stringResource(R.string.sig_description) to d.description,
+            stringResource(R.string.sig_f_description) to d.description,
         ))
         d.photoFile?.let { ReportPhoto(it) }
         NoAuthorityCard()
