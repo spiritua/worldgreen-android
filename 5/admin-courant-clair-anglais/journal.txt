@@ -1,0 +1,48 @@
+SQL notify pgrst, 'reload schema' → NOTIFY
+SQL insert into wg.sig_admins (compte) select id from auth.users where email = 'eve@exemple.org' → INSERT 0 1
+envoi 0 
+envoi 0 
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+== admin-entree 
+    Retour | Mes signalements | Faire un signalement | ADMINISTRATEUR | Vérifier les signalements | Envoyés | Vous n’avez envoyé aucun signalement. | Durée de conservation | Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai. | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Danger immédiat ? | Éloignez-vous et contactez vous-même les autorités locales. N’approchez pas et ne confrontez personne.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-liste 
+    Retour | Vérifier les signalements | À vérifier · 2 | Vérifiés · 0 | Rejetés · 0 | Suppression demandée · 0 | Destruction d’une espèce protégée | Prunus africana · 21 décembre 2026 | Position précise · Photo · Envoyé le 31 déc. 2026 | Plante interdite par la loi | Cannabis sativa · 20 décembre 2026 | Lisière du bois, route de Villebrune · Envoyé le 31 déc. 2026
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail 
+    Retour | Signalement | Destruction d’une espèce protégée | Reçu | Plante | Prunus africana | Date | 21 décembre 2026 | Reçu le | 31 déc. 2026, 14:31 | Ce que vous avez vu | Trois grands arbres abattus et écorcés le long de la piste, souches fraîches. | Effacement prévu | 31 déc. 2027 | Autres signalements du même auteur | 1, dont 0 rejetés | Lieu | © OpenStreetMap contributors | 5.43217, 10.12346 (à 10 m près) | Photo (facultative) | Photo (facultative)
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail-2 
+    Retour | Signalement | © OpenStreetMap contributors | 5.43217, 10.12346 (à 10 m près) | Photo (facultative) | Photo (facultative) | Rejeter | Valider | Coordonnées de l’auteur | Masquées. À consulter seulement si une autorité les demande ou en cas d’abus avéré. | Prolonger | Voir les coordonnées | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail-3 
+    Retour | Signalement | © OpenStreetMap contributors | 5.43217, 10.12346 (à 10 m près) | Photo (facultative) | Photo (facultative) | Rejeter | Valider | Coordonnées de l’auteur | Masquées. À consulter seulement si une autorité les demande ou en cas d’abus avéré. | Prolonger | Voir les coordonnées | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-coordonnees-demande 
+    Voir les coordonnées | Votre compte, la date et le motif seront inscrits au journal, sans pouvoir être modifiés. | Demande d’une autorité | Abus avéré | Précision | Au moins 10 caractères : référence de la demande, nature de l’abus. | Voir et inscrire au journal | Annuler
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select count(*) from wg.sig_journal → 0
+journal avant : 0
+== admin-coordonnees 
+    Retour | Signalement | © OpenStreetMap contributors | 5.43217, 10.12346 (à 10 m près) | Photo (facultative) | Photo (facultative) | Rejeter | Valider | Coordonnées de l’auteur | ana@exemple.org | Consultation inscrite au journal. | Masquer | Journal | Coordonnées consultées · Demande d’une autorité | 31 déc. 2026, 14:36 · Courrier du parquet n 12 | Aucune autorité n’est prévenue
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select action, raison, precision from wg.sig_journal → coordonnees|demande_autorite|Courrier du parquet n 12
+== admin-journal 
+    Retour | Signalement | Photo (facultative) | Photo (facultative) | Rejeter | Valider | Coordonnées de l’auteur | ana@exemple.org | Consultation inscrite au journal. | Masquer | Journal | Coordonnées consultées · Demande d’une autorité | 31 déc. 2026, 14:36 · Courrier du parquet n 12 | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-rejet 
+    Rejeter ce signalement | L’auteur verra le motif et votre message. | Informations insuffisantes | Ne concerne ni une plante interdite, ni une espèce protégée | Déjà signalé | Faits ou plante erronés | Autre motif | Message à l’auteur (facultatif) | 0 / 280 | Rejeter | Annuler
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-validation 
+    Valider ce signalement ? | L’auteur verra « Vérifié ». Aucune autorité ne sera prévenue. | Message à l’auteur (facultatif) | 0 / 280 | Valider | Annuler
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-valide 
+    Retour | Signalement | Destruction d’une espèce protégée | Vérifié | Plante | Prunus africana | Date | 21 décembre 2026 | Reçu le | 31 déc. 2026, 14:31 | Ce que vous avez vu | Trois grands arbres abattus et écorcés le long de la piste, souches fraîches. | Effacement prévu | 31 déc. 2027 | Autres signalements du même auteur | 1, dont 0 rejetés | Lieu | © OpenStreetMap contributors | 5.43217, 10.12346 (à 10 m près) | Photo (facultative) | Photo (facultative)
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-liste-apres 
+    Retour | Vérifier les signalements | À vérifier · 1 | Vérifiés · 1 | Rejetés · 0 | Suppression demandée · 0 | Plante interdite par la loi | Cannabis sativa · 20 décembre 2026 | Lisière du bois, route de Villebrune · Envoyé le 31 déc. 2026
+CONTRÔLE bouton flottant : absent · publicité : 0
+INCIDENTS fin : 1
+   12-31 14:33:01.210  6235  6235 I Choreographer: Skipped 197 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
