@@ -1,0 +1,27 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+== connexion 
+    Fermer la feuille | Poignée de déplacement | Partager avec WorldGreen | Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés. | Continuer avec Google | Recevoir un code par e-mail | Google transmet au serveur de WorldGreen votre e-mail, votre nom, l’adresse de votre photo de profil et l’identifiant de votre compte. L’appli n’utilise ni le nom ni la photo. | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+== connexion-bas 
+    Fermer la feuille | Poignée de déplacement | Partager avec WorldGreen | Un compte sert à modifier ou supprimer vos observations. Votre nom, votre photo et votre e-mail Google ne sont jamais publiés. | Continuer avec Google | Recevoir un code par e-mail | Google transmet au serveur de WorldGreen votre e-mail, votre nom, l’adresse de votre photo de profil et l’identifiant de votre compte. L’appli n’utilise ni le nom ni la photo. | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+== mes-observations 
+    Retour | Mes observations | Ajouter une plante | Partagées | Moringa oleifera | mai 2026 · Point exact (à 10 m près) | Non confirmée | Supprimer | Modifier | Mangifera indica | mai 2026 · Point exact (à 10 m près) | Non confirmée | Supprimer | Modifier | Compte | Connecté : Botaniste ana | Changer de pseudonyme | Exporter mes données | Se déconnecter | Supprimer mon compte | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+photos avant : 11111111-1111-1111-1111-111111111111.jpg 22222222-2222-2222-2222-222222222222.jpg
+== supprimer 
+    Supprimer | L’observation et sa photo seront effacées définitivement. | Supprimer | Annuler
+== supprimee 
+    Retour | Mes observations | Ajouter une plante | Partagées | Mangifera indica | mai 2026 · Point exact (à 10 m près) | Non confirmée | Supprimer | Modifier | Compte | Connecté : Botaniste ana | Changer de pseudonyme | Exporter mes données | Se déconnecter | Supprimer mon compte | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+après suppression, premier effacement en panne : observations 1 · photos 11111111-1111-1111-1111-111111111111.jpg 22222222-2222-2222-2222-222222222222.jpg
+catalogue prêt
+après réouverture : observations 1 · photos 22222222-2222-2222-2222-222222222222.jpg
+catalogue prêt
+== compte-politique 
+    Retour | Mes observations | Ajouter une plante | Partagées | Mangifera indica | mai 2026 · Point exact (à 10 m près) | Non confirmée | Supprimer | Modifier | Compte | Connecté : Botaniste ana | Changer de pseudonyme | Exporter mes données | Se déconnecter | Supprimer mon compte | Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme. | Politique de confidentialité
+SERVEUR 2 ["STORAGE panne simulée ['11111111-1111-1111-1111-111111111111.jpg']\n", "STORAGE effacé ['11111111-1111-1111-1111-111111111111.jpg']\n"]
+INCIDENTS fin : 5
+   12-31 16:03:27.041  6650  6650 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+   12-31 16:03:31.021  6650  6650 I Choreographer: Skipped 123 frames!  The application may be doing too much work on its main thread.
+   12-31 16:05:22.476  2851  3037 I ActivityManager: Killing 6650:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 8943
+   12-31 16:05:22.476  2851  3037 I am_kill : [0,6650,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 8943]
+   12-31 16:05:27.603  8958  8958 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
