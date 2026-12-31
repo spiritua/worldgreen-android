@@ -38,10 +38,12 @@ def photos():
     profil(); tap_bas('(?i)' + K('communaute_mine'), 12); time.sleep(3); tap_bas(K('communaute_sign_in'), 6); time.sleep(3); vue('connexion'); bas(.2); vue('connexion-bas')
     tap(K('communaute_email_instead')); tap(K('communaute_email')); ecrit('ana@exemple.org'); time.sleep(2); tap(K('communaute_send_code')); time.sleep(3)
     tap(K('communaute_code')); ecrit('123456'); time.sleep(2); shot('code'); tap(K('communaute_verify')); time.sleep(6); haut(); vue('mes-observations')
+    if not find('Botaniste ana'):
+        log('PSEUDONYME ABSENT après connexion'); sh('am force-stop ' + P); lance(); pret(); time.sleep(8); profil(); tap_bas('(?i)' + K('communaute_mine'), 12); time.sleep(6); vue('mes-observations-2'); log('PSEUDONYME après réouverture :', bool(find('Botaniste ana')))
     log('photos avant :', sql('select string_agg(name, \' \' order by name) from storage.objects'))
     tap_bas(K('communaute_delete'), 5); time.sleep(2); vue('supprimer'); h = find(K('communaute_delete')); tapxy(*centre(h[-1])); time.sleep(8); vue('supprimee')
     log('après suppression, premier effacement en panne : observations', sql('select count(*) from wg.observations'), '· photos', sql('select string_agg(name, \' \') from storage.objects'))
-    sh('am force-stop ' + P); time.sleep(2); lance(); time.sleep(20)
+    sh('am force-stop ' + P); time.sleep(2); lance(); pret(); time.sleep(30)
     log('après réouverture : observations', sql('select count(*) from wg.observations'), '· photos', sql('select string_agg(name, \' \') from storage.objects'))
     pret(); profil(); tap_bas('(?i)' + K('communaute_mine'), 12); time.sleep(4); cherche_bas(K('confid_policy'), 8); vue('compte-politique'); back()
 def plantnet():
