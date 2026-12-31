@@ -1,0 +1,117 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+== ferme-mes-signalements 
+    Retour | Mes signalements | Faire un signalement | Service pas encore ouvert | Aucun signalement ne peut être envoyé pour le moment. Vous pouvez préparer un brouillon : il reste sur ce téléphone. | Envoyés | Connectez-vous pour voir les signalements que vous avez envoyés. | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales.
+CONTRÔLE bouton flottant : absent · publicité : 0
+photo d'origine : EXIF True
+== 1-faits 
+    Retour | Faire un signalement | Étape 1 sur 4 | Danger immédiat ? | Éloignez-vous et contactez vous-même les autorités locales. N’approchez pas et ne confrontez personne. | Service pas encore ouvert | Aucun signalement ne peut être envoyé pour le moment. Vous pouvez préparer un brouillon : il reste sur ce téléphone. | Que signalez-vous ? | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 1-faits-suggestions 
+    Retour | Faire un signalement | Étape 1 sur 4 | Prunus africana | Prunus africana (Hook.f.) Kalkman | Rosaceae | Vu le 31 décembre 2026 | Changer | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 2-lieu-carte 
+    Retour | Faire un signalement | Étape 2 sur 4 | Avec des mots | Sur la carte | © OpenStreetMap contributors | Zoomez, puis touchez l’endroit exact. | Ma position | Ce lieu n’est jamais public et n’apparaît pas sur la carte partagée. | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 2-lieu-repere 
+    Retour | Faire un signalement | Étape 2 sur 4 | Avec des mots | Sur la carte | © OpenStreetMap contributors | Zoomez, puis touchez l’endroit exact. | Ma position | Ce lieu n’est jamais public et n’apparaît pas sur la carte partagée. | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 2-lieu-mots 
+    Retour | Faire un signalement | Étape 2 sur 4 | Sur la carte | Avec des mots | Foret au nord du village, bord de piste | Description du lieu | Commune, route, forêt, repère visible. Pas d’adresse privée. 39 / 200 | Ce lieu n’est jamais public et n’apparaît pas sur la carte partagée. | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 3-details 
+    Retour | Faire un signalement | Étape 3 sur 4 | Ne donnez aucun nom, aucune adresse privée et aucune description d’une personne. Aucune personne sur la photo. | Ce que vous avez vu | 0 / 1000 | Photo (facultative) | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 3-details-remplis 
+    Retour | Faire un signalement | Étape 3 sur 4 | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Ce que vous avez vu | 57 / 1000 | Photo (facultative) | Photo (facultative) | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-fermee 
+    Retour | Faire un signalement | Étape 4 sur 4 | Relisez avant d’envoyer | Signalement | Destruction d’une espèce protégée | Plante | Prunus africana | Date | 31 décembre 2026 | Lieu | Foret au nord du village, bord de piste | Ce que vous avez vu | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (facultative) | Garder le brouillon | Envoyer
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-fermee-bas 
+    Retour | Faire un signalement | Étape 4 sur 4 | Foret au nord du village, bord de piste | Ce que vous avez vu | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (facultative) | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Garder le brouillon | Envoyer
+CONTRÔLE bouton flottant : absent · publicité : 0
+== ferme-brouillon 
+    Retour | Mes signalements | Faire un signalement | Service pas encore ouvert | Aucun signalement ne peut être envoyé pour le moment. Vous pouvez préparer un brouillon : il reste sur ce téléphone. | Brouillons | Sur ce téléphone seulement. Un brouillon n’est jamais envoyé sans votre confirmation. | Destruction d’une espèce protégée | Prunus africana · 31 décembre 2026 | Supprimer | Reprendre
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL notify pgrst, 'reload schema' → NOTIFY
+== sans-administrateur 
+    Retour | Mes signalements | Faire un signalement | Service pas encore ouvert | Aucun signalement ne peut être envoyé pour le moment. Vous pouvez préparer un brouillon : il reste sur ce téléphone. | Brouillons | Sur ce téléphone seulement. Un brouillon n’est jamais envoyé sans votre confirmation. | Destruction d’une espèce protégée | Prunus africana · 31 décembre 2026 | Supprimer | Reprendre
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL insert into wg.sig_admins (compte) select id from auth.users where email = 'eve@exemple.org' → INSERT 0 1
+== ouvert-non-connecte 
+    Retour | Mes signalements | Faire un signalement | Brouillons | Sur ce téléphone seulement. Un brouillon n’est jamais envoyé sans votre confirmation. | Destruction d’une espèce protégée | Prunus africana · 31 décembre 2026 | Supprimer | Reprendre | Envoyés | Connectez-vous pour voir les signalements que vous avez envoyés. | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture 
+    Retour | Faire un signalement | Étape 4 sur 4 | Relisez avant d’envoyer | Signalement | Destruction d’une espèce protégée | Plante | Prunus africana | Date | 31 décembre 2026 | Lieu | Foret au nord du village, bord de piste | Ce que vous avez vu | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (facultative) | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-2 
+    Retour | Faire un signalement | Étape 4 sur 4 | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (facultative) | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-3 
+    Retour | Faire un signalement | Étape 4 sur 4 | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Votre e-mail reste confidentiel | L’adresse de votre compte Google est conservée à part du signalement. Elle n’est donnée à une autorité que si celle-ci la demande, ou en cas d’abus avéré, jamais automatiquement. Chaque consultation par un administrateur est inscrite dans un journal. | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+== connexion-google 
+    Fermer la feuille | Poignée de déplacement | Se connecter pour signaler | Un compte Google est demandé pour limiter les abus. Votre signalement et votre identité ne sont jamais publics. | Continuer avec Google
+CONTRÔLE bouton flottant : absent · publicité : 0
+INTROUVABLE : ^(Valider|Confirm)$ 
+   écran : ['Retour', 'Mes observations', 'Ajouter une plante', 'Partagées', 'Vous n’avez encore rien partagé.', 'Compte', 'Aucun compte connecté sur ce téléphone.', 'Se connecter', 'Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme.']
+== 4-accord 
+    Retour | Faire un signalement | Étape 4 sur 4 | Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai. | J’accepte que mon e-mail soit conservé et utilisé dans ces conditions. | Ce signalement est sincère et ne désigne personne. | Connectez-vous avec Google pour envoyer ce signalement. | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+INTROUVABLE : ^(Envoyer|Send)$ 
+   écran : ['Retour', 'Faire un signalement', 'Étape 4 sur 4', 'Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai.', 'J’accepte que mon e-mail soit conservé et utilisé dans ces conditions.', 'Ce signalement est sincère et ne désigne personne.', 'Connectez-vous avec Google pour envoyer ce signalement.', 'Garder le brouillon', 'Se connecter']
+== 4-hors-reseau 
+    Retour | Faire un signalement | Étape 4 sur 4 | Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai. | J’accepte que mon e-mail soit conservé et utilisé dans ces conditions. | Ce signalement est sincère et ne désigne personne. | Connectez-vous avec Google pour envoyer ce signalement. | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select count(*) from wg.sig_dossiers → 0
+hors réseau, rien reçu : 0
+SQL select count(*) from wg.sig_dossiers → 0
+réseau revenu, toujours rien envoyé tout seul : 0
+== brouillon-attend 
+    Retour | Mes signalements | Faire un signalement | Brouillons | Sur ce téléphone seulement. Un brouillon n’est jamais envoyé sans votre confirmation. | Destruction d’une espèce protégée | Prunus africana · 31 décembre 2026 | Supprimer | Reprendre | Envoyés | Connectez-vous pour voir les signalements que vous avez envoyés. | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+INTROUVABLE : ^(Envoyer|Send)$ 
+   écran : ['Retour', 'Faire un signalement', 'Étape 4 sur 4', 'Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai.', 'J’accepte que mon e-mail soit conservé et utilisé dans ces conditions.', 'Ce signalement est sincère et ne désigne personne.', 'Connectez-vous avec Google pour envoyer ce signalement.', 'Garder le brouillon', 'Se connecter']
+== 5-recu 
+    Retour | Faire un signalement | Étape 4 sur 4 | Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai. | J’accepte que mon e-mail soit conservé et utilisé dans ces conditions. | Ce signalement est sincère et ne désigne personne. | Connectez-vous avec Google pour envoyer ce signalement. | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select type, espece, lat is not null, lieu, etat from wg.sig_dossiers → 
+SQL select email, accord_version from wg.sig_contacts → 
+SQL select octet_length(jpeg), position('\x457869660000'::bytea in jpeg) as exif, position('ModeleSecret'::bytea i → 
+INTROUVABLE : ^(Mes\ signalements|My\ reports)$ 
+   écran : ['Retour', 'Faire un signalement', 'Étape 4 sur 4', 'Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai.', 'J’accepte que mon e-mail soit conservé et utilisé dans ces conditions.', 'Ce signalement est sincère et ne désigne personne.', 'Connectez-vous avec Google pour envoyer ce signalement.', 'Garder le brouillon', 'Se connecter']
+== mes-recu 
+    Retour | Faire un signalement | Étape 4 sur 4 | Effacement automatique du signalement et de l’e-mail : 365 jours après l’envoi s’il n’est pas examiné, 365 jours après sa vérification, 90 jours après son rejet, 30 jours après votre demande de suppression. La demande d’une autorité ou un abus avéré peut prolonger ce délai. | J’accepte que mon e-mail soit conservé et utilisé dans ces conditions. | Ce signalement est sincère et ne désigne personne. | Connectez-vous avec Google pour envoyer ce signalement. | Garder le brouillon | Se connecter
+CONTRÔLE bouton flottant : absent · publicité : 0
+ana voit l'administration : False
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Retour', 'Faire un signalement', 'Étape 3 sur 4', 'Ne donnez aucun nom, aucune adresse privée et aucune description d’une personne. Aucune personne sur la photo.', 'Trois grands arbres abattus et ecorces, vus le 12/12/2026', 'Ce que vous avez vu', '57 / 1000', 'Photo (facultative)', 'Photo (facultative)', 'Suivant']
+ERREUR DU SCRIPT
+ Traceback (most recent call last):
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 128, in joue
+    try: f()
+         ~^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/signalements.py", line 55, in tout
+    connecte('eve@exemple.org'); mes(); vue('admin-entree'); tap_bas(K('sig_admin_t'), 4); time.sleep(4); vue('admin-liste'); tap(K('sig_kind_destruction')); time.sleep(6); vue('admin-detail'); bas(); time.sleep(3); vue('admin-detail-2'); bas(); vue('admin-detail-3')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/signalements.py", line 23, in connecte
+    onglet('tab_profile'); haut(); tap_bas(K('communaute_mine_d'), 8); time.sleep(3)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 124, in onglet
+    def onglet(k): tap(K(k), wait=15); time.sleep(1.5)
+                   ~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 54, in tap
+    if must: manques += 1; log('INTROUVABLE :', what[:90], '\n   écran :', texts()[:40]); shot('introuvable'); stop()
+                                                                                                               ~~~~^^
+  File "/home/runner/work/worldgreen-android/worldgreen-android/essai/lib.py", line 43, in stop
+    if manques >= 5: raise RuntimeError('trop d\'étapes manquées')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: trop d'étapes manquées
+
+INCIDENTS fin : 3
+   12-31 14:09:22.389  3799  3799 I Choreographer: Skipped 160 frames!  The application may be doing too much work on its main thread.
+   12-31 14:09:24.972  7488  7488 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+   12-31 14:09:28.345  7488  7488 I Choreographer: Skipped 175 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 5 · appli vivante : True
