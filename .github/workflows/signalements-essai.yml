@@ -1,0 +1,58 @@
+name: Signalements (émulateur, base jetable)
+# Branche de travail signalements-essai seulement. N'appelle jamais le vrai projet Supabase.
+on:
+  push:
+    branches: [signalements-essai]
+permissions:
+  contents: read
+concurrency: { group: signalements-essai, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          printf 'sdk.dir=%s\nSUPABASE_URL=http://10.0.2.2:8000\nSUPABASE_PUBLISHABLE_KEY=essai-local\n' "$ANDROID_HOME" > local.properties
+          sed -i 's/abiFilters += listOf("arm64-v8a", "armeabi-v7a")/abiFilters += listOf("x86_64")/' app/build.gradle.kts
+          sed -i 's#base.startsWith("https://")#base.startsWith("http://10.0.2.2")#' app/src/main/java/com/worldgreen/app/data/community/SupabaseApi.kt
+          sed -i 's#android:allowBackup="true"#android:allowBackup="true" android:usesCleartextTraffic="true"#' app/src/main/AndroidManifest.xml
+          yes | $(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1) --licenses > /dev/null || true
+          chmod +x gradlew; ./gradlew assembleRelease
+          mkdir -p sortie; cp app/build/outputs/apk/release/*.apk sortie/avec-release.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk-essai, path: sortie/*.apk, retention-days: 2 }
+  essai:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { conf: [courant-clair, petit-sombre-1.3, courant-clair-anglais] }
+    env: { CONF: "${{ matrix.conf }}", SORTIE: essai/out }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-essai, path: apk }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install -q pillow --break-system-packages
+          bash essai/preparer.sh
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 8G
+          disable-animations: false
+          script: python3 essai/signalements.py tout
+      - if: always()
+        run: cp /tmp/serveur.log essai/out/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "captures-${{ matrix.conf }}", path: essai/out, retention-days: 7 }
