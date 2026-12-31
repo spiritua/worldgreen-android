@@ -26,6 +26,7 @@ import com.worldgreen.app.domain.community.placeToSend
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -202,11 +203,12 @@ class CommunityRepository(private val context: Context) {
         }
     }
 
-    private suspend fun signIn(path: String, body: JsonObject): Reply<Unit> {
+    /** Dans la portée du dépôt : la feuille de connexion se ferme dès le compte reçu, sans interrompre la lecture du profil. */
+    private suspend fun signIn(path: String, body: JsonObject): Reply<Unit> = scope.async {
         val r = api.post(path, null, body).then { tokenLock.withLock { accept(it) } }
         if (r is Reply.Ok) { refreshProfile(); sync(); bumped() }
-        return r
-    }
+        r
+    }.await()
 
     suspend fun sendCode(email: String): Reply<Unit> =
         api.post("/auth/v1/otp", null, buildJsonObject { put("email", email.trim()); put("create_user", true) }).then(::ok)
@@ -400,6 +402,8 @@ class CommunityRepository(private val context: Context) {
         }
 
     companion object {
+        /** Des photos attendent d'être effacées du serveur : le dépôt doit être créé dès l'ouverture de l'appli. */
+        fun hasPhotosToDelete(context: Context) = !context.getSharedPreferences("communaute", Context.MODE_PRIVATE).getStringSet(K_PHOTOS, null).isNullOrEmpty()
         /** Version des règles de la communauté acceptées avec le pseudonyme (communaute_regles dans strings_communaute.xml). */
         const val RULES_VERSION = 1
         private const val K_TOKENS = "jetons"

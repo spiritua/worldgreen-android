@@ -35,6 +35,11 @@ class WorldGreenApp : Application(), SingletonImageLoader.Factory {
             com.worldgreen.app.data.chimie.ChimieRepository.get(this@WorldGreenApp).prepare()
         }
 
+        // Photos dont l'effacement avait échoué : repris sans attendre l'ouverture de la carte ou du profil.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            if (com.worldgreen.app.data.community.CommunityRepository.hasPhotosToDelete(this@WorldGreenApp)) container.community
+        }
+
         // osmdroid : configuration + User-Agent identifiant l'appli (exigé par les serveurs de tuiles OSM).
         Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
         Configuration.getInstance().userAgentValue = BuildConfig.APPLICATION_ID
