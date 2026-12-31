@@ -4,7 +4,7 @@ on:
   push:
     branches: [signalements-essai]
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: signalements-essai, cancel-in-progress: true }
 jobs:
   build:
@@ -53,6 +53,13 @@ jobs:
           script: python3 essai/signalements.py tout
       - if: always()
         run: cp /tmp/serveur.log essai/out/ || true
-      - uses: actions/upload-artifact@v4
+      - name: Captures vers signalements-essai-out (données inventées ; les artefacts ne sont pas lisibles partout)
         if: always()
-        with: { name: "captures-${{ matrix.conf }}", path: essai/out, retention-days: 7 }
+        run: |
+          git config --global user.name github-actions; git config --global user.email github-actions@users.noreply.github.com
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; B=signalements-essai-out
+          for i in $(seq 1 12); do
+            rm -rf /tmp/o; git clone -q --depth 1 -b $B "$U" /tmp/o 2>/dev/null || { mkdir -p /tmp/o; git -C /tmp/o init -q -b $B; git -C /tmp/o remote add origin "$U"; }
+            D="/tmp/o/${{ github.run_number }}/${{ matrix.conf }}"; mkdir -p "$D"; cp -r essai/out/. "$D/"
+            cd /tmp/o; git add -A; git commit -qm "Essai ${{ github.run_number }} ${{ matrix.conf }}"; git push -q origin $B && exit 0; cd -; sleep $((RANDOM % 12 + 2))
+          done; exit 1

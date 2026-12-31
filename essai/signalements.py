@@ -4,7 +4,7 @@ sys.path.insert(0, 'essai')
 import lib; from lib import *
 from PIL import Image
 def sql(q, f=None):
-    r = subprocess.run(['psql', 'postgresql://postgres:local@localhost:5432/postgres', '-X', '-At', '-v', 'ON_ERROR_STOP=1'] + (['-1', '-f', f] if f else ['-c', q]), capture_output=True, text=True)
+    r = subprocess.run(['psql', 'postgresql://postgres:local@localhost:5432/essai', '-X', '-At', '-v', 'ON_ERROR_STOP=1'] + (['-1', '-f', f] if f else ['-c', q]), capture_output=True, text=True)
     log('SQL', (q or f)[:110], '→', (r.stdout.strip()[:300] or r.stderr.strip()[-300:])); return r.stdout.strip()
 def pub():   # la section ne doit contenir ni publicité, ni bouton flottant par-dessus un élément
     ns = nodes(); b = [x for x in ns if (x.get('content-desc') or '').startswith(('Bouton de défilement', 'Scroll'))]; a = [x for x in ns if 'ads' in (x.get('resource-id') or '') or x.get('class') == 'android.webkit.WebView']
@@ -35,7 +35,7 @@ def ferme():
     mes(); vue('ferme-mes-signalements'); tap(K('sig_new')); time.sleep(3); photo_exif(); remplir(); vue('4-relecture-fermee'); bas(); vue('4-relecture-fermee-bas'); tap(K('sig_keep_draft')); time.sleep(3); vue('ferme-brouillon')
 def tout():
     installe(); 'anglais' in CONF and sh(f'cmd locale set-app-locales {P} --locales en'); lance(); pret(); time.sleep(12); ferme()
-    subprocess.run(['psql', 'postgresql://admin_projet:local@localhost:5432/postgres', '-X', '-q', '-1', '-v', 'ON_ERROR_STOP=1', '-o', '/dev/null', '-f', '/tmp/migration/20261231120000_signalements.sql'], check=True)
+    subprocess.run(['psql', 'postgresql://admin_projet:local@localhost:5432/essai', '-X', '-q', '-1', '-v', 'ON_ERROR_STOP=1', '-o', '/dev/null', '-f', '/tmp/migration/20261231120000_signalements.sql'], check=True)
     sql("notify pgrst, 'reload schema'"); time.sleep(4); back(); mes(); vue('sans-administrateur')
     sql("insert into wg.sig_admins (compte) select id from auth.users where email = 'eve@exemple.org'"); back(); mes(); vue('ouvert-non-connecte')
     tap_bas(K('sig_resume'), 6); time.sleep(3); [(tap(K('communaute_next')), time.sleep(3)) for _ in range(3)]; vue('4-relecture'); bas(); vue('4-relecture-2'); bas(); vue('4-relecture-3')
