@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { conf: [courant-clair, petit-sombre-1.3, courant-clair-anglais] }
+      matrix: { conf: [courant-clair, petit-sombre-1.3, courant-clair-anglais], quoi: [tout, admin] }
     env: { CONF: "${{ matrix.conf }}", SORTIE: essai/out }
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
           profile: pixel_6
           disk-size: 8G
           disable-animations: false
-          script: python3 essai/signalements.py tout
+          script: python3 essai/signalements.py ${{ matrix.quoi }}
       - if: always()
         run: cp /tmp/serveur.log essai/out/ || true
       - name: Captures vers signalements-essai-out (données inventées ; les artefacts ne sont pas lisibles partout)
@@ -61,6 +61,6 @@ jobs:
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; B=signalements-essai-out
           for i in $(seq 1 12); do
             rm -rf /tmp/o; git clone -q --depth 1 -b $B "$U" /tmp/o 2>/dev/null || { mkdir -p /tmp/o; git -C /tmp/o init -q -b $B; git -C /tmp/o remote add origin "$U"; }
-            D="/tmp/o/${{ github.run_number }}/${{ matrix.conf }}"; mkdir -p "$D"; cp -r essai/out/. "$D/"
+            D="/tmp/o/${{ github.run_number }}/${{ matrix.quoi }}-${{ matrix.conf }}"; mkdir -p "$D"; cp -r essai/out/. "$D/"
             cd /tmp/o; git add -A; git commit -qm "Essai ${{ github.run_number }} ${{ matrix.conf }}"; git push -q origin $B && exit 0; cd -; sleep $((RANDOM % 12 + 2))
           done; exit 1
