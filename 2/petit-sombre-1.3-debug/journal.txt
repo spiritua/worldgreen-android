@@ -1,0 +1,89 @@
+ÉCRAN 720 1280 Physical density: 420
+Override density: 320 langue fr-FR
+catalogue prêt
+PUBLICITÉ avant 30 s : WebView à l'écran aucune 
+    
+== accueil-apres-30s 
+    
+PUBLICITÉ après 30 s : WebView à l'écran ['[0,0][720,1280]', '[0,0][720,1280]'] 
+    
+FORMULAIRE DE GOOGLE AFFICHÉ : True
+bouton trouvé Do not consent [70,912][650,1000]
+== apres-refus 
+    Plantes | Aliments | Aliments | Basculer le mode sombre | Filtres | Filtres | Toutes les espèces | Herbier | Arc | Tarot | Herbier : Bitter kola (petit cola). Toucher pour ouvrir la fiche, balayer pour changer de plante. | Iboga | Tabernanthe iboga | Bitter kola (petit cola) | Garcinia kola | Bitter kola (petit cola) | 365 813 espèces · 10 fiches complètes | Fiches complètes | Rechercher — glissez pour déplacer la loupe | Accueil | Identifier | Carte | Profil | Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer
+formulaire fermé : True
+PUBLICITÉ après refus : WebView à l'écran aucune 
+    12-31 14:41:46.083  7246  7246 I Ads     : annonces non chargées (accord requis : true, état 3)
+== choix-publicitaires 
+    Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | Store and/or access information on a device | Learn more | Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app.  | List of partners. | Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings. | Consent | Do not consent | Manage options
+bouton pris à sa place
+== apres-accord-profil 
+    Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | Store and/or access information on a device | Learn more | Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app.  | List of partners. | Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings. | Consent | Do not consent | Manage options
+INTROUVABLE : ^(Accueil|Home)$ 
+   écran : ['Publisher Test Ads asks for your consent to use your personal data to:', 'Welcome to Publisher Test Ads', 'Publisher Test Ads asks for your consent to use your personal data to:', 'Personalised advertising and content, advertising and content measurement, audience research and services development', 'Store and/or access information on a device', 'Learn more', 'Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app. ', 'List of partners.', 'Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings.', 'Consent', 'Do not consent', 'Manage options']
+== accueil-accord 
+    Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | Store and/or access information on a device | Learn more | Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app.  | List of partners. | Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings. | Consent | Do not consent | Manage options
+PUBLICITÉ après accord : WebView à l'écran ['[0,0][720,1280]', '[0,0][720,1280]'] 
+    12-31 14:41:46.083  7246  7246 I Ads     : annonces non chargées (accord requis : true, état 3)
+INTROUVABLE : ^(Profil|Profile)$ 
+   écran : ['Publisher Test Ads asks for your consent to use your personal data to:', 'Welcome to Publisher Test Ads', 'Publisher Test Ads asks for your consent to use your personal data to:', 'Personalised advertising and content, advertising and content measurement, audience research and services development', 'Store and/or access information on a device', 'Learn more', 'Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app. ', 'List of partners.', 'Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings.', 'Consent', 'Do not consent', 'Manage options']
+INTROUVABLE en défilant : ^(Choix\ publicitaires|Ad\ choices)$
+bouton pris à sa place
+INTROUVABLE : ^(Accueil|Home)$ 
+   écran : ['Publisher Test Ads asks for your consent to use your personal data to:', 'Welcome to Publisher Test Ads', 'Publisher Test Ads asks for your consent to use your personal data to:', 'Personalised advertising and content, advertising and content measurement, audience research and services development', 'Store and/or access information on a device', 'Learn more', 'Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app. ', 'List of partners.', 'Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings.', 'Consent', 'Do not consent', 'Manage options']
+== accueil-retrait 
+    Publisher Test Ads asks for your consent to use your personal data to: | Welcome to Publisher Test Ads | Publisher Test Ads asks for your consent to use your personal data to: | Personalised advertising and content, advertising and content measurement, audience research and services development | Store and/or access information on a device | Learn more | Your personal data will be processed and information from your device (cookies, unique identifiers, and other device data) may be stored by, accessed by and shared with 205 partners, or used specifically by this app.  | List of partners. | Some vendors may process your personal data on the basis of legitimate interest, which you can object to by managing your options below. Look for a link or button in the app menu to manage or withdraw consent in privacy and cookie settings. | Consent | Do not consent | Manage options
+PUBLICITÉ après retrait : WebView à l'écran ['[0,0][720,1280]', '[0,0][720,1280]'] 
+    12-31 14:41:46.083  7246  7246 I Ads     : annonces non chargées (accord requis : true, état 3)
+catalogue prêt
+== profil-confidentialite 
+    Profil | Basculer le mode sombre | Appli gratuite · toutes les fiches sont consultables sans réseau. Le contenu des fiches est rédigé en français. | Confidentialité | Quelles données l’appli utilise, où elles vont et comment les effacer. | Politique de confidentialité | Supprimer mon compte et mes données | Présentation de l’appli | Choix publicitaires | En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici. | Accueil | Identifier | Carte | Profil
+== page-confid_policy 
+    Retour | Politique de confidentialité
+PAGE confid_policy texte affiché : 37
+== page-confid_delete 
+    Retour | Supprimer mon compte et mes données | Supprimer mon compte WorldGreen
+PAGE confid_delete texte affiché : 78
+== page-confid_about 
+    Retour | Présentation de l’appli | WorldGreen, les plantes du monde | Les plantes du monde, dans votre poche | WorldGreen est une appli Android gratuite, en français et en anglais, pour reconnaître une plante, la connaître et savoir où elle pousse. | Projet à relire. Cette page n’est pas encore en vigueur, et les passages surlignés restent à compléter. | Politique de confidentialité | Politique de confidentialité | Supprimer mon compte | WorldGreen est une appli gratuite éditée par Boris Arnaud Tabwe Essome, particulier, en France. Cette page n’utilise ni cookie, ni mesure d’audience, ni ressource extérieure.
+PAGE confid_about texte affiché : 616
+catalogue prêt
+INTROUVABLE en défilant : ^(Mes\ observations|My\ sightings)$
+INTROUVABLE en défilant : ^(Se\ connecter|Sign\ in)$
+== connexion 
+    Profil | Basculer le mode sombre | Confidentialité | Quelles données l’appli utilise, où elles vont et comment les effacer. | Politique de confidentialité | Supprimer mon compte et mes données | Présentation de l’appli | Choix publicitaires | En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici. | WorldGreen — 10 fiches chargées | Accueil | Identifier | Carte | Profil
+== connexion-bas 
+    Profil | Basculer le mode sombre | Confidentialité | Quelles données l’appli utilise, où elles vont et comment les effacer. | Politique de confidentialité | Supprimer mon compte et mes données | Présentation de l’appli | Choix publicitaires | En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici. | WorldGreen — 10 fiches chargées | Accueil | Identifier | Carte | Profil
+INTROUVABLE : ^(Recevoir\ un\ code\ par\ e\-mail|Get\ a\ code\ by\ email)$ 
+   écran : ['Profil', 'Basculer le mode sombre', 'Confidentialité', 'Quelles données l’appli utilise, où elles vont et comment les effacer.', 'Politique de confidentialité', 'Supprimer mon compte et mes données', 'Présentation de l’appli', 'Choix publicitaires', 'En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici.', 'WorldGreen — 10 fiches chargées', 'Accueil', 'Identifier', 'Carte', 'Profil']
+INTROUVABLE : ^(Adresse\ e\-mail|Email\ address)$ 
+   écran : ['Profil', 'Basculer le mode sombre', 'Confidentialité', 'Quelles données l’appli utilise, où elles vont et comment les effacer.', 'Politique de confidentialité', 'Supprimer mon compte et mes données', 'Présentation de l’appli', 'Choix publicitaires', 'En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici.', 'WorldGreen — 10 fiches chargées', 'Accueil', 'Identifier', 'Carte', 'Profil']
+INTROUVABLE en défilant : ^(Envoyer\ le\ code|Send\ code)$
+INTROUVABLE : ^(Code\ reçu|Code\ received)$ 
+   écran : ['Profil', 'Basculer le mode sombre', 'Confidentialité', 'Quelles données l’appli utilise, où elles vont et comment les effacer.', 'Politique de confidentialité', 'Supprimer mon compte et mes données', 'Présentation de l’appli', 'Choix publicitaires', 'En Europe, aucune annonce n’est chargée sans votre accord. Vous pouvez le donner ou le retirer ici.', 'WorldGreen — 10 fiches chargées', 'Accueil', 'Identifier', 'Carte', 'Profil']
+INTROUVABLE en défilant : ^(Valider|Confirm)$
+== mes-observations 
+    Profil | Basculer le mode sombre | Explorateur·rice | Niveau 1 · 0 XP | 0 | Plantes vues | 0 | Favoris | 0/6 | Badges | Signaler une nouvelle plante | MES OBSERVATIONS | Plantes que vous avez ajoutées sur la carte, brouillons et compte. | Ma collection | Accueil | Identifier | Carte | Profil
+photos avant : 11111111-1111-1111-1111-111111111111.jpg 22222222-2222-2222-2222-222222222222.jpg
+INTROUVABLE en défilant : ^(Supprimer|Delete)$
+== supprimer 
+    Profil | Basculer le mode sombre | Mode sombre | Langue | English | Français | Intensité des animations | Douce | Extrême | Signature | Appli gratuite · toutes les fiches sont consultables sans réseau. Le contenu des fiches est rédigé en français. | Confidentialité | Quelles données l’appli utilise, où elles vont et comment les effacer. | Accueil | Identifier | Carte | Profil
+ERREUR photos IndexError('list index out of range')
+catalogue prêt
+== plantnet 
+    Identifier | Basculer le mode sombre | Lieu : non pris en compte | Facultatif : indiquer le pays aide à départager des plantes proches. | Modifier | Nouvelle identification | Analysé sur le téléphone, rien n'a été envoyé | Modèle d'essai : Iris 9 (Bruno Paiva, CC BY 4.0), complété par WorldGreen avec des photos Creative Commons d'iNaturalist, de GBIF et de Wikimedia Commons, dont certaines réservées à un usage non commercial. | Ne mangez jamais une plante, un fruit ou un champignon sur la seule foi de l'appli. | Accueil | Identifier | Carte | Profil
+SERVEUR 0 []
+INCIDENTS fin : 12
+   12-31 14:40:33.396  4119  4119 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   12-31 14:40:39.244  7246  7246 I Choreographer: Skipped 138 frames!  The application may be doing too much work on its main thread.
+   12-31 14:46:54.791  3419  3594 I ActivityManager: Killing 7246:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 10550
+   12-31 14:46:54.792  3419  3594 I am_kill : [0,7246,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 10550]
+   12-31 14:47:01.329 10570 10570 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-31 14:50:18.296  3419  6355 I ActivityManager: Killing 10570:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 12077
+   12-31 14:50:18.296  3419  6355 I am_kill : [0,10570,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 12077]
+   12-31 14:50:21.209 12090 12090 I Choreographer: Skipped 104 frames!  The application may be doing too much work on its main thread.
+   12-31 14:54:11.790  3419  6214 I ActivityManager: Killing 12090:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 13757
+   12-31 14:54:11.790  3419  6214 I am_kill : [0,12090,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 13757]
+   12-31 14:54:14.718 13770 13770 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+   12-31 14:54:46.620 14015 14015 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 13 · appli vivante : True
