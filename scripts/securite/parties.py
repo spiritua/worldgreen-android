@@ -76,6 +76,7 @@ S = {
  'nc-lathyrus-oleraceus': ("NC State Extension : Lathyrus oleraceus", "https://plants.ces.ncsu.edu/plants/lathyrus-oleraceus/"),
  'nc-zingiber-officinale': ("NC State Extension : Zingiber officinale", "https://plants.ces.ncsu.edu/plants/zingiber-officinale/common-name/ginger/"),
  'ue-allergenes': ("Union européenne : règlement (UE) 1169/2011, annexe II", "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20180101"),
+ 'fda-coques': ("FDA (États-Unis), liste des fruits à coque de janvier 2025 : Michigan State University Extension", "https://www.canr.msu.edu/news/fda_food_allergen_guidance"),
  'fda-allergies': ("FDA (États-Unis) : Food Allergies", "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"),
  'nap-moringa': ("National Academies (États-Unis) : Lost Crops of Africa II, Moringa", "https://www.nationalacademies.org/read/11763/chapter/16"),
  'msk-moringa': ("Memorial Sloan Kettering : Moringa oleifera", "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/moringa-oleifera"),
@@ -176,6 +177,13 @@ R = {
  'Lupinus angustifolius': ('courant', None, None, ("Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
  'Lupinus mutabilis': ('courant', None, None, ("Allergie : le lupin fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: lupin is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
  'Castanea sativa': ('courant', None, None, LATEX, None, ['manchester-latex']),
+ # Liste FDA (5e édition, janvier 2025), noms scientifiques repris par la Michigan State University : Juglans nigra, californica, ailantifolia,
+ # Corylus spp., Pinus spp. Tous les noisetiers ont des fruits comestibles (treesandshrubsonline.org/articles/corylus/). Pins : seulement ceux dont la
+ # graine est mangée (doi 10.3390/f8100367, tableau 1 et texte ; P. cembroides et P. quadrifolia au titre des pins à pignons « piñon »).
+ **{sp: ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noix fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): walnut is a major food allergen."), None, ['fda-coques', 'fda-allergies']) for sp in ('Juglans nigra', 'Juglans californica', 'Juglans ailantifolia')},
+ **{sp: ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : la noisette fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): hazelnut is a major food allergen."), None, ['fda-coques', 'fda-allergies']) for sp in ('Corylus americana', 'Corylus chinensis', 'Corylus colchica', 'Corylus colurna', 'Corylus cornuta', 'Corylus fargesii', 'Corylus ferox', 'Corylus heterophylla', 'Corylus jacquemontii', 'Corylus maxima', 'Corylus potaninii', 'Corylus sieboldiana', 'Corylus wangii', 'Corylus wulingensis', 'Corylus yunnanensis', 'Corylus × colurnoides')},
+ **{sp: ('courant', None, None, ("Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."), None, ['fda-coques', 'fda-allergies']) for sp in ('Pinus pinea', 'Pinus koraiensis', 'Pinus gerardiana', 'Pinus armandi', 'Pinus tabuliformis', 'Pinus yunnanensis', 'Pinus massoniana', 'Pinus edulis', 'Pinus monophylla', 'Pinus cembroides', 'Pinus quadrifolia', 'Pinus pumila', 'Pinus sibirica', 'Pinus wallichiana', 'Pinus ayacahuite', 'Pinus albicaulis', 'Pinus cembra', 'Pinus flexilis', 'Pinus lambertiana', 'Pinus monticola', 'Pinus strobiformis', 'Pinus coulteri', 'Pinus sabiniana', 'Pinus roxburghii', 'Pinus torreyana')},
+ 'Pinus ponderosa': ('general', None, None, ("Allergie parfois grave (anaphylaxie) : le pignon de pin fait partie des grands allergènes alimentaires.", "Allergy can be severe (anaphylaxis): pine nut is a major food allergen."), None, ['fda-coques', 'fda-allergies']),
  # Allergènes majeurs dont l'alerte générale reste.
  'Sinapis alba': ('general', None, None, ("Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
  'Mutarda nigra': ('general', None, None, ("Allergie : la moutarde fait partie des 14 allergènes à signaler dans l'Union européenne.", "Allergy: mustard is one of the 14 allergens that must be declared in the European Union."), None, ['ue-allergenes']),
@@ -191,7 +199,7 @@ R = {
 INCHANGEES = {'Cannabis sativa', 'Papaver somniferum'}
 
 # Noms de sources en anglais : seuls le pays et l'organisme changent, le titre de la page reste dans sa langue.
-EN = [("Union européenne : règlement (UE) 1169/2011, annexe II", "European Union : Regulation (EU) 1169/2011, Annex II"), ("États-Unis", "United States"), ("Allemagne", "Germany"), ("Singapour", "Singapore"), ("FAO/OMS", "FAO/WHO"), ("OMS :", "WHO :"),
+EN = [("liste des fruits à coque de janvier 2025", "tree nut list of January 2025"), ("Union européenne : règlement (UE) 1169/2011, annexe II", "European Union : Regulation (EU) 1169/2011, Annex II"), ("États-Unis", "United States"), ("Allemagne", "Germany"), ("Singapour", "Singapore"), ("FAO/OMS", "FAO/WHO"), ("OMS :", "WHO :"),
       ("Agence canadienne d'inspection des aliments", "Canadian Food Inspection Agency"), ("Santé Canada", "Health Canada"),
       ("Revue sur les ignames", "Review of yams"), (", revue (", ", review ("), (" : ", ": ")]
 def titre_en(t):
@@ -208,7 +216,8 @@ def main():
     for sp, t in c.execute('SELECT s.name, g.text FROM guard g JOIN species s ON s.id = g.species_id WHERE g.kind = 1'): signal.setdefault(sp, set()).add(t)
     out = {}
     for sp, (niv, mange, risque, al, an, src) in R.items():
-        assert c.execute('SELECT 1 FROM k.species WHERE name = ?', (sp,)).fetchone(), f'nom non accepté : {sp}'
+        # Absent du catalogue WCVP de l'appli, mais Pl@ntNet peut rendre ce nom.
+        assert sp == 'Juglans ailantifolia' or c.execute('SELECT 1 FROM k.species WHERE name = ?', (sp,)).fetchone(), f'nom non accepté : {sp}'
         assert all(s in S for s in src) and src, sp
         assert (niv in ('general', 'courant')) == (risque is None) and (niv != 'courant' or mange or al), sp
         e = {'niveau': niv}

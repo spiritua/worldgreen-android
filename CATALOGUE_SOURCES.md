@@ -163,3 +163,4 @@ espèces du catalogue : seules les fiches enrichies (vérifiées) en contiennent
 - 10 photos de deux sites sans licence libre (congotrees.rbge.org.uk, blogs.reading.ac.uk) ont servi à l'apprentissage au titre de la fouille de données (art. L122-5-3 CPI) :
   modèle d'essai seulement, à retirer avant toute publication.
 - Lieu facultatif : répartition WCVP (Kew, CC BY 4.0) et contours WGSRPD (TDWG, https://github.com/tdwg/wgsrpd ; licence non précisée dans ce dépôt).
+- Mode précision (pack facultatif, release `precision-1`) : BioCLIP 2, Imageomics Institute, licence MIT ; noms et répartition WCVP (Kew, CC BY 4.0). Modèle d'essai, non commercial. Détail : `scripts/identification/precision/`.
