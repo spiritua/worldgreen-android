@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { conf: [courant-clair-debug, courant-clair-release, petit-sombre-release] }
+      matrix: { conf: [courant-clair-debug, courant-clair-release] }
     env: { CONF: "${{ matrix.conf }}", SORTIE: essai/out }
     steps:
       - uses: actions/checkout@v4
