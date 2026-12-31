@@ -8,20 +8,26 @@ def sql(q):
     r = subprocess.run(['psql', 'postgresql://postgres:local@localhost:5432/essai', '-X', '-At', '-c', q], capture_output=True, text=True); return (r.stdout or r.stderr).strip()
 def vue(nom): time.sleep(1.2); shot(nom); return say(nom)
 def pub(t):
-    l = [x[-130:] for x in adb('logcat', '-d', '-s', 'Ads:*').splitlines() if 'Ads' in x][-3:]
+    l = [x[-130:] for x in adb('logcat', '-d', '-s', 'Ads:*').splitlines() if 'annonces' in x or 'accord' in x][-3:]
     web = [x['bounds'] for x in nodes() if x.get('class') == 'android.webkit.WebView']
     log(f'PUBLICITÉ {t} : WebView à l\'écran', web or 'aucune', '\n   ', '\n    '.join(l))
 def profil(): onglet('tab_profile'); haut()
 def choix(): profil(); tap_bas(K('confid_ads'), 25); time.sleep(12)
+def bouton(refus):
+    """Le formulaire de Google est une page web : boutons trouvés par leur texte, sinon par leur place sur l'écran."""
+    m = REFUS if refus else ACCORD
+    h = [x for x in find(m.replace('^', '^\\s*').replace('$', '\\s*$'))]
+    if h: log('bouton trouvé', label(h[0]), h[0]['bounds']); tapxy(*centre(h[0]))
+    else: log('bouton pris à sa place'); tapxy(W * .5, H * (.75 if refus else .69))
+    time.sleep(6)
+def ouvert(): return any(x.get('class') == 'android.webkit.WebView' and box(x)[3] - box(x)[1] > H * .5 for x in nodes())
 def accord():
     lance(); pret(); pub('avant 30 s'); time.sleep(45); vue('accueil-apres-30s'); pub('après 30 s')
-    form = bool(find(REFUS) or find(ACCORD)); log('FORMULAIRE DE GOOGLE AFFICHÉ :', form)
-    if form:
-        if tap(REFUS, 5, must=False): time.sleep(15); vue('apres-refus'); pub('après refus')
-        choix(); vue('choix-publicitaires'); tap(ACCORD, 10); time.sleep(6); vue('apres-accord-profil'); onglet('tab_home'); time.sleep(20); vue('accueil-accord'); pub('après accord')
-        choix(); tap(REFUS, 10, must=False) ; time.sleep(6); onglet('tab_home'); time.sleep(8); vue('accueil-retrait'); pub('après retrait')
-    else:
-        choix(); vue('choix-publicitaires')
+    if 'release' in CONF:
+        choix(); vue('choix-publicitaires'); tap('^Save and close$', 10); time.sleep(4); vue('choix-ferme'); return
+    log('FORMULAIRE DE GOOGLE AFFICHÉ :', ouvert()); bouton(True); time.sleep(8); vue('apres-refus'); log('formulaire fermé :', not ouvert()); pub('après refus')
+    choix(); vue('choix-publicitaires'); bouton(False); vue('apres-accord-profil'); onglet('tab_home'); time.sleep(20); vue('accueil-accord'); pub('après accord')
+    choix(); bouton(True); onglet('tab_home'); time.sleep(8); vue('accueil-retrait'); pub('après retrait')
 def pages_info():
     profil(); cherche_bas(K('confid_about'), 25); vue('profil-confidentialite')
     for k in ('confid_policy', 'confid_delete', 'confid_about'):
@@ -41,8 +47,11 @@ def plantnet():
     onglet('tab_identify'); time.sleep(4); tap(K('idn_gallery')); time.sleep(5); tap(r'^Photo (taken|prise)|^Photo'); time.sleep(25); cherche_bas(K('idn_pn_title'), 8); bas(.2); vue('plantnet')
 def tout():
     installe(); sh('setprop persist.sys.timezone Europe/Paris') or adb('root'); sh('setprop persist.sys.timezone Europe/Paris; cmd alarm set-timezone Europe/Paris'); time.sleep(2)
+    global_ok = True
     for f in (accord, pages_info, photos, plantnet):
+        if f is not accord: sh('am force-stop ' + P); lance(); pret(); time.sleep(3)
         try: f()
-        except Exception as e: log('ERREUR', f.__name__, repr(e)); lib.manques += 1; shot('erreur'); lance()
+        except Exception as e:
+            log('ERREUR', f.__name__, repr(e)); lib.manques += 1; shot('erreur'); lance()
     log('SERVEUR', open('/tmp/serveur.log').read()[-1500:].count('STORAGE'), [x for x in open('/tmp/serveur.log') if 'STORAGE' in x])
 joue(tout)
