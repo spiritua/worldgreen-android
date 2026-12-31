@@ -2,6 +2,7 @@
   tete.py atypiques        photos des produits cibles les plus éloignées de leur classe (à regarder)
   tete.py regler           réglages par validation croisée par auteur, sur les photos à apprendre seulement
   tete.py final            apprend, mesure une fois sur les photos de contrôle (jamais apprises), écrit tete_produits.bin
+  tete.py assembler <tête plantes> <tête du pack précédent> <sortie>
 Dossiers : WG_VEC (pv_*.npz, produits_textes.npz), WG_R (t/, mo/), WG_PA (vecteurs du modèle embarqué), WG_P (sorties). ecartees.tsv : photos regardées puis écartées."""
 import collections, glob, gzip, hashlib, json, os, struct, sys
 import numpy as np, torch
@@ -12,7 +13,7 @@ h = lambda x: int(hashlib.md5(str(x).encode()).hexdigest(), 16); nz = lambda x: 
 L = json.load(gzip.open(f"{ICI}/lecture.json.gz", "rt")); vec = {}
 for f in glob.glob(f"{V}/pv_*.npz"): z = np.load(f); vec.update(zip(z["j"].tolist(), z["b"]))
 EC = {tuple(l.rstrip("\n").split("\t")[:2]) for l in open(f"{ICI}/ecartees.tsv") if l.strip() and l[0] != "#"} if os.path.exists(f"{ICI}/ecartees.tsv") else set()
-J_ = [j for j in sorted(vec) if (L[j]["k"], str(L[j]["id"])) not in EC]; X = nz(np.stack([vec[j] for j in J_]).astype(np.float32)); M = [L[j] for j in J_]; k = np.array([m["k"] for m in M]); app = np.array([m["split"] == "apprendre" for m in M]); tx = np.load(f"{V}/produits_textes.npz"); TX = {c: nz(z.astype(np.float32).mean(0)) for c, z in zip(tx["cles"].tolist(), tx["z"])}
+J_ = [j for j in sorted(vec) if (L[j]["k"], str(L[j]["id"])) not in EC]; X = nz(np.stack([vec[j] for j in J_]).astype(np.float32)); M = [L[j] for j in J_]; k = np.array([m["k"] for m in M]); app = np.array([m["split"] == "apprendre" for m in M]); tx = np.load(f"{V}/produits_textes.npz"); TX = {c: nz(z.astype(np.float32).mean(0)) for c, z in zip(tx["cles"].tolist(), tx["z"])}; TX["banane-plantain"] = TX["banane"]   # « plantain » désigne surtout l'herbe Plantago
 base = [l.split("\t")[0] for l in open(os.path.join(ICI, "..", "..", "..", "..", "app/src/main/assets/identification/aliments.tsv")) if l.strip()]; CLES = base + NOUV; ci = {c: i for i, c in enumerate(CLES)}; ci["autre"] = len(CLES); K = len(CLES) + 1; y = np.array([ci[x] for x in k])
 rg = np.random.default_rng(0); T_ = [np.load(f)["b"] for f in sorted(glob.glob(f"{R}/t/t_*.npz"))]; XP = nz(np.concatenate(T_).astype(np.float32)); XP = XP[rg.permutation(len(XP))[:3000]]   # plantes sur pied : « autre chose »
 fam = lambda m: h("p" + (m["by"] or str(m["id"]))) % 5; pli = np.array([fam(m) for m in M]); W0 = np.stack([TX[c] for c in CLES] + [np.zeros(768, np.float32)])
@@ -31,7 +32,8 @@ def croise(**r):
     for p in range(5): q = app & (pli != p); W, b = apprendre(X[q], y[q], **r); Z[pli == p] = X[pli == p] @ W.T + b
     return Z
 def sm(z): z = np.exp(z - z.max(1, keepdims=True)); return z / z.sum(1, keepdims=True)
-N = lambda: X @ np.stack([TX[c] for c in CLES] + [np.zeros(768, np.float32)]).T
+W1 = np.stack([TX[c] for c in CLES] + [np.mean([TX[c] for c in CLES], 0)])   # « autre chose » reçoit le nom moyen : sinon la part des noms l'efface
+N = lambda: X @ W1.T
 def rg_(P, t): return (P > P[np.arange(len(t)), t][:, None]).sum(1)
 def bilan(P, q, titre):
     r = rg_(P, y); cs = [c for c in dict.fromkeys(k) if c != "autre"]; print(f"{titre} : 1re {int((r[q] == 0).sum())}/{q.sum()} ; 5 prem. {int((r[q] < 5).sum())} ; moyenne par classe {100 * np.mean([(r[q & (k == c)] == 0).mean() for c in cs if (q & (k == c)).any()]):.1f} | " + " ".join(f"{c} {int((r[q & (k == c)] == 0).sum())}/{int((q & (k == c)).sum())}" for c in CIB)); return r
@@ -39,10 +41,10 @@ def bilan(P, q, titre):
 
 def regler():
     q = app & (k != "autre"); mieux = None
-    for ep, scale in ((8, 30.), (14, 30.), (14, 15.), (25, 30.)):
+    for ep, scale in ((14, 15.), (25, 15.), (25, 30.)):
         Z = croise(ep=ep, scale=scale)
-        for w in (0, 30, 60):
-            S = Z + w * N(); t = min(np.arange(.4, 3, .1), key=lambda t: -np.log(np.clip(sm(S[app] / t)[np.arange(app.sum()), y[app]], 1e-7, 1)).mean()); P = sm(S / t); r = bilan(P, q, f"passes {ep} échelle {scale} noms {w} T {t:.1f}"); cs = [c for c in dict.fromkeys(k) if c != "autre"]; s = np.mean([(r[q & (k == c)] == 0).mean() for c in cs]); mieux = max(mieux or (0,), (s, ep, scale, w, float(t)))
+        for w in (0, 10, 20, 30):
+            S = Z + w * N(); t = min(np.arange(.4, 3, .1), key=lambda t: -np.log(np.clip(sm(S[app] / t)[np.arange(app.sum()), y[app]], 1e-7, 1)).mean()); P = sm(S / t); r = bilan(P, q, f"passes {ep} échelle {scale} noms {w} T {t:.1f}"); au = app & (k == "autre"); print(f"      autre chose reconnu {int((P[au].argmax(1) == K - 1).sum())}/{au.sum()} ; produits pris pour autre chose {int((P[q].argmax(1) == K - 1).sum())}/{q.sum()}"); cs = [c for c in dict.fromkeys(k) if c != "autre"]; s = np.mean([(r[q & (k == c)] == 0).mean() for c in cs]); mieux = max(mieux or (0,), (s, ep, scale, w, float(t)))
     print("choix", mieux); json.dump(dict(zip(("score", "ep", "scale", "noms", "T"), map(float, mieux))), open(f"{P_}/produits_reglages.json", "w"))
 
 
@@ -66,12 +68,18 @@ def embarque():
     return P, ok
 
 
+def assembler(plantes, ancien, sortie):
+    """tete-<version>.bin (WGP3) : tête des plantes réglée (WGP1), seuils du pack précédent (WGP2), puis tête des produits."""
+    r, o = open(plantes, "rb").read(), open(ancien, "rb").read(); assert r[:4] == b"WGP1" and o[:4] == b"WGP2" and r[4:12] == o[4:12]
+    z = b"WGP3" + r[4:20] + o[20:32] + r[24:] + open(f"{P_}/tete_produits.bin", "rb").read(); open(sortie, "wb").write(z); print(os.path.basename(sortie), len(z), hashlib.sha256(z).hexdigest())
+
+
 def final():
-    r = json.load(open(f"{P_}/produits_reglages.json")); W, b = apprendre(X[app], y[app], ep=int(r["ep"]), scale=r["scale"]); W = W + r["noms"] * W0; sc = np.abs(W).max(1) / 127; q8 = np.clip(np.round(W / sc[:, None]), -127, 127).astype(np.int8); cl = "\n".join(CLES).encode(); W = q8 * sc[:, None]
+    r = json.load(open(f"{P_}/produits_reglages.json")); W, b = apprendre(X[app], y[app], ep=int(r["ep"]), scale=r["scale"]); W = W + r["noms"] * W1; sc = np.abs(W).max(1) / 127; q8 = np.clip(np.round(W / sc[:, None]), -127, 127).astype(np.int8); cl = "\n".join(CLES).encode(); W = q8 * sc[:, None]
     open(f"{P_}/tete_produits.bin", "wb").write(struct.pack("<ifi", K, r["T"], len(cl)) + cl + sc.astype("<f4").tobytes() + b.astype("<f4").tobytes() + q8.tobytes()); P = sm((X @ W.T + b) / r["T"]); E, ok = embarque(); q = ~app & (k != "autre") & ok; print("contrôle, photos communes", q.sum(), "| sans vecteur embarqué", int((~app & ~ok).sum()))
     connus = np.isin(k, base); a, c = bilan(E, q, "embarqué (centre)"), bilan(P, q, "précision"); print("produits déjà connus :", int((a[q & connus] == 0).sum()), "->", int((c[q & connus] == 0).sum()), "sur", int((q & connus).sum())); print("5 premières, cibles :", " ".join(f"{x} {int((a[q & (k == x)] < 5).sum())}->{int((c[q & (k == x)] < 5).sum())}/{int((q & (k == x)).sum())}" for x in CIB))
-    af = q & np.array([m["lot"] == "afrique" for m in M]); bilan(E, af, "lot africain seul, embarqué"); bilan(P, af, "lot africain seul, précision"); au = ~app & (k == "autre"); print("autre chose reconnu :", int((P[au].argmax(1) == K - 1).sum()), "/", au.sum()); bas = [(x, int((a[q & (k == x)] == 0).sum()), int((c[q & (k == x)] == 0).sum()), int((q & (k == x)).sum())) for x in base]; print("classes en baisse :", [z for z in bas if z[2] < z[1]])
+    af = q & np.array([m["lot"] == "afrique" for m in M]); bilan(E, af, "lot africain seul, embarqué"); bilan(P, af, "lot africain seul, précision"); au = ~app & (k == "autre"); print("autre chose reconnu :", int((P[au].argmax(1) == K - 1).sum()), "/", au.sum(), "(embarqué", int((E[au].argmax(1) == K - 1).sum()), ") ; produits pris pour autre chose", int((P[q].argmax(1) == K - 1).sum()), "(embarqué", int((E[q].argmax(1) == K - 1).sum()), ") /", q.sum()); bas = [(x, int((a[q & (k == x)] == 0).sum()), int((c[q & (k == x)] == 0).sum()), int((q & (k == x)).sum())) for x in base]; print("classes en baisse :", [z for z in bas if z[2] < z[1]])
     m = P[:, :-1].max(1); [print(f"  score >= {s} : {int((m[q] >= s).sum())} photos, juste {100 * (c[q & (m >= s)] == 0).mean():.1f} %") for s in (.5, .8, .95)]
 
 
-if __name__ == "__main__": {"regler": regler, "atypiques": atypiques, "final": final}[sys.argv[1]]()
+if __name__ == "__main__": {"regler": regler, "atypiques": atypiques, "final": final, "assembler": assembler}[sys.argv[1]](*sys.argv[2:])

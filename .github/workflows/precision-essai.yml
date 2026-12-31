@@ -35,10 +35,10 @@ jobs:
           ram-size: 5120M
           disk-size: 8192M
           disable-animations: false
-          script: pip install -q --break-system-packages pillow numpy ai-edge-litert && QUOI=vitesse CONF=precision python3 -u essai/precision.py
-      - name: Captures réduites dans le journal
+          script: pip install -q --break-system-packages pillow numpy ai-edge-litert && QUOI=maj CONF=precision python3 -u essai/precision.py
+      - name: Captures réduites dans le journal (écran Profil seulement : aucune photo)
         if: always()
-        run: sudo apt-get install -y -qq imagemagick > /dev/null 2>&1; for f in essai/out/*.jpg; do [ -f "$f" ] && echo "IMG $(basename "$f" .jpg) $(convert "$f" -resize 330x -quality 50 jpg:- | base64 -w0)"; done; true
+        run: sudo apt-get install -y -qq imagemagick > /dev/null 2>&1; for f in essai/out/*-maj-*.jpg; do [ -f "$f" ] && echo "IMG $(basename "$f" .jpg) $(convert "$f" -resize 330x -quality 50 jpg:- | base64 -w0)"; done; true
   parite:
     if: contains(github.event.head_commit.message, '[parite]')
     runs-on: ubuntu-latest
