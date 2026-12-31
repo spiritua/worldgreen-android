@@ -189,17 +189,20 @@ class LocalClassifier(private val context: Context) {
     }
 
     /** Même présentation (lieu, longueur de liste, plantes écartées) pour la réponse du mode précision, sur les mêmes classes. */
-    suspend fun rank(r: PreciseReading, place: Set<String>, prior: () -> GeoPrior): LocalResult = withContext(Dispatchers.Default) {
+    suspend fun rank(r: PreciseReading, mode: IdMode, place: Set<String>, prior: () -> GeoPrior): LocalResult = withContext(Dispatchers.Default) {
         lock.withLock {
             val m = model ?: load().also { model = it }
             require(r.probabilities.size == m.plants.size + 1) { "classes incohérentes" }
-            assemble(m, r.probabilities, r.kinds, FloatArray(m.produce.size + 1), IdMode.PLANT, place, prior, partial = false, r.levels, wide = r::widen)
+            assemble(m, r.probabilities, r.kinds, r.produce ?: FloatArray(m.produce.size + 1), mode, place, prior, partial = false, r.levels, wide = r::widen,
+                table = r.produceKeys?.let { k -> val all = CandidateResolver.produceTable(context).associateBy { it.key }; k.map { all[it] } })
         }
     }
 
     private fun assemble(
         m: Model, raw: FloatArray, seenAs: FloatArray, q: FloatArray, mode: IdMode, place: Set<String>, prior: () -> GeoPrior, partial: Boolean, levels: LevelThresholds,
         byPhoto: List<FloatArray> = emptyList(), read: List<File> = emptyList(), wide: ((FloatArray, Set<String>) -> WideAnswer)? = null,
+        /** Fruits et légumes dans l'ordre de [q] ; un produit inconnu de cette version de l'appli est ignoré. */
+        table: List<ProduceClass?>? = null,
     ): LocalResult {
         // Fruits et légumes : vendus partout, le lieu ne dit rien.
         val geo = if (mode == IdMode.PLANT && place.isNotEmpty()) prior() else null
@@ -218,10 +221,10 @@ class LocalClassifier(private val context: Context) {
             AnswerLevels.of(top.second, genus.second, m.risk.of(top.first.key, place), top.first.fragile, AnswerLevels.genusOf(top.first.key) == genus.first, levels)
         return LocalResult(
             plants = plants,
-            produce = if (mode == IdMode.PRODUCE) IdRules.best(q, IdRules.SHOWN) { i -> m.produce.getOrNull(i) } else emptyList(),
+            produce = if (mode == IdMode.PRODUCE) IdRules.best(q, IdRules.SHOWN) { i -> (table ?: m.produce).getOrNull(i) } else emptyList(),
             notPlant = 1 - seenAs[0],
             mushroom = seenAs[2] > seenAs[1],
-            notProduce = q[m.produce.size],
+            notProduce = q.last(),
             outside = if (geo == null) emptySet() else plants.map { it.first.key }.filterTo(HashSet()) { geo.fit(it, place) == ZoneFit.OUTSIDE || geo.fit(it, place) == ZoneFit.NEARBY } + others.filter { it.fit == ZoneFit.OUTSIDE || it.fit == ZoneFit.NEARBY }.map { it.name },
             setAside = if (geo == null) emptyList() else best(raw).filter { r -> plants.none { it.first == r.first && it.second >= IdRules.MIN_SHOWN } },
             partial = partial, level = level, genus = genus?.first, byPhoto = byPhoto, read = read,

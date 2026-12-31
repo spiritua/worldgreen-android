@@ -4,9 +4,10 @@ tour.tflite : tour image de BioCLIP 2 (ViT-L/14), Imageomics Institute, licence 
   Modifications : graphe récrit avec des couches linéaires, poids sur 8 bits (une échelle par ligne), format LiteRT. Article : Gu et al., « BioCLIP 2 », NeurIPS 2025.
 noms.bin : vecteurs de 166 563 noms d'espèces calculés par BioCLIP 2 (réduits à 384 valeurs sur 8 bits), avec leur répartition par zone botanique.
   Noms et répartition : World Checklist of Vascular Plants (Royal Botanic Gardens, Kew), CC BY 4.0, https://powo.science.kew.org ; zones : WGSRPD (TDWG).
-tete.bin : couche linéaire de WorldGreen pour 2 436 espèces, apprise sur des photos d'iNaturalist, GBIF, Wikimedia Commons, Flickr et Open Images, presque toutes Creative Commons,
-  dont certaines réservées à un usage non commercial et 10 photos africaines sans licence libre. Elle contient aussi les vecteurs des noms de ces espèces.
+tete-2.bin : couches linéaires de WorldGreen pour 2 436 espèces et 88 fruits, légumes et racines, apprises sur des photos d'iNaturalist, GBIF, Wikimedia Commons, Flickr et Open Images,
+  Creative Commons (dont certaines réservées à un usage non commercial) ou du domaine public. Elle contient aussi les vecteurs des noms de ces espèces et produits.
   Auteurs et licences : scripts/identification/attributions.tsv.gz.
+Version 2 : seul tete-2.bin change ; tour.tflite et noms.bin restent ceux de la release « precision-1 ». La tête de la version 1 (tete.bin) avait aussi appris 10 photos africaines sans licence libre ; elles ont été retirées.
 Aucune photo ne figure dans ces fichiers.
 
 Le résultat peut être faux. Ne jamais manger une plante, un fruit ou un champignon sur la seule foi de l'appli.

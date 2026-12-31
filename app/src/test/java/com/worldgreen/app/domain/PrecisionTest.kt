@@ -20,11 +20,34 @@ class PrecisionTest {
             assertThrows(IllegalArgumentException::class.java) { PackManifest.parse(sequenceOf("version\t1", bad)) }
     }
 
-    @Test fun embeddedManifestIsReadable() {
-        val f = listOf(File("src/main/assets/precision/pack.tsv"), File("app/src/main/assets/precision/pack.tsv")).first { it.exists() }
-        val m = f.useLines { PackManifest.parse(it) }
-        assertEquals(listOf("tour.tflite", "noms.bin", "tete.bin"), m.files.map { it.name })
-        assertTrue(m.files.all { it.url.startsWith("https://github.com/spiritua/worldgreen-android/releases/download/") })
+    private fun asset(name: String) = listOf(File("src/main/assets/precision/$name"), File("app/src/main/assets/precision/$name")).first { it.exists() }.useLines { PackManifest.parse(it) }
+
+    @Test fun embeddedManifestsShareTheBigFiles() {
+        val old = asset("pack-1.tsv"); val now = asset("pack.tsv")
+        assertEquals(listOf("tour.tflite", "noms.bin", "tete.bin"), old.files.map { it.name })
+        for (m in listOf(old, now)) {
+            assertTrue(m.files.all { it.url.startsWith("https://github.com/spiritua/worldgreen-android/releases/download/") })
+            for (role in listOf("tour", "noms", "tete")) assertTrue(m.file(role).bytes > 0)
+        }
+        // Un fichier changé porte un nouveau nom : l'ancien reste en service jusqu'à la bascule.
+        val same = now.files.filter { it.name in old.files.map { o -> o.name } }
+        assertTrue(same.all { it in old.files })
+        val sizes = old.files.associate { it.name to it.bytes }
+        assertEquals(listOf(now.file("tete")), now.missing { sizes[it] ?: 0 })
+        assertTrue(now.missing { sizes[it] ?: 0 }.sumOf { it.bytes } < 5_000_000)
+    }
+
+    @Test fun oldPackServesUntilTheNewOneIsVerified() {
+        fun pack(v: String, head: String, sha: Char) = PackManifest(v, listOf(PackFile("tour.tflite", "https://a", 100, "a".repeat(64)), PackFile(head, "https://b", 5, "$sha".repeat(64))))
+        val v1 = pack("1", "tete.bin", 'b'); val v2 = pack("2", "tete-2.bin", 'c'); val known = listOf(v2, v1)
+        val disk = hashMapOf("tour.tflite" to 100L, "tete.bin" to 5L)
+        assertEquals(v1, PackManifest.installed(known, v1.stamp) { disk[it] ?: 0 })
+        disk["tete-2.bin"] = 5   // reçu, mais bascule pas encore écrite
+        assertEquals(v1, PackManifest.installed(known, v1.stamp) { disk[it] ?: 0 })
+        disk.remove("tete.bin")
+        assertEquals(v2, PackManifest.installed(known, v2.stamp) { disk[it] ?: 0 })
+        assertNull(PackManifest.installed(known, null) { disk[it] ?: 0 }); disk["tour.tflite"] = 99
+        assertNull(PackManifest.installed(known, v2.stamp) { disk[it] ?: 0 })
     }
 
     @Test fun weakPhonesAreRefused() {
@@ -36,9 +59,12 @@ class PrecisionTest {
     }
 
     @Test fun spaceKeepsAMargin() {
-        assertEquals(0, PrecisionRules.missingSpace(1000, 0, 1000 + PrecisionRules.SPACE_MARGIN))
-        assertEquals(1, PrecisionRules.missingSpace(1000, 0, 999 + PrecisionRules.SPACE_MARGIN))
-        assertEquals(0, PrecisionRules.missingSpace(1000, 1000, PrecisionRules.SPACE_MARGIN))
+        val big = 380_000_000L
+        assertEquals(0, PrecisionRules.missingSpace(big, 0, big + PrecisionRules.SPACE_MARGIN))
+        assertEquals(1, PrecisionRules.missingSpace(big, 0, big - 1 + PrecisionRules.SPACE_MARGIN))
+        assertEquals(0, PrecisionRules.missingSpace(big, big, PrecisionRules.SPACE_MARGIN))
+        // Une mise à jour de 2 Mo n'exige pas 200 Mo libres.
+        assertEquals(0, PrecisionRules.missingSpace(2_000_000, 0, 2_000_000 + PrecisionRules.SMALL_MARGIN))
     }
 
     @Test fun resumeOnlyAtTheRightPlace() {
@@ -69,6 +95,18 @@ class PrecisionTest {
         assertTrue(head(share = 1f).probabilities(floatArrayOf(1f, 0f), q)[1] > p[1])
         assertTrue(head(t = 3f).probabilities(floatArrayOf(1f, 0f), q)[0] < p[0])
         assertEquals(LevelThresholds(.97f, .9925f, 1f), head().levels); assertTrue(head().kinds(floatArrayOf(1f, 0f)).let { it[0] > .9f })
+    }
+
+    @Test fun secondFormatAddsMarketProduce() {
+        assertNull(head().produce)
+        val keys = "manioc\nsafou".toByteArray()
+        val b = ByteBuffer.allocate(12 + keys.size + 3 * 8 + 3 * 2).order(ByteOrder.LITTLE_ENDIAN)
+        b.putInt(3).putFloat(1f).putInt(keys.size).put(keys)
+        repeat(3) { b.putFloat(.1f) }; repeat(3) { b.putFloat(0f) }; b.put(byteArrayOf(0, 50, 50, 0, 0, 0)); b.rewind()
+        val p = ProduceHead.read(b, 2)
+        assertEquals(listOf("manioc", "safou"), p.keys); assertTrue(!b.hasRemaining())
+        val x = p.probabilities(floatArrayOf(1f, 0f)); assertEquals(3, x.size); assertTrue(x[1] > .9f)
+        assertThrows(IllegalStateException::class.java) { ProduceHead.read(ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN), 2) }
     }
 
     @Test fun headRefusesDamagedFiles() {

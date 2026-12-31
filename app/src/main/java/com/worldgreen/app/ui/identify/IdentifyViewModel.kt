@@ -160,9 +160,9 @@ class IdentifyViewModel(
             var quick: LocalResult? = null
             classifier.classify(s.photos.map { it.file }, s.mode, where?.zones.orEmpty()) { place.prior }.collect {
                 quick = it
-                present(s, it, where, checking = !it.partial && it.flaw == null && s.mode == IdMode.PLANT && precise.usable)
+                present(s, it, where, checking = !it.partial && it.flaw == null && precise.handles(s.mode))
             }
-            quick?.let { if (it.flaw == null && s.mode == IdMode.PLANT && precise.usable) check(s, it, where) }
+            quick?.let { if (it.flaw == null && precise.handles(s.mode)) check(s, it, where) }
         } catch (e: CancellationException) { throw e } catch (e: Throwable) {
             Log.e(TAG, "analyse impossible", e)
             _ui.update { it.copy(phase = IdPhase.Failed(IdFailure.ENGINE)) }
@@ -175,7 +175,7 @@ class IdentifyViewModel(
             present(s, quick, where, failure = e.reason); return
         }
         // Une plante que seul le résultat rapide évoquait nettement garde son alerte de toxicité.
-        val sure = classifier.rank(r, where?.zones.orEmpty()) { place.prior }
+        val sure = classifier.rank(r, s.mode, where?.zones.orEmpty()) { place.prior }
         present(s, sure, where, by = PreciseBy(r.photoMs), also = quick.plants.filter { q -> q.second >= LOOKALIKE && sure.plants.none { it.first == q.first } })
     }
 
@@ -188,7 +188,7 @@ class IdentifyViewModel(
         // Mode fruit ou légume : une plante dangereuse que la photo évoque aussi est signalée.
         val lookalikes = if (s.mode == IdMode.PRODUCE) {
             val known = list.mapNotNull { it.scientific }.toSet()
-            resolver.plants(r.plants.filter { it.second >= LOOKALIKE && it.first.key !in known }.map { it.first.key to it.second }, lang)
+            resolver.plants((r.plants.filter { it.second >= LOOKALIKE } + also).distinctBy { it.first.key }.filter { it.first.key !in known }.map { it.first.key to it.second }, lang)
                 .map { it.copy(lookalike = true) }
         } else resolver.plants((r.setAside.filter { it.second >= SET_ASIDE } + also).distinctBy { it.first.key }.map { it.first.key to it.second }, lang).map { it.copy(lookalike = true) }
         val nothing = if (s.mode == IdMode.PLANT) r.notPlant >= IdRules.NOT_PLANT else r.notProduce >= .5f && r.notProduce > (list.firstOrNull()?.score ?: 0f)
