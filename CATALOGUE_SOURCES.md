@@ -161,6 +161,7 @@ espèces du catalogue : seules les fiches enrichies (vérifiées) en contiennent
   lui-même appris sur iNaturalist. Les conditions d'iNaturalist (https://www.inaturalist.org/terms, article 7) interdisent d'entraîner une IA à des fins
   commerciales avec ses données. Le modèle « libre » (sans photo NC) est concerné de la même façon. Détail : `scripts/identification/README.md`.
 - 10 photos de deux sites sans licence libre (congotrees.rbge.org.uk, blogs.reading.ac.uk) ont servi à l'apprentissage au titre de la fouille de données (art. L122-5-3 CPI) :
-  modèle d'essai seulement, à retirer avant toute publication.
+  modèle embarqué seulement (la tête du mode précision ne les contient plus depuis `precision-2`), à retirer avant toute publication.
 - Lieu facultatif : répartition WCVP (Kew, CC BY 4.0) et contours WGSRPD (TDWG, https://github.com/tdwg/wgsrpd ; licence non précisée dans ce dépôt).
-- Mode précision (pack facultatif, release `precision-1`) : BioCLIP 2, Imageomics Institute, licence MIT ; noms et répartition WCVP (Kew, CC BY 4.0). Modèle d'essai, non commercial. Détail : `scripts/identification/precision/`.
+- Mode précision (pack facultatif, releases `precision-1` et `precision-2`) : BioCLIP 2, Imageomics Institute, licence MIT ; noms et répartition WCVP (Kew, CC BY 4.0). Têtes apprises sur des photos Creative Commons ou du domaine public, dont certaines non commerciales
+  (elles aussi dans `attributions.tsv.gz`). Modèle d'essai, non commercial. Détail : `scripts/identification/precision/`.
