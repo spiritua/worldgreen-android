@@ -1,0 +1,134 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+== ferme-mes-signalements 
+    Back | My reports | Make a report | Service not open yet | No report can be sent for now. You can prepare a draft: it stays on this phone. | Sent | Sign in to see the reports you have sent. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+photo d'origine : EXIF True
+== 1-faits 
+    Back | Make a report | Step 1 of 4 | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone. | Service not open yet | No report can be sent for now. You can prepare a draft: it stays on this phone. | What are you reporting? | Plant banned by law | Growing, selling or moving a banned plant. | Destruction of a protected species | Felling, uprooting, fire, bark stripping or trade. | Plant (optional) | Common or scientific name, if you know it. | Seen on December 31, 2026 | Change | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 1-faits-suggestions 
+    Back | Make a report | Step 1 of 4 | Service not open yet | No report can be sent for now. You can prepare a draft: it stays on this phone. | What are you reporting? | Plant banned by law | Growing, selling or moving a banned plant. | Destruction of a protected species | Felling, uprooting, fire, bark stripping or trade. | prunus africana | Plant (optional) | Common or scientific name, if you know it. | Prunus africana | Prunus africana (Hook.f.) Kalkman | Red stinkwood | Rosaceae | Seen on December 31, 2026 | Change | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 2-lieu-carte 
+    Back | Make a report | Step 2 of 4 | In words | On the map | © OpenStreetMap contributors | Zoom in, then tap the exact spot. | My position | This place is never public and does not appear on the shared map. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 2-lieu-repere 
+    Back | Make a report | Step 2 of 4 | In words | On the map | © OpenStreetMap contributors | Zoom in, then tap the exact spot. | My position | 22.68643, 17.94643 (marker placed by hand) | Remove the marker | This place is never public and does not appear on the shared map. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 2-lieu-mots 
+    Back | Make a report | Step 2 of 4 | On the map | In words | Foret au nord du village, bord de piste | Description of the place | Town, road, forest, visible landmark. No private address. 39 / 200 | This place is never public and does not appear on the shared map. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 3-details 
+    Back | Make a report | Step 3 of 4 | Give no names, no private address and no description of a person. No people in the photo. | What you saw | 0 / 1000 | Photo (optional) | Take a photo | Choose a photo | Location, date and phone model are removed from the file before sending. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 3-details-remplis 
+    Back | Make a report | Step 3 of 4 | Give no names, no private address and no description of a person. No people in the photo. | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | What you saw | 57 / 1000 | Photo (optional) | Photo (optional) | Remove photo | Location, date and phone model are removed from the file before sending. | Next
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-fermee 
+    Back | Make a report | Step 4 of 4 | Check before sending | Report | Destruction of a protected species | Plant | Prunus africana | Date | December 31, 2026 | Place | 22.68643, 17.94643 (marker placed by hand)
+Foret au nord du village, bord de piste | What you saw | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (optional) | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | Keep as draft | Send
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-fermee-bas 
+    Back | Make a report | Step 4 of 4 | 22.68643, 17.94643 (marker placed by hand)
+Foret au nord du village, bord de piste | What you saw | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (optional) | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | Service not open yet | No report can be sent for now. You can prepare a draft: it stays on this phone. | Keep as draft | Send
+CONTRÔLE bouton flottant : absent · publicité : 0
+== ferme-brouillon 
+    Back | My reports | Make a report | Service not open yet | No report can be sent for now. You can prepare a draft: it stays on this phone. | Drafts | On this phone only. A draft is never sent without your confirmation. | Destruction of a protected species | Prunus africana · December 31, 2026 | Delete | Resume | Sent | Sign in to see the reports you have sent. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL notify pgrst, 'reload schema' → NOTIFY
+== sans-administrateur 
+    Back | My reports | Make a report | Service not open yet | No report can be sent for now. You can prepare a draft: it stays on this phone. | Drafts | On this phone only. A draft is never sent without your confirmation. | Destruction of a protected species | Prunus africana · December 31, 2026 | Delete | Resume | Sent | Sign in to see the reports you have sent. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL insert into wg.sig_admins (compte) select id from auth.users where email = 'eve@exemple.org' → INSERT 0 1
+== ouvert-non-connecte 
+    Back | My reports | Make a report | Drafts | On this phone only. A draft is never sent without your confirmation. | Destruction of a protected species | Prunus africana · December 31, 2026 | Delete | Resume | Sent | Sign in to see the reports you have sent. | Sign in | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture 
+    Back | Make a report | Step 4 of 4 | Check before sending | Report | Destruction of a protected species | Plant | Prunus africana | Date | December 31, 2026 | Place | 22.68643, 17.94643 (marker placed by hand)
+Foret au nord du village, bord de piste | What you saw | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Photo (optional) | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | Keep as draft | Sign in
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-2 
+    Back | Make a report | Step 4 of 4 | Photo (optional) | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | I agree to my email being kept and used under these conditions. | Keep as draft | Sign in
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-relecture-3 
+    Back | Make a report | Step 4 of 4 | Photo (optional) | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | I agree to my email being kept and used under these conditions. | This report is sincere and does not identify anyone. | Sign in with Google to send this report. | Keep as draft | Sign in
+CONTRÔLE bouton flottant : absent · publicité : 0
+== connexion-google 
+    Close sheet | Drag handle | Sign in to report | A Google account is required to limit abuse. Your report and your identity are never public. | Continue with Google
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-accord 
+    Back | Make a report | Step 4 of 4 | Photo (optional) | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | Account used: ana@exemple.org | I agree to my email being kept and used under these conditions. | This report is sincere and does not identify anyone. | Keep as draft | Send
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 4-hors-reseau 
+    Back | Make a report | Step 4 of 4 | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Your email stays confidential | The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | Account used: ana@exemple.org | I agree to my email being kept and used under these conditions. | This report is sincere and does not identify anyone. | No internet connection. Your draft is kept. | Keep as draft | Send
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select count(*) from wg.sig_dossiers → 0
+hors réseau, rien reçu : 0
+SQL select count(*) from wg.sig_dossiers → 0
+réseau revenu, toujours rien envoyé tout seul : 0
+== brouillon-attend 
+    Back | My reports | Make a report | Drafts | On this phone only. A draft is never sent without your confirmation. | Destruction of a protected species | Prunus africana · December 31, 2026 | Delete | Resume | Sent | You have not sent any reports. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== 5-recu 
+    Back | Make a report | Received by WorldGreen | Your report will be checked. Follow its status in “My reports”. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone. | Close | My reports
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select type, espece, lat is not null, lieu, etat from wg.sig_dossiers → espece_protegee|Prunus africana|t|Foret au nord du village, bord de piste|recu
+SQL select email, accord_version from wg.sig_contacts → ana@exemple.org|1
+SQL select octet_length(jpeg), position('\x457869660000'::bytea in jpeg) as exif, position('ModeleSecret'::bytea i → 44264|0|0
+== mes-recu 
+    Back | My reports | Make a report | Sent | Destruction of a protected species | Prunus africana · December 31, 2026 | Received | Waiting to be checked by WorldGreen. | Sent on Dec 31, 2026 · Erased on Dec 31, 2027 | Request deletion | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+ana voit l'administration : False
+== admin-entree 
+    Back | My reports | Make a report | ADMINISTRATOR | Check reports | Sent | You have not sent any reports. | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-liste 
+    Back | Check reports | To check · 1 | Verified · 0 | Rejected · 0 | Deletion requested · 0 | Destruction of a protected species | Prunus africana · December 31, 2026 | Exact position · Photo · Sent on Dec 31, 2026
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail 
+    Back | Report | Destruction of a protected species | Received | Plant | Prunus africana | Date | December 31, 2026 | Received on | Dec 31, 2026, 2:43 PM | What you saw | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Scheduled erasure | Dec 31, 2027 | Place | Foret au nord du village, bord de piste | © OpenStreetMap contributors | 22.68643, 17.94643 (marker placed by hand) | Photo (optional) | Photo (optional)
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail-2 
+    Back | Report | Foret au nord du village, bord de piste | © OpenStreetMap contributors | 22.68643, 17.94643 (marker placed by hand) | Photo (optional) | Photo (optional) | Reject | Verify | Author’s contact details | Hidden. View them only if an authority asks for them or in case of proven abuse. | Keep longer | View contact details
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-detail-3 
+    Back | Report | © OpenStreetMap contributors | 22.68643, 17.94643 (marker placed by hand) | Photo (optional) | Photo (optional) | Reject | Verify | Author’s contact details | Hidden. View them only if an authority asks for them or in case of proven abuse. | Keep longer | View contact details | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-coordonnees-demande 
+    View contact details | Your account, the date and the reason will be recorded in the log and cannot be changed. | Request from an authority | Proven abuse | Details | At least 10 characters: request reference, nature of the abuse. | View and record | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select count(*) from wg.sig_journal → 0
+journal avant : 0
+== admin-coordonnees 
+    Back | Report | © OpenStreetMap contributors | 22.68643, 17.94643 (marker placed by hand) | Photo (optional) | Photo (optional) | Reject | Verify | Author’s contact details | ana@exemple.org | This access has been recorded in the log. | Hide | Log | Contact details viewed · Request from an authority | Dec 31, 2026, 2:46 PM · Courrier du parquet n 12 | No authority is notified
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select action, raison, precision from wg.sig_journal → coordonnees|demande_autorite|Courrier du parquet n 12
+== admin-journal 
+    Back | Report | Photo (optional) | Photo (optional) | Reject | Verify | Author’s contact details | ana@exemple.org | This access has been recorded in the log. | Hide | Log | Contact details viewed · Request from an authority | Dec 31, 2026, 2:46 PM · Courrier du parquet n 12 | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-rejet 
+    Reject this report | The author will see the reason and your message. | Not enough information | Not about a banned plant or a protected species | Already reported | Wrong facts or wrong plant | Other reason | Message to the author (optional) | 0 / 280 | Reject | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-validation 
+    Verify this report? | The author will see “Verified”. No authority will be notified. | Message to the author (optional) | 0 / 280 | Verify | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-valide 
+    Back | Report | Destruction of a protected species | Verified | Plant | Prunus africana | Date | December 31, 2026 | Received on | Dec 31, 2026, 2:43 PM | What you saw | Trois grands arbres abattus et ecorces, vus le 12/12/2026 | Scheduled erasure | Dec 31, 2027 | Place | Foret au nord du village, bord de piste | © OpenStreetMap contributors | 22.68643, 17.94643 (marker placed by hand) | Photo (optional) | Photo (optional)
+CONTRÔLE bouton flottant : absent · publicité : 0
+== admin-liste-apres 
+    Back | Check reports | To check · 0 | Verified · 1 | Rejected · 0 | Deletion requested · 0 | No reports here.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== mes-verifie 
+    Back | My reports | Make a report | Sent | Destruction of a protected species | Prunus africana · December 31, 2026 | Verified | WorldGreen found it credible. The app has not notified any authority. | Sent on Dec 31, 2026 · Erased on Dec 31, 2027 | Request deletion | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+== suppression-demande 
+    Request deletion | The report will no longer be reviewed. It will be erased in 30 days, with its photo and your email. This delay is for cases of abuse; a request from an authority can extend it. | Request | Cancel
+CONTRÔLE bouton flottant : absent · publicité : 0
+== suppression-faite 
+    Back | My reports | Make a report | Sent | Destruction of a protected species | Prunus africana · December 31, 2026 | Deletion requested | It is no longer being reviewed and will be erased. | Sent on Dec 31, 2026 · Erased on Jan 30, 2027 | How long it is kept | The report and the email are erased automatically: 365 days after sending if not reviewed, 365 days after being verified, 90 days after being rejected, 30 days after you ask for deletion. A request from an authority or proven abuse can extend this. | No authority is notified | WorldGreen receives and checks the report but does not pass it on. If action is needed, contact the local authorities yourself. | Immediate danger? | Move away and contact the local authorities yourself. Do not approach or confront anyone.
+CONTRÔLE bouton flottant : absent · publicité : 0
+SQL select etat, suppression_demandee_le is not null from wg.sig_dossiers → verifie|t
+INCIDENTS fin : 1
+   12-31 14:33:08.069  7993  7993 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+ÉTAPES MANQUÉES : 0 · appli vivante : True
