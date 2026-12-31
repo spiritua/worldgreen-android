@@ -37,6 +37,7 @@
     <string name="sig_review_t">Check before sending</string>
     <string name="sig_f_kind">Report</string>
     <string name="sig_f_date">Date</string>
+    <string name="sig_f_description">Description</string>
     <string name="sig_f_place">Place</string>
     <string name="sig_contact_t">Your email stays confidential</string>
     <string name="sig_contact_d">The address of your Google account is stored separately from the report. It is given to an authority only if that authority asks for it, or in case of proven abuse, never automatically. Every time an administrator views it, this is recorded in a log.</string>

@@ -359,7 +359,7 @@ private fun ReviewStep(ui: ReportUi, vm: ReportViewModel, back: () -> Unit) {
             stringResource(R.string.communaute_f_plant) to d.species,
             stringResource(R.string.sig_f_date) to dayText(d.day),
             stringResource(R.string.sig_f_place) to listOfNotNull(if (d.hasPin) pinText(d.lat!!, d.lon!!, d.accuracyM) else null, d.place.ifBlank { null }).joinToString("\n"),
-            stringResource(R.string.sig_description) to d.description,
+            stringResource(R.string.sig_f_description) to d.description,
         ))
         d.photoFile?.let { ReportPhoto(it) }
         NoAuthorityCard()

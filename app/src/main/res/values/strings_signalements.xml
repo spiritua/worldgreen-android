@@ -37,6 +37,7 @@
     <string name="sig_review_t">Relisez avant d’envoyer</string>
     <string name="sig_f_kind">Signalement</string>
     <string name="sig_f_date">Date</string>
+    <string name="sig_f_description">Description</string>
     <string name="sig_f_place">Lieu</string>
     <string name="sig_contact_t">Votre e-mail reste confidentiel</string>
     <string name="sig_contact_d">L’adresse de votre compte Google est conservée à part du signalement. Elle n’est donnée à une autorité que si celle-ci la demande, ou en cas d’abus avéré, jamais automatiquement. Chaque consultation par un administrateur est inscrite dans un journal.</string>
