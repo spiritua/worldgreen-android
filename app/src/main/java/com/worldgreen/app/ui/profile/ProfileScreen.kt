@@ -84,7 +84,7 @@ private val BADGES = mapOf(
 )
 
 @Composable
-fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit, onMine: () -> Unit = {}) {
+fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> Unit, onMine: () -> Unit = {}, onReports: () -> Unit = {}) {
     val c = appContainer()
     val vm: ProfileViewModel = viewModel { ProfileViewModel(c.plants, c.settings) }
     val s by vm.state.collectAsStateWithLifecycle()
@@ -127,6 +127,9 @@ fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> U
                 }
                 com.worldgreen.app.ui.food.LinkCard(stringResource(R.string.communaute_mine), stringResource(R.string.communaute_mine_d), null, onClick = onMine) {
                     Box(Modifier.fillMaxSize().background(cs.primaryContainer), contentAlignment = Alignment.Center) { Icon(WgIcons.Pin, null, Modifier.size(24.dp), tint = cs.onPrimaryContainer) }
+                }
+                com.worldgreen.app.ui.food.LinkCard(stringResource(R.string.sig_mine), stringResource(R.string.sig_mine_d), null, onClick = onReports) {
+                    Box(Modifier.fillMaxSize().background(cs.errorContainer), contentAlignment = Alignment.Center) { Icon(WgIcons.Flag, null, Modifier.size(24.dp), tint = cs.onErrorContainer) }
                 }
                 Section(stringResource(R.string.sec_collection), WgIcons.Leaf) {
                     if (s.seen.isEmpty()) Muted(stringResource(R.string.collection_empty))

@@ -133,8 +133,13 @@ fun WorldGreenNavHost(
     val addObservation = remember(navController) {
         { sci: String?, at: Pair<Double, Double>? -> navController.navigate(AddObservationRoute(sci, at?.first?.toString(), at?.second?.toString())) }
     }
+    // Signalement d'une plante interdite ou d'une espèce protégée, depuis une fiche, la carte ou l'identification.
+    val openReport = remember(navController) {
+        { kind: com.worldgreen.app.domain.signalement.ReportKind?, sci: String? -> navController.navigate(ReportRoute(kind?.code, sci)) }
+    }
     CompositionLocalProvider(
         com.worldgreen.app.ui.community.LocalAddObservation provides addObservation,
+        com.worldgreen.app.ui.signalement.LocalOpenReport provides openReport,
         LocalSporeHost provides spores, LocalOpenCompound provides openCompound,
         com.worldgreen.app.ui.medecine.LocalOpenMedecineSearch provides openMedecine,
         com.worldgreen.app.ui.map.LocalOpenPlantMap provides openPlantMap,
@@ -283,7 +288,7 @@ fun WorldGreenNavHost(
                     composable<ProfileRoute> {
                         LaunchedEffect(Unit) { spores.clearBadge() }
                         CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
-                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) }, onMine = { navController.navigate(MyObservationsRoute) })
+                            ProfileScreen(dark, onToggleDark, onOpen = { navController.navigate(DetailRoute(it)) }, onMine = { navController.navigate(MyObservationsRoute) }, onReports = { navController.navigate(MyReportsRoute) })
                         }
                     }
                     composable<AddObservationRoute>(
@@ -305,6 +310,29 @@ fun WorldGreenNavHost(
                             onEdit = { navController.navigate(AddObservationRoute(editId = it)) }, onFixDraft = { navController.navigate(AddObservationRoute(draftId = it)) },
                         )
                     }
+                    composable<ReportRoute>(
+                        enterTransition = { slideInVertically(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutVertically(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        com.worldgreen.app.ui.signalement.ReportScreen(
+                            entry.toRoute<ReportRoute>(), dark,
+                            onClose = { navController.back(entry) },
+                            onMine = { navController.back(entry); navController.navigate(MyReportsRoute) { launchSingleTop = true } },
+                        )
+                    }
+                    composable<MyReportsRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry ->
+                        com.worldgreen.app.ui.signalement.MyReportsScreen(
+                            onBack = { navController.back(entry) }, onNew = { navController.navigate(ReportRoute()) },
+                            onDraft = { navController.navigate(ReportRoute(draftId = it)) }, onAdmin = { navController.navigate(ReportAdminRoute) },
+                        )
+                    }
+                    composable<ReportAdminRoute>(
+                        enterTransition = { slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) { it / 10 } + fadeIn(tween(Motion.SHORT)) },
+                        popExitTransition = { slideOutHorizontally(tween(Motion.SHORT, easing = Motion.EmphasizedAccelerate)) { it / 10 } + fadeOut(tween(Motion.SHORT)) },
+                    ) { entry -> com.worldgreen.app.ui.signalement.ReportAdminScreen(dark) { navController.back(entry) } }
                     composable<DetailRoute>(
                         // La photo fait la « transformation de conteneur » (élément partagé) ; le reste glisse légèrement.
                         enterTransition = { fadeIn(tween(Motion.MEDIUM, easing = Motion.EmphasizedDecelerate)) },

@@ -71,13 +71,11 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
 import com.worldgreen.app.R
-import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.domain.GeoBox
 import com.worldgreen.app.domain.SafeObservation
 import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.components.WgTopBar
-import com.worldgreen.app.ui.detail.HarmReportSheet
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.navigation.GuideRoute
@@ -125,7 +123,7 @@ fun MapScreen(
     var issue by remember { mutableStateOf<PositionIssue?>(null) }
     var me by remember { mutableStateOf<Pair<Double, Double>?>(null) }
     var selected by remember { mutableStateOf<List<SafeObservation>>(emptyList()) }
-    var harm by remember { mutableStateOf<PlantItem?>(null) }
+    val openReport = com.worldgreen.app.ui.signalement.LocalOpenReport.current
     val camera = remember { MapCamera() }
 
     var started by rememberSaveable { mutableStateOf(false) }
@@ -286,7 +284,7 @@ fun MapScreen(
             onOpenSheet = { selected = emptyList(); onOpenSheet(it) },
             onOpenSpecies = { selected = emptyList(); onOpenSpecies(it) },
             onGuide = { selected = emptyList(); onGuide(it) },
-            onHarm = { selected = emptyList(); harm = it },
+            onHarm = { selected = emptyList(); openReport(com.worldgreen.app.domain.signalement.ReportKind.DESTRUCTION, it.plante.nomScientifique) },
             onShow = if (nearby.active) ({ name -> selected = emptyList(); vm.show(MapRequest(name)) }) else null,
         )
     }
@@ -296,7 +294,6 @@ fun MapScreen(
         onGuide = { sharedSelected = emptyList(); onGuide(it) },
         onEdit = { sharedSelected = emptyList(); onEditShared(it) },
     )
-    harm?.let { HarmReportSheet(plant = it, onDismiss = { harm = null }) }
     if (showRules) RulesSheet { showRules = false }
     if (askWhy) AlertDialog(
         onDismissRequest = { askWhy = false },

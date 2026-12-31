@@ -45,7 +45,7 @@ fun troubleText(t: Trouble): Int = when (t) {
     Trouble.NotConfigured -> R.string.communaute_t_notconfigured
     Trouble.Offline -> R.string.communaute_t_offline
     Trouble.Paused -> R.string.communaute_t_paused
-    Trouble.Unavailable -> R.string.communaute_t_unavailable
+    Trouble.Unavailable, Trouble.NotInstalled -> R.string.communaute_t_unavailable
     Trouble.SignedOut -> R.string.communaute_t_signedout
     is Trouble.Refused -> refusalText(t.code)
 }

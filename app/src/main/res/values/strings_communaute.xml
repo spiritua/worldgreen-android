@@ -108,8 +108,8 @@
     <string name="communaute_save_draft">Enregistrer le brouillon</string>
     <string name="communaute_save">Enregistrer</string>
     <string name="communaute_forbidden_t">Cette plante ne peut pas être ajoutée</string>
-    <string name="communaute_forbidden_d">Elle est interdite ou contrôlée. Sa position ne sera ni enregistrée, ni publiée. Si vous l’avez trouvée, prévenez la police ou la gendarmerie, sans y toucher.</string>
-    <string name="communaute_forbidden_report">Signaler aux autorités</string>
+    <string name="communaute_forbidden_d">Elle est interdite ou contrôlée. Sa position ne sera ni enregistrée, ni publiée. Si vous l’avez trouvée, n’y touchez pas et prévenez vous-même les autorités locales.</string>
+    <string name="communaute_forbidden_report">Signaler à WorldGreen</string>
     <string name="communaute_choose_other">Choisir une autre plante</string>
     <string name="communaute_done_t">Publiée sur la carte</string>
     <string name="communaute_done_d">Tout le monde peut la voir. Elle reste « non confirmée » jusqu’à l’avis de deux autres comptes.</string>
@@ -162,7 +162,7 @@
     <string name="communaute_export_done">Données exportées.</string>
     <string name="communaute_sign_out">Se déconnecter</string>
     <string name="communaute_delete_account">Supprimer mon compte</string>
-    <string name="communaute_delete_account_d">Votre compte, votre pseudonyme, vos observations, vos photos, vos confirmations et vos signalements seront effacés définitivement du serveur. Les brouillons restent sur ce téléphone.</string>
+    <string name="communaute_delete_account_d">Votre compte, votre pseudonyme, vos observations, vos photos, vos confirmations et vos signalements d’erreur sur la carte seront effacés définitivement du serveur. Vos signalements d’une plante interdite ou d’une espèce protégée ne seront plus examinés, puis effacés avec votre e-mail sous 30 jours. Les brouillons restent sur ce téléphone.</string>
     <string name="communaute_account_deleted">Compte et données supprimés.</string>
     <string name="communaute_privacy">Données hébergées par Supabase à Paris. Sont publics : la plante, la position affichée, le mois, le type, la note, la photo et le pseudonyme.</string>
 </resources>

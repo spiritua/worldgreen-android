@@ -44,6 +44,15 @@ data class GuideRoute(
 /** Mes observations partagées, brouillons et compte. */
 @Serializable data object MyObservationsRoute
 
+/** Signalement d'une plante interdite ou d'une espèce protégée détruite. [draftId] : reprise d'un brouillon. */
+@Serializable data class ReportRoute(val kind: String? = null, val species: String? = null, val draftId: String? = null)
+
+/** Mes signalements : brouillons, état, suppression. */
+@Serializable data object MyReportsRoute
+
+/** Vérification des signalements : proposée seulement si le serveur confirme le rôle, qu'il contrôle à chaque appel. */
+@Serializable data object ReportAdminRoute
+
 /** Fiche aliment. */
 @Serializable data class FoodRoute(val id: String)
 

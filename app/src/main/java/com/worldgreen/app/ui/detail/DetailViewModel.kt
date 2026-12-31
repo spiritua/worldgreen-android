@@ -61,5 +61,4 @@ class DetailViewModel(
 
     fun dismissNew() { _newInCollection.value = false }
     fun toggleFavorite() = viewModelScope.launch { repo.toggleFavorite(id) }
-    fun markReported() = settings.markReported()
 }

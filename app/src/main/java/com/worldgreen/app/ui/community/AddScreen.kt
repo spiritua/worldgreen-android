@@ -85,7 +85,6 @@ import com.worldgreen.app.ui.catalogue.rememberVernacular
 import com.worldgreen.app.ui.components.KeyValues
 import com.worldgreen.app.ui.components.LeafBurst
 import com.worldgreen.app.ui.components.Muted
-import com.worldgreen.app.ui.detail.ReportSheet
 import com.worldgreen.app.ui.guide.formatDistance
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.map.Busy
@@ -110,7 +109,7 @@ fun AddScreen(route: AddObservationRoute, dark: Boolean, onClose: () -> Unit, on
     val search by vm.search.collectAsStateWithLifecycle()
     val calm = LocalMotion.current.calm
     var login by rememberSaveable { mutableStateOf(false) }
-    var report by remember { mutableStateOf(false) }
+    val openReport = com.worldgreen.app.ui.signalement.LocalOpenReport.current
 
     val back: () -> Unit = {
         when {
@@ -148,7 +147,7 @@ fun AddScreen(route: AddObservationRoute, dark: Boolean, onClose: () -> Unit, on
                         Icon(WgIcons.Lock, null, Modifier.size(36.dp), tint = MaterialTheme.colorScheme.error)
                         Text(stringResource(R.string.communaute_forbidden_t), style = MaterialTheme.typography.titleLarge)
                         Text(stringResource(R.string.communaute_forbidden_d), style = MaterialTheme.typography.bodyMedium)
-                        if (st.forbiddenSheet != null) Button(onClick = { report = true }) {
+                        Button(onClick = { openReport(com.worldgreen.app.domain.signalement.ReportKind.FORBIDDEN, st.forbiddenSheet?.plante?.nomScientifique) }) {
                             Icon(WgIcons.Flag, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.communaute_forbidden_report))
                         }
                         TextButton(onClick = onClose) { Text(stringResource(R.string.communaute_close)) }
@@ -167,8 +166,6 @@ fun AddScreen(route: AddObservationRoute, dark: Boolean, onClose: () -> Unit, on
         }
     }
     if (login) AccountSheet(onDismiss = { login = false }, onReady = { login = false; vm.retry() })
-    val sheet = st.forbiddenSheet
-    if (report && sheet != null) ReportSheet(sheet, sheet.plante.statutLegal.firstOrNull(), onDismiss = { report = false }, onSent = { report = false; c.settings.markReported() })
 }
 
 @Composable
@@ -266,18 +263,23 @@ private fun DetailsStep(st: AddState, vm: AddViewModel) {
             supportingText = { Text(if (st.noteOk) "${st.note.length} / $NOTE_MAX" else stringResource(R.string.communaute_e_note)) })
         Button(enabled = st.noteOk && !st.preparingPhoto && st.plant != null, onClick = { vm.step(AddStep.REVIEW) }, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.communaute_next)) }
     }
-    if (picking) {
-        val today = LocalDate.now()
-        val ds = rememberDatePickerState(
-            initialSelectedDateMillis = st.day.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(), yearRange = 1950..today.year,
-            selectableDates = object : SelectableDates { override fun isSelectableDate(utcTimeMillis: Long) = !Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate().isAfter(today) },
-        )
-        DatePickerDialog(
-            onDismissRequest = { picking = false },
-            confirmButton = { TextButton(onClick = { ds.selectedDateMillis?.let { vm.day(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }; picking = false }) { Text("OK") } },
-            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.cancel)) } },
-        ) { DatePicker(ds) }
-    }
+    if (picking) DayPickerDialog(st.day, { picking = false }) { vm.day(it); picking = false }
+}
+
+/** Choix d'un jour passé ou d'aujourd'hui. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DayPickerDialog(day: LocalDate, onDismiss: () -> Unit, onPick: (LocalDate) -> Unit) {
+    val today = LocalDate.now()
+    val ds = rememberDatePickerState(
+        initialSelectedDateMillis = day.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(), yearRange = 1950..today.year,
+        selectableDates = object : SelectableDates { override fun isSelectableDate(utcTimeMillis: Long) = !Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate().isAfter(today) },
+    )
+    DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = { ds.selectedDateMillis?.let { onPick(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) } ?: onDismiss() }) { Text("OK") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    ) { DatePicker(ds) }
 }
 
 /** Aperçu de la position publique, avec la raison quand c'est une zone. */

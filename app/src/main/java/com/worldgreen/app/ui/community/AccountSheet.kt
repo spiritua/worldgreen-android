@@ -104,19 +104,20 @@ private fun openTab(context: Context, url: String): Boolean = runCatching {
 
 /**
  * Compte, demandé seulement au moment de publier : Google d'abord, code par e-mail en second choix, puis pseudonyme public
- * choisi par l'utilisateur (jamais prérempli). [changing] : simple changement de pseudonyme. Aucune publicité ici.
+ * choisi par l'utilisateur (jamais prérempli). [changing] : simple changement de pseudonyme. [forReport] : signalement, donc
+ * Google seulement et aucun pseudonyme, car rien n'est public. Aucune publicité ici.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AccountSheet(changing: Boolean = false, onDismiss: () -> Unit, onReady: () -> Unit) {
+fun AccountSheet(changing: Boolean = false, forReport: Boolean = false, onDismiss: () -> Unit, onReady: () -> Unit) {
     val repo = appContainer().community
     val account by repo.account.collectAsStateWithLifecycle()
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    LaunchedEffect(account?.id, account?.pseudonym) { if (!changing && account?.pseudonym != null) onReady() }
+    LaunchedEffect(account?.id, account?.pseudonym) { if (!changing && (account?.pseudonym != null || forReport && account != null)) onReady() }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
         Column(Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp)) {
             AnimatedContent(account == null, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "compte") { out ->
-                if (out) SignIn() else Pseudonym(account?.pseudonym.takeIf { changing }, onReady)
+                if (out) SignIn(forReport) else if (!forReport) Pseudonym(account?.pseudonym.takeIf { changing }, onReady)
             }
         }
     }
@@ -128,7 +129,7 @@ private fun ErrorLine(t: Trouble?) {
 }
 
 @Composable
-private fun SignIn() {
+private fun SignIn(forReport: Boolean) {
     val repo = appContainer().community
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -147,8 +148,8 @@ private fun SignIn() {
     }
     val exchanging = login == LoginState.Exchanging
     Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.communaute_login_t), style = MaterialTheme.typography.titleLarge)
-        Muted(stringResource(R.string.communaute_login_d), Modifier.padding(top = 6.dp, bottom = 16.dp))
+        Text(stringResource(if (forReport) R.string.sig_login_t else R.string.communaute_login_t), style = MaterialTheme.typography.titleLarge)
+        Muted(stringResource(if (forReport) R.string.sig_login_d else R.string.communaute_login_d), Modifier.padding(top = 6.dp, bottom = 16.dp))
         GoogleButton(!busy && !exchanging) {
             run {
                 when (val r = repo.startGoogle()) {
@@ -161,7 +162,8 @@ private fun SignIn() {
         val failure = trouble ?: (login as? LoginState.Failed)?.trouble
         ErrorLine(failure)
         if (opened && failure == null && !busy && !exchanging) Muted(stringResource(R.string.communaute_google_test), Modifier.padding(top = 12.dp), small = true)
-        if (!byMail) TextButton(onClick = { byMail = true }, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 6.dp)) { Text(stringResource(R.string.communaute_email_instead)) }
+        if (forReport) Unit
+        else if (!byMail) TextButton(onClick = { byMail = true }, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 6.dp)) { Text(stringResource(R.string.communaute_email_instead)) }
         else Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!sent) {
                 OutlinedTextField(mail, { mail = it.take(200) }, label = { Text(stringResource(R.string.communaute_email)) }, singleLine = true,
@@ -179,7 +181,7 @@ private fun SignIn() {
                 }
             }
         }
-        Muted(stringResource(R.string.communaute_privacy), Modifier.padding(top = 14.dp), small = true)
+        if (!forReport) Muted(stringResource(R.string.communaute_privacy), Modifier.padding(top = 14.dp), small = true)
     }
 }
 

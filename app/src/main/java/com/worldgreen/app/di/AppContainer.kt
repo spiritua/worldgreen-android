@@ -54,4 +54,6 @@ class AppContainer(context: Context) {
     }
     /** Observations partagées par les utilisateurs (Supabase), brouillons et compte. */
     val community: com.worldgreen.app.data.community.CommunityRepository by lazy { com.worldgreen.app.data.community.CommunityRepository(app) }
+    /** Signalements (plante interdite, espèce protégée) : jamais publics, envoyés seulement après confirmation. */
+    val reports: com.worldgreen.app.data.signalement.ReportRepository by lazy { com.worldgreen.app.data.signalement.ReportRepository(app, community) }
 }

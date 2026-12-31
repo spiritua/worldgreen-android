@@ -13,7 +13,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -51,7 +50,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,6 +73,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.worldgreen.app.R
+import com.worldgreen.app.domain.signalement.ReportKind
+import com.worldgreen.app.ui.signalement.LocalOpenReport
 import com.worldgreen.app.data.PlantItem
 import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.LeafBurst
@@ -121,8 +121,7 @@ fun DetailScreen(
     val tab by vm.tab.collectAsStateWithLifecycle()
     val isNew by vm.newInCollection.collectAsStateWithLifecycle()
     val food by vm.food.collectAsStateWithLifecycle()
-    var reportIndex by rememberSaveable { mutableStateOf<Int?>(null) }
-    var harm by rememberSaveable { mutableStateOf(false) }
+    val openReport = LocalOpenReport.current
 
     // Retour de la vue 3D avec « Voir dans la fiche » : ouvre l'onglet demandé.
     LaunchedEffect(pendingTab) {
@@ -262,7 +261,7 @@ fun DetailScreen(
                                 com.worldgreen.app.ui.securite.rememberPartRule(p.plante.nomScientifique), general = false,
                             )
                             when (t) {
-                                PlantTab.IDENTITE -> PaneIdentity(p) { harm = true }
+                                PlantTab.IDENTITE -> PaneIdentity(p) { openReport(ReportKind.DESTRUCTION, p.plante.nomScientifique) }
                                 PlantTab.NUTRITION -> PaneNutrition(p, food, onOpenFood)
                                 PlantTab.CHIMIE -> PaneChemistry(p)
                                 PlantTab.MEDECINE -> {
@@ -270,7 +269,7 @@ fun DetailScreen(
                                     // Compléments sourcés de la base ouverte (Duke/USDA, EMA, PubMed), sous le contenu de la fiche.
                                     com.worldgreen.app.ui.medecine.MedecineSection(p.plante.nomScientifique, Modifier.padding(top = 16.dp))
                                 }
-                                PlantTab.LEGAL -> PaneLegal(p) { reportIndex = it }
+                                PlantTab.LEGAL -> PaneLegal(p) { openReport(ReportKind.FORBIDDEN, p.plante.nomScientifique) }
                                 PlantTab.SOURCES -> PaneSources(p)
                             }
                         }
@@ -278,20 +277,6 @@ fun DetailScreen(
                 }
             }
         }
-    }
-
-    val p = item
-    if (p != null && harm) {
-        HarmReportSheet(plant = p, onDismiss = { harm = false })
-    }
-    val idx = reportIndex
-    if (p != null && idx != null) {
-        ReportSheet(
-            plant = p,
-            law = p.plante.statutLegal.getOrNull(idx),
-            onDismiss = { reportIndex = null },
-            onSent = { vm.markReported(); reportIndex = null },
-        )
     }
 }
 

@@ -108,8 +108,8 @@
     <string name="communaute_save_draft">Save draft</string>
     <string name="communaute_save">Save</string>
     <string name="communaute_forbidden_t">This plant cannot be added</string>
-    <string name="communaute_forbidden_d">It is banned or controlled. Its position will be neither saved nor published. If you found it, tell the police and do not touch it.</string>
-    <string name="communaute_forbidden_report">Report to the authorities</string>
+    <string name="communaute_forbidden_d">It is banned or controlled. Its position will be neither saved nor published. If you found it, do not touch it and tell the local authorities yourself.</string>
+    <string name="communaute_forbidden_report">Report to WorldGreen</string>
     <string name="communaute_choose_other">Choose another plant</string>
     <string name="communaute_done_t">Published on the map</string>
     <string name="communaute_done_d">Everyone can see it. It stays “unconfirmed” until two other accounts agree.</string>
@@ -162,7 +162,7 @@
     <string name="communaute_export_done">Data exported.</string>
     <string name="communaute_sign_out">Sign out</string>
     <string name="communaute_delete_account">Delete my account</string>
-    <string name="communaute_delete_account_d">Your account, public name, sightings, photos, confirmations and reports will be permanently deleted from the server. Drafts stay on this phone.</string>
+    <string name="communaute_delete_account_d">Your account, public name, sightings, photos, confirmations and map error reports will be permanently deleted from the server. Your reports of a banned plant or protected species will no longer be reviewed, then erased with your email within 30 days. Drafts stay on this phone.</string>
     <string name="communaute_account_deleted">Account and data deleted.</string>
     <string name="communaute_privacy">Data hosted by Supabase in Paris. Public: the plant, the position shown, the month, the type, the note, the photo and the public name.</string>
 </resources>

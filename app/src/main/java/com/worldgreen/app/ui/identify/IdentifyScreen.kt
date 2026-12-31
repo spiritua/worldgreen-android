@@ -93,7 +93,7 @@ fun IdentifyScreen(
                 is IdPhase.Analyzing -> AnalyzingPane(phase)
                 is IdPhase.Results -> ResultsPane(
                     ui, phase, vm, onOpen, onOpenCatalogue, onOpenFood,
-                    onNewPlant = { newPlant = true }, onReported = { c.settings.markReported() },
+                    onNewPlant = { newPlant = true },
                 )
                 is IdPhase.Failed -> FailedPane(phase.reason, vm::reset)
             }

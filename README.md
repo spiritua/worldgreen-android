@@ -42,7 +42,7 @@ shaders légers (bruit de valeur, 4 rides max, 7 gouttes max). Tout shader refus
 | **Aliments** | 12 fiches `assets/aliments/*.json` + photos `assets/photos_aliments/` (crédits Wikimedia). Table Room `foods` (base v2, migration destructive : favoris remis à zéro au 1er lancement). Grille (kcal, 3 nutriments marquants, catégorie), **fiche aliment** : base 100 g / portion (désactivée si la source ne donne pas de portion), anneau des macronutriments, tableau groupé avec **% AR (règlement UE 1169/2011)**, index glycémique avec note bas/modéré/élevé, allergènes, saison/origine, « Bon à savoir », sources, crédit photo, état vide (safou : « Composition non disponible »). **Mode pro** : tableau complet (n.d. visibles, 3 décimales) + **Copier le tableau** (texte tabulé pour tableur, presse-papiers Android). |
 | **Comparateur / classement** | « Comparer » (2 aliments côte à côte, barres miroir, valeur la plus haute en gras) et « Les plus riches en… » (fer, calcium, vitamine C, fibres, protéines, potassium ; podium or/argent/bronze). **Aucune publicité** sur la fiche aliment, le comparateur ni le classement. |
 | **Lien plante ↔ aliment** | Carte « Voir la fiche plante » sur la fiche aliment (`id_fiche_plante`) et « Voir la fiche aliment » en tête de l'onglet Nutrition de la plante (moringa, safou). |
-| **Signaler une atteinte** | Pour une espèce protégée (plante rare, UICN VU/EN/CR/EW ou mention CITES) : bouton dans le bloc **Conservation** de la fiche et dans la fiche d'un point de la **carte**. Formulaire démo identique au prototype : type d'atteinte, pays → destinataire (OFB / MINFOF / service de l'environnement), photos via le **sélecteur de photos Android** (aperçu local, 4 max), date et heure, position (simulée), description, garde-fous, case de sincérité obligatoire, confirmation avec **n° de suivi DÉMO**. Rien n'est envoyé. |
+| **Signalements** | Plante interdite par la loi ou destruction d'une espèce protégée, depuis une fiche, la carte, l'identification ou *Profil › Mes signalements*. Enregistrés dans Supabase, vérifiés par un administrateur, jamais publics. **Aucune autorité n'est prévenue** : l'appli le dit et invite à contacter soi-même les autorités locales. Compte Google et accord explicite avant l'envoi ; brouillon hors réseau, jamais envoyé tout seul. Serveur, rôle administrateur, réglages : [`supabase/README.md`](supabase/README.md) ; données et durées : [`docs/donnees-signalements.md`](docs/donnees-signalements.md). |
 | **Vue 3D annotée** | Bouton **« Voir en 3D »** sur la photo de la fiche. WebView plein écran chargée depuis `assets/viewer3d/` (code three.js du prototype + copie locale de `three.module.js` 0.160, licence MIT) via `WebViewAssetLoader` : **aucun accès réseau**, JavaScript activé pour cette seule WebView, accès fichiers/contenus désactivé, seules les ressources de `viewer3d/` sont servies, aucune navigation. La fiche est transmise en JSON (`evaluateJavascript`) ; pont minimal `WgBridge.post()` (prêt / fermer / « Voir dans la fiche » → rouvre l'onglet voulu). |
 | **Traductions** | Toutes les nouvelles chaînes en `values/strings.xml` (FR) et `values-en/strings.xml` (EN). Contenu des fiches toujours en français (bandeau en anglais). |
 
@@ -130,7 +130,7 @@ possibles hors Play App Signing) :
 |---|---|
 | **Accueil** | Bascule Plantes \| Aliments, loupe flottante de recherche (nom courant, scientifique, synonyme, nom local, sans tenir compte des accents), filtres, grilles avec vraies photos. **Seul écran avec une bannière AdMob.** |
 | **Fiche aliment** | Composition pour 100 g (% AR UE), macronutriments, IG, allergènes, sources, mode pro + copie, comparateur, classement. Sans publicité. |
-| **Fiche** | Photo en élément partagé (grille → fiche), favoris, annonce « +10 XP » avec éclats de feuilles, onglets **Identité**, **Nutrition** (barres animées, apports de référence UE), **Chimie** (liens PubChem), **Médecine trad.** (bandeau **Sécurité avant tout** toujours en tête, niveaux de preuve, aucune posologie), **Légal** (statut par pays, bouton **Signaler** si interdit → parcours démo, rien n'est envoyé), **Sources** + crédits photo. |
+| **Fiche** | Photo en élément partagé (grille → fiche), favoris, annonce « +10 XP » avec éclats de feuilles, onglets **Identité**, **Nutrition** (barres animées, apports de référence UE), **Chimie** (liens PubChem), **Médecine trad.** (bandeau **Sécurité avant tout** toujours en tête, niveaux de preuve, aucune posologie), **Légal** (statut par pays, bouton **Signaler** si interdit), **Sources** + crédits photo. |
 | **Identifier** | CameraX (cadre de visée, flash, zoom, mise au point au toucher) ou galerie → reconnaissance **sur le téléphone, hors ligne** (LiteRT, plantes ou fruits et légumes) → 5 candidats comparables à la photo du catalogue, signaux de toxicité toujours en tête, « Identification incertaine » sous le seuil. Lieu facultatif (pays, ou position déjà autorisée), désactivé par défaut et utilisé sur le téléphone seulement. Vérification facultative par Pl@ntNet (1 à 5 photos, organe, sans métadonnées). Historique local supprimable. |
 | **Carte** | Localisations connues et réelles : zones d'origine et d'introduction WCVP (hors ligne), densité et observations GBIF (en ligne), recherche plante ou aliment, « Autour de moi », guidage à pied. Règles dans `domain/LocationGuard.kt` et `domain/ObservationGuard.kt` : **plantes interdites jamais localisées**, **position précise seulement pour une espèce LC non protégée**, sinon maille de plusieurs kilomètres. |
 | **Guidage à pied** | Boussole : capteur de rotation + localisation fusionnée → flèche vers le point, distance, temps à pied. Pour une plante rare, arrêt à l'entrée de la zone floutée. |
@@ -171,7 +171,7 @@ worldgreen-android/
       │  ├─ ads/AdsConsent.kt       AdMob + TODO consentement RGPD
       │  ├─ domain/FoodRules.kt     règles des aliments (AR UE, catégories, classement…)
       │  └─ ui/                     theme, icons, components, navigation, home (+ Lens.kt), detail
-      │                             (+ HarmReportSheet.kt), food (fiche, comparateur, classement),
+      │                             food (fiche, comparateur, classement),
       │                             viewer3d, identify, map, guide, profile (ViewModel + écran)
       └─ test/…/PlantRulesTest.kt   tests unitaires des règles
 ```
@@ -210,8 +210,8 @@ play-services-location 21.3.0, OkHttp 4.12.0, coroutines 1.10.2, JUnit 4.13.2.
 
 - **Consentement RGPD (UMP)** avant toute pub réelle : procédure détaillée dans `ads/AdsConsent.kt`. Remplacer ensuite les ID AdMob de test.
 - **Itinéraire piéton** rue par rue : OSRM (profil `foot`, instance auto-hébergée) ou GraphHopper ; détails dans `ui/guide/GuideScreen.kt`.
-- **Signalements** (plante interdite, nouvelle plante) : back-end, comptes vérifiés (e-mail + téléphone), envoi chiffré.
-- **Signalement d'atteinte** : back-end réel (comptes vérifiés, envoi chiffré des photos et de la position aux autorités), vraie localisation (aujourd'hui simulée comme dans le prototype).
+- **Signalement d'une nouvelle plante** : encore une démonstration.
+- **Transmission des signalements aux autorités** : pas faite, à étudier pays par pays.
 - **Portions courantes** des aliments : aucune fiche n'en donne encore (le choix « Portion » reste désactivé).
 - **Vraies migrations Room** (v1 → v2 est destructive dans ce prototype).
 - Contenu des fiches en anglais (aujourd'hui seule l'interface est traduite).

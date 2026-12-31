@@ -228,8 +228,10 @@ sealed interface Trouble {
     data object Offline : Trouble
     /** Projet gratuit mis en pause après une semaine sans activité. */
     data object Paused : Trouble
-    /** Serveur en panne, ou base pas encore installée. */
+    /** Serveur en panne. */
     data object Unavailable : Trouble
+    /** La base répond, mais cette fonction n'y est pas encore installée. */
+    data object NotInstalled : Trouble
     data object SignedOut : Trouble
     /** Refus expliqué : code WG_… de la base ou error_code de la connexion. */
     data class Refused(val code: String) : Trouble
@@ -257,6 +259,7 @@ object CommunityParsing {
             e?.errorCode != null -> Trouble.Refused(e.errorCode)
             e?.statusCode == "409" || e?.error == "Duplicate" -> Trouble.Refused("duplicate")
             http == 401 -> Trouble.SignedOut
+            e?.code?.content == "PGRST202" -> Trouble.NotInstalled
             http == 429 -> Trouble.Refused("over_request_rate_limit")
             http == 413 -> Trouble.Refused("WG_PHOTO")
             else -> Trouble.Unavailable
