@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="confid_title">Privacy</string>
+    <string name="confid_intro">What data the app uses, where it goes and how to erase it.</string>
+    <string name="confid_policy">Privacy policy</string>
+    <string name="confid_policy_file">en/privacy.html</string>
+    <string name="confid_delete">Delete my account and my data</string>
+    <string name="confid_delete_file">en/delete-account.html</string>
+    <string name="confid_about">About the app</string>
+    <string name="confid_about_file">en/index.html</string>
+    <string name="confid_google">Google sends the WorldGreen server your email, your name, the address of your profile picture and your account identifier. The app uses neither the name nor the picture.</string>
+    <string name="confid_plantnet">Pl\@ntNet will also see the IP address of your connection. Check that no person or address is visible in the photos.</string>
+    <string name="confid_plantnet_terms">Pl\@ntNet terms</string>
+</resources>

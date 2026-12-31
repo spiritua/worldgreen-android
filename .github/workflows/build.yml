@@ -132,8 +132,9 @@ jobs:
             app/build/outputs/mapping/release/mapping.txt
           retention-days: 30
 
+      # Un essai lancé à la main depuis une autre branche compile, mais ne remplace pas l'APK public.
       - name: Publier les APK sur la branche apk
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           mkdir -p /tmp/out
           cp app/build/outputs/apk/release/*.apk /tmp/out/WorldGreen.apk

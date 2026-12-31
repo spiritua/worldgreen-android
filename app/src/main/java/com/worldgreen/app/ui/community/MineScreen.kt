@@ -46,6 +46,8 @@ import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.components.Section
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.map.Busy
+import com.worldgreen.app.ui.privacy.PrivacyLink
+import com.worldgreen.app.ui.privacy.PrivacyPage
 import com.worldgreen.app.ui.theme.ScientificStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -168,6 +170,7 @@ fun MineScreen(onBack: () -> Unit, onAdd: () -> Unit, onEdit: (String) -> Unit, 
                     TextButton(enabled = !busy, onClick = { danger = Danger.Account }) { Text(stringResource(R.string.communaute_delete_account), color = MaterialTheme.colorScheme.error) }
                 }
                 Muted(stringResource(R.string.communaute_privacy), Modifier.padding(top = 6.dp), small = true)
+                PrivacyLink(PrivacyPage.POLICY)
             }
         }
     }

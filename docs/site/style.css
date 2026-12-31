@@ -1,0 +1,31 @@
+/* WorldGreen : une seule feuille de style, aucune police ni ressource extérieure. */
+:root { --fond:#f6fbf2; --encre:#181d18; --doux:#414941; --vert:#2e6b3f; --fonce:#0f3d20; --clair:#b4f1be; --pale:#e4eee0; --trait:#c1c9bf; --note:#fff1c9; --note-encre:#4a3500; color-scheme:light dark }
+@media (prefers-color-scheme:dark) { :root { --fond:#101510; --encre:#e0e4db; --doux:#c1c9bf; --vert:#98d5a3; --fonce:#0f3d20; --pale:#1c241c; --trait:#414941; --note:#3f3208; --note-encre:#ffe6a0 } }
+* { box-sizing:border-box }
+html { -webkit-text-size-adjust:100%; scroll-padding-top:1rem }
+body { margin:0; background:var(--fond); color:var(--encre); font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-wrap:break-word }
+h1,h2,h3 { font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif; font-weight:600; line-height:1.2; text-wrap:balance }
+h1 { font-size:clamp(2rem,7vw,3.1rem); margin:0 0 .6rem }
+h2 { font-size:1.6rem; margin:3rem 0 .7rem }
+h3 { font-size:1.15rem; margin:1.8rem 0 .4rem }
+p,ul,ol { margin:0 0 1rem } ul,ol { padding-left:1.25rem } li { margin-bottom:.4rem }
+a { color:var(--vert); text-underline-offset:.2em } a:focus-visible { outline:3px solid var(--vert); outline-offset:3px; border-radius:3px }
+.large { max-width:44rem; margin:0 auto; padding:0 1.25rem }
+.tete { background:var(--fonce); color:#fff; position:relative; overflow:hidden }
+.tete a { color:#fff }
+.tete .barre { display:flex; flex-wrap:wrap; gap:.3rem 1.4rem; align-items:center; padding-top:1rem; padding-bottom:1rem }
+.tete .barre a { padding:.4rem 0 } .tete .barre a:first-child { font-weight:700; text-decoration:none; margin-right:auto }
+.tete .titre { position:relative; padding-top:2.2rem; padding-bottom:3.2rem }
+.tete .titre p { max-width:33rem; font-size:1.15rem; color:#dcefdc; margin:0 }
+.feuille { position:absolute; right:-5rem; bottom:-7rem; width:22rem; fill:#1d5a33 }
+.accueil .titre { padding-top:3.5rem; padding-bottom:15rem }
+.accueil .feuille { width:27rem; right:-3rem; bottom:-9rem; fill:var(--clair) }
+@media (min-width:48rem) { .accueil .titre { padding-top:5rem; padding-bottom:7rem } .accueil .titre p,.accueil h1 { max-width:25rem } .accueil .feuille { right:calc(50% - 30rem); bottom:-4rem } }
+.projet { background:var(--note); color:var(--note-encre); padding:.8rem 0; font-size:.95rem } .projet .large { margin-top:0; margin-bottom:0 }
+mark { -webkit-box-decoration-break:clone; box-decoration-break:clone; background:var(--note); color:var(--note-encre); padding:.05em .3em; border-radius:.25em }
+.bref { background:var(--pale); border-radius:1.4rem 1.4rem 1.4rem .2rem; padding:1.3rem 1.4rem .6rem; margin:2rem 0 }
+.bref h2 { margin-top:0; font-size:1.3rem }
+dl { margin:0 0 1rem } dt { font-weight:650; margin-top:1.1rem } dd { margin:.15rem 0 0; color:var(--doux) }
+.service { border-top:1px solid var(--trait); padding-top:1rem; margin-top:1rem } .service h3 { margin-top:0 }
+main.large { padding-top:1.5rem; padding-bottom:3rem }
+footer { border-top:1px solid var(--trait); padding:1.5rem 0 3rem; font-size:.95rem } footer a { display:inline-block; padding:.35rem 1rem .35rem 0 }

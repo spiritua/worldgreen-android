@@ -92,6 +92,16 @@ ksp {
     arg("room.generateKotlin", "true")
 }
 
+// Pages d'information (docs/site) copiées dans l'appli sous assets/site : mêmes textes que ceux qui seront publiés.
+abstract class CopieSite : DefaultTask() {
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val source: DirectoryProperty
+    @get:OutputDirectory abstract val sortie: DirectoryProperty
+    @get:Inject abstract val fichiers: FileSystemOperations
+    @TaskAction fun copier() { fichiers.sync { from(source); into(sortie.dir("site")) } }
+}
+val copieSite = tasks.register<CopieSite>("copieSite") { source.set(rootProject.layout.projectDirectory.dir("docs/site")) }
+androidComponents { onVariants { it.sources.assets?.addGeneratedSourceDirectory(copieSite, CopieSite::sortie) } }
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat) // langue par appli (AppCompatDelegate.setApplicationLocales)

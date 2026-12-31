@@ -85,6 +85,8 @@ import com.worldgreen.app.ui.motion.LocalMotion
 import com.worldgreen.app.ui.motion.rememberSpringPop
 import com.worldgreen.app.ui.motion.springPop
 import com.worldgreen.app.ui.precision.PrecisionLine
+import com.worldgreen.app.ui.privacy.PrivacyLink
+import com.worldgreen.app.ui.privacy.PrivacyPage
 import com.worldgreen.app.ui.theme.Motion
 import com.worldgreen.app.ui.theme.ScientificStyle
 import com.worldgreen.app.ui.theme.WgTheme
@@ -451,6 +453,12 @@ private fun PlantNetPanel(ui: IdentifyUi, o: IdOutcome, vm: IdentifyViewModel, c
                 Text(stringResource(if (done) R.string.idn_pn_again else R.string.idn_pn_title), style = MaterialTheme.typography.titleSmall)
             }
             Muted(stringResource(R.string.idn_pn_info), Modifier.padding(top = 6.dp), small = true)
+            Muted(stringResource(R.string.confid_plantnet), Modifier.padding(top = 4.dp), small = true)
+            val uri = LocalUriHandler.current
+            FlowRow {
+                PrivacyLink(PrivacyPage.POLICY)
+                TextButton(onClick = { runCatching { uri.openUri("https://my.plantnet.org/terms_of_use") } }) { Text(stringResource(R.string.confid_plantnet_terms)) }
+            }
             ui.photos.forEachIndexed { i, p ->
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     WorkPhoto(p.file, null, Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)))

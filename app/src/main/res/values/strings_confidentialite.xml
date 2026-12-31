@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Confidentialité (ui/privacy). Les fichiers sont ceux de docs/site. -->
+<resources>
+    <string name="confid_title">Confidentialité</string>
+    <string name="confid_intro">Quelles données l’appli utilise, où elles vont et comment les effacer.</string>
+    <string name="confid_policy">Politique de confidentialité</string>
+    <string name="confid_policy_file">confidentialite.html</string>
+    <string name="confid_delete">Supprimer mon compte et mes données</string>
+    <string name="confid_delete_file">supprimer-compte.html</string>
+    <string name="confid_about">Présentation de l’appli</string>
+    <string name="confid_about_file">index.html</string>
+    <string name="confid_google">Google transmet au serveur de WorldGreen votre e-mail, votre nom, l’adresse de votre photo de profil et l’identifiant de votre compte. L’appli n’utilise ni le nom ni la photo.</string>
+    <string name="confid_plantnet">Pl\@ntNet verra aussi l’adresse IP de votre connexion. Vérifiez qu’aucune personne ni adresse n’est visible sur les photos.</string>
+    <string name="confid_plantnet_terms">Conditions de Pl\@ntNet</string>
+</resources>

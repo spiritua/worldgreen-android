@@ -28,6 +28,7 @@ fonctions `public.wg_*`. Un visiteur sans compte ne peut appeler que `wg_carte`,
 | 1 | `migrations/20261222180000_communaute.sql` | tables, règles, fonctions, droits, photos |
 | 2 | `migrations/20261222180100_regles.sql` | plantes interdites et sensibles (**généré**) |
 | 3 | `migrations/20261222180200_catalogue.sql` | empreintes du catalogue, chargement, tâche de fond (**généré**) |
+| après les signalements | `migrations/20261231130000_suppression_compte.sql` | suppression sur demande, journaux (**proposée, pas appliquée**) |
 | – | `catalogue/lot-NN.txt` | 365 806 noms WCVP (CC BY 4.0), environ 9 Mo une fois en base |
 
 La migration 3 fait télécharger les lots par la base depuis la branche `main` de ce dépôt public, et refuse tout fichier dont

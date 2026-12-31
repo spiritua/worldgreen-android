@@ -67,6 +67,8 @@ import com.worldgreen.app.ui.appContainer
 import com.worldgreen.app.ui.components.Muted
 import com.worldgreen.app.ui.icons.WgIcons
 import com.worldgreen.app.ui.map.Busy
+import com.worldgreen.app.ui.privacy.PrivacyLink
+import com.worldgreen.app.ui.privacy.PrivacyPage
 import kotlinx.coroutines.launch
 
 /** Logo « G » officiel en quatre couleurs (règles de marque Google : ni recoloré, ni redessiné). */
@@ -179,7 +181,9 @@ private fun SignIn() {
                 }
             }
         }
-        Muted(stringResource(R.string.communaute_privacy), Modifier.padding(top = 14.dp), small = true)
+        Muted(stringResource(R.string.confid_google), Modifier.padding(top = 14.dp), small = true)
+        Muted(stringResource(R.string.communaute_privacy), Modifier.padding(top = 6.dp), small = true)
+        PrivacyLink(PrivacyPage.POLICY)
     }
 }
 

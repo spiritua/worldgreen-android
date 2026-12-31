@@ -188,6 +188,7 @@ fun ProfileScreen(dark: Boolean, onToggleDark: () -> Unit, onOpen: (String) -> U
                     }
                     Muted(stringResource(R.string.settings_note), Modifier.padding(top = 12.dp), small = true)
                 }
+                Section(stringResource(R.string.confid_title), WgIcons.Shield) { com.worldgreen.app.ui.privacy.PrivacyLinks() }
                 Muted(
                     androidx.compose.ui.res.pluralStringResource(R.plurals.profile_footer, s.total, s.total),
                     Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 24.dp),

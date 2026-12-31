@@ -15,6 +15,8 @@ create table auth.users (id uuid primary key, email text, raw_user_meta_data jso
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt() ->> 'sub', '')::uuid $$;
 grant select, insert, update, delete, references on auth.users to admin_projet;
+create table auth.audit_log_entries (id uuid primary key, payload json, created_at timestamptz default now(), ip_address text not null default '');
+grant select, insert, delete on auth.audit_log_entries to admin_projet;
 
 create schema storage; grant usage on schema storage to public;
 create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
