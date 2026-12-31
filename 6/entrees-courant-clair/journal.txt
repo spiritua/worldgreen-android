@@ -1,0 +1,23 @@
+ÉCRAN 1080 2400 Physical density: 420 langue fr-FR
+catalogue prêt
+INTROUVABLE : ^(Signaler|Report)$ 
+   écran : ['Plantes', 'Aliments', 'Aliments', 'Basculer le mode sombre', 'Filtres', 'Filtres', 'Toutes les espèces', 'Fiches complètes', 'Rare', "Prunier d'Afrique (pygeum)", 'Prunus africana', 'Médicinale', 'Rare', 'Réglementée', 'Safoutier (prune, safou)', 'Pachylobus edulis', 'Comestible', 'Médicinale', 'Catalogue mondial', 'Parcourir par famille botanique', '457 familles · 365\u202f813 espèces', 'Rechercher — glissez pour déplacer la loupe', 'developers.google.com/admob', 'AdMob Adaptive Banner', 'AdMob Adaptive Banner', "You've loaded a test ad from AdMob. Way to go! developers.google.com/ admob", "You've loaded a test ad from AdMob.", '\n', 'Way to go! developers.google.com/', '\n', 'admob', 'OPEN', 'OPEN', 'Annonce test', 'Accueil', 'Identifier', 'Carte', 'Profil', "Bouton de défilement : glissez vers la droite ou la gauche pour passer d'une image à l'autre, maintenez pour défiler, touchez deux fois pour le masquer"]
+== depuis-tab_identity 
+    Retour | Faire un signalement | Étape 1 sur 4 | Danger immédiat ? | Éloignez-vous et contactez vous-même les autorités locales. N’approchez pas et ne confrontez personne. | Service pas encore ouvert | Aucun signalement ne peut être envoyé pour le moment. Vous pouvez préparer un brouillon : il reste sur ce téléphone. | Que signalez-vous ? | Plante interdite par la loi | Culture, vente ou transport d’une plante interdite. | Destruction d’une espèce protégée | Abattage, arrachage, incendie, écorçage ou commerce. | Gnetum africanum | Plante (facultative) | Nom courant ou scientifique, si vous le connaissez. | Vu le 31 décembre 2026 | Changer | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== depuis-tab_identity-2 
+    Retour | Faire un signalement | Étape 1 sur 4 | Éloignez-vous et contactez vous-même les autorités locales. N’approchez pas et ne confrontez personne. | Service pas encore ouvert | Aucun signalement ne peut être envoyé pour le moment. Vous pouvez préparer un brouillon : il reste sur ce téléphone. | Que signalez-vous ? | Plante interdite par la loi | Culture, vente ou transport d’une plante interdite. | Destruction d’une espèce protégée | Abattage, arrachage, incendie, écorçage ou commerce. | Gnetum africanum | Plante (facultative) | Nom courant ou scientifique, si vous le connaissez. | Vu le 31 décembre 2026 | Changer | Aucune autorité n’est prévenue | WorldGreen reçoit et vérifie le signalement, sans le transmettre. Pour une intervention, contactez vous-même les autorités locales. | Suivant
+CONTRÔLE bouton flottant : absent · publicité : 0
+== profil 
+    Profil | Basculer le mode sombre | Signaler une nouvelle plante | MES OBSERVATIONS | Plantes que vous avez ajoutées sur la carte, brouillons et compte. | MES SIGNALEMENTS | Plante interdite ou espèce protégée détruite : signaler, suivre, supprimer. | Ma collection | Okok / Eru | Favoris | Ajoutez une fiche aux favoris (icône signet) pour la retrouver vite. | Badges | Première pousse | Voir une 1re plante | Herboriste | Voir 5 plantes | Explorateur | Ouvrir la carte | Accueil | Identifier | Carte | Profil
+CONTRÔLE bouton flottant : absent · publicité : 0
+INCIDENTS fin : 8
+   12-31 15:06:15.576  6802  6802 I Choreographer: Skipped 164 frames!  The application may be doing too much work on its main thread.
+   12-31 15:06:19.945  6802  6802 I Choreographer: Skipped 126 frames!  The application may be doing too much work on its main thread.
+   12-31 15:06:40.114  3292  5622 I ActivityManager: Killing 6802:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 7248
+   12-31 15:06:40.114  3292  5622 I am_kill : [0,6802,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 7248]
+   12-31 15:06:44.602  7259  7259 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-31 15:06:47.775  7259  7259 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   12-31 15:09:27.714  3292  3574 I ActivityManager: Killing 7259:com.worldgreen.app/u0a192 (adj 0): stop com.worldgreen.app due to from pid 9331
+   12-31 15:09:27.714  3292  3574 I am_kill : [0,7259,com.worldgreen.app,0,stop com.worldgreen.app due to from pid 9331]
+ÉTAPES MANQUÉES : 1 · appli vivante : True
