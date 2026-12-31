@@ -15,6 +15,8 @@ Une lecture seule du projet Supabase a confirmé la région (Paris, `eu-west-3`)
 | Pays choisi pour l'identification | `data/identify/IdentifyPlace.kt` | idem | exclu depuis cette branche |
 | Jetons de connexion et e-mail, chiffrés (AES-GCM, Keystore) | `data/community/SecureStore.kt` | jusqu'à la déconnexion | exclu depuis cette branche |
 | Pseudonyme et identifiant de compte | `CommunityRepository.kt`, préférences `communaute` | jusqu'à la suppression du compte | exclu depuis cette branche |
+| Réponse à la demande d'accord publicitaire (format IAB TCF) | préférences écrites par Google UMP, `ads/AdsConsent.kt` | jusqu'à changement ou désinstallation | exclue |
+| Noms des photos du serveur à effacer | `CommunityRepository.kt`, préférences `communaute` | jusqu'à l'effacement | exclus |
 | Images, textes, tuiles et résultats déjà vus | cache, `filesDir/webphotos`, `enrich`, osmdroid | cache ou désinstallation | textes et liens possibles ; stockage externe exclu depuis cette branche |
 
 La position lue pour l'identification est réduite à une zone botanique, puis oubliée. Le guidage l'utilise sur le téléphone.
@@ -51,7 +53,8 @@ Tous voient l'adresse IP.
 | Supabase | carte, compte, partage | zone affichée, contenu partagé, jeton |
 | Google (connexion) | bouton « Continuer avec Google » | échange fait dans le navigateur |
 | Services Google Play (position) | carte, guidage, identification avec position | demande de position au téléphone |
-| Google AdMob | Accueil, après 30 secondes | données du SDK, dont l'identifiant publicitaire ; identifiants de **test**, sans demande d'accord |
+| Google UMP (demande d'accord) | Accueil, après 30 secondes, ou « Choix publicitaires » | données techniques du SDK |
+| Google AdMob | Accueil, après la demande ; en Europe, seulement avec un accord | données du SDK, dont l'identifiant publicitaire ; identifiants de **test** |
 | Pl@ntNet | bouton « Envoyer », si la version contient une clé ou un relais | 1 à 5 photos sans métadonnées, partie de la plante, langue ; jamais la position |
 | OpenStreetMap | affichage d'une carte | tuiles de la zone regardée |
 | GBIF | carte d'une plante, « Autour de moi », images | plante, zone arrondie |
@@ -64,6 +67,22 @@ Le serveur demande aussi à GBIF le statut d'une espèce, sans rien dire de l'ut
 navigateur.
 
 La clé Pl@ntNet est incluse dans l'APK si le secret GitHub existe : elle peut en être extraite. Un relais est prévu par le code.
+
+## Accord publicitaire
+
+- Zone : Espace économique européen, Royaume-Uni, Suisse. Un seul indice suffit (réseau, carte SIM, région, fuseau `Europe/`), et
+  l'absence d'indice compte comme l'Europe.
+- La réponse de Google « annonces possibles » ne suffit pas : elle est donnée aussi quand aucun message n'est publié, et après un
+  refus. L'appli lit donc la réponse elle-même et exige le but 1 et Google (partenaire 755). Règle : `domain/AdsRules.kt`.
+- Tant que le propriétaire n'a pas publié de message dans AdMob, aucune annonce n'est chargée en Europe.
+
+## Nom et photo Google
+
+Le service de connexion de Supabase réécrit ces champs à chaque connexion (vérifié dans son
+[code source](https://github.com/supabase/auth/blob/master/internal/api/external.go)). Un nettoyage unique ne tiendrait pas. La
+migration `20261231140000` les retire donc à chaque écriture, dans `auth.users` et `auth.identities`. Testé en base avec les mêmes
+écritures, première connexion et reconnexion ; **pas encore avec un vrai compte Google**. Le jeton remis au téléphone juste après la
+connexion peut encore les contenir ; il est chiffré et expire.
 
 ## Autorisations
 
@@ -87,10 +106,10 @@ de l'e-mail motivée et inscrite au journal ; 365 jours, 90 si rejeté, 30 aprè
 | Sauvegarde Android sans exclusion | corrigé |
 | Suppression de compte dans l'appli | existait déjà |
 | Suppression sans l'appli, journal de connexion, durée du journal de modération | migration `20261231130000` **proposée, non appliquée** |
-| Consentement publicitaire (UMP) et bouton pour le modifier | **à faire avant toute vraie annonce** ; demande un message créé dans AdMob |
-| Nom et photo Google enregistrés sans être utilisés | à décider : les effacer après connexion demande un essai avec un vrai compte |
+| Consentement publicitaire et bouton pour le modifier | corrigé dans l'appli ; le message reste à créer dans AdMob par le propriétaire |
+| Nom et photo Google enregistrés sans être utilisés | migration `20261231140000` **proposée, non appliquée** |
 | Comptes inactifs jamais effacés | durée à décider |
-| Photo orpheline possible si l'effacement du fichier échoue après celui de l'observation | à corriger ; elle n'est plus publique et part avec le compte |
+| Photo orpheline si l'effacement du fichier échoue | corrigé : reprise au retour du réseau et à l'ouverture. Reste possible si l'appli est désinstallée ou déconnectée avant la reprise ; la photo n'est plus publique et part avec le compte |
 | Position exacte d'une espèce protégée gardée sur le serveur | à décider : « Position approximative » imposée la supprimerait |
 | Brouillons gardés après suppression du compte | annoncé dans l'appli |
 | Âge minimum | à décider |

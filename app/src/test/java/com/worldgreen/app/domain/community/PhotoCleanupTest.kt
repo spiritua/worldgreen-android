@@ -41,7 +41,7 @@ class PhotoCleanupTest {
         assertEquals(setOf("nouvelle.jpg"), s.stored)
     }
 
-    @Test fun `déjà effacée : rien à refaire`() {
+    @Test fun `déjà effacée, rien à refaire`() {
         val s = Fake(emptySet())
         assertEquals(emptySet<String>(), clean(setOf("a.jpg"), s))
         assertEquals(0, s.asked.size)
