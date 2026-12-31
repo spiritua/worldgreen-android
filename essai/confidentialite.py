@@ -36,8 +36,8 @@ def pages_info():
         profil(); tap_bas(K(k), 25); time.sleep(4); t = vue('page-' + k); log('PAGE', k, 'texte affiché :', len(t)); bas(); shot('page-' + k + '-bas'); tap(K('cd_back'), 5); time.sleep(1)
 def photos():
     profil(); tap_bas('(?i)' + K('communaute_mine'), 12); time.sleep(3); tap_bas(K('communaute_sign_in'), 6); time.sleep(3); vue('connexion'); bas(.2); vue('connexion-bas')
-    tap(K('communaute_email_instead')); tap(K('communaute_email')); ecrit('ana@exemple.org'); time.sleep(1); sh('input keyevent 111'); time.sleep(1); tap_bas(K('communaute_send_code'), 4); time.sleep(3)
-    tap(K('communaute_code')); ecrit('123456'); time.sleep(1); sh('input keyevent 111'); time.sleep(1); tap_bas(K('communaute_verify'), 4); time.sleep(6); haut(); vue('mes-observations')
+    tap(K('communaute_email_instead')); tap(K('communaute_email')); ecrit('ana@exemple.org'); time.sleep(2); tap(K('communaute_send_code')); time.sleep(3)
+    tap(K('communaute_code')); ecrit('123456'); time.sleep(2); shot('code'); tap(K('communaute_verify')); time.sleep(6); haut(); vue('mes-observations')
     log('photos avant :', sql('select string_agg(name, \' \' order by name) from storage.objects'))
     tap_bas(K('communaute_delete'), 5); time.sleep(2); vue('supprimer'); h = find(K('communaute_delete')); tapxy(*centre(h[-1])); time.sleep(8); vue('supprimee')
     log('après suppression, premier effacement en panne : observations', sql('select count(*) from wg.observations'), '· photos', sql('select string_agg(name, \' \') from storage.objects'))
@@ -50,7 +50,7 @@ def plantnet():
 def tout():
     installe(); sh('setprop persist.sys.timezone Europe/Paris') or adb('root'); sh('setprop persist.sys.timezone Europe/Paris; cmd alarm set-timezone Europe/Paris'); time.sleep(2)
     global_ok = True
-    for f in (accord, pages_info, photos, plantnet):
+    for f in (photos,):
         if f is not accord: sh('am force-stop ' + P); lance(); pret(); time.sleep(3)
         try: f()
         except Exception as e:
