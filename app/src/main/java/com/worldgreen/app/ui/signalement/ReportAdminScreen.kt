@@ -210,9 +210,9 @@ private fun AdminDetail(repo: ReportRepository, id: String, dark: Boolean, onBac
                 d.place?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp)) }
                 val la = d.lat; val lo = d.lon
                 if (la != null && lo != null) {
-                    val m = d.accuracyM ?: 50
+                    val m = d.accuracyM
                     Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(14.dp))) {
-                        PickerMap(dark, la to lo, null, Focus(la, lo, zoomFor(m.coerceAtLeast(150).toDouble(), la)), Modifier.fillMaxSize())
+                        PickerMap(dark, la to lo, null, Focus(la, lo, zoomFor((m ?: 150).coerceAtLeast(150).toDouble(), la)), Modifier.fillMaxSize())
                         OsmCredit(Modifier.align(Alignment.BottomStart))
                     }
                     SelectionContainer { Muted(pinText(la, lo, m), Modifier.padding(top = 6.dp), small = true) }

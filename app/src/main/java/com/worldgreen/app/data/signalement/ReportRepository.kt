@@ -127,7 +127,7 @@ class ReportRepository(private val context: Context, private val community: Comm
         val r = community.call("wg_sig_envoyer") {
             put("p_id_client", d.id); put("p_type", d.kindCode); put("p_jour", d.day); put("p_description", d.description.trim()); put("p_accord_version", CONSENT_VERSION)
             put("p_espece", d.species.trim().ifEmpty { null }); put("p_lieu", d.place.trim().ifEmpty { null })
-            if (d.hasPin) { put("p_lat", d.lat); put("p_lon", d.lon); put("p_precision_m", d.accuracyM.coerceIn(1, 5000)) }
+            if (d.hasPin) { put("p_lat", d.lat); put("p_lon", d.lon); put("p_precision_m", d.accuracyM?.coerceIn(1, 5000)) }
             put("p_photo", photo)
         }.then { decode(SentReport.serializer(), it) }
         if (r is Reply.Ok) drop(d.id)

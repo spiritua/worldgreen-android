@@ -46,7 +46,7 @@ create table wg.sig_dossiers (
   suppression_demandee_le timestamptz,
   conserve_jusquau timestamptz,
   unique (compte, id_client),
-  check ((lat is null) = (lon is null) and (lat is null) = (precision_m is null)),
+  check ((lat is null) = (lon is null) and (precision_m is null or lat is not null)), -- précision vide : repère posé à la main
   check (lat is not null or lieu is not null),
   check ((etat = 'recu') = (decide_le is null)),
   check ((etat = 'rejete') = (motif is not null))
@@ -229,7 +229,7 @@ begin
   l := wg.sig_texte(p_lieu, 3, 200, 'WG_LIEU');
   t := wg.sig_texte(p_description, 20, 1000, 'WG_DESCRIPTION');
   if t is null then perform wg.refus('WG_DESCRIPTION'); end if;
-  if p_lat is not null or p_lon is not null or p_precision_m is not null then perform wg.verifier_position(p_lat, p_lon, p_precision_m);
+  if p_lat is not null or p_lon is not null or p_precision_m is not null then perform wg.verifier_position(p_lat, p_lon, coalesce(p_precision_m, 50));
   elsif l is null then perform wg.refus('WG_LIEU'); end if;
   ph := wg.sig_photo(p_photo);
 

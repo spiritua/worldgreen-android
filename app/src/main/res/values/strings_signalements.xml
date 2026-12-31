@@ -7,7 +7,7 @@
     <string name="sig_kind_forbidden_d">Culture, vente ou transport d’une plante interdite.</string>
     <string name="sig_kind_destruction">Destruction d’une espèce protégée</string>
     <string name="sig_kind_destruction_d">Abattage, arrachage, incendie, écorçage ou commerce.</string>
-    <string name="sig_species">Plante (facultatif)</string>
+    <string name="sig_species">Plante (facultative)</string>
     <string name="sig_species_d">Nom courant ou scientifique, si vous le connaissez.</string>
     <string name="sig_seen_on">Vu le %1$s</string>
     <string name="sig_urgent_t">Danger immédiat ?</string>
@@ -24,6 +24,8 @@
     <string name="sig_place_private">Ce lieu n’est jamais public et n’apparaît pas sur la carte partagée.</string>
     <string name="sig_no_gps">Position introuvable. Placez le repère sur la carte ou décrivez le lieu.</string>
     <string name="sig_pin">%1$s, %2$s (à %3$s près)</string>
+    <string name="sig_pin_hand">%1$s, %2$s (repère posé à la main)</string>
+    <string name="sig_place_d">Zoomez, puis touchez l’endroit exact.</string>
     <string name="sig_unpin">Retirer le repère</string>
     <string name="sig_nobody">Ne donnez aucun nom, aucune adresse privée et aucune description d’une personne. Aucune personne sur la photo.</string>
     <string name="sig_description">Ce que vous avez vu</string>

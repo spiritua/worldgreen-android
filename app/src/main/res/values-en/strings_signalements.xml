@@ -24,6 +24,8 @@
     <string name="sig_place_private">This place is never public and does not appear on the shared map.</string>
     <string name="sig_no_gps">Position not found. Place the marker on the map or describe the place.</string>
     <string name="sig_pin">%1$s, %2$s (within %3$s)</string>
+    <string name="sig_pin_hand">%1$s, %2$s (marker placed by hand)</string>
+    <string name="sig_place_d">Zoom in, then tap the exact spot.</string>
     <string name="sig_unpin">Remove the marker</string>
     <string name="sig_nobody">Give no names, no private address and no description of a person. No people in the photo.</string>
     <string name="sig_description">What you saw</string>
